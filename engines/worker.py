@@ -42,7 +42,6 @@ if str(REPO_ROOT) not in sys.path:
 from engines.adapter import AdapterError, GenerateRequest, ReferenceInput  # noqa: E402
 from engines.drama3_adapter import Drama3ProductionAdapter  # noqa: E402
 from engines.drama3_q4 import Drama3Q4Engine  # noqa: E402
-from engines.fallback_adapter import FallbackTtsAdapter  # noqa: E402
 from engines.moss_adapter import MossTtsV15Adapter  # noqa: E402
 from engines.s2pro_adapter import S2ProAdapter  # noqa: E402
 
@@ -66,10 +65,6 @@ class JsonlWorkerServer:
             self.adapter.load()
         elif model_id == "drama-3-q4":
             self.adapter = Drama3Q4Engine()
-            self.adapter.initialize(self.model_dir, {})
-            self.adapter.load()
-        elif model_id == "fallback-tts":
-            self.adapter = FallbackTtsAdapter()
             self.adapter.initialize(self.model_dir, {})
             self.adapter.load()
         else:
@@ -379,8 +374,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="PolyVox Studio Multi-Engine Persistent JSONL Worker")
     parser.add_argument(
         "--model-id",
-        default="moss-tts-v1.5",
-        choices=["drama-3", "moss-tts-v1.5", "fish-s2-pro", "drama-3-q4", "fallback-tts"],
+        default="drama-3",
+        choices=["drama-3", "moss-tts-v1.5", "fish-s2-pro", "drama-3-q4"],
     )
     parser.add_argument(
         "--model-dir",
@@ -396,8 +391,6 @@ def main() -> int:
         model_dir = REPO_ROOT / "models" / "moss"
     elif args.model_id == "drama-3-q4":
         model_dir = REPO_ROOT / "models" / "drama3-q4"
-    elif args.model_id == "fallback-tts":
-        model_dir = REPO_ROOT / "models" / "fallback"
     else:
         model_dir = REPO_ROOT / "models" / "drama3-fp8"
 

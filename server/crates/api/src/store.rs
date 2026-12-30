@@ -581,34 +581,18 @@ impl SqliteStore {
         )
         .map_err(|e| format!("Failed recording migration v9: {e}"))?;
 
-        conn.execute(
-            "
-            INSERT OR IGNORE INTO voice_profiles
-                (id, name, description, origin, model_id, language, gender, age_group, style_tags_json, speaker_tag, is_favorite, use_count, created_at, updated_at)
-            VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, 0, 0, ?11, ?12)
-            ",
-            params![
-                "builtin_fallback_default",
-                "CPU Fallback Default (MMS VITS)",
-                "Portable CPU-only zero-VRAM fallback voice (facebook/mms-tts-eng)",
-                "builtin_prompt",
-                "fallback-tts",
-                "en",
-                "unspecified",
-                "adult",
-                "[\"default\",\"cpu_fallback\",\"zero_cuda\"]",
-                Option::<String>::None,
-                now,
-                now
-            ],
-        )
-        .map_err(|e| format!("Failed seeding CPU fallback default voice: {e}"))?;
-
-        conn.execute(
-            "INSERT OR IGNORE INTO schema_migrations (version, name, applied_at) VALUES (?1, ?2, ?3)",
-            params![10, "portable_cpu_fallback_engine", now],
-        )
-        .map_err(|e| format!("Failed recording migration v10: {e}"))?;
+        let _ = conn.execute(
+            "DELETE FROM voice_profiles WHERE id = 'builtin_fallback_default' OR model_id = 'fallback-tts'",
+            [],
+        );
+        let _ = conn.execute(
+            "DELETE FROM voice_engine_profiles WHERE engine_id = 'fallback-tts'",
+            [],
+        );
+        let _ = conn.execute(
+            "DELETE FROM model_downloads WHERE model_id = 'fallback-tts'",
+            [],
+        );
 
         conn.execute(
             "UPDATE model_downloads SET status = 'paused', speed_bps = 0.0, updated_at = ?1 WHERE status IN ('downloading', 'queued')",

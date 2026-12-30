@@ -30,7 +30,6 @@ pub fn default_source_repo(model_id: &str) -> &'static str {
         "drama-3-q4" => "akhaliq/drama-3-int4",
         "moss-tts-v1.5" => "OpenMOSS-Team/MOSS-TTS-v1.5 + OpenMOSS-Team/MOSS-Audio-Tokenizer",
         "fish-s2-pro" => "rodrigomt/s2-pro-gguf",
-        "fallback-tts" => "facebook/mms-tts-eng",
         _ => "",
     }
 }
@@ -100,7 +99,6 @@ impl DownloadManager {
             "drama-3" => Ok(self.worker_cfg.model_dir.clone()),
             "drama-3-q4" => Ok(self.worker_cfg.q4_model_dir.clone()),
             "fish-s2-pro" => Ok(self.worker_cfg.s2_model_dir.clone()),
-            "fallback-tts" => Ok(self.worker_cfg.fallback_model_dir.clone()),
             _ => Err((
                 StatusCode::BAD_REQUEST,
                 ProtocolError {

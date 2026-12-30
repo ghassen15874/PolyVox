@@ -52,7 +52,6 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         q4_model_dir: paths.drama3_q4_dir,
         moss_model_dir: paths.moss_dir,
         s2_model_dir: paths.s2_dir,
-        fallback_model_dir: paths.fallback_dir,
         startup_timeout: Duration::from_secs(45),
         control_timeout: Duration::from_secs(15),
         generate_timeout: Duration::from_secs(

@@ -142,8 +142,8 @@
 
   function handleSelectVoiceForGenerate(voiceId: string) {
     const v = voices.find((item) => item.id === voiceId);
-    const engines = v?.available_engines ?? (v?.model_id && v.model_id !== "unified" ? [v.model_id] : ["moss-tts-v1.5"]);
-    const preferredModel = engines.includes(activeModelId) ? activeModelId : engines[0];
+    const engines = v?.available_engines ?? (v?.model_id && v.model_id !== "unified" ? [v.model_id] : ["drama-3"]);
+    const preferredModel = activeModelId && engines.includes(activeModelId) ? activeModelId : engines[0];
     preselectedTarget = { kind: "voice", id: voiceId, modelId: preferredModel };
     activeTab = "generate";
   }
@@ -151,7 +151,7 @@
   function handleSelectCharacterForGenerate(characterId: string) {
     const c = characters.find((item) => item.id === characterId);
     const engines = c?.linked_voice?.available_engines ?? (c?.linked_voice?.model_id && c.linked_voice.model_id !== "unified" ? [c.linked_voice.model_id] : undefined);
-    const preferredModel = engines ? (engines.includes(activeModelId) ? activeModelId : engines[0]) : undefined;
+    const preferredModel = engines ? (activeModelId && engines.includes(activeModelId) ? activeModelId : engines[0]) : undefined;
     preselectedTarget = { kind: "character", id: characterId, modelId: preferredModel };
     activeTab = "generate";
   }
@@ -159,7 +159,7 @@
   function handleRegenerateJob(job: JobRecord) {
     preselectedTarget = {
       kind: job.character_id ? "character" : "voice",
-      id: job.character_id ?? job.voice_id ?? voices[0]?.id ?? "builtin_moss_default",
+      id: job.character_id ?? job.voice_id ?? voices[0]?.id ?? "builtin_speaker_0",
       modelId: job.model_id,
       seedText: job.input_text,
       language: job.language ?? "auto",
@@ -195,7 +195,9 @@
   let allocMib = $derived(health?.worker_health?.cuda_allocated_mib ?? 0);
   let totalGpuMib = $derived(health?.host?.gpu_total_mib ?? 0);
   let hasCuda = $derived(health?.host?.has_cuda ?? health?.worker_health?.cuda_available ?? false);
-  let activeModelId = $derived(health?.active_model_id ?? health?.worker_health?.model_id ?? models.find((m) => m.active)?.id ?? (hasCuda ? "moss-tts-v1.5" : "fallback-tts"));
+  let activeModelId = $derived(
+    health?.active_model_id ?? health?.worker_health?.model_id ?? models.find((m) => m.active)?.id ?? null,
+  );
 </script>
 
 <div class="flex h-screen w-screen overflow-hidden bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
@@ -261,7 +263,9 @@
       <div class="rounded bg-surface-container border border-outline-variant/80 p-3 flex flex-col gap-2">
         <div class="flex items-center justify-between text-label-sm">
           <span class="text-on-surface-variant">{t.activeModel}</span>
-          <span class="font-mono text-primary font-medium">{activeModelId}</span>
+          <span class={`font-mono font-medium ${activeModelId ? "text-primary" : "text-on-surface-variant"}`}>
+            {activeModelId ?? "None (Idle)"}
+          </span>
         </div>
         <div class="flex items-center justify-between text-label-sm">
           <span class="text-on-surface-variant">{t.backend}</span>
@@ -311,8 +315,13 @@
         </div>
 
         <!-- Model Pill -->
-        <div class="hidden md:inline-flex items-center px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline-variant font-mono text-label-sm text-on-surface">
-          {activeModelId}
+        <div
+          title={activeModelId ? `Loaded engine: ${activeModelId}` : "No GPU engine loaded yet"}
+          class={`hidden md:inline-flex items-center px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline-variant font-mono text-label-sm ${
+            activeModelId ? "text-on-surface" : "text-on-surface-variant"
+          }`}
+        >
+          {activeModelId ?? "No model loaded"}
         </div>
 
         <!-- Quick UI Locale Toggle (EN | AR | FR) - changes UI chrome only, never speech input -->
@@ -427,7 +436,7 @@
           onUseModel={(modelId) => {
             preselectedTarget = {
               kind: "voice",
-              id: voices.find((v) => v.available_engines?.includes(modelId))?.id ?? voices[0]?.id ?? "builtin_moss_default",
+              id: voices.find((v) => v.available_engines?.includes(modelId))?.id ?? voices[0]?.id ?? "builtin_speaker_0",
               modelId,
             };
             activeTab = "generate";

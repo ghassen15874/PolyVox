@@ -113,13 +113,13 @@
   <section class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-xl">
     <div class="flex flex-wrap items-center justify-between gap-gutter-md mb-gutter-md">
       <div>
-        <h3 class="font-headline text-title-lg text-on-surface">Installed Model</h3>
+        <h3 class="font-headline text-title-lg text-on-surface">Active Model</h3>
         <p class="font-body text-body-md text-on-surface-variant mt-0.5">
-          {activeModel?.display_name ?? "MOSS-TTS v1.5 (8B Q4_K_M · GPU FP16 Tok)"}
+          {activeModel?.display_name ?? "No engine currently loaded on GPU (Default: drama-3)"}
         </p>
       </div>
       <span class="px-2.5 py-1 rounded-sm bg-secondary-container text-on-secondary-container font-mono text-label-md">
-        {activeModel?.id ?? "moss-tts-v1.5"}
+        {activeModel?.id ?? "Standby"}
       </span>
     </div>
 
@@ -176,7 +176,7 @@
           {health?.host?.has_cuda ? `${health.host.gpu_name ?? "CUDA GPU"} (${Math.round(health.host.gpu_total_mib)} MiB)` : (wh?.gpu_name ?? "CPU-Only Mode (Zero CUDA)")}
         </div>
         <p class="font-body text-body-sm text-on-surface-variant mt-1.5">
-          Single-GPU serialized queue + automatic CPU fallback option (`fallback-tts`).
+          Single-GPU serialized queue with clean CUDA memory release between engine switches.
         </p>
       </div>
 

@@ -174,7 +174,7 @@ class S2ProAdapter:
         except OSError as exc:
             raise AdapterError(
                 "not_ready",
-                f"Native S2 CUDA bridge failed to load on this host ({exc}); use 'fallback-tts' or enable Auto-Fallback on CPU-only systems.",
+                f"Native S2 CUDA bridge failed to load on this host ({exc}).",
             ) from None
         self._model_dir = resolved
         self._gguf_path = gguf_path

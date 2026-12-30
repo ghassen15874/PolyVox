@@ -202,7 +202,7 @@ pub async fn handle_create_voice(
         .as_deref()
         .map(str::trim)
         .filter(|s| !s.is_empty())
-        .unwrap_or("moss-tts-v1.5")
+        .unwrap_or("drama-3")
         .to_string();
     if !is_supported_model_id(&model_id) {
         return api_error(
@@ -538,7 +538,7 @@ pub async fn handle_voice_clone(
             .active_model_id()
             .await
             .filter(|m| state.worker.is_model_installed(m))
-            .unwrap_or_else(|| "moss-tts-v1.5".to_string()),
+            .unwrap_or_else(|| "drama-3".to_string()),
         Some(other) => {
             return api_error(
                 StatusCode::BAD_REQUEST,
@@ -779,7 +779,7 @@ pub async fn handle_attach_voice_reference(
             if is_supported_model_id(&existing_voice.model_id) {
                 existing_voice.model_id.clone()
             } else {
-                "moss-tts-v1.5".to_string()
+                "drama-3".to_string()
             }
         });
     if !is_supported_model_id(&encode_engine) {

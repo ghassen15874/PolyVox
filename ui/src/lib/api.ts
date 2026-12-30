@@ -297,7 +297,7 @@ export async function submitSpeechAsync(payload: {
       async: true,
       response_format: "wav",
       ...payload,
-      model: payload.model ?? "moss-tts-v1.5",
+      model: payload.model ?? "drama-3",
     }),
   });
 }

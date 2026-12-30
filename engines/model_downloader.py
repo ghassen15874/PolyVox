@@ -34,18 +34,9 @@ DEFAULT_REPOS: dict[str, str] = {
     "drama-3-q4": "akhaliq/drama-3-int4",
     "drama-3": "fishaudio/drama-3",
     "moss-tts-v1.5": "OpenMOSS-Team/MOSS-TTS-v1.5 + OpenMOSS-Team/MOSS-Audio-Tokenizer",
-    "fallback-tts": "facebook/mms-tts-eng",
 }
 
 S2_FILES = ("s2-pro-q4_k_m.gguf", "tokenizer.json", "LICENSE.md")
-FALLBACK_FILES = (
-    "config.json",
-    "model.safetensors",
-    "tokenizer_config.json",
-    "vocab.json",
-    "special_tokens_map.json",
-    "README.md",
-)
 MOSS_TOK_FILES = (
     "__init__.py",
     "config.json",
@@ -426,24 +417,6 @@ def build_plan(
 
     if model_id == "moss-tts-v1.5":
         return _build_moss_plan(target_dir, rev, hf_token, source_repo)
-
-    if model_id == "fallback-tts":
-        repo = (source_repo or DEFAULT_REPOS["fallback-tts"]).strip()
-        sizes = dict(_list_hf_siblings(repo, rev, hf_token))
-        if source_repo and source_repo.strip() != DEFAULT_REPOS["fallback-tts"]:
-            files = [(f, sz) for f, sz in sizes.items() if f not in {".gitattributes", "pytorch_model.bin"}]
-        else:
-            files = [(f, sizes[f]) for f in FALLBACK_FILES if f in sizes]
-        return [
-            DownloadItem(
-                kind="file",
-                url=_hf_resolve_url(repo, fname, rev),
-                dest_path=target_dir / fname,
-                size_bytes=fsize,
-                label=fname,
-            )
-            for fname, fsize in files
-        ]
 
     raise ValueError(f"Unsupported model_id '{model_id}'")
 

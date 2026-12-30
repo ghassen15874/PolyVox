@@ -29,7 +29,6 @@ pub struct ResolvedRuntimePaths {
     pub drama3_q4_dir: PathBuf,
     pub moss_dir: PathBuf,
     pub s2_dir: PathBuf,
-    pub fallback_dir: PathBuf,
     pub data_dir: PathBuf,
 }
 
@@ -144,7 +143,6 @@ pub fn resolve_runtime_paths() -> ResolvedRuntimePaths {
         drama3_q4_dir: pick_dir(&["POLYVOX_DRAMA3_Q4_DIR", "DRAMA3_Q4_MODEL_DIR"], "models/drama3-q4"),
         moss_dir: pick_dir(&["POLYVOX_MOSS_DIR", "MOSS_MODEL_DIR"], "models/moss"),
         s2_dir: pick_dir(&["POLYVOX_S2_DIR", "S2PRO_MODEL_DIR"], "models/s2"),
-        fallback_dir: pick_dir(&["POLYVOX_FALLBACK_DIR", "FALLBACK_MODEL_DIR"], "models/fallback"),
         data_dir: pick_dir(&["POLYVOX_DATA_DIR", "DRAMA3_DATA_DIR"], "data"),
         repo_root,
         python_bin,

@@ -89,7 +89,7 @@ fn default_true() -> bool {
     true
 }
 fn default_model() -> String {
-    "moss-tts-v1.5".to_string()
+    "drama-3".to_string()
 }
 fn default_format() -> String {
     "wav".to_string()
@@ -653,31 +653,13 @@ fn spawn_fifo_scheduler(state: Arc<AppState>, mut queue_rx: mpsc::Receiver<Queue
                     let requested_model_id = params.model_id.clone();
                     let mut fallback_reason = pre_fallback_reason;
 
-                    if params.model_id != "fallback-tts" {
-                        if let Err(viol) = check_memory_readiness(&state.cfg.memory_guard) {
-                            if auto_fallback {
-                                if let Some(fb) = pick_installed_fallback_engine(&state, &params.model_id) {
-                                    tracing::warn!(job_id = %job_id, from = %params.model_id, to = %fb, reason = %viol.reason, "Memory guard triggered; switching to installed fallback engine");
-                                    fallback_reason = Some(viol.reason);
-                                    params.model_id = fb.to_string();
-                                    params.reference = None;
-                                } else {
-                                    let err = ProtocolError {
-                                        code: "no_memory".into(),
-                                        message: viol.reason,
-                                        detail: serde_json::to_string(&viol.snapshot).unwrap_or_default(),
-                                        retryable: true,
-                                    };
-                                    finish_job_error(
-                                        &state,
-                                        &job_id,
-                                        "failed",
-                                        StatusCode::SERVICE_UNAVAILABLE,
-                                        err,
-                                    )
-                                    .await;
-                                    continue;
-                                }
+                    if let Err(viol) = check_memory_readiness(&state.cfg.memory_guard) {
+                        if auto_fallback {
+                            if let Some(fb) = pick_installed_fallback_engine(&state, &params.model_id) {
+                                tracing::warn!(job_id = %job_id, from = %params.model_id, to = %fb, reason = %viol.reason, "Memory guard triggered; switching to installed fallback engine");
+                                fallback_reason = Some(viol.reason);
+                                params.model_id = fb.to_string();
+                                params.reference = None;
                             } else {
                                 let err = ProtocolError {
                                     code: "no_memory".into(),
@@ -695,6 +677,22 @@ fn spawn_fifo_scheduler(state: Arc<AppState>, mut queue_rx: mpsc::Receiver<Queue
                                 .await;
                                 continue;
                             }
+                        } else {
+                            let err = ProtocolError {
+                                code: "no_memory".into(),
+                                message: viol.reason,
+                                detail: serde_json::to_string(&viol.snapshot).unwrap_or_default(),
+                                retryable: true,
+                            };
+                            finish_job_error(
+                                &state,
+                                &job_id,
+                                "failed",
+                                StatusCode::SERVICE_UNAVAILABLE,
+                                err,
+                            )
+                            .await;
+                            continue;
                         }
                     }
 
@@ -704,7 +702,7 @@ fn spawn_fifo_scheduler(state: Arc<AppState>, mut queue_rx: mpsc::Receiver<Queue
                     }
                     let _ = state.store.mark_running(&job_id);
 
-                    if params.model_id == requested_model_id && params.model_id != "fallback-tts" {
+                    if params.model_id == requested_model_id {
                         if let Some(spec) = pending_profile {
                             {
                                 let mut jobs = state.jobs.lock().await;
@@ -823,12 +821,10 @@ fn spawn_fifo_scheduler(state: Arc<AppState>, mut queue_rx: mpsc::Receiver<Queue
 }
 
 fn pick_installed_fallback_engine(state: &AppState, exclude_model_id: &str) -> Option<&'static str> {
-    // Prefer already-installed engines that run on the detected host hardware; never trigger extra downloads.
-    let candidates: &[&str] = if state.host_caps.has_cuda {
-        &["moss-tts-v1.5", "drama-3-q4", "fish-s2-pro", "drama-3", "fallback-tts"]
-    } else {
-        &["fallback-tts"]
-    };
+    if !state.host_caps.has_cuda {
+        return None;
+    }
+    let candidates: &[&str] = &["drama-3", "drama-3-q4", "fish-s2-pro", "moss-tts-v1.5"];
     candidates
         .iter()
         .copied()
@@ -1079,7 +1075,7 @@ async fn handle_select_model(
         return api_error(
             StatusCode::BAD_REQUEST,
             "validation_error",
-            &format!("Unsupported model '{model_id}'; valid models are 'drama-3', 'moss-tts-v1.5', 'fish-s2-pro', 'drama-3-q4', and 'fallback-tts'"),
+            &format!("Unsupported model '{model_id}'; valid models are 'drama-3', 'moss-tts-v1.5', 'fish-s2-pro', and 'drama-3-q4'"),
             false,
             None,
         );
@@ -1202,7 +1198,7 @@ async fn handle_audio_speech(
         return api_error(
             StatusCode::BAD_REQUEST,
             "validation_error",
-            &format!("Unsupported model '{}'; supported models are 'drama-3', 'moss-tts-v1.5', 'fish-s2-pro', 'drama-3-q4', and 'fallback-tts'", req.model),
+            &format!("Unsupported model '{}'; supported models are 'drama-3', 'moss-tts-v1.5', 'fish-s2-pro', and 'drama-3-q4'", req.model),
             false,
             None,
         );
@@ -1350,21 +1346,11 @@ async fn handle_audio_speech(
         );
     }
 
-    if effective_model != "fallback-tts" {
-        if let Err(viol) = check_memory_readiness(&state.cfg.memory_guard) {
-            if req.auto_fallback {
-                if let Some(fb) = pick_installed_fallback_engine(&state, &effective_model) {
-                    pre_fallback_reason = Some(viol.reason);
-                    effective_model = fb.to_string();
-                } else {
-                    return api_error(
-                        StatusCode::SERVICE_UNAVAILABLE,
-                        "no_memory",
-                        &viol.reason,
-                        true,
-                        None,
-                    );
-                }
+    if let Err(viol) = check_memory_readiness(&state.cfg.memory_guard) {
+        if req.auto_fallback {
+            if let Some(fb) = pick_installed_fallback_engine(&state, &effective_model) {
+                pre_fallback_reason = Some(viol.reason);
+                effective_model = fb.to_string();
             } else {
                 return api_error(
                     StatusCode::SERVICE_UNAVAILABLE,
@@ -1374,6 +1360,14 @@ async fn handle_audio_speech(
                     None,
                 );
             }
+        } else {
+            return api_error(
+                StatusCode::SERVICE_UNAVAILABLE,
+                "no_memory",
+                &viol.reason,
+                true,
+                None,
+            );
         }
     }
 
@@ -1658,11 +1652,6 @@ async fn handle_audio_speech(
                 waiters: if req.is_async { Vec::new() } else { vec![wait_tx] },
             },
         );
-    }
-
-    if effective_model == "fallback-tts" {
-        effective_ref = None;
-        pending_profile = None;
     }
 
     let params = TtsGenerateParams {

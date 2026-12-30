@@ -187,7 +187,7 @@ class Drama3Q4Engine:
         if not torch.cuda.is_available():
             raise AdapterError(
                 "not_ready",
-                "Drama 3 Q4 requires a CUDA-capable NVIDIA GPU (enable Auto-Fallback or select 'fallback-tts' on CPU-only systems).",
+                "Drama 3 Q4 requires a CUDA-capable NVIDIA GPU.",
             )
         if not audio_path.exists():
             raise AdapterError("validation_error", f"Reference audio not found: {audio_path}")
@@ -250,7 +250,7 @@ class Drama3Q4Engine:
         if not torch.cuda.is_available():
             raise AdapterError(
                 "not_ready",
-                "Drama 3 Q4 requires a CUDA-capable NVIDIA GPU (enable Auto-Fallback or select 'fallback-tts' on CPU-only systems).",
+                "Drama 3 Q4 requires a CUDA-capable NVIDIA GPU.",
             )
 
         validate_drama3_generate_params(

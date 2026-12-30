@@ -413,7 +413,7 @@ class Drama3ProductionAdapter:
         if not torch.cuda.is_available():
             raise AdapterError(
                 "not_ready",
-                "Drama 3 FP8 requires a CUDA-capable NVIDIA GPU (enable Auto-Fallback or select 'fallback-tts' on CPU-only systems).",
+                "Drama 3 FP8 requires a CUDA-capable NVIDIA GPU.",
             )
         if not text.strip():
             raise AdapterError("validation_error", "Input text must be non-empty")
@@ -530,7 +530,7 @@ class Drama3ProductionAdapter:
         if not torch.cuda.is_available():
             raise AdapterError(
                 "not_ready",
-                "Drama 3 FP8 requires a CUDA-capable NVIDIA GPU (enable Auto-Fallback or select 'fallback-tts' on CPU-only systems).",
+                "Drama 3 FP8 requires a CUDA-capable NVIDIA GPU.",
             )
         if not audio_path.exists():
             raise AdapterError("validation_error", f"Reference audio not found: {audio_path}")
@@ -624,7 +624,7 @@ class Drama3ProductionAdapter:
         if not torch.cuda.is_available():
             raise AdapterError(
                 "not_ready",
-                "Drama 3 FP8 requires a CUDA-capable NVIDIA GPU (enable Auto-Fallback or select 'fallback-tts' on CPU-only systems).",
+                "Drama 3 FP8 requires a CUDA-capable NVIDIA GPU.",
             )
         if not req.text.strip():
             raise AdapterError("validation_error", "Input text must be non-empty")

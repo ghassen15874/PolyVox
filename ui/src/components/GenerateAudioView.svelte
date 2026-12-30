@@ -56,9 +56,9 @@
     onOpenModels?: () => void;
   } = $props();
 
-  let selectedModel = $state("moss-tts-v1.5");
+  let selectedModel = $state("drama-3");
   let identityMode = $state<"voice" | "character">("voice");
-  let selectedVoiceId = $state("builtin_moss_default");
+  let selectedVoiceId = $state("builtin_speaker_0");
   let selectedCharacterId = $state("");
   let speechLanguage = $state("auto");
   let applyCharDefaults = $state(true);
@@ -69,7 +69,6 @@
   let topK = $state(0);
   let maxNewFrames = $state(400);
   let seed = $state<number | "">(42);
-  let autoFallback = $state(true);
 
   let submitting = $state(false);
   let switchingEngine = $state(false);
@@ -98,8 +97,7 @@
         (preselectedTarget.modelId === "moss-tts-v1.5" ||
           preselectedTarget.modelId === "drama-3" ||
           preselectedTarget.modelId === "fish-s2-pro" ||
-          preselectedTarget.modelId === "drama-3-q4" ||
-          preselectedTarget.modelId === "fallback-tts")
+          preselectedTarget.modelId === "drama-3-q4")
       ) {
         selectedModel = preselectedTarget.modelId;
       }
@@ -122,10 +120,6 @@
 
   let currentModelInfo = $derived(models.find((m) => m.id === selectedModel) ?? null);
   let currentDownload = $derived(modelDownloads.find((d) => d.model_id === selectedModel) ?? null);
-  let hasCuda = $derived(health?.host?.has_cuda ?? health?.worker_health?.cuda_available ?? true);
-  let fallbackInstalled = $derived(
-    models.some((m) => m.id !== selectedModel && m.installed && (hasCuda || m.id === "fallback-tts")),
-  );
   let compatibleVoices = $derived(
     voices.filter((v) =>
       v.available_engines && v.available_engines.length > 0
@@ -211,8 +205,8 @@
       errorMsg = "Please enter speech text.";
       return;
     }
-    if (currentModelInfo && !currentModelInfo.installed && !(autoFallback && fallbackInstalled)) {
-      errorMsg = `${selectedModel} is not installed locally or its runtime library is missing. Download it from Models or enable Auto-Fallback.`;
+    if (currentModelInfo && !currentModelInfo.installed) {
+      errorMsg = `${selectedModel} is not installed locally or its runtime library is missing. Download it from Models first.`;
       return;
     }
     if (identityMode === "voice" && compatibleVoices.length === 0) {
@@ -240,7 +234,6 @@
         top_k: identityMode === "character" && applyCharDefaults ? null : Number(topK),
         max_new_frames: identityMode === "character" && applyCharDefaults ? null : Number(maxNewFrames),
         seed: seed === "" ? null : Number(seed),
-        auto_fallback: autoFallback,
       });
       activeJob = await fetchJob(resp.job_id);
       pollTimer = window.setInterval(() => {
@@ -352,10 +345,9 @@
       >
         {#if models.length === 0}
           <option value="drama-3">Fish Audio Drama 3 FP8 (Local · Comb17)</option>
+          <option value="drama-3-q4">Fish Audio Drama 3 Q4 (W4A16 G=128 · e6_safe_800)</option>
           <option value="moss-tts-v1.5">MOSS-TTS v1.5 (8B Q4_K_M · GPU FP16 Tok)</option>
           <option value="fish-s2-pro">Fish Audio S2-Pro (Q4_K_M · Native CUDA)</option>
-          <option value="drama-3-q4">Fish Audio Drama 3 Q4 (W4A16 G=128 · e6_safe_800)</option>
-          <option value="fallback-tts">Universal CPU Fallback (MMS-TTS · VITS)</option>
         {:else}
           {#each models as m (m.id)}
             <option value={m.id}>
@@ -434,11 +426,9 @@
             (selectedModel === "drama-3-q4"
               ? "W4A16 (GPTQ G=128)"
               : selectedModel === "moss-tts-v1.5"
-              ? "Q4_K_M + FP16 Tok"
-              : selectedModel === "fish-s2-pro"
-                ? "GGUF Q4_K_M"
-                : selectedModel === "fallback-tts"
-                  ? "FP32 VITS (CPU)"
+                ? "Q4_K_M + FP16 Tok"
+                : selectedModel === "fish-s2-pro"
+                  ? "GGUF Q4_K_M"
                   : "FP8 E4M3 / BF16")} ·
           {currentModelInfo?.runtime_config ??
             (selectedModel === "drama-3-q4"
@@ -447,9 +437,7 @@
                 ? "combo24"
                 : selectedModel === "fish-s2-pro"
                   ? "36L CUDA"
-                  : selectedModel === "fallback-tts"
-                    ? "CPU Portable"
-                    : "Comb17")} ·
+                  : "Comb17")} ·
           Peak {Math.round(currentModelInfo?.memory.peak_vram_mib ?? 0)} MiB
         </span>
         <span class="font-mono text-mono-sm text-primary">
@@ -679,15 +667,6 @@
         {/if}
 
         <div class="pt-gutter-sm border-t border-outline-variant flex flex-col gap-2">
-          <label class="flex items-center gap-2 font-body text-body-sm text-on-surface cursor-pointer">
-            <input type="checkbox" bind:checked={autoFallback} class="rounded bg-surface-container-lowest border-outline-variant text-accent" />
-            <span>Auto-fallback to installed lighter/default engine if unavailable or OOM</span>
-          </label>
-          {#if activeJob?.result && activeJob.result.fallback_used}
-            <div class="px-2.5 py-1.5 rounded bg-warning-container/60 border border-warning/40 text-on-warning-container font-mono text-label-sm">
-              Engine fallback used ({String(activeJob.result.requested_model_id ?? selectedModel)} -&gt; {String(activeJob.result.actual_model_id ?? "default")}): {String(activeJob.result.fallback_reason ?? "GPU unavailable")}
-            </div>
-          {/if}
           <div class="font-mono text-mono-sm text-outline">
             Queue: {health?.gpu_scheduler.active_job_id ? "1 Active" : "Idle"} · Inline prompt tags are pass-through (quality depends on model weights).
           </div>

@@ -3,7 +3,7 @@
   "info": {
     "title": "PolyVox Studio Local Inference, Voice & Character Management API",
     "version": "0.5.0",
-    "description": "Portable local-first loopback HTTP API hosting Drama 3 FP8 ('drama-3'), MOSS-TTS v1.5 ('moss-tts-v1.5'), Fish Audio S2-Pro ('fish-s2-pro'), DRAMA 3 Q4 W4A16 ('drama-3-q4'), and Universal CPU Fallback ('fallback-tts'), with resumable Hugging Face downloads (Pause/Stop/Resume), exclusive GPU switching, auto-fallback, FIFO serialization, and consent-gated Voice/Character management."
+    "description": "Portable local-first loopback HTTP API hosting Drama 3 FP8 ('drama-3'), MOSS-TTS v1.5 ('moss-tts-v1.5'), Fish Audio S2-Pro ('fish-s2-pro'), and DRAMA 3 Q4 W4A16 ('drama-3-q4'), with resumable Hugging Face downloads (Pause/Stop/Resume), exclusive GPU switching, FIFO serialization, and consent-gated Voice/Character management."
   },
   "servers": [
     {
@@ -108,7 +108,7 @@
                 "type": "object",
                 "required": ["model_id"],
                 "properties": {
-                  "model_id": { "type": "string", "enum": ["drama-3", "moss-tts-v1.5", "fish-s2-pro", "drama-3-q4", "fallback-tts"] }
+                  "model_id": { "type": "string", "enum": ["drama-3", "moss-tts-v1.5", "fish-s2-pro", "drama-3-q4"] }
                 }
               }
             }

@@ -221,7 +221,7 @@ class MossTtsV15Adapter:
         if not torch.cuda.is_available():
             raise AdapterError(
                 "not_ready",
-                "MOSS-TTS v1.5 GPU engine requires a CUDA-capable NVIDIA GPU (switch to 'fallback-tts' or enable Auto-Fallback on CPU-only PCs).",
+                "MOSS-TTS v1.5 GPU engine requires a CUDA-capable NVIDIA GPU.",
             )
         for p, label in [
             (self.gguf_path, "MOSS Q4_K_M GGUF"),

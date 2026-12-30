@@ -13,12 +13,11 @@ use tokio::process::{Child, Command};
 use tokio::sync::{mpsc, oneshot, Mutex, RwLock};
 use uuid::Uuid;
 
-pub const SUPPORTED_MODEL_IDS: [&str; 5] = [
+pub const SUPPORTED_MODEL_IDS: [&str; 4] = [
     "drama-3",
     "moss-tts-v1.5",
     "fish-s2-pro",
     "drama-3-q4",
-    "fallback-tts",
 ];
 
 pub fn is_supported_model_id(model_id: &str) -> bool {
@@ -33,7 +32,6 @@ pub struct WorkerConfig {
     pub q4_model_dir: PathBuf,
     pub moss_model_dir: PathBuf,
     pub s2_model_dir: PathBuf,
-    pub fallback_model_dir: PathBuf,
     pub startup_timeout: Duration,
     pub control_timeout: Duration,
     pub generate_timeout: Duration,
@@ -88,7 +86,7 @@ pub struct TtsGenerateParams {
 }
 
 fn default_model_id() -> String {
-    "moss-tts-v1.5".to_string()
+    "drama-3".to_string()
 }
 
 #[derive(Debug, Clone)]
@@ -211,7 +209,7 @@ impl WorkerManager {
     }
 
     pub async fn ensure_started(&self) -> Result<Arc<WorkerProcessInfo>, WorkerClientError> {
-        let proc_arc = self.get_or_spawn("moss-tts-v1.5").await?;
+        let proc_arc = self.get_or_spawn("drama-3").await?;
         Ok(Arc::new(WorkerProcessInfo {
             pid: proc_arc.pid,
             model_id: proc_arc.model_id.clone(),
@@ -341,12 +339,6 @@ impl WorkerManager {
                     && self.cfg.s2_model_dir.join("tokenizer.json").exists()
                     && self.cfg.repo_root.join("engines/native/libs2_bridge.so").exists()
             }
-            "fallback-tts" => {
-                !self.cfg.fallback_model_dir.join(".download_incomplete").exists()
-                    && self.cfg.fallback_model_dir.join("config.json").exists()
-                    && (self.cfg.fallback_model_dir.join("model.safetensors").exists()
-                        || self.cfg.fallback_model_dir.join("pytorch_model.bin").exists())
-            }
             _ => false,
         }
     }
@@ -357,11 +349,10 @@ impl WorkerManager {
             "drama-3" => Ok(self.cfg.model_dir.clone()),
             "drama-3-q4" => Ok(self.cfg.q4_model_dir.clone()),
             "fish-s2-pro" => Ok(self.cfg.s2_model_dir.clone()),
-            "fallback-tts" => Ok(self.cfg.fallback_model_dir.clone()),
             other => Err(WorkerClientError::Protocol(ProtocolError {
                 code: "validation_error".into(),
                 message: format!(
-                    "Unsupported model '{other}'; valid models are 'drama-3', 'moss-tts-v1.5', 'fish-s2-pro', 'drama-3-q4', and 'fallback-tts'"
+                    "Unsupported model '{other}'; valid models are 'drama-3', 'moss-tts-v1.5', 'fish-s2-pro', and 'drama-3-q4'"
                 ),
                 detail: String::new(),
                 retryable: false,
@@ -374,7 +365,7 @@ impl WorkerManager {
             return Err(WorkerClientError::Protocol(ProtocolError {
                 code: "validation_error".into(),
                 message: format!(
-                    "Unsupported model '{model_id}'; valid models are 'drama-3', 'moss-tts-v1.5', 'fish-s2-pro', 'drama-3-q4', and 'fallback-tts'"
+                    "Unsupported model '{model_id}'; valid models are 'drama-3', 'moss-tts-v1.5', 'fish-s2-pro', and 'drama-3-q4'"
                 ),
                 detail: String::new(),
                 retryable: false,
@@ -622,7 +613,7 @@ impl WorkerManager {
                 }
             })
         }
-        .unwrap_or_else(|| "moss-tts-v1.5".to_string());
+        .unwrap_or_else(|| "drama-3".to_string());
         self.request_for_model(&target, op, params, timeout).await
     }
 
@@ -698,7 +689,7 @@ impl WorkerManager {
                     "default_source_repo": "fishaudio/drama-3",
                     "installed": self.is_model_installed("drama-3"),
                     "active": active.as_deref() == Some("drama-3"),
-                    "default": false,
+                    "default": true,
                     "license_tier": "community",
                     "license_name": "Fish Audio Community License v1.0",
                     "commercial_allowed": true,
@@ -735,7 +726,7 @@ impl WorkerManager {
                     "default_source_repo": "OpenMOSS-Team/MOSS-TTS-v1.5 + OpenMOSS-Team/MOSS-Audio-Tokenizer",
                     "installed": self.is_model_installed("moss-tts-v1.5"),
                     "active": active.as_deref() == Some("moss-tts-v1.5"),
-                    "default": true,
+                    "default": false,
                     "license_tier": "apache_2_0",
                     "license_name": "Apache License 2.0",
                     "commercial_allowed": true,
@@ -835,41 +826,6 @@ impl WorkerManager {
                         "peak_vram_mib": 3296.0,
                         "recommended_ram_mib": 6000.0,
                         "disk_gib": 20.66
-                    }
-                },
-                {
-                    "id": "fallback-tts",
-                    "display_name": "Universal CPU Fallback (MMS-TTS · VITS)",
-                    "quantization": "FP32 VITS (Zero-CUDA)",
-                    "runtime_config": "CPU Portable (Any PC)",
-                    "model_dir": self.cfg.fallback_model_dir.to_string_lossy(),
-                    "default_source_repo": "facebook/mms-tts-eng",
-                    "installed": self.is_model_installed("fallback-tts"),
-                    "active": active.as_deref() == Some("fallback-tts"),
-                    "default": false,
-                    "license_tier": "non_commercial",
-                    "license_name": "CC-BY-NC-4.0 (Meta MMS)",
-                    "commercial_allowed": false,
-                    "voice_profile_format": "builtin",
-                    "capabilities": {
-                        "tts": true,
-                        "voice_cloning": false,
-                        "reference_conditioning": false,
-                        "multi_speaker_tags": false,
-                        "emotion_bracket_tags": false,
-                        "streaming_granularity": "none",
-                        "supports_cooperative_cancel": true,
-                        "notes": {
-                            "device": "Runs purely on CPU on any Linux/Windows/macOS machine with zero GPU or CUDA requirement.",
-                            "runtime": "Hugging Face transformers VitsModel + VitsTokenizer (0 MiB VRAM, ~300 MiB RAM)",
-                            "fallback": "Also acts as automatic fallback when a GPU engine is missing, out of VRAM, or running on a CPU-only PC."
-                        }
-                    },
-                    "memory": {
-                        "min_vram_mib": 0.0,
-                        "peak_vram_mib": 0.0,
-                        "recommended_ram_mib": 512.0,
-                        "disk_gib": 0.14
                     }
                 }
             ]

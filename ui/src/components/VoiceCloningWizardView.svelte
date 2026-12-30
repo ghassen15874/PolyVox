@@ -17,7 +17,7 @@
   } = $props();
 
   let step = $state<1 | 2 | 3 | 4>(1);
-  let targetModelId = $state("moss-tts-v1.5");
+  let targetModelId = $state("drama-3");
   let audioFile = $state<File | null>(null);
   let previewObjectUrl = $state<string | null>(null);
   let voiceName = $state("");

@@ -54,9 +54,9 @@ PolyVox probes host GPU VRAM, CPU cores, and OS/architecture dynamically on star
 
 | Engine ID | 4 GB VRAM PC (Weak PC Mode) | 8–12 GB VRAM PC | 16–24 GB+ VRAM PC (Direct GPU Mode) |
 |---|---|---|---|
-| **`moss-tts-v1.5`** *(default)* | `combo24` (`24/36` GPU layers + mmap heads) | `combo30` / `direct_36L` | **`direct_36L` (`36/36` GPU layers — zero CPU backbone offload)** |
+| **`drama-3`** *(default)* | `Comb17` (`160` slots + pinned dense H2D) | `1,400–2,600` LRU expert slots | **`4,200–6,400` LRU expert slots in VRAM** |
 | **`drama-3-q4`** | `e6_safe_800` (`800` slots, steps down to `q4_base_310` if tight) | `vram_8g_2400` / `vram_12g_4800` + GPU MTP | **`vram_16g_7200` / `direct_gpu_full` (`7,200–10,240` expert slots — zero CPU expert offload)** |
-| **`drama-3`** | `Comb17` (`160` slots + pinned dense H2D) | `1,400–2,600` LRU expert slots | **`4,200–6,400` LRU expert slots in VRAM** |
+| **`moss-tts-v1.5`** | `combo24` (`24/36` GPU layers + mmap heads) | `combo30` / `direct_36L` | **`direct_36L` (`36/36` GPU layers — zero CPU backbone offload)** |
 | **`fish-s2-pro`** | `36L CUDA` + CPU codec (`4` threads) | `36L CUDA` + CPU codec (up to `8` threads) | `36L CUDA` + CPU codec (up to `8` threads) |
 
 ---
@@ -92,9 +92,9 @@ Rust Axum Core Daemon (server/crates/api)
         │  stdin/stdout UTF-8 JSONL protocol (fd 1 reserved; logs on stderr)
         ▼
 Persistent Python Worker (engines/worker.py)
-  ├── moss_adapter.py          (MOSS-TTS v1.5 Q4_K_M + FP16 Tokenizer v1)
+  ├── drama3_adapter.py        (Default · Protected FP8 Comb17 / scaled LRU)
   ├── drama3_q4/adapter.py     (Drama 3 W4A16 Triton runtime · 4GB ↔ 24GB auto-tier)
-  ├── drama3_adapter.py        (Protected FP8 Comb17 / scaled LRU runtime)
+  ├── moss_adapter.py          (MOSS-TTS v1.5 Q4_K_M + FP16 Tokenizer v1)
   └── s2pro_adapter.py         (Native s2.cpp CUDA bridge)
 ```
 
