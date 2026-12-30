@@ -1,0 +1,55 @@
+{
+  "suite": "M-Exp3G G1 synthetic offline fault injection",
+  "executed_at": {
+    "unix": 1796932109.091833,
+    "utc": "2026-12-10T19:48:29.091840+00:00",
+    "local": "2026-12-10T14:48:29.091888-05:00"
+  },
+  "model_loaded": false,
+  "cuda_initialized": false,
+  "fp32_head_allocated": false,
+  "real_fixtures_read": false,
+  "numpy_imported_during_offline_tests": false,
+  "torch_imported_during_offline_tests": false,
+  "tests": [
+    {
+      "test": "A_normal_completion",
+      "passed": true,
+      "committed": 3,
+      "last_successful_global_state_index": 2
+    },
+    {
+      "test": "B_interrupted_temp_write",
+      "passed": true,
+      "temporary_files_counted_as_completed": 0,
+      "started_marker_preserved": true
+    },
+    {
+      "test": "C_rename_before_manifest",
+      "passed": true,
+      "reconstructed_last_successful_global_state_index": 0
+    },
+    {
+      "test": "D_guard_trigger",
+      "passed": true,
+      "abort_committed": true,
+      "inflight_state_incomplete": true,
+      "previous_states_readable": 2
+    },
+    {
+      "test": "E_restart_recovery",
+      "passed": true,
+      "last_successful_global_state_index": 1,
+      "non_contiguous_orphan_reported": [
+        3
+      ]
+    },
+    {
+      "test": "F_integrity",
+      "passed": true,
+      "tampered_record_rejected": true,
+      "temporary_and_started_excluded": true
+    }
+  ],
+  "all_passed": true
+}

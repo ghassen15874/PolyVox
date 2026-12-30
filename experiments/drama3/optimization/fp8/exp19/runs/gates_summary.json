@@ -1,0 +1,82 @@
+{
+  "gates_ab_prefill": {
+    "gate_a_real_prefill_layers": 40,
+    "gate_a_real_experts_checked": 2731,
+    "gate_a_synthetic": {
+      "synthetic_cases_ok": true,
+      "cases": [
+        {
+          "case": "empty",
+          "seq_len": 0,
+          "hit_experts": 0,
+          "ok": true
+        },
+        {
+          "case": "seq2_rand",
+          "seq_len": 2,
+          "hit_experts": 16,
+          "ok": true
+        },
+        {
+          "case": "seq24_rand",
+          "seq_len": 24,
+          "hit_experts": 134,
+          "ok": true
+        },
+        {
+          "case": "seq24_dups",
+          "seq_len": 24,
+          "hit_experts": 12,
+          "ok": true
+        },
+        {
+          "case": "all_same",
+          "seq_len": 24,
+          "hit_experts": 1,
+          "ok": true
+        },
+        {
+          "case": "seq160_growth",
+          "seq_len": 160,
+          "hit_experts": 253,
+          "ok": true
+        }
+      ]
+    },
+    "gate_b_l0_expert_swiglu_and_index_add_bitwise_equal": 79,
+    "gate_b_all_40_prefill_layers_bitwise_equal": true,
+    "gate_b_max_layer_abs_diff": 0.0,
+    "gate_b_h_all_bitwise_equal": true,
+    "gate_b_prefill_cache_equal": true,
+    "gate_b_prefill_cache": {
+      "step_counter": 2731,
+      "hits": 0,
+      "misses": 2731,
+      "admissions": 2731,
+      "evictions": 2571
+    }
+  },
+  "gate_b_e2e": {
+    "tokens_equal": true,
+    "tokens": 319,
+    "frames": 29,
+    "natural_eos": true,
+    "wav_sha256": "4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092",
+    "ar_cache_identical": true,
+    "ar_cache_step": 12011,
+    "exp19_prefill_index_prep_s": 0.0315,
+    "exp19_prefill_index_sync_calls": 40
+  },
+  "gate_c": {
+    "test_c1_delayed_h2d_ooo_worker_bitwise_eq": true,
+    "test_c1_copy_wait_calls": 79,
+    "test_c1_ooo_delay_hits": 0,
+    "test_c2a_worker_oserror_slots_restored": 24,
+    "test_c2a_post_release_writes": 0,
+    "test_c2b_maybe_admit_error_slots_restored": 24,
+    "test_c2b_pending_dma_events_tracked": 8,
+    "test_c2c_submit_error_slots_restored": 24
+  },
+  "gate_c_recovery_ok": true,
+  "all_gates_passed": true
+}

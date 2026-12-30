@@ -1,0 +1,174 @@
+{
+  "health": {
+    "active_model_id": null,
+    "gpu_scheduler": {
+      "active_job_id": null,
+      "max_concurrent_gpu_jobs": 1,
+      "queued_jobs": 0
+    },
+    "memory": {
+      "mem_available_mib": 11581.32,
+      "mem_total_mib": 15778.84,
+      "pgmajfault_count": 2247094,
+      "psi_available": true,
+      "psi_full_avg10": 4.14,
+      "psi_full_avg60": 7.55,
+      "psi_some_avg10": 4.41,
+      "psi_some_avg60": 7.92,
+      "pswpin_pages": 269176,
+      "pswpout_pages": 704607,
+      "swap_total_mib": 16166.0,
+      "swap_used_mib": 1854.0
+    },
+    "memory_pressure_ok": true,
+    "memory_pressure_reason": null,
+    "status": "ready",
+    "worker_alive": false,
+    "worker_health": null,
+    "worker_pid": null
+  },
+  "models": [
+    {
+      "id": "moss-tts-v1.5",
+      "installed": true,
+      "default": true
+    },
+    {
+      "id": "drama-3",
+      "installed": true,
+      "default": false
+    },
+    {
+      "id": "fish-s2-pro",
+      "installed": true,
+      "default": false
+    }
+  ],
+  "import_idempotent": {
+    "run1": {
+      "idempotent": true,
+      "moss_missing_reference": 0,
+      "moss_pending_encode": 8,
+      "moss_ready": 2,
+      "ok": true,
+      "total_voices": 13
+    },
+    "run2": {
+      "idempotent": true,
+      "moss_missing_reference": 0,
+      "moss_pending_encode": 8,
+      "moss_ready": 2,
+      "ok": true,
+      "total_voices": 13
+    }
+  },
+  "legacy_compat": {
+    "available_engines": [
+      "moss-tts-v1.5",
+      "drama-3",
+      "fish-s2-pro"
+    ],
+    "consent_valid": true,
+    "engine_profiles": [
+      {
+        "created_at": 1796821371,
+        "engine_id": "moss-tts-v1.5",
+        "error_message": null,
+        "id": "vep_4a847675d8ff40d2b52117da923ad64a",
+        "profile_cached": false,
+        "profile_format": ".moss.npy",
+        "recording_id": "rec_3189e6c9ca6946e09833d614805c76b5",
+        "status": "not_generated",
+        "updated_at": 1796994012,
+        "voice_identity_id": "voice_17887de00dd84b6aba695f35645c2d8f"
+      },
+      {
+        "created_at": 1796821371,
+        "engine_id": "drama-3",
+        "error_message": null,
+        "id": "vep_e679b3d1ae73486bbda3a5a72627caca",
+        "profile_cached": true,
+        "profile_format": ".codes.pt",
+        "recording_id": "rec_3189e6c9ca6946e09833d614805c76b5",
+        "status": "ready",
+        "updated_at": 1796850837,
+        "voice_identity_id": "voice_17887de00dd84b6aba695f35645c2d8f"
+      },
+      {
+        "created_at": 1796821371,
+        "engine_id": "fish-s2-pro",
+        "error_message": null,
+        "id": "vep_bfcdd31705004c73878c40eabb9ecb08",
+        "profile_cached": false,
+        "profile_format": ".s2voice",
+        "recording_id": "rec_3189e6c9ca6946e09833d614805c76b5",
+        "status": "not_generated",
+        "updated_at": 1796850837,
+        "voice_identity_id": "voice_17887de00dd84b6aba695f35645c2d8f"
+      }
+    ],
+    "has_reference": true,
+    "name": "حسام",
+    "origin": "cloned",
+    "voice_id": "voice_17887de00dd84b6aba695f35645c2d8f"
+  },
+  "consent_enforcement_status": 403,
+  "new_moss_voice": {
+    "id": "voice_4e239b77b81544b7b884c21861af0c10",
+    "moss_profile": {
+      "id": "vep_9cc31ca90111445a9b5ffcef4fea4882",
+      "voice_identity_id": "voice_4e239b77b81544b7b884c21861af0c10",
+      "recording_id": "rec_7271a935937d4b02a41600a31a5c93a0",
+      "engine_id": "moss-tts-v1.5",
+      "profile_format": ".moss.npy",
+      "status": "ready",
+      "profile_cached": true,
+      "error_message": null,
+      "created_at": 1796994146,
+      "updated_at": 1796994146
+    }
+  },
+  "voice_preview_bytes": 634924,
+  "character_assignment": {
+    "char_id": "char_80a46b4f631f4965bf515e8989ca811b",
+    "assigned_voice_id": "voice_17887de00dd84b6aba695f35645c2d8f"
+  },
+  "moss_default_gen": {
+    "ar_s": 9.346,
+    "dac_s": 5.3649,
+    "duration_s": 1.28,
+    "generated_frames": 16,
+    "job_id": "job-3d53dca7-4243-42de-8b26-92cf25b218cd",
+    "natural_eos": true,
+    "peak_ar_alloc_mib": 3406.0,
+    "peak_ar_reserved_mib": 3406.0,
+    "prefill_s": 0.756,
+    "prompt_rows": 61,
+    "sample_rate": 24000,
+    "total_e2e_s": 20.682,
+    "wav_path": "/home/kali/Desktop/Drama3-AirLLM/data/outputs/job-3d53dca7-4243-42de-8b26-92cf25b218cd.wav",
+    "wav_sha256": "c8c81605afa37b2fce70d339ce0a8b9396e0d2da0b166b5c4f1f4c4862c9a328"
+  },
+  "migrated_legacy_gen": {
+    "ar_s": 8.67,
+    "dac_s": 3.8679,
+    "duration_s": 1.04,
+    "generated_frames": 13,
+    "job_id": "job-f0355c43-7759-44f5-955d-4bbb359be35c",
+    "natural_eos": true,
+    "peak_ar_alloc_mib": 3428.0,
+    "peak_ar_reserved_mib": 3428.0,
+    "prefill_s": 2.5402,
+    "prompt_rows": 190,
+    "sample_rate": 24000,
+    "total_e2e_s": 22.7907,
+    "wav_path": "/home/kali/Desktop/Drama3-AirLLM/data/outputs/job-f0355c43-7759-44f5-955d-4bbb359be35c.wav",
+    "wav_sha256": "75dfc96b107a01b9446b7fbcc642b0fd83141fd9329c818aa999ab1ea355c4e8"
+  },
+  "cancel_test": {
+    "cancel_http": 200,
+    "final_status": "cancelled"
+  },
+  "vram_after_shutdown_mib": 8,
+  "restart_persistence_ok": true
+}

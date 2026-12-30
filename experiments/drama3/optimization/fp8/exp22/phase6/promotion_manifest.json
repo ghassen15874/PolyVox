@@ -1,0 +1,79 @@
+{
+  "experiment": "Experiment 22.6 — Controlled Comb17 Production Promotion Gate",
+  "phase_at_creation": "Phase 0 — Read-Only Preflight (awaiting mandatory user approval)",
+  "candidate_policy": "Comb17_F3_02468_hybrid_lfu_fcap4_below8_lru_at_8",
+  "current_production_state": {
+    "engine": "S4_A (PromotedDrama3Engine, cache_policy=adaptive_lfu, cache_cap=160)",
+    "src_drama3_optimized_engine_sha256": "48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402",
+    "src_inference_sha256": "e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a",
+    "src_dac_codec_sha256": "da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4"
+  },
+  "s4a_backups": {
+    "existing_exp21a_backup_path": "experiments/exp21a/promotion/drama3_optimized_engine.s4a_backup.py",
+    "existing_exp21a_backup_sha256": "48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402",
+    "existing_backup_byte_identical_to_prod": true,
+    "planned_exp22_phase6_backup_path": "experiments/exp22/phase6/promotion/drama3_optimized_engine.s4a_backup.py"
+  },
+  "candidate_promotion_target": {
+    "candidate_file": "experiments/exp22/phase6/promotion/drama3_optimized_engine.comb17_candidate.py",
+    "candidate_sha256": "047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157",
+    "approved_diff_file": "experiments/exp22/phase6/promotion/approved_preflight.diff",
+    "reference_prototype_file": "experiments/exp22/phase4/exp22_hybrid_cache_engine.py",
+    "reference_prototype_sha256": "e210e9eaec10a3157f6b02cc591c512d7c0ebee5bfbc928228d3a81000895df7"
+  },
+  "evidence_references": {
+    "phase4_test_suite": "experiments/exp22/phase4/test_exp22_4a.py (9c8bd31a2eba792948cecc5966d8f02d6007ea20ada1dff4631f94737a739646)",
+    "phase5_phase_a_script": "experiments/exp22/phase5/run_exp22_5_phase_a.py (24706f08fb4c46edbcc6c36c5340db39d54fcfdd463808e57c2cdf29a7163621)",
+    "phase5_phase_b_script": "experiments/exp22/phase5/run_exp22_5_phase_b.py (d68a4fde5c52c96c7e78b8969ff2a75a9a9d5ff9efceee52088a5994f519e867)",
+    "phase5_phase_a_results": "experiments/exp22/phase5/exp22_5_phase_a_results.json (785ae5f15d82bad27b6a450eafdbaf73020cc42887688d1655a77b2f980ba8da)",
+    "phase5_results": "experiments/exp22/phase5/exp22_5_results.json (e9cd307a61f7a9ebef0388fdfdeb8bdf86a9f3c039d89cb603d396dae7167165)",
+    "phase5_report": "experiments/exp22/phase5/exp22_5_report.md (f4dd56fb29dbf0fcb30c98e6af1019b6ac9d0ead3d8d0c6f0ddfed7f09957c4)"
+  },
+  "files_permitted_to_change_on_approval": [
+    "src/drama3_optimized_engine.py"
+  ],
+  "files_strictly_protected": [
+    "src/inference.py",
+    "src/dac_codec.py",
+    "experiments/exp21a/promotion/drama3_optimized_engine.s4a_backup.py",
+    "models/drama-3/*"
+  ],
+  "expected_cache_and_memory_behavior": {
+    "global_cache_cap": 160,
+    "pool_bytes": 503439360,
+    "pool_mib": 480.12,
+    "extra_vram_allocation_bytes": 0,
+    "layer_quotas": {
+      "L00_L07": "0 slots (bypass)",
+      "L08_L15": "2 slots/layer (Adaptive LFU, freq_cap=4, decay_every_frames=20, reset on Prefill->AR)",
+      "L16_L23": "4 slots/layer (Adaptive LFU, freq_cap=4, decay_every_frames=20, reset on Prefill->AR)",
+      "L24_L31": "6 slots/layer (Adaptive LFU, freq_cap=4, decay_every_frames=20, reset on Prefill->AR)",
+      "L32_L39": "8 slots/layer (LRU cap=8, warm residency preserved across Prefill->AR, 64 slots)"
+    },
+    "d2d_copy_stream": "default_stream (unchanged from S4_A)",
+    "io_workers": 4,
+    "pinned_pool_size": 24,
+    "vram_guard_limit_mib": 3788.8
+  },
+  "clean_s4a_baselines": {
+    "exp22_5_uninstrumented_primary": {
+      "ref_hello29_n6": {"median_e2e_s": 31.2904, "mean_e2e_s": 31.2972, "std_s": 0.3323, "median_ar_s": 16.6395},
+      "short_prompt_n6": {"median_e2e_s": 59.8588, "mean_e2e_s": 59.4212, "std_s": 1.6234, "median_ar_s": 44.2908},
+      "long90_n6": {"median_e2e_s": 83.0910, "mean_e2e_s": 82.7351, "std_s": 0.9616, "median_ar_s": 63.6382}
+    },
+    "exp22_4b_historical_ref_hello29_n8": {"median_e2e_s": 31.2455, "mean_e2e_s": 31.3640, "std_s": 0.2540, "median_ar_s": 16.7893}
+  },
+  "procedures": {
+    "promotion_upon_approval": [
+      "1. Run Phase 1 pre-promotion tests on isolated Comb17 (`test_exp22_4a.py` + `run_exp22_5_phase_a.py` parity verification).",
+      "2. Copy `src/drama3_optimized_engine.py` to `experiments/exp22/phase6/promotion/drama3_optimized_engine.s4a_backup.py` and verify SHA-256 == `48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402`.",
+      "3. Update `src/drama3_optimized_engine.py` identically to `experiments/exp22/phase6/promotion/drama3_optimized_engine.comb17_candidate.py` via write/edit operation and verify SHA-256 == `047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157` and diff matches `approved_preflight.diff`."
+    ],
+    "rollback": [
+      "1. Restore `src/drama3_optimized_engine.py` directly from `experiments/exp22/phase6/promotion/drama3_optimized_engine.s4a_backup.py` (or `experiments/exp21a/promotion/drama3_optimized_engine.s4a_backup.py`) using IDE-aware write/restore.",
+      "2. Verify `sha256sum src/drama3_optimized_engine.py` == `48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402`.",
+      "3. Verify `src/inference.py` == `e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a` and `src/dac_codec.py` == `da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4`.",
+      "4. Run minimal S4_A smoke test on `ref_hello29` confirming 319 tokens, EOS 248046, and WAV SHA-256 `4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092`."
+    ]
+  }
+}

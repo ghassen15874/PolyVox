@@ -1,0 +1,28 @@
+{
+  "cfg": "e3_sh_mtp6_310",
+  "rep": 2,
+  "vram_extra_mib": 1672.21,
+  "e2e_s": 13.670072065000568,
+  "prefill_s": 5.47619463600131,
+  "ar_s": 6.731284478002635,
+  "dac_s": 1.1740947299986146,
+  "audio_dec_s": 0.8269003149980563,
+  "io_wait_s": 1.3399042950914009,
+  "compute_s": 1.9198874381982023,
+  "per_frame_ms": 249.30683251861612,
+  "frames": 27,
+  "natural_eos": true,
+  "peak_ar_reserved_mib": 3400.0,
+  "pswpout_delta": 0,
+  "wav_sha256": "ab6436aa078358ac32228782abd1730822f1ecc6c9aeceb3e987a69ef581d047",
+  "audio_stats": {
+    "finite": true,
+    "duration_s": 1.253877551020408,
+    "num_samples": 55296,
+    "sample_rate": 44100,
+    "rms": 0.06999194622039795,
+    "peak": 0.38234400749206543,
+    "zcr": 0.052283208817243576,
+    "non_silent": true
+  }
+}

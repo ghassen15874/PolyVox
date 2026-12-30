@@ -1,0 +1,28 @@
+{
+  "id": "tunisian_ar",
+  "language": "Tunisian Arabic",
+  "text": "عسلامة، شنوة أحوالك؟ نحبك تحكيلي بالتونسي على نهار عادي في صفاقس وكيفاش الواحد ينظم وقتو.",
+  "fixture_id": "tunisian_ar",
+  "prompt_tokens": 102,
+  "positions_captured": 4,
+  "hidden_shape": [
+    4,
+    4096
+  ],
+  "hidden_dtype": "float32",
+  "native_logits_shape": [
+    4,
+    155648
+  ],
+  "native_logits_dtype": "float32",
+  "generated_ids_shape": [
+    4,
+    33
+  ],
+  "prompt_ids_sha256": "c89b51aa35fbbf14a6b76ba210eb8aa3b34ff12934a9d1ade944fa81cd941bbe",
+  "hidden_sha256": "f781be0c33fe66a8fbb7914e7a10b36c4cbdc794b614006d8617e148e52455a6",
+  "native_logits_sha256": "68ea525b14b044a0f2db8731475f67876dafcbc2fda4a8a70d0afe30532ce011",
+  "capture_point": "Qwen3 graph: build_norm(last transformer output, output_norm) -> res->t_embd; immediately before build_lora_mm(model.output, cur)",
+  "model_quantization": "Q4_K_M backbone; GGUF output.weight is Q6_K; output_norm.weight is F32",
+  "generation": "Existing MOSS delay-state machine; deterministic greedy text/audio decisions; GGUF native text logits and extracted FP32 audio heads"
+}

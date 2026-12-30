@@ -1,0 +1,15 @@
+{
+  "mode": "e4_opt",
+  "rep": 1,
+  "e2e_s": 17.330740274999698,
+  "prefill_s": 7.058237639997969,
+  "ar_s": 8.636638975996902,
+  "per_frame_ms": 308.4513919998894,
+  "compute_s": 1.232716382102808,
+  "io_wait_s": 1.6615778750710888,
+  "frames": 28,
+  "natural_eos": true,
+  "peak_ar_reserved_mib": 2120.0,
+  "pswpout_delta": 0,
+  "wav_sha256": "a59649817b3368cf6f2dcab2e26aa770a9b22237defa91b99f21f35fa47cd18e"
+}

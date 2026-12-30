@@ -1,0 +1,23 @@
+{
+  "checks": {
+    "desktop_launched": {
+      "window_id": "62914563",
+      "worker_pid": 506906
+    },
+    "desktop_backend_workflows": {
+      "cloned_voice_id": "voice_03d737b6c0544b548e455a77d4a4cc05",
+      "character_id": "char_48db5ffb6bf948eba86edc344c255356",
+      "speech_job_id": "job-a035997b-ec68-41f5-8f1a-937eece922a5",
+      "generated_frames": 12
+    },
+    "window_close_returncode": 0,
+    "embedded_api_stopped_on_close": true,
+    "zero_orphan_workers_on_close": true
+  },
+  "screenshots": [
+    "/home/kali/Desktop/Drama3-AirLLM/server/screenshots/phase2a_dashboard.png",
+    "/home/kali/Desktop/Drama3-AirLLM/server/screenshots/phase2a_voices.png",
+    "/home/kali/Desktop/Drama3-AirLLM/server/screenshots/phase2a_characters.png",
+    "/home/kali/Desktop/Drama3-AirLLM/server/screenshots/phase2a_studio.png"
+  ]
+}

@@ -1,0 +1,717 @@
+{
+  "compile_overhead_s": {
+    "avx512f_cpp_cold_compile_s": 0.5383482300003379,
+    "avx512f_cpp_warm_load_s": 9.296399912273046e-05,
+    "inductor_linear_compile_s": 2.2714342620001844,
+    "inductor_swiglu_compile_s": 3.1659668470001634
+  },
+  "shape_operator_benchmarks": {
+    "wqkv_9216x2048": {
+      "D0_F_linear": {
+        "latency_ms": {
+          "count": 150,
+          "mean": 1.50599938002415,
+          "median": 1.3556145004258724,
+          "p95": 2.4368713004150777,
+          "min": 0.9002850001706975,
+          "max": 2.750246998402872,
+          "std": 0.5569601742989183
+        },
+        "temp_alloc_kib": 18.0,
+        "aten_calls": 8.9,
+        "top_ops": [
+          "aten::mm",
+          "aten::t",
+          "aten::matmul",
+          "aten::linear",
+          "aten::as_strided"
+        ],
+        "error_vs_ref": {
+          "bit_exact": true,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "rel_l2": 0.0,
+          "cos_sim": 1.0000014305114746
+        }
+      },
+      "D2_mkldnn_pointwise": {
+        "latency_ms": {
+          "count": 150,
+          "mean": 3.074259326701091,
+          "median": 2.314116500201635,
+          "p95": 6.850569300877354,
+          "min": 1.4596590008295607,
+          "max": 28.224380999745335,
+          "std": 3.473950749573264
+        },
+        "temp_alloc_kib": 18.0,
+        "aten_calls": 2.9,
+        "top_ops": [
+          "mkldnn::_linear_pointwise",
+          "aten::empty",
+          "[memory]"
+        ],
+        "error_vs_ref": {
+          "bit_exact": false,
+          "max_abs_diff": 0.015625,
+          "mean_abs_diff": 1.6954210195763153e-06,
+          "rel_l2": 4.533353785518557e-05,
+          "cos_sim": 1.000001311302185
+        }
+      },
+      "D3_inductor_linear": {
+        "latency_ms": {
+          "count": 150,
+          "mean": 1.7005047133109958,
+          "median": 1.8907035000665928,
+          "p95": 2.272773750701161,
+          "min": 1.0173129994655028,
+          "max": 2.76962699899741,
+          "std": 0.42378606333844265
+        },
+        "temp_alloc_kib": 18.0,
+        "aten_calls": 5.9,
+        "top_ops": [
+          "aten::mm",
+          "Torch-Compiled Region: 0/1",
+          "TorchDynamo Cache Lookup",
+          "aten::resolve_conj",
+          "[memory]"
+        ],
+        "error_vs_ref": {
+          "bit_exact": true,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "rel_l2": 0.0,
+          "cos_sim": 1.0000014305114746
+        }
+      },
+      "D4_avx512f_gemv": {
+        "latency_ms": {
+          "count": 150,
+          "mean": 1.5811463666007814,
+          "median": 1.6174954998859903,
+          "p95": 2.2741749005035667,
+          "min": 0.9585799998603761,
+          "max": 3.0227000006561866,
+          "std": 0.4450924608215899
+        },
+        "temp_alloc_kib": 18.0,
+        "aten_calls": 1.9,
+        "top_ops": [
+          "aten::empty",
+          "[memory]"
+        ],
+        "error_vs_ref": {
+          "bit_exact": false,
+          "max_abs_diff": 0.015625,
+          "mean_abs_diff": 1.6954210195763153e-06,
+          "rel_l2": 4.533353785518557e-05,
+          "cos_sim": 1.000001311302185
+        }
+      }
+    },
+    "w1_6144x2048": {
+      "D0_F_linear": {
+        "latency_ms": {
+          "count": 150,
+          "mean": 1.141154479882971,
+          "median": 1.0275760005242773,
+          "p95": 1.7897789502967472,
+          "min": 0.5906989990762668,
+          "max": 3.859845000988571,
+          "std": 0.46327842285120197
+        },
+        "temp_alloc_kib": 12.0,
+        "aten_calls": 8.9,
+        "top_ops": [
+          "aten::mm",
+          "aten::matmul",
+          "aten::linear",
+          "aten::t",
+          "aten::as_strided"
+        ],
+        "error_vs_ref": {
+          "bit_exact": true,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "rel_l2": 0.0,
+          "cos_sim": 1.0000014305114746
+        }
+      },
+      "D2_mkldnn_pointwise": {
+        "latency_ms": {
+          "count": 150,
+          "mean": 1.4865788932850894,
+          "median": 1.4745509997737827,
+          "p95": 2.438921200973708,
+          "min": 0.8974070005933754,
+          "max": 2.9517240000132006,
+          "std": 0.502412589837178
+        },
+        "temp_alloc_kib": 12.0,
+        "aten_calls": 2.9,
+        "top_ops": [
+          "mkldnn::_linear_pointwise",
+          "aten::empty",
+          "[memory]"
+        ],
+        "error_vs_ref": {
+          "bit_exact": false,
+          "max_abs_diff": 6.103515625e-05,
+          "mean_abs_diff": 1.9868215517249155e-08,
+          "rel_l2": 1.4195191511134908e-07,
+          "cos_sim": 1.0000014305114746
+        }
+      },
+      "D3_inductor_linear": {
+        "latency_ms": {
+          "count": 150,
+          "mean": 1.1446983665882726,
+          "median": 0.8148419992721756,
+          "p95": 1.9763829003750264,
+          "min": 0.6651810017501703,
+          "max": 2.2812629995314637,
+          "std": 0.47589869612612135
+        },
+        "temp_alloc_kib": 12.0,
+        "aten_calls": 5.9,
+        "top_ops": [
+          "aten::mm",
+          "Torch-Compiled Region: 0/1",
+          "TorchDynamo Cache Lookup",
+          "aten::resolve_conj",
+          "[memory]"
+        ],
+        "error_vs_ref": {
+          "bit_exact": true,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "rel_l2": 0.0,
+          "cos_sim": 1.0000014305114746
+        }
+      },
+      "D4_avx512f_gemv": {
+        "latency_ms": {
+          "count": 150,
+          "mean": 0.9894198933519268,
+          "median": 0.9061965001819772,
+          "p95": 1.508964399363321,
+          "min": 0.5511359995580278,
+          "max": 1.724838999507483,
+          "std": 0.31133991322424154
+        },
+        "temp_alloc_kib": 12.0,
+        "aten_calls": 1.9,
+        "top_ops": [
+          "aten::empty",
+          "[memory]"
+        ],
+        "error_vs_ref": {
+          "bit_exact": true,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "rel_l2": 0.0,
+          "cos_sim": 1.0000014305114746
+        }
+      }
+    },
+    "w2_2048x6144": {
+      "D0_F_linear": {
+        "latency_ms": {
+          "count": 150,
+          "mean": 0.990166213377961,
+          "median": 0.7486229997084592,
+          "p95": 1.6168702497452612,
+          "min": 0.5761410011473345,
+          "max": 2.123930999005097,
+          "std": 0.42356032694465967
+        },
+        "temp_alloc_kib": 4.0,
+        "aten_calls": 8.9,
+        "top_ops": [
+          "aten::mm",
+          "aten::linear",
+          "aten::t",
+          "aten::matmul",
+          "aten::transpose"
+        ],
+        "error_vs_ref": {
+          "bit_exact": true,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "rel_l2": 0.0,
+          "cos_sim": 1.0000003576278687
+        }
+      },
+      "D2_mkldnn_pointwise": {
+        "latency_ms": {
+          "count": 150,
+          "mean": 1.6198947666149859,
+          "median": 1.6578240001763334,
+          "p95": 2.3132161496505432,
+          "min": 0.9826400000747526,
+          "max": 3.1495950006501516,
+          "std": 0.427216999623787
+        },
+        "temp_alloc_kib": 4.0,
+        "aten_calls": 2.9,
+        "top_ops": [
+          "mkldnn::_linear_pointwise",
+          "aten::empty",
+          "[memory]"
+        ],
+        "error_vs_ref": {
+          "bit_exact": false,
+          "max_abs_diff": 0.0078125,
+          "mean_abs_diff": 3.829598426818848e-06,
+          "rel_l2": 2.3974362193257548e-05,
+          "cos_sim": 1.000000238418579
+        }
+      },
+      "D3_inductor_linear": {
+        "latency_ms": {
+          "count": 150,
+          "mean": 1.1466844934572389,
+          "median": 0.8632740000393824,
+          "p95": 2.0203869999932067,
+          "min": 0.6647709997196216,
+          "max": 2.3236389988596784,
+          "std": 0.48282198931821757
+        },
+        "temp_alloc_kib": 4.0,
+        "aten_calls": 5.9,
+        "top_ops": [
+          "aten::mm",
+          "Torch-Compiled Region: 0/2",
+          "TorchDynamo Cache Lookup",
+          "aten::resolve_conj",
+          "[memory]"
+        ],
+        "error_vs_ref": {
+          "bit_exact": true,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "rel_l2": 0.0,
+          "cos_sim": 1.0000003576278687
+        }
+      },
+      "D4_avx512f_gemv": {
+        "latency_ms": {
+          "count": 150,
+          "mean": 1.0328072999739863,
+          "median": 0.9167790003630216,
+          "p95": 1.5852291997362042,
+          "min": 0.5731780001951847,
+          "max": 1.7222019996552262,
+          "std": 0.31816560099028357
+        },
+        "temp_alloc_kib": 4.0,
+        "aten_calls": 1.9,
+        "top_ops": [
+          "aten::empty",
+          "[memory]"
+        ],
+        "error_vs_ref": {
+          "bit_exact": true,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "rel_l2": 0.0,
+          "cos_sim": 1.0000003576278687
+        }
+      }
+    },
+    "eh_2048x4096": {
+      "D0_F_linear": {
+        "latency_ms": {
+          "count": 150,
+          "mean": 0.6283149267134528,
+          "median": 0.43934950008406304,
+          "p95": 1.1974510504842326,
+          "min": 0.3795339998760028,
+          "max": 1.5370210003311513,
+          "std": 0.2948177794161941
+        },
+        "temp_alloc_kib": 4.0,
+        "aten_calls": 8.9,
+        "top_ops": [
+          "aten::mm",
+          "aten::matmul",
+          "aten::t",
+          "aten::linear",
+          "aten::transpose"
+        ],
+        "error_vs_ref": {
+          "bit_exact": true,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "rel_l2": 0.0,
+          "cos_sim": 1.0000001192092896
+        }
+      },
+      "D2_mkldnn_pointwise": {
+        "latency_ms": {
+          "count": 150,
+          "mean": 0.9796314133321479,
+          "median": 0.8936344993344392,
+          "p95": 1.4705397498801172,
+          "min": 0.4731980006908998,
+          "max": 1.8320700000913348,
+          "std": 0.3197631592124094
+        },
+        "temp_alloc_kib": 4.0,
+        "aten_calls": 2.9,
+        "top_ops": [
+          "mkldnn::_linear_pointwise",
+          "aten::empty",
+          "[memory]"
+        ],
+        "error_vs_ref": {
+          "bit_exact": true,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "rel_l2": 0.0,
+          "cos_sim": 1.0000001192092896
+        }
+      },
+      "D3_inductor_linear": {
+        "latency_ms": {
+          "count": 150,
+          "mean": 0.8309813000111413,
+          "median": 0.6562750004377449,
+          "p95": 1.482450049570616,
+          "min": 0.45852599942008965,
+          "max": 1.9941170012316434,
+          "std": 0.37976335550906504
+        },
+        "temp_alloc_kib": 4.0,
+        "aten_calls": 5.9,
+        "top_ops": [
+          "aten::mm",
+          "Torch-Compiled Region: 0/2",
+          "TorchDynamo Cache Lookup",
+          "aten::resolve_conj",
+          "[memory]"
+        ],
+        "error_vs_ref": {
+          "bit_exact": true,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "rel_l2": 0.0,
+          "cos_sim": 1.0000001192092896
+        }
+      },
+      "D4_avx512f_gemv": {
+        "latency_ms": {
+          "count": 150,
+          "mean": 0.6088994133824599,
+          "median": 0.5116595002618851,
+          "p95": 1.1413349487156665,
+          "min": 0.26802100001077633,
+          "max": 1.9923150011891266,
+          "std": 0.27848920115495385
+        },
+        "temp_alloc_kib": 4.0,
+        "aten_calls": 1.9,
+        "top_ops": [
+          "aten::empty",
+          "[memory]"
+        ],
+        "error_vs_ref": {
+          "bit_exact": true,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "rel_l2": 0.0,
+          "cos_sim": 1.0000001192092896
+        }
+      }
+    },
+    "head_4096x2048": {
+      "D0_F_linear": {
+        "latency_ms": {
+          "count": 150,
+          "mean": 0.6727535266084791,
+          "median": 0.531559499904688,
+          "p95": 1.1431868999352446,
+          "min": 0.3735819991561584,
+          "max": 1.348555999356904,
+          "std": 0.27027500577949903
+        },
+        "temp_alloc_kib": 8.0,
+        "aten_calls": 8.9,
+        "top_ops": [
+          "aten::mm",
+          "aten::t",
+          "aten::matmul",
+          "aten::linear",
+          "aten::transpose"
+        ],
+        "error_vs_ref": {
+          "bit_exact": true,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "rel_l2": 0.0,
+          "cos_sim": 1.0000011920928955
+        }
+      },
+      "D2_mkldnn_pointwise": {
+        "latency_ms": {
+          "count": 150,
+          "mean": 0.8197251799113777,
+          "median": 0.7313325004361104,
+          "p95": 1.2911716003145555,
+          "min": 0.43575599920586683,
+          "max": 1.7275259997404646,
+          "std": 0.28387168119769296
+        },
+        "temp_alloc_kib": 8.0,
+        "aten_calls": 2.9,
+        "top_ops": [
+          "mkldnn::_linear_pointwise",
+          "aten::empty",
+          "[memory]"
+        ],
+        "error_vs_ref": {
+          "bit_exact": false,
+          "max_abs_diff": 6.103515625e-05,
+          "mean_abs_diff": 1.4901161193847656e-08,
+          "rel_l2": 1.031580836752255e-06,
+          "cos_sim": 1.0000011920928955
+        }
+      },
+      "D3_inductor_linear": {
+        "latency_ms": {
+          "count": 150,
+          "mean": 0.7896662533433604,
+          "median": 0.6977815010031918,
+          "p95": 1.2708497002677177,
+          "min": 0.4694439994636923,
+          "max": 1.3871549999748822,
+          "std": 0.30165559974290906
+        },
+        "temp_alloc_kib": 8.0,
+        "aten_calls": 5.9,
+        "top_ops": [
+          "aten::mm",
+          "Torch-Compiled Region: 0/2",
+          "TorchDynamo Cache Lookup",
+          "aten::resolve_conj",
+          "[memory]"
+        ],
+        "error_vs_ref": {
+          "bit_exact": true,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "rel_l2": 0.0,
+          "cos_sim": 1.0000011920928955
+        }
+      },
+      "D4_avx512f_gemv": {
+        "latency_ms": {
+          "count": 150,
+          "mean": 0.5656118599654292,
+          "median": 0.4545339998003328,
+          "p95": 1.0986213489559302,
+          "min": 0.2877199985960033,
+          "max": 1.4602649989683414,
+          "std": 0.2615369680301216
+        },
+        "temp_alloc_kib": 8.0,
+        "aten_calls": 1.9,
+        "top_ops": [
+          "aten::empty",
+          "[memory]"
+        ],
+        "error_vs_ref": {
+          "bit_exact": false,
+          "max_abs_diff": 6.103515625e-05,
+          "mean_abs_diff": 1.4901161193847656e-08,
+          "rel_l2": 1.031580836752255e-06,
+          "cos_sim": 1.0000011920928955
+        }
+      }
+    },
+    "prefill_wqkv_S23": {
+      "D0_F_linear": {
+        "latency_ms": {
+          "count": 150,
+          "mean": 20.313877586656115,
+          "median": 19.68443949954235,
+          "p95": 25.449503900563272,
+          "min": 16.312488000039593,
+          "max": 33.38463499858335,
+          "std": 2.6940994465728054
+        },
+        "temp_alloc_kib": 414.0,
+        "aten_calls": 8.9,
+        "top_ops": [
+          "aten::mm",
+          "aten::matmul",
+          "aten::t",
+          "aten::linear",
+          "aten::as_strided"
+        ],
+        "error_vs_ref": {
+          "bit_exact": true,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "rel_l2": 0.0,
+          "cos_sim": 0.9999868869781494
+        }
+      },
+      "D2_mkldnn_pointwise": {
+        "latency_ms": {
+          "count": 150,
+          "mean": 8.592334226717261,
+          "median": 8.878920499228116,
+          "p95": 9.720443850437732,
+          "min": 7.528911000918015,
+          "max": 10.20891199914331,
+          "std": 0.8551321322132509
+        },
+        "temp_alloc_kib": 414.0,
+        "aten_calls": 2.9,
+        "top_ops": [
+          "mkldnn::_linear_pointwise",
+          "aten::empty",
+          "[memory]"
+        ],
+        "error_vs_ref": {
+          "bit_exact": false,
+          "max_abs_diff": 0.001953125,
+          "mean_abs_diff": 2.9014971758556385e-08,
+          "rel_l2": 2.0822199076064862e-06,
+          "cos_sim": 0.9999868869781494
+        }
+      }
+    },
+    "prefill_w1_S23": {
+      "D0_F_linear": {
+        "latency_ms": {
+          "count": 150,
+          "mean": 9.630407780011106,
+          "median": 9.051401500073553,
+          "p95": 12.833453400071448,
+          "min": 7.279919998836704,
+          "max": 14.17268000113836,
+          "std": 2.1145025710802003
+        },
+        "temp_alloc_kib": 276.0,
+        "aten_calls": 8.9,
+        "top_ops": [
+          "aten::mm",
+          "aten::matmul",
+          "aten::t",
+          "aten::linear",
+          "aten::as_strided"
+        ],
+        "error_vs_ref": {
+          "bit_exact": true,
+          "max_abs_diff": 0.0,
+          "mean_abs_diff": 0.0,
+          "rel_l2": 0.0,
+          "cos_sim": 0.9999921321868896
+        }
+      },
+      "D2_mkldnn_pointwise": {
+        "latency_ms": {
+          "count": 150,
+          "mean": 5.532505646721499,
+          "median": 5.243547999270959,
+          "p95": 6.436144399776822,
+          "min": 5.067733000032604,
+          "max": 6.983945000683889,
+          "std": 0.5056301135775275
+        },
+        "temp_alloc_kib": 276.0,
+        "aten_calls": 2.9,
+        "top_ops": [
+          "mkldnn::_linear_pointwise",
+          "aten::empty",
+          "[memory]"
+        ],
+        "error_vs_ref": {
+          "bit_exact": false,
+          "max_abs_diff": 0.0078125,
+          "mean_abs_diff": 1.1151575307621897e-07,
+          "rel_l2": 3.823052338702837e-06,
+          "cos_sim": 0.9999921321868896
+        }
+      }
+    }
+  },
+  "ffn_gate_up_w13_benchmarks": {
+    "D0_sep_w1_w3_F_linear": {
+      "latency_ms": {
+        "count": 150,
+        "mean": 2.0498250666302433,
+        "median": 2.1371229995565955,
+        "p95": 2.8907305995744537,
+        "min": 1.27539099958085,
+        "max": 3.3113950012193527,
+        "std": 0.5423369100238312
+      },
+      "error_vs_ref": {
+        "bit_exact": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "rel_l2": 0.0,
+        "cos_sim": 1.0000003576278687
+      }
+    },
+    "D1_fused_w13_F_linear": {
+      "latency_ms": {
+        "count": 150,
+        "mean": 2.1345642067171866,
+        "median": 2.2361320006893948,
+        "p95": 2.8737361488310853,
+        "min": 1.312540000071749,
+        "max": 3.50427800003672,
+        "std": 0.5359125097918044
+      },
+      "error_vs_ref": {
+        "bit_exact": true,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "rel_l2": 0.0,
+        "cos_sim": 1.0000003576278687
+      }
+    },
+    "D3b_inductor_swiglu": {
+      "latency_ms": {
+        "count": 150,
+        "mean": 2.1866321734463177,
+        "median": 2.295618499374541,
+        "p95": 3.014116150097834,
+        "min": 1.3313230010680854,
+        "max": 3.2981430013023783,
+        "std": 0.5744722240176379
+      },
+      "error_vs_ref": {
+        "bit_exact": false,
+        "max_abs_diff": 0.5,
+        "mean_abs_diff": 0.007120954338461161,
+        "rel_l2": 0.001164669985882938,
+        "cos_sim": 0.9999997019767761
+      }
+    },
+    "D4b_avx512f_w13_split": {
+      "latency_ms": {
+        "count": 150,
+        "mean": 1.5379239065441652,
+        "median": 1.3316789991222322,
+        "p95": 2.684632299133226,
+        "min": 1.245649998963927,
+        "max": 3.214833999663824,
+        "std": 0.4683564073378128
+      },
+      "error_vs_ref": {
+        "bit_exact": false,
+        "max_abs_diff": 1.52587890625e-05,
+        "mean_abs_diff": 3.764095257707822e-09,
+        "rel_l2": 7.01130664637617e-09,
+        "cos_sim": 1.0000003576278687
+      }
+    }
+  }
+}

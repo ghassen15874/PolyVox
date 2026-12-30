@@ -1,0 +1,49 @@
+{
+  "threads_before": 1,
+  "threads_after": 1,
+  "rss_before_mib": 432.8,
+  "rss_after_mib": 2514.6,
+  "runs": [
+    {
+      "repeat_idx": 1,
+      "tokens": 319,
+      "frames": 29,
+      "natural_eos": true,
+      "wav_sha256": "4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092",
+      "e2e_s": 34.6157,
+      "prefill_s": 12.5093,
+      "ar_s": 20.2688,
+      "staged_dense_calls": 380,
+      "staged_dense_mib": 2729.38,
+      "staged_dense_chunks": 570,
+      "post_close_alloc_mib": 8.125,
+      "post_close_reserved_mib": 20.0,
+      "post_close_rss_mib": 2492.32,
+      "active_threads": 1
+    },
+    {
+      "repeat_idx": 2,
+      "tokens": 319,
+      "frames": 29,
+      "natural_eos": true,
+      "wav_sha256": "4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092",
+      "e2e_s": 33.8908,
+      "prefill_s": 11.6769,
+      "ar_s": 20.6895,
+      "staged_dense_calls": 380,
+      "staged_dense_mib": 2729.38,
+      "staged_dense_chunks": 570,
+      "post_close_alloc_mib": 8.125,
+      "post_close_reserved_mib": 20.0,
+      "post_close_rss_mib": 2514.6,
+      "active_threads": 1
+    }
+  ],
+  "hashes": {
+    "src_drama3_optimized_engine.py": "047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157",
+    "s4a_immutable_backup.py": "48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402",
+    "src_inference.py": "e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a",
+    "src_dac_codec.py": "da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4",
+    "candidate_exp23_1b3.py": "21e9b5cce93b867746f6821c947c7296eb96dc25108da89897765143ce7bf5ff"
+  }
+}

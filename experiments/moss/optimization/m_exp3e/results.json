@@ -1,0 +1,817 @@
+{
+  "experiment": "M-Exp3E",
+  "decision": "ABORTED",
+  "scope": {
+    "single_child_process_for_backbone_and_fp32": true,
+    "ngl": 16,
+    "coexistence_hold_target_s": 30.0,
+    "recovery_target_s": 60.0,
+    "production_files_modified": false,
+    "previous_experiment_artifacts_modified": false,
+    "weights_or_bridge_modified": false,
+    "applications_or_services_stopped": false
+  },
+  "pre_child_baseline": {
+    "label": "pre_child_baseline",
+    "time": {
+      "unix": 1796929735.5986934,
+      "utc": "2026-12-10T19:08:55.598698+00:00",
+      "local": "2026-12-10T14:08:55.598715-05:00"
+    },
+    "meminfo": {
+      "MemTotal_MiB": 15778.8438,
+      "MemFree_MiB": 2575.4453,
+      "MemAvailable_MiB": 11954.7031,
+      "Buffers_MiB": 854.2773,
+      "Cached_MiB": 9174.9102,
+      "SwapCached_MiB": 50.1914,
+      "Active_MiB": 5765.043,
+      "Inactive_MiB": 6146.4531,
+      "Active(anon)_MiB": 2162.2148,
+      "Inactive(anon)_MiB": 213.6484,
+      "Active(file)_MiB": 3602.8281,
+      "Inactive(file)_MiB": 5932.8047,
+      "Unevictable_MiB": 379.8672,
+      "Mlocked_MiB": 0.2578,
+      "SwapTotal_MiB": 16165.9961,
+      "SwapFree_MiB": 15821.6836,
+      "Zswap_MiB": 0.0,
+      "Zswapped_MiB": 0.0,
+      "Dirty_MiB": 8.1016,
+      "Writeback_MiB": 0.0,
+      "AnonPages_MiB": 2219.8281,
+      "Mapped_MiB": 879.875,
+      "Shmem_MiB": 493.7344,
+      "KReclaimable_MiB": 352.4219,
+      "Slab_MiB": 537.1094,
+      "SReclaimable_MiB": 352.4219,
+      "SUnreclaim_MiB": 184.6875,
+      "KernelStack_MiB": 15.4414,
+      "PageTables_MiB": 49.7773,
+      "SecPageTables_MiB": 3.3945,
+      "NFS_Unstable_MiB": 0.0,
+      "Bounce_MiB": 0.0,
+      "WritebackTmp_MiB": 0.0,
+      "CommitLimit_MiB": 24055.418,
+      "Committed_AS_MiB": 15917.5898,
+      "VmallocTotal_MiB": 33554431.999,
+      "VmallocUsed_MiB": 141.6172,
+      "VmallocChunk_MiB": 0.0,
+      "Percpu_MiB": 7.875,
+      "HardwareCorrupted_MiB": 0.0,
+      "AnonHugePages_MiB": 286.0,
+      "ShmemHugePages_MiB": 384.0,
+      "ShmemPmdMapped_MiB": 0.0,
+      "FileHugePages_MiB": 294.0,
+      "FilePmdMapped_MiB": 176.0,
+      "CmaTotal_MiB": 0.0,
+      "CmaFree_MiB": 0.0,
+      "Unaccepted_MiB": 0.0,
+      "Balloon_MiB": 0.0,
+      "GPUActive_MiB": 0.0,
+      "GPUReclaim_MiB": 0.0,
+      "HugePages_Total_MiB": 0,
+      "HugePages_Free_MiB": 0,
+      "HugePages_Rsvd_MiB": 0,
+      "HugePages_Surp_MiB": 0,
+      "Hugepagesize_MiB": 2.0,
+      "Hugetlb_MiB": 0.0,
+      "DirectMap4k_MiB": 2895.6875,
+      "DirectMap2M_MiB": 13272.0,
+      "DirectMap1G_MiB": 0.0
+    },
+    "vmstat": {
+      "pgsteal_kswapd": 45217125,
+      "pgsteal_direct": 1448779,
+      "pgscan_kswapd": 52586319,
+      "pgscan_direct": 6613266,
+      "pswpin": 196694,
+      "pswpout": 439949,
+      "pgfault": 226031266,
+      "pgmajfault": 251593,
+      "compact_stall": 115950
+    },
+    "psi": {
+      "some": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 76898559
+      },
+      "full": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 75097859
+      }
+    },
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "total_MiB": 4096,
+      "used_MiB": 8,
+      "free_MiB": 3891,
+      "utilization_percent": 0
+    },
+    "process": {
+      "status": {
+        "VmSize": "402852 kB",
+        "VmHWM": "40212 kB",
+        "VmRSS": "39024 kB",
+        "Threads": "8"
+      },
+      "smaps_rollup_MiB": {
+        "Rss": 38.109,
+        "Pss": 28.3,
+        "Pss_Anon": 17.891,
+        "Pss_File": 10.409,
+        "Private_Clean": 9.645,
+        "Private_Dirty": 17.891,
+        "Anonymous": 17.891,
+        "Swap": 0.0
+      }
+    }
+  },
+  "child_process": {
+    "started": {
+      "unix": 1796929736.6817396,
+      "utc": "2026-12-10T19:08:56.681741+00:00",
+      "local": "2026-12-10T14:08:56.681750-05:00"
+    },
+    "finished": {
+      "unix": 1796929785.2365832,
+      "utc": "2026-12-10T19:09:45.236596+00:00",
+      "local": "2026-12-10T14:09:45.236618-05:00"
+    },
+    "returncode": 2,
+    "stdout": "",
+    "stderr": "put tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Kcur-1' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Qcur-2' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Kcur-2' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Qcur-3' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Kcur-3' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Qcur-4' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Kcur-4' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Qcur-5' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Kcur-5' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Qcur-6' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Kcur-6' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Qcur-7' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Kcur-7' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Qcur-8' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Kcur-8' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Qcur-9' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Kcur-9' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Qcur-10' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Kcur-10' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Qcur-11' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Kcur-11' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Qcur-12' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Kcur-12' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Qcur-13' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Kcur-13' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Qcur-14' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Kcur-14' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Qcur-15' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Kcur-15' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Qcur-16' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Kcur-16' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Qcur-17' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Kcur-17' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Qcur-18' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Kcur-18' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Qcur-19' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Kcur-19' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Qcur-20' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Kcur-20' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Qcur-21' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Kcur-21' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Qcur-22' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Kcur-22' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Qcur-23' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Kcur-23' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Qcur-24' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Kcur-24' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Qcur-25' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Kcur-25' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Qcur-26' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Kcur-26' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Qcur-27' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Kcur-27' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Qcur-28' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Kcur-28' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Qcur-29' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Kcur-29' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Qcur-30' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Kcur-30' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Qcur-31' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Kcur-31' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Qcur-32' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Kcur-32' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Qcur-33' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Kcur-33' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Qcur-34' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Kcur-34' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Qcur-35' (ROPE)\nllama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {    64,     1,     1,     1 }] is used by node 'Kcur-35' (ROPE)\nllama_graph_n_input_tensors: input tensor '                 inp_mixed_slots' [i64, ne = {    64,     1,     1,     1 }] is used by node ' (view)' (SET_ROWS)\nllama_graph_n_input_tensors: input tensor '                  inp_mixed_embd' [f32, ne = {  4096,    64,     1,     1 }] is used by node 'node_2' (DUP)\nllama_graph_n_input_tensors: input tensor '                inp_mixed_tokens' [i32, ne = {    64,     1,     1,     1 }] is used by node 'node_1' (GET_ROWS)\nllama_graph_n_input_tensors: input tensor '                         out_ids' [i32, ne = {    64,     1,     1,     1 }] is used by node 'node_1256' (GET_ROWS)\nllama_graph_n_input_tensors: input tensor '                         out_ids' [i32, ne = {    64,     1,     1,     1 }] is used by node 'node_1257' (GET_ROWS)\nllama_graph_n_input_tensors: input tensor '                      inp_tokens' [i32, ne = {    64,     1,     1,     1 }] is used by node 'embd' (GET_ROWS)\nsched_reserve:      CUDA0 compute buffer size =    45.44 MiB\nsched_reserve:  CUDA_Host compute buffer size =     4.06 MiB\nsched_reserve: graph (pp bs=64, tg bs=1): nodes = 1269 / 1269, splits = 275 / 44, input objects = 4 / 4, input tensors = 9 / 9\nsched_reserve: reserve took 8.79 ms, sched copies = 1\nbridge_create: loaded model, n_embd=4096, n_ctx=512\n~llama_context:      CUDA0 compute buffer size is  45.4382 MiB, matches expectation of  45.4382 MiB\n~llama_context:  CUDA_Host compute buffer size is   4.0649 MiB, matches expectation of   4.0649 MiB\n"
+  },
+  "child": {
+    "backbone": {
+      "loaded": true,
+      "load_seconds": 1.543,
+      "ngl": 16,
+      "n_ctx": 512,
+      "n_batch": 64,
+      "n_threads": 4,
+      "flash_attention": true,
+      "dimensions": {
+        "n_embd": 4096,
+        "n_vocab": 155648
+      },
+      "gpu_after_load": {
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "total_MiB": 4096,
+        "used_MiB": 2330,
+        "free_MiB": 1568,
+        "utilization_percent": 95
+      },
+      "post_load_meminfo": {
+        "MemTotal_MiB": 15778.8438,
+        "MemFree_MiB": 2245.3555,
+        "MemAvailable_MiB": 11679.457,
+        "Buffers_MiB": 854.2773,
+        "Cached_MiB": 9220.7383,
+        "SwapCached_MiB": 50.1914,
+        "Active_MiB": 5969.625,
+        "Inactive_MiB": 6201.2852,
+        "Active(anon)_MiB": 2366.7969,
+        "Inactive(anon)_MiB": 213.6484,
+        "Active(file)_MiB": 3602.8281,
+        "Inactive(file)_MiB": 5987.6367,
+        "Unevictable_MiB": 357.0703,
+        "Mlocked_MiB": 0.2578,
+        "SwapTotal_MiB": 16165.9961,
+        "SwapFree_MiB": 15821.6836,
+        "Zswap_MiB": 0.0,
+        "Zswapped_MiB": 0.0,
+        "Dirty_MiB": 8.2852,
+        "Writeback_MiB": 0.0,
+        "AnonPages_MiB": 2410.3477,
+        "Mapped_MiB": 3650.5469,
+        "Shmem_MiB": 484.6523,
+        "KReclaimable_MiB": 352.4336,
+        "Slab_MiB": 538.2031,
+        "SReclaimable_MiB": 352.4336,
+        "SUnreclaim_MiB": 185.7695,
+        "KernelStack_MiB": 15.625,
+        "PageTables_MiB": 56.3203,
+        "SecPageTables_MiB": 3.4531,
+        "NFS_Unstable_MiB": 0.0,
+        "Bounce_MiB": 0.0,
+        "WritebackTmp_MiB": 0.0,
+        "CommitLimit_MiB": 24055.418,
+        "Committed_AS_MiB": 16332.3086,
+        "VmallocTotal_MiB": 33554431.999,
+        "VmallocUsed_MiB": 148.2891,
+        "VmallocChunk_MiB": 0.0,
+        "Percpu_MiB": 7.875,
+        "HardwareCorrupted_MiB": 0.0,
+        "AnonHugePages_MiB": 392.0,
+        "ShmemHugePages_MiB": 362.0,
+        "ShmemPmdMapped_MiB": 0.0,
+        "FileHugePages_MiB": 294.0,
+        "FilePmdMapped_MiB": 176.0,
+        "CmaTotal_MiB": 0.0,
+        "CmaFree_MiB": 0.0,
+        "Unaccepted_MiB": 0.0,
+        "Balloon_MiB": 0.0,
+        "GPUActive_MiB": 0.0,
+        "GPUReclaim_MiB": 0.0,
+        "HugePages_Total_MiB": 0,
+        "HugePages_Free_MiB": 0,
+        "HugePages_Rsvd_MiB": 0,
+        "HugePages_Surp_MiB": 0,
+        "Hugepagesize_MiB": 2.0,
+        "Hugetlb_MiB": 0.0,
+        "DirectMap4k_MiB": 3003.6875,
+        "DirectMap2M_MiB": 13164.0,
+        "DirectMap1G_MiB": 0.0
+      },
+      "post_load_psi": {
+        "some": {
+          "avg10": 0.0,
+          "avg60": 0.0,
+          "avg300": 0.0,
+          "total": 76898559
+        },
+        "full": {
+          "avg10": 0.0,
+          "avg60": 0.0,
+          "avg300": 0.0,
+          "total": 75097859
+        }
+      },
+      "snapshot": {
+        "label": "backbone_resident",
+        "time": {
+          "unix": 1796929738.521623,
+          "utc": "2026-12-10T19:08:58.521624+00:00",
+          "local": "2026-12-10T14:08:58.521634-05:00"
+        },
+        "meminfo": {
+          "MemTotal_MiB": 15778.8438,
+          "MemFree_MiB": 2245.3555,
+          "MemAvailable_MiB": 11679.457,
+          "Buffers_MiB": 854.2773,
+          "Cached_MiB": 9220.7383,
+          "SwapCached_MiB": 50.1914,
+          "Active_MiB": 5969.625,
+          "Inactive_MiB": 6201.2852,
+          "Active(anon)_MiB": 2366.7969,
+          "Inactive(anon)_MiB": 213.6484,
+          "Active(file)_MiB": 3602.8281,
+          "Inactive(file)_MiB": 5987.6367,
+          "Unevictable_MiB": 357.0703,
+          "Mlocked_MiB": 0.2578,
+          "SwapTotal_MiB": 16165.9961,
+          "SwapFree_MiB": 15821.6836,
+          "Zswap_MiB": 0.0,
+          "Zswapped_MiB": 0.0,
+          "Dirty_MiB": 8.2852,
+          "Writeback_MiB": 0.0,
+          "AnonPages_MiB": 2410.3477,
+          "Mapped_MiB": 3650.5469,
+          "Shmem_MiB": 484.6523,
+          "KReclaimable_MiB": 352.4336,
+          "Slab_MiB": 538.2031,
+          "SReclaimable_MiB": 352.4336,
+          "SUnreclaim_MiB": 185.7695,
+          "KernelStack_MiB": 15.625,
+          "PageTables_MiB": 56.3203,
+          "SecPageTables_MiB": 3.4531,
+          "NFS_Unstable_MiB": 0.0,
+          "Bounce_MiB": 0.0,
+          "WritebackTmp_MiB": 0.0,
+          "CommitLimit_MiB": 24055.418,
+          "Committed_AS_MiB": 16332.3086,
+          "VmallocTotal_MiB": 33554431.999,
+          "VmallocUsed_MiB": 148.2891,
+          "VmallocChunk_MiB": 0.0,
+          "Percpu_MiB": 7.875,
+          "HardwareCorrupted_MiB": 0.0,
+          "AnonHugePages_MiB": 392.0,
+          "ShmemHugePages_MiB": 362.0,
+          "ShmemPmdMapped_MiB": 0.0,
+          "FileHugePages_MiB": 294.0,
+          "FilePmdMapped_MiB": 176.0,
+          "CmaTotal_MiB": 0.0,
+          "CmaFree_MiB": 0.0,
+          "Unaccepted_MiB": 0.0,
+          "Balloon_MiB": 0.0,
+          "GPUActive_MiB": 0.0,
+          "GPUReclaim_MiB": 0.0,
+          "HugePages_Total_MiB": 0,
+          "HugePages_Free_MiB": 0,
+          "HugePages_Rsvd_MiB": 0,
+          "HugePages_Surp_MiB": 0,
+          "Hugepagesize_MiB": 2.0,
+          "Hugetlb_MiB": 0.0,
+          "DirectMap4k_MiB": 3003.6875,
+          "DirectMap2M_MiB": 13164.0,
+          "DirectMap1G_MiB": 0.0
+        },
+        "vmstat": {
+          "pgsteal_kswapd": 45217125,
+          "pgsteal_direct": 1448779,
+          "pgscan_kswapd": 52586319,
+          "pgscan_direct": 6613266,
+          "pswpin": 196694,
+          "pswpout": 439949,
+          "pgfault": 226128012,
+          "pgmajfault": 252176,
+          "compact_stall": 115950
+        },
+        "psi": {
+          "some": {
+            "avg10": 0.0,
+            "avg60": 0.0,
+            "avg300": 0.0,
+            "total": 76898559
+          },
+          "full": {
+            "avg10": 0.0,
+            "avg60": 0.0,
+            "avg300": 0.0,
+            "total": 75097859
+          }
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+          "total_MiB": 4096,
+          "used_MiB": 2330,
+          "free_MiB": 1568,
+          "utilization_percent": 95
+        },
+        "process": {
+          "status": {
+            "VmSize": "11306896 kB",
+            "VmHWM": "5234828 kB",
+            "VmRSS": "3052212 kB",
+            "Threads": "6"
+          },
+          "smaps_rollup_MiB": {
+            "Rss": 2980.676,
+            "Pss": 2965.699,
+            "Pss_Anon": 189.418,
+            "Pss_File": 2762.215,
+            "Private_Clean": 2753.387,
+            "Private_Dirty": 206.789,
+            "Anonymous": 189.418,
+            "Swap": 0.0
+          }
+        }
+      }
+    },
+    "allocation": {
+      "completed": true,
+      "shape": [
+        155648,
+        4096
+      ],
+      "dtype": "float32",
+      "c_contiguous": true,
+      "nbytes": 2550136832,
+      "conversion_ms": 2578.314,
+      "event": {
+        "unix": 1796929741.1906059,
+        "utc": "2026-12-10T19:09:01.190609+00:00",
+        "local": "2026-12-10T14:09:01.190629-05:00"
+      },
+      "process_memory": {
+        "status": {
+          "VmSize": "13797304 kB",
+          "VmHWM": "6775616 kB",
+          "VmRSS": "5531148 kB",
+          "Threads": "6"
+        },
+        "smaps_rollup_MiB": {
+          "Rss": 5401.512,
+          "Pss": 5386.49,
+          "Pss_Anon": 2621.48,
+          "Pss_File": 2750.943,
+          "Private_Clean": 2742.07,
+          "Private_Dirty": 2638.852,
+          "Anonymous": 2621.48,
+          "Swap": 0.0
+        }
+      },
+      "snapshot": {
+        "label": "backbone_plus_fp32",
+        "time": {
+          "unix": 1796929741.2447176,
+          "utc": "2026-12-10T19:09:01.244719+00:00",
+          "local": "2026-12-10T14:09:01.244732-05:00"
+        },
+        "meminfo": {
+          "MemTotal_MiB": 15778.8438,
+          "MemFree_MiB": 373.8594,
+          "MemAvailable_MiB": 9663.6406,
+          "Buffers_MiB": 830.1172,
+          "Cached_MiB": 8948.9766,
+          "SwapCached_MiB": 50.0742,
+          "Active_MiB": 6814.5312,
+          "Inactive_MiB": 7354.1172,
+          "Active(anon)_MiB": 4422.5078,
+          "Inactive(anon)_MiB": 471.8789,
+          "Active(file)_MiB": 2392.0234,
+          "Inactive(file)_MiB": 6882.2383,
+          "Unevictable_MiB": 328.1211,
+          "Mlocked_MiB": 0.2578,
+          "SwapTotal_MiB": 16165.9961,
+          "SwapFree_MiB": 15820.582,
+          "Zswap_MiB": 0.0,
+          "Zswapped_MiB": 0.0,
+          "Dirty_MiB": 1.1133,
+          "Writeback_MiB": 0.2539,
+          "AnonPages_MiB": 4675.1406,
+          "Mapped_MiB": 3633.7656,
+          "Shmem_MiB": 504.2148,
+          "KReclaimable_MiB": 352.3711,
+          "Slab_MiB": 538.3594,
+          "SReclaimable_MiB": 352.3711,
+          "SUnreclaim_MiB": 185.9883,
+          "KernelStack_MiB": 15.625,
+          "PageTables_MiB": 63.1172,
+          "SecPageTables_MiB": 3.4648,
+          "NFS_Unstable_MiB": 0.0,
+          "Bounce_MiB": 0.0,
+          "WritebackTmp_MiB": 0.0,
+          "CommitLimit_MiB": 24055.418,
+          "Committed_AS_MiB": 18772.2031,
+          "VmallocTotal_MiB": 33554431.999,
+          "VmallocUsed_MiB": 148.3047,
+          "VmallocChunk_MiB": 0.0,
+          "Percpu_MiB": 7.875,
+          "HardwareCorrupted_MiB": 0.0,
+          "AnonHugePages_MiB": 2210.0,
+          "ShmemHugePages_MiB": 386.0,
+          "ShmemPmdMapped_MiB": 0.0,
+          "FileHugePages_MiB": 264.0,
+          "FilePmdMapped_MiB": 176.0,
+          "CmaTotal_MiB": 0.0,
+          "CmaFree_MiB": 0.0,
+          "Unaccepted_MiB": 0.0,
+          "Balloon_MiB": 0.0,
+          "GPUActive_MiB": 0.0,
+          "GPUReclaim_MiB": 0.0,
+          "HugePages_Total_MiB": 0,
+          "HugePages_Free_MiB": 0,
+          "HugePages_Rsvd_MiB": 0,
+          "HugePages_Surp_MiB": 0,
+          "Hugepagesize_MiB": 2.0,
+          "Hugetlb_MiB": 0.0,
+          "DirectMap4k_MiB": 3003.6875,
+          "DirectMap2M_MiB": 13164.0,
+          "DirectMap1G_MiB": 0.0
+        },
+        "vmstat": {
+          "pgsteal_kswapd": 45263979,
+          "pgsteal_direct": 1482991,
+          "pgscan_kswapd": 52633907,
+          "pgscan_direct": 6656073,
+          "pswpin": 196694,
+          "pswpout": 440219,
+          "pgfault": 226340530,
+          "pgmajfault": 252176,
+          "compact_stall": 116722
+        },
+        "psi": {
+          "some": {
+            "avg10": 0.54,
+            "avg60": 0.09,
+            "avg300": 0.02,
+            "total": 77152656
+          },
+          "full": {
+            "avg10": 0.54,
+            "avg60": 0.09,
+            "avg300": 0.02,
+            "total": 75351928
+          }
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+          "total_MiB": 4096,
+          "used_MiB": 2330,
+          "free_MiB": 1568,
+          "utilization_percent": 0
+        },
+        "process": {
+          "status": {
+            "VmSize": "13797304 kB",
+            "VmHWM": "6775616 kB",
+            "VmRSS": "5531148 kB",
+            "Threads": "6"
+          },
+          "smaps_rollup_MiB": {
+            "Rss": 5401.523,
+            "Pss": 5386.502,
+            "Pss_Anon": 2621.492,
+            "Pss_File": 2750.943,
+            "Private_Clean": 2742.07,
+            "Private_Dirty": 2638.863,
+            "Anonymous": 2621.492,
+            "Swap": 0.0
+          }
+        }
+      }
+    },
+    "hold": {
+      "completed": true,
+      "target_seconds": 30.0,
+      "observed_seconds": 30.027,
+      "event": {
+        "unix": 1796929771.3360913,
+        "utc": "2026-12-10T19:09:31.336094+00:00",
+        "local": "2026-12-10T14:09:31.336129-05:00"
+      }
+    },
+    "projection": {
+      "status": "INCOMPLETE_GUARD_ABORT",
+      "projection_stage_entered": true,
+      "completed_state_results": null,
+      "aggregate_parity_available": false,
+      "withheld_reason": "The system-wide PSI full avg10 guard triggered during the projection stage. The original harness did not persist per-state intermediate rows, so the number of completed states cannot be established."
+    },
+    "teardown": {
+      "before_release": {
+        "unix": 1796929784.6162724,
+        "utc": "2026-12-10T19:09:44.616284+00:00",
+        "local": "2026-12-10T14:09:44.616363-05:00"
+      },
+      "fp32_released": {
+        "unix": 1796929784.694056,
+        "utc": "2026-12-10T19:09:44.694059+00:00",
+        "local": "2026-12-10T14:09:44.694078-05:00"
+      },
+      "backbone_free_seconds": 0.141,
+      "backbone_released": {
+        "unix": 1796929784.8346953,
+        "utc": "2026-12-10T19:09:44.834699+00:00",
+        "local": "2026-12-10T14:09:44.834719-05:00"
+      },
+      "after_release_snapshot": {
+        "label": "child_after_release",
+        "time": {
+          "unix": 1796929784.8423054,
+          "utc": "2026-12-10T19:09:44.842311+00:00",
+          "local": "2026-12-10T14:09:44.842340-05:00"
+        },
+        "meminfo": {
+          "MemTotal_MiB": 15778.8438,
+          "MemFree_MiB": 5393.6016,
+          "MemAvailable_MiB": 12054.207,
+          "Buffers_MiB": 180.7695,
+          "Cached_MiB": 6967.4492,
+          "SwapCached_MiB": 45.8008,
+          "Active_MiB": 4472.4648,
+          "Inactive_MiB": 4955.625,
+          "Active(anon)_MiB": 1494.6289,
+          "Inactive(anon)_MiB": 1210.543,
+          "Active(file)_MiB": 2977.8359,
+          "Inactive(file)_MiB": 3745.082,
+          "Unevictable_MiB": 47.7773,
+          "Mlocked_MiB": 0.2578,
+          "SwapTotal_MiB": 16165.9961,
+          "SwapFree_MiB": 15793.8672,
+          "Zswap_MiB": 0.0,
+          "Zswapped_MiB": 0.0,
+          "Dirty_MiB": 6.5039,
+          "Writeback_MiB": 0.0,
+          "AnonPages_MiB": 2286.4609,
+          "Mapped_MiB": 2187.0938,
+          "Shmem_MiB": 425.1836,
+          "KReclaimable_MiB": 338.5391,
+          "Slab_MiB": 524.75,
+          "SReclaimable_MiB": 338.5391,
+          "SUnreclaim_MiB": 186.2109,
+          "KernelStack_MiB": 15.625,
+          "PageTables_MiB": 53.4258,
+          "SecPageTables_MiB": 3.4648,
+          "NFS_Unstable_MiB": 0.0,
+          "Bounce_MiB": 0.0,
+          "WritebackTmp_MiB": 0.0,
+          "CommitLimit_MiB": 24055.418,
+          "Committed_AS_MiB": 16238.6445,
+          "VmallocTotal_MiB": 33554431.999,
+          "VmallocUsed_MiB": 148.3203,
+          "VmallocChunk_MiB": 0.0,
+          "Percpu_MiB": 7.875,
+          "HardwareCorrupted_MiB": 0.0,
+          "AnonHugePages_MiB": 416.0,
+          "ShmemHugePages_MiB": 320.0,
+          "ShmemPmdMapped_MiB": 0.0,
+          "FileHugePages_MiB": 224.0,
+          "FilePmdMapped_MiB": 172.0,
+          "CmaTotal_MiB": 0.0,
+          "CmaFree_MiB": 0.0,
+          "Unaccepted_MiB": 0.0,
+          "Balloon_MiB": 0.0,
+          "GPUActive_MiB": 0.0,
+          "GPUReclaim_MiB": 0.0,
+          "HugePages_Total_MiB": 0,
+          "HugePages_Free_MiB": 0,
+          "HugePages_Rsvd_MiB": 0,
+          "HugePages_Surp_MiB": 0,
+          "Hugepagesize_MiB": 2.0,
+          "Hugetlb_MiB": 0.0,
+          "DirectMap4k_MiB": 3003.6875,
+          "DirectMap2M_MiB": 13164.0,
+          "DirectMap1G_MiB": 0.0
+        },
+        "vmstat": {
+          "pgsteal_kswapd": 45857671,
+          "pgsteal_direct": 1621593,
+          "pgscan_kswapd": 53391448,
+          "pgscan_direct": 6891948,
+          "pswpin": 196753,
+          "pswpout": 442076,
+          "pgfault": 227820504,
+          "pgmajfault": 252974,
+          "compact_stall": 119102
+        },
+        "psi": {
+          "some": {
+            "avg10": 7.53,
+            "avg60": 2.1,
+            "avg300": 0.49,
+            "total": 78557128
+          },
+          "full": {
+            "avg10": 7.53,
+            "avg60": 2.1,
+            "avg300": 0.49,
+            "total": 76755061
+          }
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+          "total_MiB": 4096,
+          "used_MiB": 80,
+          "free_MiB": 3818,
+          "utilization_percent": 74
+        },
+        "process": {
+          "status": {
+            "VmSize": "7451080 kB",
+            "VmHWM": "9238372 kB",
+            "VmRSS": "1547212 kB",
+            "Threads": "6"
+          },
+          "smaps_rollup_MiB": {
+            "Rss": 1510.949,
+            "Pss": 1495.892,
+            "Pss_Anon": 150.207,
+            "Pss_File": 1337.685,
+            "Private_Clean": 1328.84,
+            "Private_Dirty": 161.512,
+            "Anonymous": 150.207,
+            "Swap": 0.0
+          }
+        }
+      }
+    },
+    "sampler": {
+      "sample_count": 97,
+      "errors": [],
+      "guard_reasons": [
+        "PSI full avg10 >= 5.0% sustained 5.000s; observed 6.32%",
+        "PSI full avg10 >= 5.0% sustained 5.500s; observed 6.32%",
+        "PSI full avg10 >= 5.0% sustained 6.000s; observed 7.53%",
+        "PSI full avg10 >= 5.0% sustained 6.500s; observed 7.53%",
+        "PSI full avg10 >= 5.0% sustained 7.000s; observed 7.53%"
+      ],
+      "triggered": true
+    },
+    "status": "ABORTED",
+    "error": "MemoryError: PSI full avg10 >= 5.0% sustained 5.000s; observed 6.32%; PSI full avg10 >= 5.0% sustained 5.500s; observed 6.32%; PSI full avg10 >= 5.0% sustained 6.000s; observed 7.53%; PSI full avg10 >= 5.0% sustained 6.500s; observed 7.53%",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp3e/exp3e_backbone_fp32_coexistence.py\", line 332, in child_run\n    sampler.check()\n    ~~~~~~~~~~~~~^^\n  File \"/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp3e/exp3e_backbone_fp32_coexistence.py\", line 214, in check\n    raise MemoryError('; '.join(self.reasons))\nMemoryError: PSI full avg10 >= 5.0% sustained 5.000s; observed 6.32%; PSI full avg10 >= 5.0% sustained 5.500s; observed 6.32%; PSI full avg10 >= 5.0% sustained 6.000s; observed 7.53%; PSI full avg10 >= 5.0% sustained 6.500s; observed 7.53%\n",
+    "guard_reasons": [
+      "PSI full avg10 >= 5.0% sustained 5.000s; observed 6.32%",
+      "PSI full avg10 >= 5.0% sustained 5.500s; observed 6.32%",
+      "PSI full avg10 >= 5.0% sustained 6.000s; observed 7.53%",
+      "PSI full avg10 >= 5.0% sustained 6.500s; observed 7.53%"
+    ],
+    "system_monitor_summary": {
+      "sample_count": 97,
+      "MemAvailable_min_MiB": 7149.3203,
+      "PSI_full_avg10_max_percent": 7.53,
+      "PSI_full_avg10_median_percent": 0.57,
+      "samples_at_or_above_PSI_limit": 15,
+      "PSI_limit_observed_elapsed_start_s": 41.0,
+      "PSI_limit_observed_elapsed_end_s": 48.0,
+      "rolling_10s_swap_in_plus_out_max_MiB": 7.4609
+    }
+  },
+  "recovery": {
+    "sample_count": 121,
+    "duration_s": 60.0,
+    "MemAvailable_MiB": {
+      "median": 12217.043,
+      "min": 12183.5156,
+      "max": 12306.4297
+    },
+    "PSI_full_avg10_percent": {
+      "median": 0.39,
+      "max": 7.53
+    },
+    "returned_to_baseline_MemAvailable_range": true
+  },
+  "integrity": {
+    "all_protected_assets_unchanged": true,
+    "assets": {
+      "lm_head_fp16": {
+        "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_text.npy",
+        "size_bytes": 1275068544,
+        "sha256": "8aa716de6349980b0a550933afe5539ad24c1e17767760757aec0f7e702b4166",
+        "expected_sha256": "8aa716de6349980b0a550933afe5539ad24c1e17767760757aec0f7e702b4166",
+        "matches_expected": true,
+        "unchanged_from_before": true
+      },
+      "drama3_engine": {
+        "path": "/home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py",
+        "size_bytes": 51071,
+        "sha256": "50c9570ecd0a3cf6d28344353923fc47c09661fd5fd66f3709fbf010ee117642",
+        "expected_sha256": "50c9570ecd0a3cf6d28344353923fc47c09661fd5fd66f3709fbf010ee117642",
+        "matches_expected": true,
+        "unchanged_from_before": true
+      },
+      "inference": {
+        "path": "/home/kali/Desktop/Drama3-AirLLM/src/inference.py",
+        "size_bytes": 44387,
+        "sha256": "e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a",
+        "expected_sha256": "e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a",
+        "matches_expected": true,
+        "unchanged_from_before": true
+      },
+      "dac_codec": {
+        "path": "/home/kali/Desktop/Drama3-AirLLM/src/dac_codec.py",
+        "size_bytes": 9503,
+        "sha256": "da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4",
+        "expected_sha256": "da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4",
+        "matches_expected": true,
+        "unchanged_from_before": true
+      },
+      "backup_engine": {
+        "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/exp23_1b4/promotion/drama3_optimized_engine.comb17_backup.py",
+        "size_bytes": 45004,
+        "sha256": "047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157",
+        "expected_sha256": "047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157",
+        "matches_expected": true,
+        "unchanged_from_before": true
+      },
+      "backbone_gguf": {
+        "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp2/weights_v15/MOSS_TTS_v15_backbone_q4km.gguf",
+        "size_bytes": 5048889536,
+        "sha256": "4a80b1274ef2091046922c2f418de0adc9a032cff81dce2dcbd1534d8d1aabad",
+        "expected_sha256": "4a80b1274ef2091046922c2f418de0adc9a032cff81dce2dcbd1534d8d1aabad",
+        "matches_expected": true,
+        "unchanged_from_before": true
+      },
+      "backbone_bridge": {
+        "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp2/bridge/libbackbone_bridge.so",
+        "size_bytes": 16800,
+        "sha256": "ef5daae495b109a4000b40784665b15bc7a0a65c379f6244ee01799a173407b2",
+        "expected_sha256": "ef5daae495b109a4000b40784665b15bc7a0a65c379f6244ee01799a173407b2",
+        "matches_expected": true,
+        "unchanged_from_before": true
+      }
+    },
+    "fixtures": {
+      "short_en": {
+        "file_sha256": "5729815b82da61f667d75c60cb480be0a39d030de6b24975452c31a2b8393284",
+        "array_content_sha256": "2b54ba95402d6227608a511d9b2ea9bce93e652cd7f3a0a4f767f7e6e327d873",
+        "unchanged_from_before": true
+      },
+      "long_en": {
+        "file_sha256": "b02806f948a52796d992b7efa20ab77627b78c6a5d02fea4b837a67e5d4ae281",
+        "array_content_sha256": "b7cf81de8cc89bb7640ac3be1f3ba71405359ffd82377f93b49feba4e840269e",
+        "unchanged_from_before": true
+      },
+      "short_ar": {
+        "file_sha256": "95d68e1662dfbfb8472020c47fb2a80851e2649403c97ca624ff7749619822cf",
+        "array_content_sha256": "03a92c78f80f9d8777bb3963e34a48d1561b7f3319df5244e0f594dbc366d7e5",
+        "unchanged_from_before": true
+      },
+      "long_ar": {
+        "file_sha256": "57d969e6e991e27c7e68c9a496ec3db3a0cb1ea88341653c1c20187fc883717e",
+        "array_content_sha256": "e93417e127461b71a18ecd8a5ea9fe8e1d289d561a59cf51586ecc877149511b",
+        "unchanged_from_before": true
+      },
+      "tunisian_ar": {
+        "file_sha256": "93200c6e78bf6550edc35674c52aff7016eafb318a9db62d293cf8b961f4b973",
+        "array_content_sha256": "f781be0c33fe66a8fbb7914e7a10b36c4cbdc794b614006d8617e148e52455a6",
+        "unchanged_from_before": true
+      }
+    }
+  },
+  "gates": {
+    "backbone_and_fp32_simultaneous_residency": true,
+    "30s_hold_completed": true,
+    "20_state_exact_parity": false,
+    "recovery_60s_and_baseline_range": true,
+    "protected_integrity": true,
+    "projection_stage_completed": false
+  }
+}

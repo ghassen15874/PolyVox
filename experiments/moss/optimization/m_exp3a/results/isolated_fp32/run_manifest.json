@@ -1,0 +1,62 @@
+{
+  "requested_configs": [
+    [
+      "fp16_mmap",
+      1
+    ],
+    [
+      "fp32_materialized",
+      1
+    ],
+    [
+      "fp16_mmap",
+      2
+    ],
+    [
+      "fp32_materialized",
+      2
+    ],
+    [
+      "fp16_mmap",
+      4
+    ],
+    [
+      "fp32_materialized",
+      4
+    ]
+  ],
+  "execution_order": [
+    [
+      "fp16_mmap",
+      1
+    ],
+    [
+      "fp32_materialized",
+      1
+    ],
+    [
+      "fp32_materialized",
+      2
+    ],
+    [
+      "fp16_mmap",
+      2
+    ],
+    [
+      "fp16_mmap",
+      4
+    ],
+    [
+      "fp32_materialized",
+      4
+    ]
+  ],
+  "warmup_iterations": 5,
+  "measured_iterations": 50,
+  "source_sha256_before": "8aa716de6349980b0a550933afe5539ad24c1e17767760757aec0f7e702b4166",
+  "safety": {
+    "min_available_mib": 5120,
+    "max_rss_mib": 8192,
+    "conversion_reserve_mib": 2048
+  }
+}

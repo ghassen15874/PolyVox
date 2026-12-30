@@ -1,0 +1,104 @@
+{
+  "variant": "Coalesced",
+  "mode": "measured",
+  "run_tag": "pair05_AB_Coalesced",
+  "timings_s": {
+    "init_s": 1.2256,
+    "prefill_s": 12.5897,
+    "ar_s": 16.6998,
+    "dac_plus_tail_s": 1.9238,
+    "e2e_s": 31.2134,
+    "proc_cpu_time_s": 50.6301,
+    "pf_expert_io_wait_s": 1.6372,
+    "ar_expert_io_wait_s": 5.4204
+  },
+  "cache": {
+    "pf": {
+      "hits": 0,
+      "misses": 2731,
+      "expert_io_wait_s": 1.6372
+    },
+    "ar": {
+      "hits": 2371,
+      "misses": 6909,
+      "expert_io_wait_s": 5.4204
+    }
+  },
+  "nvme": {
+    "read_mib": 16773.6,
+    "reads_completed": 166741,
+    "io_ticks_ms": 17284,
+    "bw_over_io_ticks_mbs": 970.47,
+    "avg_qd_approx": 3.89
+  },
+  "cpu_util_pct": 26.11,
+  "context_switches": {
+    "voluntary_ctxt_switches": 37969,
+    "nonvoluntary_ctxt_switches": 392
+  },
+  "gpu": {
+    "pre": {
+      "util_gpu_pct": 0.0,
+      "util_mem_pct": 0.0,
+      "vram_used_mib": 8.0,
+      "temp_c": 54.0,
+      "power_w": 10.85,
+      "sm_clock_mhz": 210.0,
+      "throttle_reasons": "0x0000000000000001"
+    },
+    "post": {
+      "util_gpu_pct": 44.0,
+      "util_mem_pct": 36.0,
+      "vram_used_mib": 162.0,
+      "temp_c": 58.0,
+      "power_w": 28.31,
+      "sm_clock_mhz": 1972.0,
+      "throttle_reasons": "0x0000000000000000"
+    },
+    "max_util_gpu_pct": 74.0
+  },
+  "vram": {
+    "peak_ar_alloc_mib": 3493.24,
+    "peak_ar_reserved_mib": 3532.0,
+    "guard_headroom_mib": 256.8
+  },
+  "parity": {
+    "tokens": 319,
+    "frames": 29,
+    "natural_eos": true,
+    "wav_sha256": "4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092",
+    "resident_after_close": 0
+  },
+  "mem_pre": {
+    "MemTotal": 15778.85,
+    "MemFree": 3554.44,
+    "MemAvailable": 12429.92,
+    "Cached": 9134.86,
+    "SwapTotal": 16166.0,
+    "SwapFree": 13420.18,
+    "AnonPages": 2156.63,
+    "SwapUsed": 2745.82
+  },
+  "mem_post": {
+    "MemTotal": 15778.85,
+    "MemFree": 1522.06,
+    "MemAvailable": 10300.2,
+    "Cached": 9149.66,
+    "SwapTotal": 16166.0,
+    "SwapFree": 13420.22,
+    "AnonPages": 3941.49,
+    "SwapUsed": 2745.78
+  },
+  "proc_vm": {
+    "VmHWM_MiB": 4040.56,
+    "VmRSS_MiB": 2559.38,
+    "VmSwap_MiB": 0.0
+  },
+  "vmstat_deltas": {
+    "pgsteal_kswapd": 4315155,
+    "pgsteal_direct": 3947,
+    "pswpin": 36,
+    "pswpout": 0,
+    "pgmajfault": 124
+  }
+}

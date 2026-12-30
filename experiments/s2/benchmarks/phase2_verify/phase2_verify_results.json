@@ -1,0 +1,249 @@
+{
+  "models_catalog": {
+    "models": [
+      {
+        "active": false,
+        "capabilities": {
+          "emotion_bracket_tags": true,
+          "multi_speaker_tags": true,
+          "notes": {
+            "license": "Fish Audio Community License Agreement v1.0 (commercial permitted below revenue threshold)",
+            "multilingual": "Drama 3 tokenizer and backbone accept arbitrary UTF-8 Unicode (reported up to 83 languages).",
+            "voice_profile_format": ".codes.pt"
+          },
+          "reference_conditioning": true,
+          "streaming_granularity": "none",
+          "supports_cooperative_cancel": true,
+          "tts": true,
+          "voice_cloning": true
+        },
+        "commercial_allowed": true,
+        "default": true,
+        "display_name": "Fish Audio Drama 3 (Local · Comb17)",
+        "id": "drama-3",
+        "installed": true,
+        "license_name": "Fish Audio Community License v1.0",
+        "license_tier": "community",
+        "memory": {
+          "disk_gib": 38.65,
+          "min_vram_mib": 3550.0,
+          "peak_vram_mib": 3788.8,
+          "recommended_ram_mib": 12000.0
+        },
+        "voice_profile_format": ".codes.pt"
+      },
+      {
+        "active": false,
+        "capabilities": {
+          "emotion_bracket_tags": true,
+          "multi_speaker_tags": true,
+          "notes": {
+            "license": "Fish Audio Research License (Non-Commercial / Research Use Only — NOT cleared for commercial deployment)",
+            "multilingual": "Qwen3 ByteLevel BPE UTF-8 tokenizer; validated on English and Arabic.",
+            "runtime": "Native rodrigomatta/s2.cpp CUDA Q4_K_M (--gpu-layers 36, --codec-cpu, --threads 4, offline --stream-decode-stride 4096)",
+            "voice_profile_format": ".s2voice (isolated from DRAMA3 .codes.pt)"
+          },
+          "reference_conditioning": true,
+          "streaming_granularity": "none",
+          "supports_cooperative_cancel": true,
+          "tts": true,
+          "voice_cloning": true
+        },
+        "commercial_allowed": false,
+        "default": false,
+        "display_name": "Fish Audio S2-Pro (Q4_K_M · Native CUDA)",
+        "id": "fish-s2-pro",
+        "installed": true,
+        "license_name": "Fish Audio Research License",
+        "license_tier": "research_non_commercial",
+        "memory": {
+          "disk_gib": 3.34,
+          "min_vram_mib": 2400.0,
+          "peak_vram_mib": 2900.0,
+          "recommended_ram_mib": 4096.0
+        },
+        "voice_profile_format": ".s2voice"
+      }
+    ]
+  },
+  "step1_drama3": {
+    "job": {
+      "ar_s": 37.0431,
+      "dac_s": 2.7104,
+      "duration_s": 1.3468,
+      "generated_frames": 29,
+      "job_id": "job-fdc2200c-3292-4ecd-9300-1f9040100f0d",
+      "natural_eos": true,
+      "peak_ar_alloc_mib": 3493.24,
+      "peak_ar_reserved_mib": 3528.0,
+      "prefill_s": 16.218,
+      "prompt_rows": 24,
+      "sample_rate": 44100,
+      "total_e2e_s": 56.6004,
+      "wav_path": "/home/kali/Desktop/Drama3-AirLLM/data/s2_phase2_verify/outputs/job-fdc2200c-3292-4ecd-9300-1f9040100f0d.wav",
+      "wav_sha256": "4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092"
+    },
+    "worker_pid": 1727352,
+    "gpu_apps": [
+      [
+        1727352,
+        140.0
+      ]
+    ],
+    "wav": {
+      "sample_rate": 44100,
+      "channels": 1,
+      "n_pcm_samples": 59392,
+      "duration_s": 1.3468
+    }
+  },
+  "s2_cloned_voice": {
+    "voice": {
+      "id": "voice_54bc220ba2fd4dfc9e4d3efa5b5bdcb4",
+      "name": "S2 Arabic Sound1",
+      "description": "",
+      "origin": "cloned",
+      "model_id": "fish-s2-pro",
+      "language": "ar",
+      "gender": "male",
+      "age_group": "adult",
+      "style_tags": [],
+      "speaker_tag": "<|speaker:0|>",
+      "is_favorite": false,
+      "last_used_at": null,
+      "use_count": 0,
+      "has_reference": true,
+      "preview_url": "/v1/voices/voice_54bc220ba2fd4dfc9e4d3efa5b5bdcb4/preview",
+      "primary_recording": {
+        "id": "rec_97de2721f2894e93931ddf7abb1375ca",
+        "transcript": "تنظيم الوقت ليس أن تجعل كل دقيقة منتجة، بل أن تعرف ما الذي يستحق وقتك وتمنحه الأولوية.",
+        "audio_sha256": "46ef5255f9eb29af04e4d0fd766c3812d5cf698f307b9cda9bf808769cbd3906",
+        "duration_s": 7.1982,
+        "sample_rate": 44100,
+        "codes_cached": true,
+        "is_primary": true,
+        "created_at": 1796849066
+      },
+      "consent": {
+        "id": "con_118d8c3140f84568b3713af544db9d66",
+        "voice_id": "voice_54bc220ba2fd4dfc9e4d3efa5b5bdcb4",
+        "owner_type": "self",
+        "rights_holder": "Drama3 Test Owner",
+        "attestation_ok": true,
+        "notes": "",
+        "attested_at": 1796849066
+      },
+      "created_at": 1796849066,
+      "updated_at": 1796849066
+    },
+    "s2voice_file": "/home/kali/Desktop/Drama3-AirLLM/data/s2_phase2_verify/voices/voice_54bc220ba2fd4dfc9e4d3efa5b5bdcb4/rec_97de2721f2894e93931ddf7abb1375ca.s2voice",
+    "worker_pid": 1729179,
+    "gpu_apps": [
+      [
+        1729179,
+        2448.0
+      ]
+    ]
+  },
+  "voice_isolation_checks": {
+    "drama3_rejects_s2_voice": {
+      "error": {
+        "code": "validation_error",
+        "job_id": null,
+        "message": "Voice profile 'voice_54bc220ba2fd4dfc9e4d3efa5b5bdcb4' belongs to engine 'fish-s2-pro', which is incompatible with requested engine 'drama-3'",
+        "retryable": false
+      }
+    },
+    "s2_rejects_drama3_voice": {
+      "error": {
+        "code": "validation_error",
+        "job_id": null,
+        "message": "Voice profile 'builtin_speaker_0' belongs to engine 'drama-3', which is incompatible with requested engine 'fish-s2-pro'",
+        "retryable": false
+      }
+    }
+  },
+  "step4_s2_arabic": {
+    "job": {
+      "ar_s": 8.0614,
+      "dac_s": 12.498,
+      "duration_s": 4.5511,
+      "generated_frames": 98,
+      "job_id": "job-75e9cbf8-2ae8-4668-92b0-375a80537642",
+      "natural_eos": true,
+      "peak_ar_alloc_mib": 2648.0,
+      "peak_ar_reserved_mib": 2648.0,
+      "prefill_s": 0.0,
+      "prompt_rows": 155,
+      "sample_rate": 44100,
+      "total_e2e_s": 20.5594,
+      "wav_path": "/home/kali/Desktop/Drama3-AirLLM/data/s2_phase2_verify/outputs/job-75e9cbf8-2ae8-4668-92b0-375a80537642.wav",
+      "wav_sha256": "cfa8ecd250ac56683cdb25661f541808427fd6e95166435692294a54132eb356"
+    },
+    "worker_pid": 1729179,
+    "wav": {
+      "sample_rate": 44100,
+      "channels": 1,
+      "n_pcm_samples": 200704,
+      "duration_s": 4.5511
+    }
+  },
+  "step4_s2_english_long": {
+    "job": {
+      "ar_s": 8.0217,
+      "dac_s": 15.3276,
+      "duration_s": 5.387,
+      "generated_frames": 116,
+      "job_id": "job-2781b179-dd5f-4612-8bd9-9ec4686ff893",
+      "natural_eos": true,
+      "peak_ar_alloc_mib": 2650.0,
+      "peak_ar_reserved_mib": 2650.0,
+      "prefill_s": 0.0,
+      "prompt_rows": 0,
+      "sample_rate": 44100,
+      "total_e2e_s": 23.3493,
+      "wav_path": "/home/kali/Desktop/Drama3-AirLLM/data/s2_phase2_verify/outputs/job-2781b179-dd5f-4612-8bd9-9ec4686ff893.wav",
+      "wav_sha256": "a1db669d061f1170051f4aa76fa499c6666c912749a31aba171ed4b9b6871b00"
+    },
+    "worker_pid": 1729179,
+    "wav": {
+      "sample_rate": 44100,
+      "channels": 1,
+      "n_pcm_samples": 237568,
+      "duration_s": 5.387
+    }
+  },
+  "step7_drama3_reloaded": {
+    "job": {
+      "ar_s": 21.7456,
+      "dac_s": 1.386,
+      "duration_s": 1.3468,
+      "generated_frames": 29,
+      "job_id": "job-8fd5f08a-e897-49d2-bac1-0a52ba8ea6d5",
+      "natural_eos": true,
+      "peak_ar_alloc_mib": 3493.24,
+      "peak_ar_reserved_mib": 3528.0,
+      "prefill_s": 14.7296,
+      "prompt_rows": 24,
+      "sample_rate": 44100,
+      "total_e2e_s": 38.5113,
+      "wav_path": "/home/kali/Desktop/Drama3-AirLLM/data/s2_phase2_verify/outputs/job-8fd5f08a-e897-49d2-bac1-0a52ba8ea6d5.wav",
+      "wav_sha256": "4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092"
+    },
+    "worker_pid": 1736224,
+    "gpu_apps": [
+      [
+        1736224,
+        140.0
+      ]
+    ],
+    "sha_matches_step1": true
+  },
+  "server_shutdown_rc": 0,
+  "post_shutdown_gpu": {
+    "used_mib": 8.0,
+    "free_mib": 3891.0,
+    "compute_apps": []
+  },
+  "protected_hashes_unchanged": true
+}

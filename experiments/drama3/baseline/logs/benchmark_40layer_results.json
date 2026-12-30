@@ -1,0 +1,53 @@
+{
+  "transfer": {
+    "tensor_mib": 64.0,
+    "pageable_ms": 26.06633769992186,
+    "pageable_gbs": 2.3977284695497274,
+    "pinned_ms": 24.42478539996955,
+    "pinned_gbs": 2.5588761160651963
+  },
+  "state_footprint": {
+    "seq_512_mib": 84.875,
+    "seq_2048_mib": 153.875
+  },
+  "full_40_layer_runs": {
+    "no_ram_cache": {
+      "prefill_40layers_13tower_s": 27.198479024000335,
+      "decode_frame_times_s": [
+        4.921126025999911,
+        2.467554253000344,
+        2.6117200029984815
+      ],
+      "mean_frame_s": 3.3334667606662456,
+      "total_bytes_read_gib": 32.30829906463623,
+      "memory_summary": {
+        "peak_gpu_allocated_mib": 254.26806640625,
+        "peak_gpu_reserved_mib": 402.0,
+        "peak_gpu_max_allocated_mib": 327.8505859375,
+        "peak_proc_rss_mib": 5898.99609375,
+        "min_ram_available_mib": 8783.76953125,
+        "peak_swap_used_mib": 4565.66796875,
+        "avg_cpu_percent": 17.05
+      }
+    },
+    "ram_cache_2400mb": {
+      "prefill_40layers_13tower_s": 6.868660725000154,
+      "decode_frame_times_s": [
+        2.4491644560002896,
+        3.179670506000548,
+        2.4685341580006934
+      ],
+      "mean_frame_s": 2.69912304000051,
+      "total_bytes_read_gib": 20.730390071868896,
+      "memory_summary": {
+        "peak_gpu_allocated_mib": 254.2734375,
+        "peak_gpu_reserved_mib": 402.0,
+        "peak_gpu_max_allocated_mib": 327.85595703125,
+        "peak_proc_rss_mib": 6147.91796875,
+        "min_ram_available_mib": 8956.0546875,
+        "peak_swap_used_mib": 4569.8828125,
+        "avg_cpu_percent": 15.525
+      }
+    }
+  }
+}

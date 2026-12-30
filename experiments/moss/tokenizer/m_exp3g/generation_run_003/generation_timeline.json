@@ -1,0 +1,52 @@
+{
+  "created_at": {
+    "unix": 1796935034.454591,
+    "utc": "2026-12-10T20:37:14.454595+00:00",
+    "local": "2026-12-10T15:37:14.454615-05:00"
+  },
+  "finished_at": {
+    "unix": 1796935070.3341818,
+    "utc": "2026-12-10T20:37:50.334184+00:00",
+    "local": "2026-12-10T15:37:50.334198-05:00"
+  },
+  "classification": "GENERATION_ABORTED",
+  "completed_steps": 0,
+  "generation_steps": [],
+  "monitor_path": "memory_psi_monitor.jsonl",
+  "recovery_path": "recovery_monitor.jsonl",
+  "generation_started": false,
+  "guard_name": "rolling_swap_10s",
+  "guard_observed_MiB": 173.5312,
+  "guard_limit_MiB": 128.0,
+  "recovery_summary_path": "recovery_monitor_summary.json",
+  "events": [
+    {
+      "time": "2026-12-10T15:37:31.795-05:00",
+      "stage": "preflight_passed"
+    },
+    {
+      "time": "2026-12-10T15:37:33.443-05:00",
+      "stage": "backbone_loaded_ngl16"
+    },
+    {
+      "time": "2026-12-10T15:37:36.197-05:00",
+      "stage": "fp32_text_head_materialized"
+    },
+    {
+      "time": "2026-12-10T15:37:43.423-05:00",
+      "stage": "32_audio_heads_and_embedding_tables_loaded"
+    },
+    {
+      "time": "2026-12-10T15:37:43.437-05:00",
+      "stage": "swap_guard_triggered_before_prefill"
+    },
+    {
+      "time": "2026-12-10T15:37:50.340-05:00",
+      "stage": "ordered_memory_release_completed"
+    },
+    {
+      "time": "2026-12-10T15:38:50-05:00",
+      "stage": "60_second_recovery_monitor_completed"
+    }
+  ]
+}

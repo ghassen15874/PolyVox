@@ -1,0 +1,56 @@
+{
+  "mode": "clean",
+  "run_idx": 1,
+  "prod_sha256": "a21f4ad0d222701279bce458d387d5cacc1ebef939a78531791c284fe037b461",
+  "gpu_pre": {
+    "gpu_util_pct": 0.0,
+    "mem_util_pct": 0.0,
+    "vram_used_mib": 8.0,
+    "vram_total_mib": 4096.0,
+    "temp_c": 47.0
+  },
+  "parity": {
+    "tokens_exact": true,
+    "tokens_match": 319,
+    "frames": 29,
+    "natural_eos": true,
+    "wav_sha256": "4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092",
+    "wav_exact": true
+  },
+  "timings_clean": {
+    "init_s": 1.3471,
+    "prefill_total_s": 13.2505,
+    "ar_s": 16.6508,
+    "dac_plus_tail_s": 2.1106,
+    "e2e_s": 32.012
+  },
+  "memory": {
+    "peak_ar_alloc_mib": 3661.28,
+    "peak_ar_reserved_mib": 3700.0,
+    "guard_headroom_mib": 88.8,
+    "VmHWM_MiB": 4033.52,
+    "VmRSS_MiB": 2544.61,
+    "VmSwap_MiB": 0.0,
+    "vmstat_deltas": {
+      "pgsteal_kswapd": 3967228,
+      "pgscan_kswapd": 4115090,
+      "pswpin": 399,
+      "pswpout": 5740,
+      "pgmajfault": 1333
+    },
+    "mem_before": {
+      "MemAvailable": 12466.43,
+      "Cached": 9854.8,
+      "SwapTotal": 16166.0,
+      "SwapFree": 13191.55,
+      "SwapUsed": 2974.45
+    },
+    "mem_after": {
+      "MemAvailable": 10584.04,
+      "Cached": 9456.05,
+      "SwapTotal": 16166.0,
+      "SwapFree": 13167.34,
+      "SwapUsed": 2998.66
+    }
+  }
+}

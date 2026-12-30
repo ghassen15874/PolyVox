@@ -1,0 +1,28 @@
+{
+  "id": "long_ar",
+  "language": "Arabic",
+  "text": "أريد أن تشرح لي بالتفصيل كيف أستعد ليوم عمل طويل، مع نصائح بسيطة لتنظيم الوقت والحفاظ على التركيز.",
+  "fixture_id": "long_ar",
+  "prompt_tokens": 94,
+  "positions_captured": 4,
+  "hidden_shape": [
+    4,
+    4096
+  ],
+  "hidden_dtype": "float32",
+  "native_logits_shape": [
+    4,
+    155648
+  ],
+  "native_logits_dtype": "float32",
+  "generated_ids_shape": [
+    4,
+    33
+  ],
+  "prompt_ids_sha256": "63b2dea4ebda45df6d1f53b1722f48dc853ba601d980db4d476a82504f2b9c1e",
+  "hidden_sha256": "e93417e127461b71a18ecd8a5ea9fe8e1d289d561a59cf51586ecc877149511b",
+  "native_logits_sha256": "114bd7a6e37fc81393489eeb29b3110f066768a3c64a47e2bc9a642a51754f86",
+  "capture_point": "Qwen3 graph: build_norm(last transformer output, output_norm) -> res->t_embd; immediately before build_lora_mm(model.output, cur)",
+  "model_quantization": "Q4_K_M backbone; GGUF output.weight is Q6_K; output_norm.weight is F32",
+  "generation": "Existing MOSS delay-state machine; deterministic greedy text/audio decisions; GGUF native text logits and extracted FP32 audio heads"
+}

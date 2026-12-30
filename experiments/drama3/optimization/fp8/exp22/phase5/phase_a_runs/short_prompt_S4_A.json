@@ -1,0 +1,297 @@
+{
+  "workload_id": "short_prompt",
+  "variant": "S4_A",
+  "prompt": "Good morning, system test ready.",
+  "prompt_chars": 32,
+  "prompt_rows": 28,
+  "generation_cfg": {
+    "seed": 42,
+    "max_new_frames": 200,
+    "temperature": 0.85,
+    "top_k": 0,
+    "top_p": 0.9
+  },
+  "correctness": {
+    "tokens_exact": true,
+    "tokens": 649,
+    "frames": 59,
+    "natural_eos": true,
+    "sample_rate": 44100,
+    "audio_samples": 120832,
+    "duration_s": 2.74,
+    "audio_finite": true,
+    "wav_sha256": "9f62884ba5324151dee3b57a1db3b45fec17648a1fc3b5a6525b78924e1997c2",
+    "wav_exact": true,
+    "resident_after_close": 0,
+    "post_cleanup_alloc_mib": 8.189,
+    "post_cleanup_reserved_mib": 24.0,
+    "peak_ar_alloc_mib": 3493.91,
+    "peak_ar_reserved_mib": 3532.0,
+    "guard_headroom_mib": 256.8
+  },
+  "pf_stats": {
+    "hits": 0,
+    "misses": 3089,
+    "admissions": 3089,
+    "evictions": 2929,
+    "rejections": 0,
+    "expert_io_wait_s": 1.443,
+    "bytes_h2d": 12582115328,
+    "h2d_calls": 3701
+  },
+  "ar_stats": {
+    "hits": 2595,
+    "misses": 16285,
+    "admissions": 2599,
+    "evictions": 2599,
+    "rejections": 13686,
+    "expert_io_wait_s": 23.7278,
+    "bytes_h2d": 51240929024,
+    "h2d_calls": 16344,
+    "resident_end": 160
+  },
+  "trace_file": "experiments/exp22/phase5/traces/short_prompt_s4_a_trace.jsonl",
+  "trace_event_count": 41343,
+  "per_layer_ar": [
+    {
+      "lid": 0,
+      "hits": 0,
+      "misses": 472,
+      "hit_rate_pct": 0.0
+    },
+    {
+      "lid": 1,
+      "hits": 0,
+      "misses": 472,
+      "hit_rate_pct": 0.0
+    },
+    {
+      "lid": 2,
+      "hits": 0,
+      "misses": 472,
+      "hit_rate_pct": 0.0
+    },
+    {
+      "lid": 3,
+      "hits": 3,
+      "misses": 469,
+      "hit_rate_pct": 0.64
+    },
+    {
+      "lid": 4,
+      "hits": 11,
+      "misses": 461,
+      "hit_rate_pct": 2.33
+    },
+    {
+      "lid": 5,
+      "hits": 2,
+      "misses": 470,
+      "hit_rate_pct": 0.42
+    },
+    {
+      "lid": 6,
+      "hits": 44,
+      "misses": 428,
+      "hit_rate_pct": 9.32
+    },
+    {
+      "lid": 7,
+      "hits": 20,
+      "misses": 452,
+      "hit_rate_pct": 4.24
+    },
+    {
+      "lid": 8,
+      "hits": 50,
+      "misses": 422,
+      "hit_rate_pct": 10.59
+    },
+    {
+      "lid": 9,
+      "hits": 51,
+      "misses": 421,
+      "hit_rate_pct": 10.81
+    },
+    {
+      "lid": 10,
+      "hits": 16,
+      "misses": 456,
+      "hit_rate_pct": 3.39
+    },
+    {
+      "lid": 11,
+      "hits": 47,
+      "misses": 425,
+      "hit_rate_pct": 9.96
+    },
+    {
+      "lid": 12,
+      "hits": 81,
+      "misses": 391,
+      "hit_rate_pct": 17.16
+    },
+    {
+      "lid": 13,
+      "hits": 61,
+      "misses": 411,
+      "hit_rate_pct": 12.92
+    },
+    {
+      "lid": 14,
+      "hits": 100,
+      "misses": 372,
+      "hit_rate_pct": 21.19
+    },
+    {
+      "lid": 15,
+      "hits": 58,
+      "misses": 414,
+      "hit_rate_pct": 12.29
+    },
+    {
+      "lid": 16,
+      "hits": 113,
+      "misses": 359,
+      "hit_rate_pct": 23.94
+    },
+    {
+      "lid": 17,
+      "hits": 101,
+      "misses": 371,
+      "hit_rate_pct": 21.4
+    },
+    {
+      "lid": 18,
+      "hits": 94,
+      "misses": 378,
+      "hit_rate_pct": 19.92
+    },
+    {
+      "lid": 19,
+      "hits": 62,
+      "misses": 410,
+      "hit_rate_pct": 13.14
+    },
+    {
+      "lid": 20,
+      "hits": 110,
+      "misses": 362,
+      "hit_rate_pct": 23.31
+    },
+    {
+      "lid": 21,
+      "hits": 65,
+      "misses": 407,
+      "hit_rate_pct": 13.77
+    },
+    {
+      "lid": 22,
+      "hits": 21,
+      "misses": 451,
+      "hit_rate_pct": 4.45
+    },
+    {
+      "lid": 23,
+      "hits": 17,
+      "misses": 455,
+      "hit_rate_pct": 3.6
+    },
+    {
+      "lid": 24,
+      "hits": 82,
+      "misses": 390,
+      "hit_rate_pct": 17.37
+    },
+    {
+      "lid": 25,
+      "hits": 52,
+      "misses": 420,
+      "hit_rate_pct": 11.02
+    },
+    {
+      "lid": 26,
+      "hits": 88,
+      "misses": 384,
+      "hit_rate_pct": 18.64
+    },
+    {
+      "lid": 27,
+      "hits": 82,
+      "misses": 390,
+      "hit_rate_pct": 17.37
+    },
+    {
+      "lid": 28,
+      "hits": 60,
+      "misses": 412,
+      "hit_rate_pct": 12.71
+    },
+    {
+      "lid": 29,
+      "hits": 68,
+      "misses": 404,
+      "hit_rate_pct": 14.41
+    },
+    {
+      "lid": 30,
+      "hits": 138,
+      "misses": 334,
+      "hit_rate_pct": 29.24
+    },
+    {
+      "lid": 31,
+      "hits": 108,
+      "misses": 364,
+      "hit_rate_pct": 22.88
+    },
+    {
+      "lid": 32,
+      "hits": 142,
+      "misses": 330,
+      "hit_rate_pct": 30.08
+    },
+    {
+      "lid": 33,
+      "hits": 126,
+      "misses": 346,
+      "hit_rate_pct": 26.69
+    },
+    {
+      "lid": 34,
+      "hits": 48,
+      "misses": 424,
+      "hit_rate_pct": 10.17
+    },
+    {
+      "lid": 35,
+      "hits": 85,
+      "misses": 387,
+      "hit_rate_pct": 18.01
+    },
+    {
+      "lid": 36,
+      "hits": 122,
+      "misses": 350,
+      "hit_rate_pct": 25.85
+    },
+    {
+      "lid": 37,
+      "hits": 47,
+      "misses": 425,
+      "hit_rate_pct": 9.96
+    },
+    {
+      "lid": 38,
+      "hits": 72,
+      "misses": 400,
+      "hit_rate_pct": 15.25
+    },
+    {
+      "lid": 39,
+      "hits": 148,
+      "misses": 324,
+      "hit_rate_pct": 31.36
+    }
+  ]
+}

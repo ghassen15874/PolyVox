@@ -1,0 +1,30 @@
+{
+  "variant": "Coalesced",
+  "e2e_s": 31.2114,
+  "expert_weight_preadv_pf": {
+    "n": 3121,
+    "sum_s": 26.3513,
+    "p50_us": 10148.34,
+    "mean_us": 8443.22,
+    "p95_us": 14473.47,
+    "p99_us": 25588.78
+  },
+  "expert_weight_preadv_ar": {
+    "n": 6909,
+    "sum_s": 24.214,
+    "p50_us": 1174.9,
+    "mean_us": 3504.71,
+    "p95_us": 10913.92,
+    "p99_us": 12902.5
+  },
+  "expert_scale_preadv_all": {
+    "n": 10105,
+    "sum_s": 0.2022,
+    "p50_us": 4.7,
+    "mean_us": 20.01,
+    "p95_us": 46.55,
+    "p99_us": 282.36
+  },
+  "nvme_read_mib": 16560.7,
+  "avg_qd": 3.93
+}

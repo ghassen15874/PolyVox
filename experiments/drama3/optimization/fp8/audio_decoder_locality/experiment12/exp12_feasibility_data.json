@@ -1,0 +1,4157 @@
+{
+  "cuda_device_and_pcie": {
+    "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "total_memory_bytes": 4086824960,
+    "total_memory_mib": 3897.5,
+    "idle_free_before_pytorch_ctx_mib": 3817.75,
+    "non_pytorch_display_used_mib": 79.75,
+    "free_after_pytorch_ctx_mib": 3815.75,
+    "pytorch_cuda_context_overhead_mib": 0.0,
+    "hard_vram_reserved_limit_mib": 3788.8,
+    "pcie_isolated_3mib_gbps": 2.913517188053841,
+    "pcie_live_decode_c_audit_mean_dma_ms": 1.1979510700174465,
+    "pcie_live_decode_c_audit_gbps": 2.626564705981001
+  },
+  "backbone_and_dac_budget": {
+    "dense_40_layers_plus_norm": {
+      "count": 611,
+      "bytes": 2862474496,
+      "mib": 2729.868408203125
+    },
+    "codebook_embeddings_gpu": {
+      "bytes": 167772160,
+      "mib": 160.0
+    },
+    "lm_head_cand_subset": {
+      "rows": 4097,
+      "bytes": 16781312,
+      "mib": 16.00390625
+    },
+    "routed_experts_total_on_disk": {
+      "count": 61440,
+      "bytes": 32220119040,
+      "mib": 30727.5
+    },
+    "expert_lfu_cache_cap160": {
+      "bytes": 503439360,
+      "mib": 480.1171875
+    },
+    "gpu_pingpong_slots_2x": {
+      "bytes": 6292992,
+      "mib": 6.00146484375
+    },
+    "exp_slots_buf": {
+      "bytes": 32768,
+      "mib": 0.03125
+    },
+    "backbone_recurrent_state": {
+      "linear_layers": 30,
+      "full_attn_layers": 10,
+      "bytes": 64880640,
+      "mib": 61.875
+    },
+    "backbone_kv_cache_S52_mib": 1.015625,
+    "backbone_kv_cache_S114_mib": 2.2265625,
+    "measured_e2e_vram": {
+      "init_alloc_mib": 662.18701171875,
+      "init_res_mib": 682.0,
+      "ctrl_none_cap0_alloc_mib": 2995.1,
+      "ctrl_none_cap0_res_mib": 3030.0,
+      "accepted_exp6_c_audit_steady_alloc_mib": 3465.0048828125,
+      "accepted_exp6_c_audit_max_alloc_mib": 3477.11083984375,
+      "accepted_exp6_c_audit_reserved_mib": 3512.0,
+      "dac_exp9_post_load_alloc_mib": 1280.2,
+      "dac_exp9_peak_alloc_mib": 1431.74,
+      "dac_exp9_peak_reserved_mib": 1480.0
+    }
+  },
+  "audiodecoder_totals": {
+    "tensor_count": 192,
+    "total_bytes": 2445558784,
+    "total_mib": 2332.2666015625,
+    "linear_count": 87,
+    "linear_bytes": 2059403264,
+    "linear_mib": 1964.0,
+    "non_linear_count": 105,
+    "non_linear_bytes": 386155520,
+    "non_linear_mib": 368.2666015625,
+    "embedding_count": 14,
+    "embedding_bytes": 385875968,
+    "embedding_mib": 368.0,
+    "norm_count": 91,
+    "norm_bytes": 279552,
+    "norm_mib": 0.2666015625,
+    "non_duplicated_cpu_only_mib": 2172.2666015625
+  },
+  "audiodecoder_layer_groups": [
+    {
+      "group": "global_codebook_embedding",
+      "layer_order": -1,
+      "tensor_count": 1,
+      "total_bytes": 167772160,
+      "total_mib": 160.0,
+      "linear_bytes": 0,
+      "linear_mib": 0.0,
+      "embedding_bytes": 167772160,
+      "norm_bytes": 0,
+      "depends_on": "input_frame (prior frame or prompt)",
+      "emits": "shared_input for shared.layers.0"
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.0",
+      "layer_order": 0,
+      "tensor_count": 14,
+      "total_bytes": 163599360,
+      "total_mib": 156.0205078125,
+      "linear_bytes": 146800640,
+      "linear_mib": 140.0,
+      "embedding_bytes": 16777216,
+      "norm_bytes": 21504,
+      "depends_on": "Backbone hidden_state + cb0 + shared_input",
+      "emits": "h_shared_0 + state.tower_kv[0]"
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.1",
+      "layer_order": 1,
+      "tensor_count": 14,
+      "total_bytes": 163599360,
+      "total_mib": 156.0205078125,
+      "linear_bytes": 146800640,
+      "linear_mib": 140.0,
+      "embedding_bytes": 16777216,
+      "norm_bytes": 21504,
+      "depends_on": "shared.layers.0",
+      "emits": "h_shared_1 + state.tower_kv[1]"
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.2",
+      "layer_order": 2,
+      "tensor_count": 14,
+      "total_bytes": 163599360,
+      "total_mib": 156.0205078125,
+      "linear_bytes": 146800640,
+      "linear_mib": 140.0,
+      "embedding_bytes": 16777216,
+      "norm_bytes": 21504,
+      "depends_on": "shared.layers.1",
+      "emits": "h_shared_2 + state.tower_kv[2]"
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.3",
+      "layer_order": 3,
+      "tensor_count": 14,
+      "total_bytes": 163599360,
+      "total_mib": 156.0205078125,
+      "linear_bytes": 146800640,
+      "linear_mib": 140.0,
+      "embedding_bytes": 16777216,
+      "norm_bytes": 21504,
+      "depends_on": "shared.layers.2",
+      "emits": "h_shared_3 + state.tower_kv[3]"
+    },
+    {
+      "group": "audio_decoder_mtp.layers.0",
+      "layer_order": 4,
+      "tensor_count": 14,
+      "total_bytes": 163599360,
+      "total_mib": 156.0205078125,
+      "linear_bytes": 146800640,
+      "linear_mib": 140.0,
+      "embedding_bytes": 16777216,
+      "norm_bytes": 21504,
+      "depends_on": "shared.layers.3 h + cb0",
+      "emits": "h_mtp_0 + state.tower_kv[4] -> heads.0"
+    },
+    {
+      "group": "audio_decoder_mtp.heads.0",
+      "layer_order": 4,
+      "tensor_count": 1,
+      "total_bytes": 16777216,
+      "total_mib": 16.0,
+      "linear_bytes": 16777216,
+      "linear_mib": 16.0,
+      "embedding_bytes": 0,
+      "norm_bytes": 0,
+      "depends_on": "h_mtp_0 (mtp.layers.0)",
+      "emits": "cb_1 token via sample_top_k_top_p"
+    },
+    {
+      "group": "audio_decoder_mtp.layers.1",
+      "layer_order": 5,
+      "tensor_count": 14,
+      "total_bytes": 163599360,
+      "total_mib": 156.0205078125,
+      "linear_bytes": 146800640,
+      "linear_mib": 140.0,
+      "embedding_bytes": 16777216,
+      "norm_bytes": 21504,
+      "depends_on": "mtp.layers.0 h + sample(heads.0)",
+      "emits": "h_mtp_1 + state.tower_kv[5] -> heads.1"
+    },
+    {
+      "group": "audio_decoder_mtp.heads.1",
+      "layer_order": 5,
+      "tensor_count": 1,
+      "total_bytes": 16777216,
+      "total_mib": 16.0,
+      "linear_bytes": 16777216,
+      "linear_mib": 16.0,
+      "embedding_bytes": 0,
+      "norm_bytes": 0,
+      "depends_on": "h_mtp_1 (mtp.layers.1)",
+      "emits": "cb_2 token via sample_top_k_top_p"
+    },
+    {
+      "group": "audio_decoder_mtp.layers.2",
+      "layer_order": 6,
+      "tensor_count": 14,
+      "total_bytes": 163599360,
+      "total_mib": 156.0205078125,
+      "linear_bytes": 146800640,
+      "linear_mib": 140.0,
+      "embedding_bytes": 16777216,
+      "norm_bytes": 21504,
+      "depends_on": "mtp.layers.1 h + sample(heads.1)",
+      "emits": "h_mtp_2 + state.tower_kv[6] -> heads.2"
+    },
+    {
+      "group": "audio_decoder_mtp.heads.2",
+      "layer_order": 6,
+      "tensor_count": 1,
+      "total_bytes": 16777216,
+      "total_mib": 16.0,
+      "linear_bytes": 16777216,
+      "linear_mib": 16.0,
+      "embedding_bytes": 0,
+      "norm_bytes": 0,
+      "depends_on": "h_mtp_2 (mtp.layers.2)",
+      "emits": "cb_3 token via sample_top_k_top_p"
+    },
+    {
+      "group": "audio_decoder_mtp.layers.3",
+      "layer_order": 7,
+      "tensor_count": 14,
+      "total_bytes": 163599360,
+      "total_mib": 156.0205078125,
+      "linear_bytes": 146800640,
+      "linear_mib": 140.0,
+      "embedding_bytes": 16777216,
+      "norm_bytes": 21504,
+      "depends_on": "mtp.layers.2 h + sample(heads.2)",
+      "emits": "h_mtp_3 + state.tower_kv[7] -> heads.3"
+    },
+    {
+      "group": "audio_decoder_mtp.heads.3",
+      "layer_order": 7,
+      "tensor_count": 1,
+      "total_bytes": 16777216,
+      "total_mib": 16.0,
+      "linear_bytes": 16777216,
+      "linear_mib": 16.0,
+      "embedding_bytes": 0,
+      "norm_bytes": 0,
+      "depends_on": "h_mtp_3 (mtp.layers.3)",
+      "emits": "cb_4 token via sample_top_k_top_p"
+    },
+    {
+      "group": "audio_decoder_mtp.layers.4",
+      "layer_order": 8,
+      "tensor_count": 14,
+      "total_bytes": 163599360,
+      "total_mib": 156.0205078125,
+      "linear_bytes": 146800640,
+      "linear_mib": 140.0,
+      "embedding_bytes": 16777216,
+      "norm_bytes": 21504,
+      "depends_on": "mtp.layers.3 h + sample(heads.3)",
+      "emits": "h_mtp_4 + state.tower_kv[8] -> heads.4"
+    },
+    {
+      "group": "audio_decoder_mtp.heads.4",
+      "layer_order": 8,
+      "tensor_count": 1,
+      "total_bytes": 16777216,
+      "total_mib": 16.0,
+      "linear_bytes": 16777216,
+      "linear_mib": 16.0,
+      "embedding_bytes": 0,
+      "norm_bytes": 0,
+      "depends_on": "h_mtp_4 (mtp.layers.4)",
+      "emits": "cb_5 token via sample_top_k_top_p"
+    },
+    {
+      "group": "audio_decoder_mtp.layers.5",
+      "layer_order": 9,
+      "tensor_count": 14,
+      "total_bytes": 163599360,
+      "total_mib": 156.0205078125,
+      "linear_bytes": 146800640,
+      "linear_mib": 140.0,
+      "embedding_bytes": 16777216,
+      "norm_bytes": 21504,
+      "depends_on": "mtp.layers.4 h + sample(heads.4)",
+      "emits": "h_mtp_5 + state.tower_kv[9] -> heads.5"
+    },
+    {
+      "group": "audio_decoder_mtp.heads.5",
+      "layer_order": 9,
+      "tensor_count": 1,
+      "total_bytes": 16777216,
+      "total_mib": 16.0,
+      "linear_bytes": 16777216,
+      "linear_mib": 16.0,
+      "embedding_bytes": 0,
+      "norm_bytes": 0,
+      "depends_on": "h_mtp_5 (mtp.layers.5)",
+      "emits": "cb_6 token via sample_top_k_top_p"
+    },
+    {
+      "group": "audio_decoder_mtp.layers.6",
+      "layer_order": 10,
+      "tensor_count": 14,
+      "total_bytes": 163599360,
+      "total_mib": 156.0205078125,
+      "linear_bytes": 146800640,
+      "linear_mib": 140.0,
+      "embedding_bytes": 16777216,
+      "norm_bytes": 21504,
+      "depends_on": "mtp.layers.5 h + sample(heads.5)",
+      "emits": "h_mtp_6 + state.tower_kv[10] -> heads.6"
+    },
+    {
+      "group": "audio_decoder_mtp.heads.6",
+      "layer_order": 10,
+      "tensor_count": 1,
+      "total_bytes": 16777216,
+      "total_mib": 16.0,
+      "linear_bytes": 16777216,
+      "linear_mib": 16.0,
+      "embedding_bytes": 0,
+      "norm_bytes": 0,
+      "depends_on": "h_mtp_6 (mtp.layers.6)",
+      "emits": "cb_7 token via sample_top_k_top_p"
+    },
+    {
+      "group": "audio_decoder_mtp.layers.7",
+      "layer_order": 11,
+      "tensor_count": 14,
+      "total_bytes": 163599360,
+      "total_mib": 156.0205078125,
+      "linear_bytes": 146800640,
+      "linear_mib": 140.0,
+      "embedding_bytes": 16777216,
+      "norm_bytes": 21504,
+      "depends_on": "mtp.layers.6 h + sample(heads.6)",
+      "emits": "h_mtp_7 + state.tower_kv[11] -> heads.7"
+    },
+    {
+      "group": "audio_decoder_mtp.heads.7",
+      "layer_order": 11,
+      "tensor_count": 1,
+      "total_bytes": 16777216,
+      "total_mib": 16.0,
+      "linear_bytes": 16777216,
+      "linear_mib": 16.0,
+      "embedding_bytes": 0,
+      "norm_bytes": 0,
+      "depends_on": "h_mtp_7 (mtp.layers.7)",
+      "emits": "cb_8 token via sample_top_k_top_p"
+    },
+    {
+      "group": "audio_decoder_mtp.layers.8",
+      "layer_order": 12,
+      "tensor_count": 14,
+      "total_bytes": 163599360,
+      "total_mib": 156.0205078125,
+      "linear_bytes": 146800640,
+      "linear_mib": 140.0,
+      "embedding_bytes": 16777216,
+      "norm_bytes": 21504,
+      "depends_on": "mtp.layers.7 h + sample(heads.7)",
+      "emits": "h_mtp_8 + state.tower_kv[12] -> heads.8"
+    },
+    {
+      "group": "audio_decoder_mtp.heads.8",
+      "layer_order": 12,
+      "tensor_count": 1,
+      "total_bytes": 16777216,
+      "total_mib": 16.0,
+      "linear_bytes": 16777216,
+      "linear_mib": 16.0,
+      "embedding_bytes": 0,
+      "norm_bytes": 0,
+      "depends_on": "h_mtp_8 (mtp.layers.8)",
+      "emits": "cb_9 token via sample_top_k_top_p"
+    }
+  ],
+  "audiodecoder_all_192_tensors": [
+    {
+      "group": "global_codebook_embedding",
+      "layer_order": -1,
+      "name": "audio_decoder.codebook_embeddings.weight",
+      "shape": [
+        40960,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 167772160,
+      "mib": 160.0,
+      "category": "embedding_sparse",
+      "is_linear": false,
+      "every_frame_touch": "Sparse F.embedding_bag (6 rows = 24 KiB/f); already duplicated on GPU in CandidateCEngine",
+      "resident_across_frames": true,
+      "depends_on": []
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.0",
+      "layer_order": 0,
+      "name": "audio_decoder_mtp_shared.layers.0.semantic_embedding.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "embedding_sparse",
+      "is_linear": false,
+      "every_frame_touch": "Sparse 1 row (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "backbone_h",
+        "cb0",
+        "shared_input"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.0",
+      "layer_order": 0,
+      "name": "audio_decoder_mtp_shared.layers.0.enorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "backbone_h",
+        "cb0",
+        "shared_input"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.0",
+      "layer_order": 0,
+      "name": "audio_decoder_mtp_shared.layers.0.hnorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "backbone_h",
+        "cb0",
+        "shared_input"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.0",
+      "layer_order": 0,
+      "name": "audio_decoder_mtp_shared.layers.0.eh_proj.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "backbone_h",
+        "cb0",
+        "shared_input"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.0",
+      "layer_order": 0,
+      "name": "audio_decoder_mtp_shared.layers.0.transformer_layer.attention_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "backbone_h",
+        "cb0",
+        "shared_input"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.0",
+      "layer_order": 0,
+      "name": "audio_decoder_mtp_shared.layers.0.transformer_layer.attention.wqkv.weight",
+      "shape": [
+        9216,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 37748736,
+      "mib": 36.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "backbone_h",
+        "cb0",
+        "shared_input"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.0",
+      "layer_order": 0,
+      "name": "audio_decoder_mtp_shared.layers.0.transformer_layer.attention.q_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "BF16",
+      "bytes": 512,
+      "mib": 0.00048828125,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (512 B/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "backbone_h",
+        "cb0",
+        "shared_input"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.0",
+      "layer_order": 0,
+      "name": "audio_decoder_mtp_shared.layers.0.transformer_layer.attention.k_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "BF16",
+      "bytes": 512,
+      "mib": 0.00048828125,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (512 B/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "backbone_h",
+        "cb0",
+        "shared_input"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.0",
+      "layer_order": 0,
+      "name": "audio_decoder_mtp_shared.layers.0.transformer_layer.attention.wo.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "backbone_h",
+        "cb0",
+        "shared_input"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.0",
+      "layer_order": 0,
+      "name": "audio_decoder_mtp_shared.layers.0.transformer_layer.ffn_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "backbone_h",
+        "cb0",
+        "shared_input"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.0",
+      "layer_order": 0,
+      "name": "audio_decoder_mtp_shared.layers.0.transformer_layer.feed_forward.w1.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 25165824,
+      "mib": 24.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "backbone_h",
+        "cb0",
+        "shared_input"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.0",
+      "layer_order": 0,
+      "name": "audio_decoder_mtp_shared.layers.0.transformer_layer.feed_forward.w3.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 25165824,
+      "mib": 24.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "backbone_h",
+        "cb0",
+        "shared_input"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.0",
+      "layer_order": 0,
+      "name": "audio_decoder_mtp_shared.layers.0.transformer_layer.feed_forward.w2.weight",
+      "shape": [
+        2048,
+        6144
+      ],
+      "dtype": "BF16",
+      "bytes": 25165824,
+      "mib": 24.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "backbone_h",
+        "cb0",
+        "shared_input"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.0",
+      "layer_order": 0,
+      "name": "audio_decoder_mtp_shared.layers.0.final_layernorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "backbone_h",
+        "cb0",
+        "shared_input"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.1",
+      "layer_order": 1,
+      "name": "audio_decoder_mtp_shared.layers.1.semantic_embedding.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "embedding_sparse",
+      "is_linear": false,
+      "every_frame_touch": "Sparse 1 row (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.1",
+      "layer_order": 1,
+      "name": "audio_decoder_mtp_shared.layers.1.enorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.1",
+      "layer_order": 1,
+      "name": "audio_decoder_mtp_shared.layers.1.hnorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.1",
+      "layer_order": 1,
+      "name": "audio_decoder_mtp_shared.layers.1.eh_proj.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.1",
+      "layer_order": 1,
+      "name": "audio_decoder_mtp_shared.layers.1.transformer_layer.attention_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.1",
+      "layer_order": 1,
+      "name": "audio_decoder_mtp_shared.layers.1.transformer_layer.attention.wqkv.weight",
+      "shape": [
+        9216,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 37748736,
+      "mib": 36.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.1",
+      "layer_order": 1,
+      "name": "audio_decoder_mtp_shared.layers.1.transformer_layer.attention.q_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "BF16",
+      "bytes": 512,
+      "mib": 0.00048828125,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (512 B/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.1",
+      "layer_order": 1,
+      "name": "audio_decoder_mtp_shared.layers.1.transformer_layer.attention.k_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "BF16",
+      "bytes": 512,
+      "mib": 0.00048828125,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (512 B/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.1",
+      "layer_order": 1,
+      "name": "audio_decoder_mtp_shared.layers.1.transformer_layer.attention.wo.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.1",
+      "layer_order": 1,
+      "name": "audio_decoder_mtp_shared.layers.1.transformer_layer.ffn_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.1",
+      "layer_order": 1,
+      "name": "audio_decoder_mtp_shared.layers.1.transformer_layer.feed_forward.w1.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 25165824,
+      "mib": 24.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.1",
+      "layer_order": 1,
+      "name": "audio_decoder_mtp_shared.layers.1.transformer_layer.feed_forward.w3.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 25165824,
+      "mib": 24.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.1",
+      "layer_order": 1,
+      "name": "audio_decoder_mtp_shared.layers.1.transformer_layer.feed_forward.w2.weight",
+      "shape": [
+        2048,
+        6144
+      ],
+      "dtype": "BF16",
+      "bytes": 25165824,
+      "mib": 24.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.1",
+      "layer_order": 1,
+      "name": "audio_decoder_mtp_shared.layers.1.final_layernorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.2",
+      "layer_order": 2,
+      "name": "audio_decoder_mtp_shared.layers.2.semantic_embedding.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "embedding_sparse",
+      "is_linear": false,
+      "every_frame_touch": "Sparse 1 row (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.1"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.2",
+      "layer_order": 2,
+      "name": "audio_decoder_mtp_shared.layers.2.enorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.1"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.2",
+      "layer_order": 2,
+      "name": "audio_decoder_mtp_shared.layers.2.hnorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.1"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.2",
+      "layer_order": 2,
+      "name": "audio_decoder_mtp_shared.layers.2.eh_proj.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.1"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.2",
+      "layer_order": 2,
+      "name": "audio_decoder_mtp_shared.layers.2.transformer_layer.attention_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.1"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.2",
+      "layer_order": 2,
+      "name": "audio_decoder_mtp_shared.layers.2.transformer_layer.attention.wqkv.weight",
+      "shape": [
+        9216,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 37748736,
+      "mib": 36.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.1"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.2",
+      "layer_order": 2,
+      "name": "audio_decoder_mtp_shared.layers.2.transformer_layer.attention.q_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "BF16",
+      "bytes": 512,
+      "mib": 0.00048828125,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (512 B/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.1"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.2",
+      "layer_order": 2,
+      "name": "audio_decoder_mtp_shared.layers.2.transformer_layer.attention.k_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "BF16",
+      "bytes": 512,
+      "mib": 0.00048828125,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (512 B/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.1"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.2",
+      "layer_order": 2,
+      "name": "audio_decoder_mtp_shared.layers.2.transformer_layer.attention.wo.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.1"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.2",
+      "layer_order": 2,
+      "name": "audio_decoder_mtp_shared.layers.2.transformer_layer.ffn_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.1"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.2",
+      "layer_order": 2,
+      "name": "audio_decoder_mtp_shared.layers.2.transformer_layer.feed_forward.w1.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 25165824,
+      "mib": 24.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.1"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.2",
+      "layer_order": 2,
+      "name": "audio_decoder_mtp_shared.layers.2.transformer_layer.feed_forward.w3.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 25165824,
+      "mib": 24.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.1"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.2",
+      "layer_order": 2,
+      "name": "audio_decoder_mtp_shared.layers.2.transformer_layer.feed_forward.w2.weight",
+      "shape": [
+        2048,
+        6144
+      ],
+      "dtype": "BF16",
+      "bytes": 25165824,
+      "mib": 24.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.1"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.2",
+      "layer_order": 2,
+      "name": "audio_decoder_mtp_shared.layers.2.final_layernorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.1"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.3",
+      "layer_order": 3,
+      "name": "audio_decoder_mtp_shared.layers.3.semantic_embedding.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "embedding_sparse",
+      "is_linear": false,
+      "every_frame_touch": "Sparse 1 row (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.2"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.3",
+      "layer_order": 3,
+      "name": "audio_decoder_mtp_shared.layers.3.enorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.2"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.3",
+      "layer_order": 3,
+      "name": "audio_decoder_mtp_shared.layers.3.hnorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.2"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.3",
+      "layer_order": 3,
+      "name": "audio_decoder_mtp_shared.layers.3.eh_proj.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.2"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.3",
+      "layer_order": 3,
+      "name": "audio_decoder_mtp_shared.layers.3.transformer_layer.attention_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.2"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.3",
+      "layer_order": 3,
+      "name": "audio_decoder_mtp_shared.layers.3.transformer_layer.attention.wqkv.weight",
+      "shape": [
+        9216,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 37748736,
+      "mib": 36.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.2"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.3",
+      "layer_order": 3,
+      "name": "audio_decoder_mtp_shared.layers.3.transformer_layer.attention.q_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "BF16",
+      "bytes": 512,
+      "mib": 0.00048828125,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (512 B/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.2"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.3",
+      "layer_order": 3,
+      "name": "audio_decoder_mtp_shared.layers.3.transformer_layer.attention.k_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "BF16",
+      "bytes": 512,
+      "mib": 0.00048828125,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (512 B/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.2"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.3",
+      "layer_order": 3,
+      "name": "audio_decoder_mtp_shared.layers.3.transformer_layer.attention.wo.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.2"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.3",
+      "layer_order": 3,
+      "name": "audio_decoder_mtp_shared.layers.3.transformer_layer.ffn_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.2"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.3",
+      "layer_order": 3,
+      "name": "audio_decoder_mtp_shared.layers.3.transformer_layer.feed_forward.w1.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 25165824,
+      "mib": 24.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.2"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.3",
+      "layer_order": 3,
+      "name": "audio_decoder_mtp_shared.layers.3.transformer_layer.feed_forward.w3.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 25165824,
+      "mib": 24.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.2"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.3",
+      "layer_order": 3,
+      "name": "audio_decoder_mtp_shared.layers.3.transformer_layer.feed_forward.w2.weight",
+      "shape": [
+        2048,
+        6144
+      ],
+      "dtype": "BF16",
+      "bytes": 25165824,
+      "mib": 24.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.2"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp_shared.layers.3",
+      "layer_order": 3,
+      "name": "audio_decoder_mtp_shared.layers.3.final_layernorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.2"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.0",
+      "layer_order": 4,
+      "name": "audio_decoder_mtp.layers.0.codebook_embedding.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "embedding_sparse",
+      "is_linear": false,
+      "every_frame_touch": "Sparse 1 row (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.3",
+        "cb0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.0",
+      "layer_order": 4,
+      "name": "audio_decoder_mtp.layers.0.enorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.3",
+        "cb0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.0",
+      "layer_order": 4,
+      "name": "audio_decoder_mtp.layers.0.hnorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.3",
+        "cb0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.0",
+      "layer_order": 4,
+      "name": "audio_decoder_mtp.layers.0.eh_proj.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.3",
+        "cb0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.0",
+      "layer_order": 4,
+      "name": "audio_decoder_mtp.layers.0.transformer_layer.attention_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.3",
+        "cb0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.0",
+      "layer_order": 4,
+      "name": "audio_decoder_mtp.layers.0.transformer_layer.attention.wqkv.weight",
+      "shape": [
+        9216,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 37748736,
+      "mib": 36.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.3",
+        "cb0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.0",
+      "layer_order": 4,
+      "name": "audio_decoder_mtp.layers.0.transformer_layer.attention.q_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "BF16",
+      "bytes": 512,
+      "mib": 0.00048828125,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (512 B/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.3",
+        "cb0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.0",
+      "layer_order": 4,
+      "name": "audio_decoder_mtp.layers.0.transformer_layer.attention.k_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "BF16",
+      "bytes": 512,
+      "mib": 0.00048828125,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (512 B/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.3",
+        "cb0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.0",
+      "layer_order": 4,
+      "name": "audio_decoder_mtp.layers.0.transformer_layer.attention.wo.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.3",
+        "cb0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.0",
+      "layer_order": 4,
+      "name": "audio_decoder_mtp.layers.0.transformer_layer.ffn_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.3",
+        "cb0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.0",
+      "layer_order": 4,
+      "name": "audio_decoder_mtp.layers.0.transformer_layer.feed_forward.w1.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 25165824,
+      "mib": 24.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.3",
+        "cb0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.0",
+      "layer_order": 4,
+      "name": "audio_decoder_mtp.layers.0.transformer_layer.feed_forward.w3.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 25165824,
+      "mib": 24.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.3",
+        "cb0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.0",
+      "layer_order": 4,
+      "name": "audio_decoder_mtp.layers.0.transformer_layer.feed_forward.w2.weight",
+      "shape": [
+        2048,
+        6144
+      ],
+      "dtype": "BF16",
+      "bytes": 25165824,
+      "mib": 24.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.3",
+        "cb0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.0",
+      "layer_order": 4,
+      "name": "audio_decoder_mtp.layers.0.final_layernorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp_shared.layers.3",
+        "cb0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.heads",
+      "layer_order": 4,
+      "name": "audio_decoder_mtp.heads.0.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "linear_head",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame (precedes codebook r+1 sample)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.1",
+      "layer_order": 5,
+      "name": "audio_decoder_mtp.layers.1.codebook_embedding.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "embedding_sparse",
+      "is_linear": false,
+      "every_frame_touch": "Sparse 1 row (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.0",
+        "audio_decoder_mtp.heads.0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.1",
+      "layer_order": 5,
+      "name": "audio_decoder_mtp.layers.1.enorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.0",
+        "audio_decoder_mtp.heads.0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.1",
+      "layer_order": 5,
+      "name": "audio_decoder_mtp.layers.1.hnorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.0",
+        "audio_decoder_mtp.heads.0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.1",
+      "layer_order": 5,
+      "name": "audio_decoder_mtp.layers.1.eh_proj.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.0",
+        "audio_decoder_mtp.heads.0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.1",
+      "layer_order": 5,
+      "name": "audio_decoder_mtp.layers.1.transformer_layer.attention_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.0",
+        "audio_decoder_mtp.heads.0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.1",
+      "layer_order": 5,
+      "name": "audio_decoder_mtp.layers.1.transformer_layer.attention.wqkv.weight",
+      "shape": [
+        9216,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 37748736,
+      "mib": 36.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.0",
+        "audio_decoder_mtp.heads.0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.1",
+      "layer_order": 5,
+      "name": "audio_decoder_mtp.layers.1.transformer_layer.attention.q_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "BF16",
+      "bytes": 512,
+      "mib": 0.00048828125,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (512 B/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.0",
+        "audio_decoder_mtp.heads.0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.1",
+      "layer_order": 5,
+      "name": "audio_decoder_mtp.layers.1.transformer_layer.attention.k_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "BF16",
+      "bytes": 512,
+      "mib": 0.00048828125,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (512 B/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.0",
+        "audio_decoder_mtp.heads.0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.1",
+      "layer_order": 5,
+      "name": "audio_decoder_mtp.layers.1.transformer_layer.attention.wo.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.0",
+        "audio_decoder_mtp.heads.0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.1",
+      "layer_order": 5,
+      "name": "audio_decoder_mtp.layers.1.transformer_layer.ffn_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.0",
+        "audio_decoder_mtp.heads.0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.1",
+      "layer_order": 5,
+      "name": "audio_decoder_mtp.layers.1.transformer_layer.feed_forward.w1.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 25165824,
+      "mib": 24.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.0",
+        "audio_decoder_mtp.heads.0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.1",
+      "layer_order": 5,
+      "name": "audio_decoder_mtp.layers.1.transformer_layer.feed_forward.w3.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 25165824,
+      "mib": 24.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.0",
+        "audio_decoder_mtp.heads.0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.1",
+      "layer_order": 5,
+      "name": "audio_decoder_mtp.layers.1.transformer_layer.feed_forward.w2.weight",
+      "shape": [
+        2048,
+        6144
+      ],
+      "dtype": "BF16",
+      "bytes": 25165824,
+      "mib": 24.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.0",
+        "audio_decoder_mtp.heads.0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.1",
+      "layer_order": 5,
+      "name": "audio_decoder_mtp.layers.1.final_layernorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.0",
+        "audio_decoder_mtp.heads.0"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.heads",
+      "layer_order": 5,
+      "name": "audio_decoder_mtp.heads.1.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "linear_head",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame (precedes codebook r+1 sample)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.1"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.2",
+      "layer_order": 6,
+      "name": "audio_decoder_mtp.layers.2.codebook_embedding.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "embedding_sparse",
+      "is_linear": false,
+      "every_frame_touch": "Sparse 1 row (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.1",
+        "audio_decoder_mtp.heads.1"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.2",
+      "layer_order": 6,
+      "name": "audio_decoder_mtp.layers.2.enorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.1",
+        "audio_decoder_mtp.heads.1"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.2",
+      "layer_order": 6,
+      "name": "audio_decoder_mtp.layers.2.hnorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.1",
+        "audio_decoder_mtp.heads.1"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.2",
+      "layer_order": 6,
+      "name": "audio_decoder_mtp.layers.2.eh_proj.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.1",
+        "audio_decoder_mtp.heads.1"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.2",
+      "layer_order": 6,
+      "name": "audio_decoder_mtp.layers.2.transformer_layer.attention_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.1",
+        "audio_decoder_mtp.heads.1"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.2",
+      "layer_order": 6,
+      "name": "audio_decoder_mtp.layers.2.transformer_layer.attention.wqkv.weight",
+      "shape": [
+        9216,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 37748736,
+      "mib": 36.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.1",
+        "audio_decoder_mtp.heads.1"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.2",
+      "layer_order": 6,
+      "name": "audio_decoder_mtp.layers.2.transformer_layer.attention.q_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "BF16",
+      "bytes": 512,
+      "mib": 0.00048828125,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (512 B/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.1",
+        "audio_decoder_mtp.heads.1"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.2",
+      "layer_order": 6,
+      "name": "audio_decoder_mtp.layers.2.transformer_layer.attention.k_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "BF16",
+      "bytes": 512,
+      "mib": 0.00048828125,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (512 B/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.1",
+        "audio_decoder_mtp.heads.1"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.2",
+      "layer_order": 6,
+      "name": "audio_decoder_mtp.layers.2.transformer_layer.attention.wo.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.1",
+        "audio_decoder_mtp.heads.1"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.2",
+      "layer_order": 6,
+      "name": "audio_decoder_mtp.layers.2.transformer_layer.ffn_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.1",
+        "audio_decoder_mtp.heads.1"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.2",
+      "layer_order": 6,
+      "name": "audio_decoder_mtp.layers.2.transformer_layer.feed_forward.w1.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 25165824,
+      "mib": 24.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.1",
+        "audio_decoder_mtp.heads.1"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.2",
+      "layer_order": 6,
+      "name": "audio_decoder_mtp.layers.2.transformer_layer.feed_forward.w3.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 25165824,
+      "mib": 24.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.1",
+        "audio_decoder_mtp.heads.1"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.2",
+      "layer_order": 6,
+      "name": "audio_decoder_mtp.layers.2.transformer_layer.feed_forward.w2.weight",
+      "shape": [
+        2048,
+        6144
+      ],
+      "dtype": "BF16",
+      "bytes": 25165824,
+      "mib": 24.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.1",
+        "audio_decoder_mtp.heads.1"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.2",
+      "layer_order": 6,
+      "name": "audio_decoder_mtp.layers.2.final_layernorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.1",
+        "audio_decoder_mtp.heads.1"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.heads",
+      "layer_order": 6,
+      "name": "audio_decoder_mtp.heads.2.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "linear_head",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame (precedes codebook r+1 sample)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.2"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.3",
+      "layer_order": 7,
+      "name": "audio_decoder_mtp.layers.3.codebook_embedding.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "embedding_sparse",
+      "is_linear": false,
+      "every_frame_touch": "Sparse 1 row (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.2",
+        "audio_decoder_mtp.heads.2"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.3",
+      "layer_order": 7,
+      "name": "audio_decoder_mtp.layers.3.enorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.2",
+        "audio_decoder_mtp.heads.2"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.3",
+      "layer_order": 7,
+      "name": "audio_decoder_mtp.layers.3.hnorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.2",
+        "audio_decoder_mtp.heads.2"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.3",
+      "layer_order": 7,
+      "name": "audio_decoder_mtp.layers.3.eh_proj.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.2",
+        "audio_decoder_mtp.heads.2"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.3",
+      "layer_order": 7,
+      "name": "audio_decoder_mtp.layers.3.transformer_layer.attention_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.2",
+        "audio_decoder_mtp.heads.2"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.3",
+      "layer_order": 7,
+      "name": "audio_decoder_mtp.layers.3.transformer_layer.attention.wqkv.weight",
+      "shape": [
+        9216,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 37748736,
+      "mib": 36.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.2",
+        "audio_decoder_mtp.heads.2"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.3",
+      "layer_order": 7,
+      "name": "audio_decoder_mtp.layers.3.transformer_layer.attention.q_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "BF16",
+      "bytes": 512,
+      "mib": 0.00048828125,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (512 B/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.2",
+        "audio_decoder_mtp.heads.2"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.3",
+      "layer_order": 7,
+      "name": "audio_decoder_mtp.layers.3.transformer_layer.attention.k_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "BF16",
+      "bytes": 512,
+      "mib": 0.00048828125,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (512 B/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.2",
+        "audio_decoder_mtp.heads.2"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.3",
+      "layer_order": 7,
+      "name": "audio_decoder_mtp.layers.3.transformer_layer.attention.wo.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.2",
+        "audio_decoder_mtp.heads.2"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.3",
+      "layer_order": 7,
+      "name": "audio_decoder_mtp.layers.3.transformer_layer.ffn_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.2",
+        "audio_decoder_mtp.heads.2"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.3",
+      "layer_order": 7,
+      "name": "audio_decoder_mtp.layers.3.transformer_layer.feed_forward.w1.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 25165824,
+      "mib": 24.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.2",
+        "audio_decoder_mtp.heads.2"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.3",
+      "layer_order": 7,
+      "name": "audio_decoder_mtp.layers.3.transformer_layer.feed_forward.w3.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 25165824,
+      "mib": 24.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.2",
+        "audio_decoder_mtp.heads.2"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.3",
+      "layer_order": 7,
+      "name": "audio_decoder_mtp.layers.3.transformer_layer.feed_forward.w2.weight",
+      "shape": [
+        2048,
+        6144
+      ],
+      "dtype": "BF16",
+      "bytes": 25165824,
+      "mib": 24.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.2",
+        "audio_decoder_mtp.heads.2"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.3",
+      "layer_order": 7,
+      "name": "audio_decoder_mtp.layers.3.final_layernorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.2",
+        "audio_decoder_mtp.heads.2"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.heads",
+      "layer_order": 7,
+      "name": "audio_decoder_mtp.heads.3.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "linear_head",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame (precedes codebook r+1 sample)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.3"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.4",
+      "layer_order": 8,
+      "name": "audio_decoder_mtp.layers.4.codebook_embedding.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "embedding_sparse",
+      "is_linear": false,
+      "every_frame_touch": "Sparse 1 row (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.3",
+        "audio_decoder_mtp.heads.3"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.4",
+      "layer_order": 8,
+      "name": "audio_decoder_mtp.layers.4.enorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.3",
+        "audio_decoder_mtp.heads.3"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.4",
+      "layer_order": 8,
+      "name": "audio_decoder_mtp.layers.4.hnorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.3",
+        "audio_decoder_mtp.heads.3"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.4",
+      "layer_order": 8,
+      "name": "audio_decoder_mtp.layers.4.eh_proj.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.3",
+        "audio_decoder_mtp.heads.3"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.4",
+      "layer_order": 8,
+      "name": "audio_decoder_mtp.layers.4.transformer_layer.attention_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.3",
+        "audio_decoder_mtp.heads.3"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.4",
+      "layer_order": 8,
+      "name": "audio_decoder_mtp.layers.4.transformer_layer.attention.wqkv.weight",
+      "shape": [
+        9216,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 37748736,
+      "mib": 36.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.3",
+        "audio_decoder_mtp.heads.3"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.4",
+      "layer_order": 8,
+      "name": "audio_decoder_mtp.layers.4.transformer_layer.attention.q_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "BF16",
+      "bytes": 512,
+      "mib": 0.00048828125,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (512 B/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.3",
+        "audio_decoder_mtp.heads.3"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.4",
+      "layer_order": 8,
+      "name": "audio_decoder_mtp.layers.4.transformer_layer.attention.k_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "BF16",
+      "bytes": 512,
+      "mib": 0.00048828125,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (512 B/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.3",
+        "audio_decoder_mtp.heads.3"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.4",
+      "layer_order": 8,
+      "name": "audio_decoder_mtp.layers.4.transformer_layer.attention.wo.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.3",
+        "audio_decoder_mtp.heads.3"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.4",
+      "layer_order": 8,
+      "name": "audio_decoder_mtp.layers.4.transformer_layer.ffn_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.3",
+        "audio_decoder_mtp.heads.3"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.4",
+      "layer_order": 8,
+      "name": "audio_decoder_mtp.layers.4.transformer_layer.feed_forward.w1.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 25165824,
+      "mib": 24.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.3",
+        "audio_decoder_mtp.heads.3"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.4",
+      "layer_order": 8,
+      "name": "audio_decoder_mtp.layers.4.transformer_layer.feed_forward.w3.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 25165824,
+      "mib": 24.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.3",
+        "audio_decoder_mtp.heads.3"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.4",
+      "layer_order": 8,
+      "name": "audio_decoder_mtp.layers.4.transformer_layer.feed_forward.w2.weight",
+      "shape": [
+        2048,
+        6144
+      ],
+      "dtype": "BF16",
+      "bytes": 25165824,
+      "mib": 24.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.3",
+        "audio_decoder_mtp.heads.3"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.4",
+      "layer_order": 8,
+      "name": "audio_decoder_mtp.layers.4.final_layernorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.3",
+        "audio_decoder_mtp.heads.3"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.heads",
+      "layer_order": 8,
+      "name": "audio_decoder_mtp.heads.4.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "linear_head",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame (precedes codebook r+1 sample)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.4"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.5",
+      "layer_order": 9,
+      "name": "audio_decoder_mtp.layers.5.codebook_embedding.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "embedding_sparse",
+      "is_linear": false,
+      "every_frame_touch": "Sparse 1 row (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.4",
+        "audio_decoder_mtp.heads.4"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.5",
+      "layer_order": 9,
+      "name": "audio_decoder_mtp.layers.5.enorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.4",
+        "audio_decoder_mtp.heads.4"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.5",
+      "layer_order": 9,
+      "name": "audio_decoder_mtp.layers.5.hnorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.4",
+        "audio_decoder_mtp.heads.4"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.5",
+      "layer_order": 9,
+      "name": "audio_decoder_mtp.layers.5.eh_proj.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.4",
+        "audio_decoder_mtp.heads.4"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.5",
+      "layer_order": 9,
+      "name": "audio_decoder_mtp.layers.5.transformer_layer.attention_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.4",
+        "audio_decoder_mtp.heads.4"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.5",
+      "layer_order": 9,
+      "name": "audio_decoder_mtp.layers.5.transformer_layer.attention.wqkv.weight",
+      "shape": [
+        9216,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 37748736,
+      "mib": 36.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.4",
+        "audio_decoder_mtp.heads.4"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.5",
+      "layer_order": 9,
+      "name": "audio_decoder_mtp.layers.5.transformer_layer.attention.q_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "BF16",
+      "bytes": 512,
+      "mib": 0.00048828125,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (512 B/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.4",
+        "audio_decoder_mtp.heads.4"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.5",
+      "layer_order": 9,
+      "name": "audio_decoder_mtp.layers.5.transformer_layer.attention.k_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "BF16",
+      "bytes": 512,
+      "mib": 0.00048828125,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (512 B/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.4",
+        "audio_decoder_mtp.heads.4"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.5",
+      "layer_order": 9,
+      "name": "audio_decoder_mtp.layers.5.transformer_layer.attention.wo.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.4",
+        "audio_decoder_mtp.heads.4"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.5",
+      "layer_order": 9,
+      "name": "audio_decoder_mtp.layers.5.transformer_layer.ffn_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.4",
+        "audio_decoder_mtp.heads.4"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.5",
+      "layer_order": 9,
+      "name": "audio_decoder_mtp.layers.5.transformer_layer.feed_forward.w1.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 25165824,
+      "mib": 24.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.4",
+        "audio_decoder_mtp.heads.4"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.5",
+      "layer_order": 9,
+      "name": "audio_decoder_mtp.layers.5.transformer_layer.feed_forward.w3.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 25165824,
+      "mib": 24.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.4",
+        "audio_decoder_mtp.heads.4"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.5",
+      "layer_order": 9,
+      "name": "audio_decoder_mtp.layers.5.transformer_layer.feed_forward.w2.weight",
+      "shape": [
+        2048,
+        6144
+      ],
+      "dtype": "BF16",
+      "bytes": 25165824,
+      "mib": 24.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.4",
+        "audio_decoder_mtp.heads.4"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.5",
+      "layer_order": 9,
+      "name": "audio_decoder_mtp.layers.5.final_layernorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.4",
+        "audio_decoder_mtp.heads.4"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.heads",
+      "layer_order": 9,
+      "name": "audio_decoder_mtp.heads.5.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "linear_head",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame (precedes codebook r+1 sample)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.5"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.6",
+      "layer_order": 10,
+      "name": "audio_decoder_mtp.layers.6.codebook_embedding.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "embedding_sparse",
+      "is_linear": false,
+      "every_frame_touch": "Sparse 1 row (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.5",
+        "audio_decoder_mtp.heads.5"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.6",
+      "layer_order": 10,
+      "name": "audio_decoder_mtp.layers.6.enorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.5",
+        "audio_decoder_mtp.heads.5"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.6",
+      "layer_order": 10,
+      "name": "audio_decoder_mtp.layers.6.hnorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.5",
+        "audio_decoder_mtp.heads.5"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.6",
+      "layer_order": 10,
+      "name": "audio_decoder_mtp.layers.6.eh_proj.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.5",
+        "audio_decoder_mtp.heads.5"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.6",
+      "layer_order": 10,
+      "name": "audio_decoder_mtp.layers.6.transformer_layer.attention_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.5",
+        "audio_decoder_mtp.heads.5"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.6",
+      "layer_order": 10,
+      "name": "audio_decoder_mtp.layers.6.transformer_layer.attention.wqkv.weight",
+      "shape": [
+        9216,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 37748736,
+      "mib": 36.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.5",
+        "audio_decoder_mtp.heads.5"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.6",
+      "layer_order": 10,
+      "name": "audio_decoder_mtp.layers.6.transformer_layer.attention.q_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "BF16",
+      "bytes": 512,
+      "mib": 0.00048828125,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (512 B/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.5",
+        "audio_decoder_mtp.heads.5"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.6",
+      "layer_order": 10,
+      "name": "audio_decoder_mtp.layers.6.transformer_layer.attention.k_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "BF16",
+      "bytes": 512,
+      "mib": 0.00048828125,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (512 B/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.5",
+        "audio_decoder_mtp.heads.5"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.6",
+      "layer_order": 10,
+      "name": "audio_decoder_mtp.layers.6.transformer_layer.attention.wo.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.5",
+        "audio_decoder_mtp.heads.5"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.6",
+      "layer_order": 10,
+      "name": "audio_decoder_mtp.layers.6.transformer_layer.ffn_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.5",
+        "audio_decoder_mtp.heads.5"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.6",
+      "layer_order": 10,
+      "name": "audio_decoder_mtp.layers.6.transformer_layer.feed_forward.w1.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 25165824,
+      "mib": 24.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.5",
+        "audio_decoder_mtp.heads.5"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.6",
+      "layer_order": 10,
+      "name": "audio_decoder_mtp.layers.6.transformer_layer.feed_forward.w3.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 25165824,
+      "mib": 24.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.5",
+        "audio_decoder_mtp.heads.5"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.6",
+      "layer_order": 10,
+      "name": "audio_decoder_mtp.layers.6.transformer_layer.feed_forward.w2.weight",
+      "shape": [
+        2048,
+        6144
+      ],
+      "dtype": "BF16",
+      "bytes": 25165824,
+      "mib": 24.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.5",
+        "audio_decoder_mtp.heads.5"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.6",
+      "layer_order": 10,
+      "name": "audio_decoder_mtp.layers.6.final_layernorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.5",
+        "audio_decoder_mtp.heads.5"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.heads",
+      "layer_order": 10,
+      "name": "audio_decoder_mtp.heads.6.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "linear_head",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame (precedes codebook r+1 sample)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.6"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.7",
+      "layer_order": 11,
+      "name": "audio_decoder_mtp.layers.7.codebook_embedding.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "embedding_sparse",
+      "is_linear": false,
+      "every_frame_touch": "Sparse 1 row (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.6",
+        "audio_decoder_mtp.heads.6"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.7",
+      "layer_order": 11,
+      "name": "audio_decoder_mtp.layers.7.enorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.6",
+        "audio_decoder_mtp.heads.6"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.7",
+      "layer_order": 11,
+      "name": "audio_decoder_mtp.layers.7.hnorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.6",
+        "audio_decoder_mtp.heads.6"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.7",
+      "layer_order": 11,
+      "name": "audio_decoder_mtp.layers.7.eh_proj.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.6",
+        "audio_decoder_mtp.heads.6"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.7",
+      "layer_order": 11,
+      "name": "audio_decoder_mtp.layers.7.transformer_layer.attention_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.6",
+        "audio_decoder_mtp.heads.6"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.7",
+      "layer_order": 11,
+      "name": "audio_decoder_mtp.layers.7.transformer_layer.attention.wqkv.weight",
+      "shape": [
+        9216,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 37748736,
+      "mib": 36.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.6",
+        "audio_decoder_mtp.heads.6"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.7",
+      "layer_order": 11,
+      "name": "audio_decoder_mtp.layers.7.transformer_layer.attention.q_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "BF16",
+      "bytes": 512,
+      "mib": 0.00048828125,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (512 B/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.6",
+        "audio_decoder_mtp.heads.6"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.7",
+      "layer_order": 11,
+      "name": "audio_decoder_mtp.layers.7.transformer_layer.attention.k_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "BF16",
+      "bytes": 512,
+      "mib": 0.00048828125,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (512 B/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.6",
+        "audio_decoder_mtp.heads.6"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.7",
+      "layer_order": 11,
+      "name": "audio_decoder_mtp.layers.7.transformer_layer.attention.wo.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.6",
+        "audio_decoder_mtp.heads.6"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.7",
+      "layer_order": 11,
+      "name": "audio_decoder_mtp.layers.7.transformer_layer.ffn_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.6",
+        "audio_decoder_mtp.heads.6"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.7",
+      "layer_order": 11,
+      "name": "audio_decoder_mtp.layers.7.transformer_layer.feed_forward.w1.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 25165824,
+      "mib": 24.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.6",
+        "audio_decoder_mtp.heads.6"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.7",
+      "layer_order": 11,
+      "name": "audio_decoder_mtp.layers.7.transformer_layer.feed_forward.w3.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 25165824,
+      "mib": 24.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.6",
+        "audio_decoder_mtp.heads.6"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.7",
+      "layer_order": 11,
+      "name": "audio_decoder_mtp.layers.7.transformer_layer.feed_forward.w2.weight",
+      "shape": [
+        2048,
+        6144
+      ],
+      "dtype": "BF16",
+      "bytes": 25165824,
+      "mib": 24.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.6",
+        "audio_decoder_mtp.heads.6"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.7",
+      "layer_order": 11,
+      "name": "audio_decoder_mtp.layers.7.final_layernorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.6",
+        "audio_decoder_mtp.heads.6"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.heads",
+      "layer_order": 11,
+      "name": "audio_decoder_mtp.heads.7.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "linear_head",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame (precedes codebook r+1 sample)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.7"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.8",
+      "layer_order": 12,
+      "name": "audio_decoder_mtp.layers.8.codebook_embedding.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "embedding_sparse",
+      "is_linear": false,
+      "every_frame_touch": "Sparse 1 row (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.7",
+        "audio_decoder_mtp.heads.7"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.8",
+      "layer_order": 12,
+      "name": "audio_decoder_mtp.layers.8.enorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.7",
+        "audio_decoder_mtp.heads.7"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.8",
+      "layer_order": 12,
+      "name": "audio_decoder_mtp.layers.8.hnorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.7",
+        "audio_decoder_mtp.heads.7"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.8",
+      "layer_order": 12,
+      "name": "audio_decoder_mtp.layers.8.eh_proj.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.7",
+        "audio_decoder_mtp.heads.7"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.8",
+      "layer_order": 12,
+      "name": "audio_decoder_mtp.layers.8.transformer_layer.attention_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.7",
+        "audio_decoder_mtp.heads.7"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.8",
+      "layer_order": 12,
+      "name": "audio_decoder_mtp.layers.8.transformer_layer.attention.wqkv.weight",
+      "shape": [
+        9216,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 37748736,
+      "mib": 36.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.7",
+        "audio_decoder_mtp.heads.7"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.8",
+      "layer_order": 12,
+      "name": "audio_decoder_mtp.layers.8.transformer_layer.attention.q_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "BF16",
+      "bytes": 512,
+      "mib": 0.00048828125,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (512 B/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.7",
+        "audio_decoder_mtp.heads.7"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.8",
+      "layer_order": 12,
+      "name": "audio_decoder_mtp.layers.8.transformer_layer.attention.k_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "BF16",
+      "bytes": 512,
+      "mib": 0.00048828125,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (512 B/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.7",
+        "audio_decoder_mtp.heads.7"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.8",
+      "layer_order": 12,
+      "name": "audio_decoder_mtp.layers.8.transformer_layer.attention.wo.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.7",
+        "audio_decoder_mtp.heads.7"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.8",
+      "layer_order": 12,
+      "name": "audio_decoder_mtp.layers.8.transformer_layer.ffn_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.7",
+        "audio_decoder_mtp.heads.7"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.8",
+      "layer_order": 12,
+      "name": "audio_decoder_mtp.layers.8.transformer_layer.feed_forward.w1.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 25165824,
+      "mib": 24.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.7",
+        "audio_decoder_mtp.heads.7"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.8",
+      "layer_order": 12,
+      "name": "audio_decoder_mtp.layers.8.transformer_layer.feed_forward.w3.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 25165824,
+      "mib": 24.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.7",
+        "audio_decoder_mtp.heads.7"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.8",
+      "layer_order": 12,
+      "name": "audio_decoder_mtp.layers.8.transformer_layer.feed_forward.w2.weight",
+      "shape": [
+        2048,
+        6144
+      ],
+      "dtype": "BF16",
+      "bytes": 25165824,
+      "mib": 24.0,
+      "category": "linear",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.7",
+        "audio_decoder_mtp.heads.7"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.layers.8",
+      "layer_order": 12,
+      "name": "audio_decoder_mtp.layers.8.final_layernorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 4096,
+      "mib": 0.00390625,
+      "category": "rmsnorm",
+      "is_linear": false,
+      "every_frame_touch": "Dense vector (4 KiB/f)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.7",
+        "audio_decoder_mtp.heads.7"
+      ]
+    },
+    {
+      "group": "audio_decoder_mtp.heads",
+      "layer_order": 12,
+      "name": "audio_decoder_mtp.heads.8.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "BF16",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "category": "linear_head",
+      "is_linear": true,
+      "every_frame_touch": "Dense 100% GEMV scan every frame (precedes codebook r+1 sample)",
+      "resident_across_frames": true,
+      "depends_on": [
+        "audio_decoder_mtp.layers.8"
+      ]
+    }
+  ],
+  "architectures_A_to_E": {
+    "Baseline_CPU_AudioDecoder": {
+      "vram_required_mib": 3512.0,
+      "vram_deficit_mib": 0.0,
+      "cpu_ram_ad_mib": 2332.27,
+      "h2d_ad_mib_per_frame": 0.0,
+      "ad_latency_ms": "61.8-62.5 ms floor; 86-93 ms standalone mean; 93.1-108.7 ms E2E",
+      "feasible": true
+    },
+    "Arch_A_Full_GPU_Residency": {
+      "vram_added_all_192_mib": 2332.2666015625,
+      "vram_added_minus_dup_emb_mib": 2172.2666015625,
+      "vram_added_linears_only_mib": 1964.0,
+      "total_vram_required_all_mib": 5844.2666015625,
+      "total_vram_required_minus_dup_emb_mib": 5684.2666015625,
+      "deficit_vs_guard_full_mib": 2055.4666015625,
+      "deficit_vs_guard_minus_dup_mib": 1895.4666015624998,
+      "deficit_vs_physical_total_minus_dup_mib": 1750.0066015624998,
+      "feasible": false
+    },
+    "Arch_B_Partial_Persistent_GPU": {
+      "safe_headroom_below_guard_mib": 276.8000000000002,
+      "option_b1_last_1_layer_plus_last_head_mib": 156.02,
+      "option_b2_first_1_layer_plus_second_shared_mib": 280.04,
+      "option_b3_all_9_mtp_heads_mib": 144.0,
+      "max_transformer_layers_fitting_under_guard": 1,
+      "linear_bytes_moved_b1_pct": 7.942973523421588,
+      "estimated_cpu_ad_saved_b1_ms": 7.15,
+      "feasible_under_guard_b1": true,
+      "e2e_pct_impact_b1": "< 1% (~5-6 ms out of 732-816 ms)"
+    },
+    "Arch_C_Displace_Expert_Cache": {
+      "freed_vram_cap160_to_0_mib": 480.1171875,
+      "total_vram_budget_below_guard_mib": 758.8000000000002,
+      "full_ad_deficit_even_at_cap0_mib": 1413.4666015624998,
+      "max_ad_layers_at_758mib": 5,
+      "cpu_ad_layers_saved_est_ms": 32.75,
+      "measured_backbone_penalty_cap0_long90_ms": 60.799999999999955,
+      "measured_backbone_penalty_cap0_hello_e2e_ms": 85.19999999999993,
+      "net_e2e_delta_est_ms": "+28 to +55 ms/f SLOWER",
+      "feasible_net_win": false
+    },
+    "Arch_D_Phase_Aware_Memory_Reuse": {
+      "can_share_backbone_and_ad_across_decode": false,
+      "can_share_ar_and_dac_across_phases": true,
+      "prefill_vs_decode_temp_activation_delta_mib": 12.10595703125,
+      "feasible": false
+    },
+    "Arch_E_PCIE_Streaming_Hybrid": {
+      "h2d_bytes_per_frame_linears": 2059403264,
+      "h2d_mib_per_frame_linears": 1964.0,
+      "transfer_lower_bound_isolated_2_914gbps_ms": 706.8443846647192,
+      "transfer_lower_bound_live_2_55gbps_ms": 807.6091231372551,
+      "vs_cpu_ad_floor_ratio_live": 13.025953598987986,
+      "vs_cpu_ad_e2e_ratio_live": 8.501148664602685,
+      "pinned_host_ram_needed_mib": 1964.0,
+      "feasible_net_win": false
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "pf_bb_total_s": 12.1954,
+  "pf_tower_total_s": 2.887,
+  "frame0_total_s": 0.3366,
+  "read_tensor_cpu_breakdown": {
+    "pf_bb_attn_dense": {
+      "count": 370,
+      "mib": 2449.55,
+      "read_s": 2.1811
+    },
+    "pf_bb_mlp_dense": {
+      "count": 240,
+      "mib": 280.31,
+      "read_s": 0.3468
+    },
+    "pf_bb_final_norm": {
+      "count": 1,
+      "mib": 0.0,
+      "read_s": 0.0001
+    },
+    "pf_tower": {
+      "count": 182,
+      "mib": 2028.27,
+      "read_s": 1.8344
+    },
+    "frame0_decode": {
+      "count": 9,
+      "mib": 144.0,
+      "read_s": 0.116
+    }
+  },
+  "pf_tower_compute_s": 1.0526,
+  "frame0_compute_s": 0.2206
+}

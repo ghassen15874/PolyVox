@@ -1,0 +1,16 @@
+{
+  "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "fp8_dequant_rel_l2_error": 0.026581142097711563,
+  "simulated_layers": 40,
+  "total_time_s": 4.9971256179997,
+  "mean_layer_ms": 124.9281404499925,
+  "total_bytes_read_gib": 3.5941314697265625,
+  "effective_read_throughput_mbs": 736.5015223438037,
+  "peak_gpu_allocated_mib": 8.13037109375,
+  "peak_gpu_reserved_mib": 90.0,
+  "peak_gpu_max_allocated_mib": 79.16162109375,
+  "peak_proc_rss_mib": 2786.12109375,
+  "min_ram_available_mib": 5663.98046875,
+  "peak_swap_used_mib": 5137.625,
+  "avg_cpu_percent": 36.32
+}

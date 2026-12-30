@@ -1,0 +1,558 @@
+{
+  "backbone": {
+    "loaded": true,
+    "load_seconds": 1.543,
+    "ngl": 16,
+    "n_ctx": 512,
+    "n_batch": 64,
+    "n_threads": 4,
+    "flash_attention": true,
+    "dimensions": {
+      "n_embd": 4096,
+      "n_vocab": 155648
+    },
+    "gpu_after_load": {
+      "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "total_MiB": 4096,
+      "used_MiB": 2330,
+      "free_MiB": 1568,
+      "utilization_percent": 95
+    },
+    "post_load_meminfo": {
+      "MemTotal_MiB": 15778.8438,
+      "MemFree_MiB": 2245.3555,
+      "MemAvailable_MiB": 11679.457,
+      "Buffers_MiB": 854.2773,
+      "Cached_MiB": 9220.7383,
+      "SwapCached_MiB": 50.1914,
+      "Active_MiB": 5969.625,
+      "Inactive_MiB": 6201.2852,
+      "Active(anon)_MiB": 2366.7969,
+      "Inactive(anon)_MiB": 213.6484,
+      "Active(file)_MiB": 3602.8281,
+      "Inactive(file)_MiB": 5987.6367,
+      "Unevictable_MiB": 357.0703,
+      "Mlocked_MiB": 0.2578,
+      "SwapTotal_MiB": 16165.9961,
+      "SwapFree_MiB": 15821.6836,
+      "Zswap_MiB": 0.0,
+      "Zswapped_MiB": 0.0,
+      "Dirty_MiB": 8.2852,
+      "Writeback_MiB": 0.0,
+      "AnonPages_MiB": 2410.3477,
+      "Mapped_MiB": 3650.5469,
+      "Shmem_MiB": 484.6523,
+      "KReclaimable_MiB": 352.4336,
+      "Slab_MiB": 538.2031,
+      "SReclaimable_MiB": 352.4336,
+      "SUnreclaim_MiB": 185.7695,
+      "KernelStack_MiB": 15.625,
+      "PageTables_MiB": 56.3203,
+      "SecPageTables_MiB": 3.4531,
+      "NFS_Unstable_MiB": 0.0,
+      "Bounce_MiB": 0.0,
+      "WritebackTmp_MiB": 0.0,
+      "CommitLimit_MiB": 24055.418,
+      "Committed_AS_MiB": 16332.3086,
+      "VmallocTotal_MiB": 33554431.999,
+      "VmallocUsed_MiB": 148.2891,
+      "VmallocChunk_MiB": 0.0,
+      "Percpu_MiB": 7.875,
+      "HardwareCorrupted_MiB": 0.0,
+      "AnonHugePages_MiB": 392.0,
+      "ShmemHugePages_MiB": 362.0,
+      "ShmemPmdMapped_MiB": 0.0,
+      "FileHugePages_MiB": 294.0,
+      "FilePmdMapped_MiB": 176.0,
+      "CmaTotal_MiB": 0.0,
+      "CmaFree_MiB": 0.0,
+      "Unaccepted_MiB": 0.0,
+      "Balloon_MiB": 0.0,
+      "GPUActive_MiB": 0.0,
+      "GPUReclaim_MiB": 0.0,
+      "HugePages_Total_MiB": 0,
+      "HugePages_Free_MiB": 0,
+      "HugePages_Rsvd_MiB": 0,
+      "HugePages_Surp_MiB": 0,
+      "Hugepagesize_MiB": 2.0,
+      "Hugetlb_MiB": 0.0,
+      "DirectMap4k_MiB": 3003.6875,
+      "DirectMap2M_MiB": 13164.0,
+      "DirectMap1G_MiB": 0.0
+    },
+    "post_load_psi": {
+      "some": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 76898559
+      },
+      "full": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 75097859
+      }
+    },
+    "snapshot": {
+      "label": "backbone_resident",
+      "time": {
+        "unix": 1796929738.521623,
+        "utc": "2026-12-10T19:08:58.521624+00:00",
+        "local": "2026-12-10T14:08:58.521634-05:00"
+      },
+      "meminfo": {
+        "MemTotal_MiB": 15778.8438,
+        "MemFree_MiB": 2245.3555,
+        "MemAvailable_MiB": 11679.457,
+        "Buffers_MiB": 854.2773,
+        "Cached_MiB": 9220.7383,
+        "SwapCached_MiB": 50.1914,
+        "Active_MiB": 5969.625,
+        "Inactive_MiB": 6201.2852,
+        "Active(anon)_MiB": 2366.7969,
+        "Inactive(anon)_MiB": 213.6484,
+        "Active(file)_MiB": 3602.8281,
+        "Inactive(file)_MiB": 5987.6367,
+        "Unevictable_MiB": 357.0703,
+        "Mlocked_MiB": 0.2578,
+        "SwapTotal_MiB": 16165.9961,
+        "SwapFree_MiB": 15821.6836,
+        "Zswap_MiB": 0.0,
+        "Zswapped_MiB": 0.0,
+        "Dirty_MiB": 8.2852,
+        "Writeback_MiB": 0.0,
+        "AnonPages_MiB": 2410.3477,
+        "Mapped_MiB": 3650.5469,
+        "Shmem_MiB": 484.6523,
+        "KReclaimable_MiB": 352.4336,
+        "Slab_MiB": 538.2031,
+        "SReclaimable_MiB": 352.4336,
+        "SUnreclaim_MiB": 185.7695,
+        "KernelStack_MiB": 15.625,
+        "PageTables_MiB": 56.3203,
+        "SecPageTables_MiB": 3.4531,
+        "NFS_Unstable_MiB": 0.0,
+        "Bounce_MiB": 0.0,
+        "WritebackTmp_MiB": 0.0,
+        "CommitLimit_MiB": 24055.418,
+        "Committed_AS_MiB": 16332.3086,
+        "VmallocTotal_MiB": 33554431.999,
+        "VmallocUsed_MiB": 148.2891,
+        "VmallocChunk_MiB": 0.0,
+        "Percpu_MiB": 7.875,
+        "HardwareCorrupted_MiB": 0.0,
+        "AnonHugePages_MiB": 392.0,
+        "ShmemHugePages_MiB": 362.0,
+        "ShmemPmdMapped_MiB": 0.0,
+        "FileHugePages_MiB": 294.0,
+        "FilePmdMapped_MiB": 176.0,
+        "CmaTotal_MiB": 0.0,
+        "CmaFree_MiB": 0.0,
+        "Unaccepted_MiB": 0.0,
+        "Balloon_MiB": 0.0,
+        "GPUActive_MiB": 0.0,
+        "GPUReclaim_MiB": 0.0,
+        "HugePages_Total_MiB": 0,
+        "HugePages_Free_MiB": 0,
+        "HugePages_Rsvd_MiB": 0,
+        "HugePages_Surp_MiB": 0,
+        "Hugepagesize_MiB": 2.0,
+        "Hugetlb_MiB": 0.0,
+        "DirectMap4k_MiB": 3003.6875,
+        "DirectMap2M_MiB": 13164.0,
+        "DirectMap1G_MiB": 0.0
+      },
+      "vmstat": {
+        "pgsteal_kswapd": 45217125,
+        "pgsteal_direct": 1448779,
+        "pgscan_kswapd": 52586319,
+        "pgscan_direct": 6613266,
+        "pswpin": 196694,
+        "pswpout": 439949,
+        "pgfault": 226128012,
+        "pgmajfault": 252176,
+        "compact_stall": 115950
+      },
+      "psi": {
+        "some": {
+          "avg10": 0.0,
+          "avg60": 0.0,
+          "avg300": 0.0,
+          "total": 76898559
+        },
+        "full": {
+          "avg10": 0.0,
+          "avg60": 0.0,
+          "avg300": 0.0,
+          "total": 75097859
+        }
+      },
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "total_MiB": 4096,
+        "used_MiB": 2330,
+        "free_MiB": 1568,
+        "utilization_percent": 95
+      },
+      "process": {
+        "status": {
+          "VmSize": "11306896 kB",
+          "VmHWM": "5234828 kB",
+          "VmRSS": "3052212 kB",
+          "Threads": "6"
+        },
+        "smaps_rollup_MiB": {
+          "Rss": 2980.676,
+          "Pss": 2965.699,
+          "Pss_Anon": 189.418,
+          "Pss_File": 2762.215,
+          "Private_Clean": 2753.387,
+          "Private_Dirty": 206.789,
+          "Anonymous": 189.418,
+          "Swap": 0.0
+        }
+      }
+    }
+  },
+  "allocation": {
+    "completed": true,
+    "shape": [
+      155648,
+      4096
+    ],
+    "dtype": "float32",
+    "c_contiguous": true,
+    "nbytes": 2550136832,
+    "conversion_ms": 2578.314,
+    "event": {
+      "unix": 1796929741.1906059,
+      "utc": "2026-12-10T19:09:01.190609+00:00",
+      "local": "2026-12-10T14:09:01.190629-05:00"
+    },
+    "process_memory": {
+      "status": {
+        "VmSize": "13797304 kB",
+        "VmHWM": "6775616 kB",
+        "VmRSS": "5531148 kB",
+        "Threads": "6"
+      },
+      "smaps_rollup_MiB": {
+        "Rss": 5401.512,
+        "Pss": 5386.49,
+        "Pss_Anon": 2621.48,
+        "Pss_File": 2750.943,
+        "Private_Clean": 2742.07,
+        "Private_Dirty": 2638.852,
+        "Anonymous": 2621.48,
+        "Swap": 0.0
+      }
+    },
+    "snapshot": {
+      "label": "backbone_plus_fp32",
+      "time": {
+        "unix": 1796929741.2447176,
+        "utc": "2026-12-10T19:09:01.244719+00:00",
+        "local": "2026-12-10T14:09:01.244732-05:00"
+      },
+      "meminfo": {
+        "MemTotal_MiB": 15778.8438,
+        "MemFree_MiB": 373.8594,
+        "MemAvailable_MiB": 9663.6406,
+        "Buffers_MiB": 830.1172,
+        "Cached_MiB": 8948.9766,
+        "SwapCached_MiB": 50.0742,
+        "Active_MiB": 6814.5312,
+        "Inactive_MiB": 7354.1172,
+        "Active(anon)_MiB": 4422.5078,
+        "Inactive(anon)_MiB": 471.8789,
+        "Active(file)_MiB": 2392.0234,
+        "Inactive(file)_MiB": 6882.2383,
+        "Unevictable_MiB": 328.1211,
+        "Mlocked_MiB": 0.2578,
+        "SwapTotal_MiB": 16165.9961,
+        "SwapFree_MiB": 15820.582,
+        "Zswap_MiB": 0.0,
+        "Zswapped_MiB": 0.0,
+        "Dirty_MiB": 1.1133,
+        "Writeback_MiB": 0.2539,
+        "AnonPages_MiB": 4675.1406,
+        "Mapped_MiB": 3633.7656,
+        "Shmem_MiB": 504.2148,
+        "KReclaimable_MiB": 352.3711,
+        "Slab_MiB": 538.3594,
+        "SReclaimable_MiB": 352.3711,
+        "SUnreclaim_MiB": 185.9883,
+        "KernelStack_MiB": 15.625,
+        "PageTables_MiB": 63.1172,
+        "SecPageTables_MiB": 3.4648,
+        "NFS_Unstable_MiB": 0.0,
+        "Bounce_MiB": 0.0,
+        "WritebackTmp_MiB": 0.0,
+        "CommitLimit_MiB": 24055.418,
+        "Committed_AS_MiB": 18772.2031,
+        "VmallocTotal_MiB": 33554431.999,
+        "VmallocUsed_MiB": 148.3047,
+        "VmallocChunk_MiB": 0.0,
+        "Percpu_MiB": 7.875,
+        "HardwareCorrupted_MiB": 0.0,
+        "AnonHugePages_MiB": 2210.0,
+        "ShmemHugePages_MiB": 386.0,
+        "ShmemPmdMapped_MiB": 0.0,
+        "FileHugePages_MiB": 264.0,
+        "FilePmdMapped_MiB": 176.0,
+        "CmaTotal_MiB": 0.0,
+        "CmaFree_MiB": 0.0,
+        "Unaccepted_MiB": 0.0,
+        "Balloon_MiB": 0.0,
+        "GPUActive_MiB": 0.0,
+        "GPUReclaim_MiB": 0.0,
+        "HugePages_Total_MiB": 0,
+        "HugePages_Free_MiB": 0,
+        "HugePages_Rsvd_MiB": 0,
+        "HugePages_Surp_MiB": 0,
+        "Hugepagesize_MiB": 2.0,
+        "Hugetlb_MiB": 0.0,
+        "DirectMap4k_MiB": 3003.6875,
+        "DirectMap2M_MiB": 13164.0,
+        "DirectMap1G_MiB": 0.0
+      },
+      "vmstat": {
+        "pgsteal_kswapd": 45263979,
+        "pgsteal_direct": 1482991,
+        "pgscan_kswapd": 52633907,
+        "pgscan_direct": 6656073,
+        "pswpin": 196694,
+        "pswpout": 440219,
+        "pgfault": 226340530,
+        "pgmajfault": 252176,
+        "compact_stall": 116722
+      },
+      "psi": {
+        "some": {
+          "avg10": 0.54,
+          "avg60": 0.09,
+          "avg300": 0.02,
+          "total": 77152656
+        },
+        "full": {
+          "avg10": 0.54,
+          "avg60": 0.09,
+          "avg300": 0.02,
+          "total": 75351928
+        }
+      },
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "total_MiB": 4096,
+        "used_MiB": 2330,
+        "free_MiB": 1568,
+        "utilization_percent": 0
+      },
+      "process": {
+        "status": {
+          "VmSize": "13797304 kB",
+          "VmHWM": "6775616 kB",
+          "VmRSS": "5531148 kB",
+          "Threads": "6"
+        },
+        "smaps_rollup_MiB": {
+          "Rss": 5401.523,
+          "Pss": 5386.502,
+          "Pss_Anon": 2621.492,
+          "Pss_File": 2750.943,
+          "Private_Clean": 2742.07,
+          "Private_Dirty": 2638.863,
+          "Anonymous": 2621.492,
+          "Swap": 0.0
+        }
+      }
+    }
+  },
+  "hold": {
+    "completed": true,
+    "target_seconds": 30.0,
+    "observed_seconds": 30.027,
+    "event": {
+      "unix": 1796929771.3360913,
+      "utc": "2026-12-10T19:09:31.336094+00:00",
+      "local": "2026-12-10T14:09:31.336129-05:00"
+    }
+  },
+  "projection": {
+    "status": "INCOMPLETE_GUARD_ABORT",
+    "projection_stage_entered": true,
+    "completed_state_results": null,
+    "aggregate_parity_available": false,
+    "withheld_reason": "The system-wide PSI full avg10 guard triggered during the projection stage. The original harness did not persist per-state intermediate rows, so the number of completed states cannot be established."
+  },
+  "teardown": {
+    "before_release": {
+      "unix": 1796929784.6162724,
+      "utc": "2026-12-10T19:09:44.616284+00:00",
+      "local": "2026-12-10T14:09:44.616363-05:00"
+    },
+    "fp32_released": {
+      "unix": 1796929784.694056,
+      "utc": "2026-12-10T19:09:44.694059+00:00",
+      "local": "2026-12-10T14:09:44.694078-05:00"
+    },
+    "backbone_free_seconds": 0.141,
+    "backbone_released": {
+      "unix": 1796929784.8346953,
+      "utc": "2026-12-10T19:09:44.834699+00:00",
+      "local": "2026-12-10T14:09:44.834719-05:00"
+    },
+    "after_release_snapshot": {
+      "label": "child_after_release",
+      "time": {
+        "unix": 1796929784.8423054,
+        "utc": "2026-12-10T19:09:44.842311+00:00",
+        "local": "2026-12-10T14:09:44.842340-05:00"
+      },
+      "meminfo": {
+        "MemTotal_MiB": 15778.8438,
+        "MemFree_MiB": 5393.6016,
+        "MemAvailable_MiB": 12054.207,
+        "Buffers_MiB": 180.7695,
+        "Cached_MiB": 6967.4492,
+        "SwapCached_MiB": 45.8008,
+        "Active_MiB": 4472.4648,
+        "Inactive_MiB": 4955.625,
+        "Active(anon)_MiB": 1494.6289,
+        "Inactive(anon)_MiB": 1210.543,
+        "Active(file)_MiB": 2977.8359,
+        "Inactive(file)_MiB": 3745.082,
+        "Unevictable_MiB": 47.7773,
+        "Mlocked_MiB": 0.2578,
+        "SwapTotal_MiB": 16165.9961,
+        "SwapFree_MiB": 15793.8672,
+        "Zswap_MiB": 0.0,
+        "Zswapped_MiB": 0.0,
+        "Dirty_MiB": 6.5039,
+        "Writeback_MiB": 0.0,
+        "AnonPages_MiB": 2286.4609,
+        "Mapped_MiB": 2187.0938,
+        "Shmem_MiB": 425.1836,
+        "KReclaimable_MiB": 338.5391,
+        "Slab_MiB": 524.75,
+        "SReclaimable_MiB": 338.5391,
+        "SUnreclaim_MiB": 186.2109,
+        "KernelStack_MiB": 15.625,
+        "PageTables_MiB": 53.4258,
+        "SecPageTables_MiB": 3.4648,
+        "NFS_Unstable_MiB": 0.0,
+        "Bounce_MiB": 0.0,
+        "WritebackTmp_MiB": 0.0,
+        "CommitLimit_MiB": 24055.418,
+        "Committed_AS_MiB": 16238.6445,
+        "VmallocTotal_MiB": 33554431.999,
+        "VmallocUsed_MiB": 148.3203,
+        "VmallocChunk_MiB": 0.0,
+        "Percpu_MiB": 7.875,
+        "HardwareCorrupted_MiB": 0.0,
+        "AnonHugePages_MiB": 416.0,
+        "ShmemHugePages_MiB": 320.0,
+        "ShmemPmdMapped_MiB": 0.0,
+        "FileHugePages_MiB": 224.0,
+        "FilePmdMapped_MiB": 172.0,
+        "CmaTotal_MiB": 0.0,
+        "CmaFree_MiB": 0.0,
+        "Unaccepted_MiB": 0.0,
+        "Balloon_MiB": 0.0,
+        "GPUActive_MiB": 0.0,
+        "GPUReclaim_MiB": 0.0,
+        "HugePages_Total_MiB": 0,
+        "HugePages_Free_MiB": 0,
+        "HugePages_Rsvd_MiB": 0,
+        "HugePages_Surp_MiB": 0,
+        "Hugepagesize_MiB": 2.0,
+        "Hugetlb_MiB": 0.0,
+        "DirectMap4k_MiB": 3003.6875,
+        "DirectMap2M_MiB": 13164.0,
+        "DirectMap1G_MiB": 0.0
+      },
+      "vmstat": {
+        "pgsteal_kswapd": 45857671,
+        "pgsteal_direct": 1621593,
+        "pgscan_kswapd": 53391448,
+        "pgscan_direct": 6891948,
+        "pswpin": 196753,
+        "pswpout": 442076,
+        "pgfault": 227820504,
+        "pgmajfault": 252974,
+        "compact_stall": 119102
+      },
+      "psi": {
+        "some": {
+          "avg10": 7.53,
+          "avg60": 2.1,
+          "avg300": 0.49,
+          "total": 78557128
+        },
+        "full": {
+          "avg10": 7.53,
+          "avg60": 2.1,
+          "avg300": 0.49,
+          "total": 76755061
+        }
+      },
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "total_MiB": 4096,
+        "used_MiB": 80,
+        "free_MiB": 3818,
+        "utilization_percent": 74
+      },
+      "process": {
+        "status": {
+          "VmSize": "7451080 kB",
+          "VmHWM": "9238372 kB",
+          "VmRSS": "1547212 kB",
+          "Threads": "6"
+        },
+        "smaps_rollup_MiB": {
+          "Rss": 1510.949,
+          "Pss": 1495.892,
+          "Pss_Anon": 150.207,
+          "Pss_File": 1337.685,
+          "Private_Clean": 1328.84,
+          "Private_Dirty": 161.512,
+          "Anonymous": 150.207,
+          "Swap": 0.0
+        }
+      }
+    }
+  },
+  "sampler": {
+    "sample_count": 97,
+    "errors": [],
+    "guard_reasons": [
+      "PSI full avg10 >= 5.0% sustained 5.000s; observed 6.32%",
+      "PSI full avg10 >= 5.0% sustained 5.500s; observed 6.32%",
+      "PSI full avg10 >= 5.0% sustained 6.000s; observed 7.53%",
+      "PSI full avg10 >= 5.0% sustained 6.500s; observed 7.53%",
+      "PSI full avg10 >= 5.0% sustained 7.000s; observed 7.53%"
+    ],
+    "triggered": true
+  },
+  "status": "ABORTED",
+  "error": "MemoryError: PSI full avg10 >= 5.0% sustained 5.000s; observed 6.32%; PSI full avg10 >= 5.0% sustained 5.500s; observed 6.32%; PSI full avg10 >= 5.0% sustained 6.000s; observed 7.53%; PSI full avg10 >= 5.0% sustained 6.500s; observed 7.53%",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp3e/exp3e_backbone_fp32_coexistence.py\", line 332, in child_run\n    sampler.check()\n    ~~~~~~~~~~~~~^^\n  File \"/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp3e/exp3e_backbone_fp32_coexistence.py\", line 214, in check\n    raise MemoryError('; '.join(self.reasons))\nMemoryError: PSI full avg10 >= 5.0% sustained 5.000s; observed 6.32%; PSI full avg10 >= 5.0% sustained 5.500s; observed 6.32%; PSI full avg10 >= 5.0% sustained 6.000s; observed 7.53%; PSI full avg10 >= 5.0% sustained 6.500s; observed 7.53%\n",
+  "guard_reasons": [
+    "PSI full avg10 >= 5.0% sustained 5.000s; observed 6.32%",
+    "PSI full avg10 >= 5.0% sustained 5.500s; observed 6.32%",
+    "PSI full avg10 >= 5.0% sustained 6.000s; observed 7.53%",
+    "PSI full avg10 >= 5.0% sustained 6.500s; observed 7.53%"
+  ],
+  "system_monitor_summary": {
+    "sample_count": 97,
+    "MemAvailable_min_MiB": 7149.3203,
+    "PSI_full_avg10_max_percent": 7.53,
+    "PSI_full_avg10_median_percent": 0.57,
+    "samples_at_or_above_PSI_limit": 15,
+    "PSI_limit_observed_elapsed_start_s": 41.0,
+    "PSI_limit_observed_elapsed_end_s": 48.0,
+    "rolling_10s_swap_in_plus_out_max_MiB": 7.4609
+  }
+}

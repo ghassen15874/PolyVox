@@ -1,0 +1,155 @@
+{
+  "classification": "GENERATION_ABORTED",
+  "error": "Traceback (most recent call last):\n  File \"/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp3g/generation_run_004/run_generation.py\", line 602, in main\n    raise RuntimeError(f'generation reached max_new_tokens={MAX_NEW_TOKENS} without official im_end stop token')\nRuntimeError: generation reached max_new_tokens=1000 without official im_end stop token\n",
+  "timestamp": {
+    "unix": 1796936818.0547538,
+    "utc": "2026-12-10T21:06:58.054757+00:00",
+    "local": "2026-12-10T16:06:58.054775-05:00"
+  },
+  "last_completed_step": 999,
+  "currently_executing": {
+    "step": 999,
+    "stage": "completed"
+  },
+  "completed_token_rows": 1000,
+  "audio_token_ids_count": 31504,
+  "system": {
+    "label": "fatal_error",
+    "time": {
+      "unix": 1796936818.054796,
+      "utc": "2026-12-10T21:06:58.054796+00:00",
+      "local": "2026-12-10T16:06:58.054799-05:00"
+    },
+    "monotonic": 42184.298379686,
+    "meminfo": {
+      "MemTotal_MiB": 15778.8438,
+      "MemFree_MiB": 448.4688,
+      "MemAvailable_MiB": 5227.9375,
+      "Buffers_MiB": 44.2852,
+      "Cached_MiB": 5358.4492,
+      "SwapCached_MiB": 1459.9844,
+      "Active_MiB": 6278.6133,
+      "Inactive_MiB": 8052.0898,
+      "Active(anon)_MiB": 4119.1758,
+      "Inactive(anon)_MiB": 5244.4023,
+      "Active(file)_MiB": 2159.4375,
+      "Inactive(file)_MiB": 2807.6875,
+      "Unevictable_MiB": 207.5781,
+      "Mlocked_MiB": 0.2578,
+      "SwapTotal_MiB": 16165.9961,
+      "SwapFree_MiB": 12450.082,
+      "Zswap_MiB": 0.0,
+      "Zswapped_MiB": 0.0,
+      "Dirty_MiB": 7.625,
+      "Writeback_MiB": 0.0039,
+      "AnonPages_MiB": 9114.0625,
+      "Mapped_MiB": 3097.5859,
+      "Shmem_MiB": 435.7031,
+      "KReclaimable_MiB": 133.1562,
+      "Slab_MiB": 313.7383,
+      "SReclaimable_MiB": 133.1562,
+      "SUnreclaim_MiB": 180.582,
+      "KernelStack_MiB": 21.1719,
+      "PageTables_MiB": 89.6523,
+      "SecPageTables_MiB": 3.5391,
+      "NFS_Unstable_MiB": 0.0,
+      "Bounce_MiB": 0.0,
+      "WritebackTmp_MiB": 0.0,
+      "CommitLimit_MiB": 24055.418,
+      "Committed_AS_MiB": 25300.2891,
+      "VmallocTotal_MiB": 33554431.999,
+      "VmallocUsed_MiB": 153.9844,
+      "VmallocChunk_MiB": 0.0,
+      "Percpu_MiB": 7.875,
+      "HardwareCorrupted_MiB": 0.0,
+      "AnonHugePages_MiB": 2964.0,
+      "ShmemHugePages_MiB": 234.0,
+      "ShmemPmdMapped_MiB": 0.0,
+      "FileHugePages_MiB": 100.0,
+      "FilePmdMapped_MiB": 100.0,
+      "CmaTotal_MiB": 0.0,
+      "CmaFree_MiB": 0.0,
+      "Unaccepted_MiB": 0.0,
+      "Balloon_MiB": 0.0,
+      "GPUActive_MiB": 0.0,
+      "GPUReclaim_MiB": 0.0,
+      "HugePages_Total": 0.0,
+      "HugePages_Free": 0.0,
+      "HugePages_Rsvd": 0.0,
+      "HugePages_Surp": 0.0,
+      "Hugepagesize_MiB": 2.0,
+      "Hugetlb_MiB": 0.0,
+      "DirectMap4k_MiB": 3989.6875,
+      "DirectMap2M_MiB": 12178.0,
+      "DirectMap1G_MiB": 0.0
+    },
+    "vmstat": {
+      "pgsteal_kswapd": 87459899,
+      "pgsteal_direct": 2570217,
+      "pgscan_kswapd": 98586692,
+      "pgscan_direct": 8762828,
+      "pswpin": 760606,
+      "pswpout": 2032683,
+      "pgfault": 276487155,
+      "pgmajfault": 540607,
+      "compact_stall": 138500,
+      "compact_fail": 114651,
+      "compact_success": 23849
+    },
+    "psi": {
+      "some": {
+        "avg10": 0.07,
+        "avg60": 0.1,
+        "avg300": 0.96,
+        "total": 100152816
+      },
+      "full": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.6,
+        "total": 93099384
+      }
+    },
+    "process": {
+      "status": {
+        "VmSize": "51697808 kB",
+        "VmHWM": "9355800 kB",
+        "VmRSS": "9120540 kB",
+        "Threads": "11"
+      },
+      "smaps_rollup_MiB": {
+        "Rss": 8906.777,
+        "Pss": 8896.335,
+        "Pss_Anon": 6298.949,
+        "Pss_File": 2546.116,
+        "Private_Clean": 3482.992,
+        "Private_Dirty": 5412.648,
+        "Anonymous": 6298.949,
+        "Swap": 44.652
+      },
+      "minor_faults": 1188227,
+      "major_faults": 83532,
+      "io": {
+        "rchar": 30945978226,
+        "wchar": 3952087,
+        "syscr": 76247,
+        "syscw": 9847,
+        "read_bytes": 18787213312,
+        "write_bytes": 11608064,
+        "cancelled_write_bytes": 0
+      },
+      "getrusage": {
+        "user_s": 1776.591535,
+        "system_s": 175.706523,
+        "maxrss_platform_units": 9355800
+      }
+    },
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "total_MiB": 4096,
+      "used_MiB": 2436,
+      "free_MiB": 1462,
+      "utilization_percent": 8
+    }
+  }
+}

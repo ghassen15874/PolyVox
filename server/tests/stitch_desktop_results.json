@@ -1,0 +1,29 @@
+{
+  "checks": {
+    "desktop_launched": {
+      "window_id": "73400323",
+      "worker_pid": 590518
+    },
+    "live_job": {
+      "id": "job-1962f038-8a57-4bae-a31e-b428b7755eba",
+      "status": "completed",
+      "generated_frames": 18,
+      "duration_s": 0.8359
+    },
+    "window_close_returncode": 0,
+    "embedded_api_stopped_on_close": true,
+    "zero_orphan_workers_on_close": true
+  },
+  "screenshots": [
+    "/home/kali/Desktop/Drama3-AirLLM/server/screenshots/stitch_01_dashboard.png",
+    "/home/kali/Desktop/Drama3-AirLLM/server/screenshots/stitch_02_generate_audio.png",
+    "/home/kali/Desktop/Drama3-AirLLM/server/screenshots/stitch_03_voice_library.png",
+    "/home/kali/Desktop/Drama3-AirLLM/server/screenshots/stitch_04_voice_cloning.png",
+    "/home/kali/Desktop/Drama3-AirLLM/server/screenshots/stitch_05_characters.png",
+    "/home/kali/Desktop/Drama3-AirLLM/server/screenshots/stitch_06_studio_dialogue.png",
+    "/home/kali/Desktop/Drama3-AirLLM/server/screenshots/stitch_07_history.png",
+    "/home/kali/Desktop/Drama3-AirLLM/server/screenshots/stitch_08_settings.png",
+    "/home/kali/Desktop/Drama3-AirLLM/server/screenshots/stitch_09_arabic_rtl_generate.png",
+    "/home/kali/Desktop/Drama3-AirLLM/server/screenshots/stitch_10_french_ui.png"
+  ]
+}

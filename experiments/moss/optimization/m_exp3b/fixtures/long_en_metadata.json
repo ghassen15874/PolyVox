@@ -1,0 +1,28 @@
+{
+  "id": "long_en",
+  "language": "English",
+  "text": "Please explain how to prepare a traditional meal, step by step, using clear and friendly language.",
+  "fixture_id": "long_en",
+  "prompt_tokens": 77,
+  "positions_captured": 4,
+  "hidden_shape": [
+    4,
+    4096
+  ],
+  "hidden_dtype": "float32",
+  "native_logits_shape": [
+    4,
+    155648
+  ],
+  "native_logits_dtype": "float32",
+  "generated_ids_shape": [
+    4,
+    33
+  ],
+  "prompt_ids_sha256": "256b7210eb8a46dfe180fbbcaf74d4bf9940aa0a51864dfba278b8f9f13bc51e",
+  "hidden_sha256": "b7cf81de8cc89bb7640ac3be1f3ba71405359ffd82377f93b49feba4e840269e",
+  "native_logits_sha256": "b679ab49a82a3f8462d4256f7b5e7443328a9199d28ae6dbfa1d07ee0bb6f871",
+  "capture_point": "Qwen3 graph: build_norm(last transformer output, output_norm) -> res->t_embd; immediately before build_lora_mm(model.output, cur)",
+  "model_quantization": "Q4_K_M backbone; GGUF output.weight is Q6_K; output_norm.weight is F32",
+  "generation": "Existing MOSS delay-state machine; deterministic greedy text/audio decisions; GGUF native text logits and extracted FP32 audio heads"
+}

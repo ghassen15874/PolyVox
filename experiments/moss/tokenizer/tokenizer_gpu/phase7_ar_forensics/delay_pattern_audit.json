@@ -1,0 +1,11 @@
+{
+  "delay_offsets": "q in 0..31 -> token_matrix[t + q, 1 + q]",
+  "known_good_rows": 47,
+  "known_good_frames": 14,
+  "phase_c_rows": 120,
+  "phase_c_frames": 87,
+  "layout_expected": "[frames, 32] int64 in [0, 1023]",
+  "known_good_valid": true,
+  "phase_c_valid": true,
+  "finding_classification": "NOT THE CAUSE"
+}

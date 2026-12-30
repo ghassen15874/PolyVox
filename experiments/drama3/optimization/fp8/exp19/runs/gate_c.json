@@ -1,0 +1,10 @@
+{
+  "test_c1_delayed_h2d_ooo_worker_bitwise_eq": true,
+  "test_c1_copy_wait_calls": 79,
+  "test_c1_ooo_delay_hits": 40,
+  "test_c2a_worker_oserror_slots_restored": 24,
+  "test_c2a_post_release_writes": 0,
+  "test_c2b_maybe_admit_error_slots_restored": 24,
+  "test_c2b_pending_dma_events_tracked": 8,
+  "test_c2c_submit_error_slots_restored": 24
+}

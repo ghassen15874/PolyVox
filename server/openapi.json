@@ -1,0 +1,524 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "PolyVox Studio Local Inference, Voice & Character Management API",
+    "version": "0.5.0",
+    "description": "Portable local-first loopback HTTP API hosting Drama 3 FP8 ('drama-3'), MOSS-TTS v1.5 ('moss-tts-v1.5'), Fish Audio S2-Pro ('fish-s2-pro'), DRAMA 3 Q4 W4A16 ('drama-3-q4'), and Universal CPU Fallback ('fallback-tts'), with resumable Hugging Face downloads (Pause/Stop/Resume), exclusive GPU switching, auto-fallback, FIFO serialization, and consent-gated Voice/Character management."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8765",
+      "description": "Default loopback daemon"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Host, Linux PSI memory-pressure, GPU queue, and worker readiness",
+        "responses": {
+          "200": {
+            "description": "Daemon and worker health status",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/HealthResponse" } } }
+          }
+        }
+      }
+    },
+    "/v1/models": {
+      "get": {
+        "summary": "List inference models, installation state, active GPU ownership, capabilities, and license tier metadata",
+        "responses": {
+          "200": { "description": "Model catalog", "content": { "application/json": { "schema": { "type": "object" } } } }
+        }
+      }
+    },
+    "/v1/models/downloads": {
+      "get": {
+        "summary": "List resumable model download states, partial byte progress, active transfer speed, and free disk space",
+        "responses": {
+          "200": { "description": "Download manager state", "content": { "application/json": { "schema": { "type": "object" } } } }
+        }
+      }
+    },
+    "/v1/models/{id}/download": {
+      "post": {
+        "summary": "Start or resume a resumable HTTP Range download for an engine model",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string", "enum": ["drama-3", "moss-tts-v1.5", "fish-s2-pro", "drama-3-q4"] } }],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "source_repo": { "type": "string" },
+                  "revision": { "type": "string" },
+                  "hf_token": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": { "description": "Download started or resumed" },
+          "409": { "description": "Download already active" }
+        }
+      },
+      "delete": {
+        "summary": "Cancel download and remove partial .part files",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Download cancelled and partials cleaned" } }
+      }
+    },
+    "/v1/models/{id}/download/pause": {
+      "post": {
+        "summary": "Pause/stop an active download while preserving partial .part files on disk for later resume",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Download paused" } }
+      }
+    },
+    "/v1/models/{id}/download/resume": {
+      "post": {
+        "summary": "Resume a paused or interrupted download from existing .part files via HTTP Range",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "202": { "description": "Download resumed" } }
+      }
+    },
+    "/v1/models/{id}/download/cancel": {
+      "post": {
+        "summary": "Cancel an active or paused download and delete partial .part files",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Download cancelled" } }
+      }
+    },
+    "/v1/models/{id}/files": {
+      "delete": {
+        "summary": "Uninstall/remove locally stored model weights for the given engine (preserves voices and jobs)",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Model files removed" }, "409": { "description": "Busy downloading or running inference" } }
+      }
+    },
+    "/v1/models/select": {
+      "post": {
+        "summary": "Explicitly switch the exclusive GPU-resident inference engine (releasing prior CUDA resources first)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["model_id"],
+                "properties": {
+                  "model_id": { "type": "string", "enum": ["drama-3", "moss-tts-v1.5", "fish-s2-pro", "drama-3-q4", "fallback-tts"] }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Active engine switched cleanly" },
+          "400": { "description": "Unsupported model ID" },
+          "503": { "description": "Engine missing or memory pressure triggered" }
+        }
+      }
+    },
+    "/v1/voices": {
+      "get": {
+        "summary": "List and filter stored voice profiles (Voice Identity)",
+        "parameters": [
+          { "name": "model_id", "in": "query", "schema": { "type": "string", "enum": ["drama-3", "moss-tts-v1.5", "fish-s2-pro", "drama-3-q4"] } },
+          { "name": "language", "in": "query", "schema": { "type": "string" } },
+          { "name": "gender", "in": "query", "schema": { "type": "string" } },
+          { "name": "origin", "in": "query", "schema": { "type": "string" } },
+          { "name": "favorite", "in": "query", "schema": { "type": "boolean" } },
+          { "name": "tag", "in": "query", "schema": { "type": "string" } },
+          { "name": "q", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Filtered list of voice profiles",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "voices": { "type": "array", "items": { "$ref": "#/components/schemas/VoiceProfile" } }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create a custom prompt-based voice profile (without raw filesystem path input)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/CreateVoiceRequest" } }
+          }
+        },
+        "responses": {
+          "201": { "description": "Created voice profile", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/VoiceProfile" } } } },
+          "400": { "description": "Validation error" }
+        }
+      }
+    },
+    "/v1/voices/{id}": {
+      "get": {
+        "summary": "Get a stored voice profile with recording summary and consent status",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": {
+          "200": { "description": "Voice profile", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/VoiceProfile" } } } },
+          "404": { "description": "Voice not found" }
+        }
+      },
+      "patch": {
+        "summary": "Update voice profile metadata, favorite flag, tags, or speaker tag",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PatchVoiceRequest" } } }
+        },
+        "responses": {
+          "200": { "description": "Updated voice profile", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/VoiceProfile" } } } },
+          "400": { "description": "Validation error" },
+          "404": { "description": "Voice not found" }
+        }
+      },
+      "delete": {
+        "summary": "Delete a non-system voice profile, unlinking characters cleanly and removing managed audio storage",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": {
+          "200": { "description": "Voice deleted" },
+          "404": { "description": "Voice not found" },
+          "409": { "description": "System voice cannot be deleted" }
+        }
+      }
+    },
+    "/v1/voices/{id}/preview": {
+      "get": {
+        "summary": "Stream the managed primary reference audio recording for voice preview",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": {
+          "200": { "description": "Reference audio stream", "content": { "audio/wav": {}, "audio/flac": {}, "audio/ogg": {} } },
+          "404": { "description": "Voice or stored reference audio not found" }
+        }
+      }
+    },
+    "/v1/voices/{id}/reference": {
+      "post": {
+        "summary": "Upload and encode replacement primary reference audio + consent attestation for an existing unified voice identity",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": { "schema": { "$ref": "#/components/schemas/ReferenceUploadForm" } }
+          }
+        },
+        "responses": {
+          "200": { "description": "Updated voice profile with encoded reference", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/VoiceProfile" } } } },
+          "400": { "description": "Validation error (audio type, size, transcript, or consent fields)" },
+          "403": { "description": "Consent attestation required" },
+          "404": { "description": "Voice not found" },
+          "409": { "description": "Protected system voice" }
+        }
+      }
+    },
+    "/v1/voices/{id}/engines/{engine_id}/generate": {
+      "post": {
+        "summary": "Generate or reuse an engine-specific representation (.codes.pt, .moss.npy, .s2voice, or .q4.codes.pt) from the voice identity's existing original recording",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "engine_id", "in": "path", "required": true, "schema": { "type": "string", "enum": ["drama-3", "moss-tts-v1.5", "fish-s2-pro", "drama-3-q4"] } },
+          { "name": "force", "in": "query", "required": false, "schema": { "type": "boolean" } }
+        ],
+        "responses": {
+          "200": { "description": "Engine profile ready (reused or newly generated)" },
+          "400": { "description": "Validation error or unsupported voice/engine" },
+          "403": { "description": "Valid voice consent attestation required" },
+          "404": { "description": "Voice identity not found" }
+        }
+      }
+    },
+    "/v1/voices/{id}/consent": {
+      "delete": {
+        "summary": "Revoke voice consent authorization and purge derived engine profiles while preserving voice metadata",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": {
+          "200": { "description": "Consent revoked and derived engine profiles cleared" },
+          "404": { "description": "Voice identity not found" },
+          "409": { "description": "System voice cannot have consent revoked" }
+        }
+      }
+    },
+    "/v1/audio/voice-clone": {
+      "post": {
+        "summary": "Create a cloned Voice Profile from uploaded reference audio, transcript, and mandatory consent record",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": { "schema": { "$ref": "#/components/schemas/VoiceCloneForm" } }
+          }
+        },
+        "responses": {
+          "201": { "description": "Created cloned voice profile", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/VoiceProfile" } } } },
+          "400": { "description": "Validation error (bad audio file, oversized upload, missing transcript or owner fields)" },
+          "403": { "description": "Consent attestation required (consent_attested must be true)" },
+          "503": { "description": "Memory pressure guard triggered" }
+        }
+      }
+    },
+    "/v1/characters": {
+      "get": {
+        "summary": "List and filter stored character profiles (Character Identity)",
+        "parameters": [
+          { "name": "voice_profile_id", "in": "query", "schema": { "type": "string" } },
+          { "name": "language", "in": "query", "schema": { "type": "string" } },
+          { "name": "q", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of character profiles",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "characters": { "type": "array", "items": { "$ref": "#/components/schemas/CharacterProfile" } }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create a character profile optionally linked to a voice profile",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CreateCharacterRequest" } } }
+        },
+        "responses": {
+          "201": { "description": "Created character profile", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CharacterProfile" } } } },
+          "400": { "description": "Validation error (e.g. non-existent voice_profile_id)" }
+        }
+      }
+    },
+    "/v1/characters/{id}": {
+      "get": {
+        "summary": "Get character profile and linked voice summary",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": {
+          "200": { "description": "Character profile", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CharacterProfile" } } } },
+          "404": { "description": "Character not found" }
+        }
+      },
+      "patch": {
+        "summary": "Update character profile fields or link/unlink voice_profile_id",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PatchCharacterRequest" } } }
+        },
+        "responses": {
+          "200": { "description": "Updated character profile", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CharacterProfile" } } } },
+          "400": { "description": "Validation error" },
+          "404": { "description": "Character not found" }
+        }
+      },
+      "delete": {
+        "summary": "Delete character profile without affecting its linked voice profile",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": {
+          "200": { "description": "Character deleted" },
+          "404": { "description": "Character not found" }
+        }
+      }
+    },
+    "/v1/audio/speech": {
+      "post": {
+        "summary": "Submit speech synthesis selecting a stored character_id, voice/voice_id, or prompt-level emotion/speaker tags",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/SpeechRequest" } } }
+        },
+        "responses": {
+          "200": {
+            "description": "Completed WAV audio bytes or JSON metadata",
+            "content": {
+              "audio/wav": {},
+              "application/json": { "schema": { "$ref": "#/components/schemas/SpeechJsonResponse" } }
+            }
+          },
+          "202": { "description": "Queued asynchronous synthesis job", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/QueuedJobResponse" } } } },
+          "400": { "description": "Validation error" },
+          "403": { "description": "Consent missing for reference voice" },
+          "409": { "description": "Job cancelled" },
+          "503": { "description": "Memory pressure guard triggered or worker unavailable" }
+        }
+      }
+    },
+    "/v1/jobs": {
+      "get": {
+        "summary": "List recent inference jobs ordered newest first",
+        "parameters": [
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 200, "default": 25 } }
+        ],
+        "responses": {
+          "200": { "description": "Recent jobs list" }
+        }
+      }
+    },
+    "/v1/jobs/{id}": {
+      "get": {
+        "summary": "Inspect status and progress of a synthesis job",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Job record" }, "404": { "description": "Job not found" } }
+      }
+    },
+    "/v1/jobs/{id}/audio": {
+      "get": {
+        "summary": "Download completed WAV audio for a job",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "44.1 kHz WAV output", "content": { "audio/wav": {} } }, "404": { "description": "Not found" }, "409": { "description": "Not ready" } }
+      }
+    },
+    "/v1/jobs/{id}/cancel": {
+      "post": {
+        "summary": "Cancel a queued or running synthesis job cooperatively",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Cancellation acknowledgement" }, "404": { "description": "Not found" } }
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "summary": "OpenAPI 3.1.0 specification document",
+        "responses": { "200": { "description": "OpenAPI JSON" } }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "VoiceProfile": { "type": "object" },
+      "CreateVoiceRequest": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "model_id": { "type": "string", "enum": ["drama-3", "moss-tts-v1.5", "fish-s2-pro", "drama-3-q4"], "default": "moss-tts-v1.5" },
+          "language": { "type": "string", "default": "en" },
+          "gender": { "type": "string", "default": "unspecified" },
+          "age_group": { "type": "string", "default": "adult" },
+          "style_tags": { "type": "array", "items": { "type": "string" } },
+          "speaker_tag": { "type": "string" },
+          "is_favorite": { "type": "boolean", "default": false }
+        }
+      },
+      "PatchVoiceRequest": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "language": { "type": "string" },
+          "gender": { "type": "string" },
+          "age_group": { "type": "string" },
+          "style_tags": { "type": "array", "items": { "type": "string" } },
+          "speaker_tag": { "type": ["string", "null"] },
+          "is_favorite": { "type": "boolean" }
+        }
+      },
+      "VoiceCloneForm": {
+        "type": "object",
+        "required": ["audio_file", "voice_name", "ref_text", "consent_attested", "owner_type", "rights_holder"],
+        "properties": {
+          "audio_file": { "type": "string", "format": "binary" },
+          "model_id": { "type": "string", "enum": ["drama-3", "moss-tts-v1.5", "fish-s2-pro", "drama-3-q4"], "default": "moss-tts-v1.5" },
+          "voice_name": { "type": "string" },
+          "ref_text": { "type": "string" },
+          "consent_attested": { "type": "boolean" },
+          "owner_type": { "type": "string", "enum": ["self", "explicit_written_permission", "public_domain"] },
+          "rights_holder": { "type": "string" },
+          "consent_notes": { "type": "string" },
+          "language": { "type": "string", "default": "en" },
+          "gender": { "type": "string", "default": "unspecified" },
+          "age_group": { "type": "string", "default": "adult" },
+          "description": { "type": "string" },
+          "style_tags": { "type": "string" }
+        }
+      },
+      "ReferenceUploadForm": {
+        "type": "object",
+        "required": ["audio_file", "ref_text", "consent_attested", "owner_type", "rights_holder"],
+        "properties": {
+          "audio_file": { "type": "string", "format": "binary" },
+          "ref_text": { "type": "string" },
+          "consent_attested": { "type": "boolean" },
+          "owner_type": { "type": "string", "enum": ["self", "explicit_written_permission", "public_domain"] },
+          "rights_holder": { "type": "string" },
+          "consent_notes": { "type": "string" }
+        }
+      },
+      "CharacterProfile": { "type": "object" },
+      "CreateCharacterRequest": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "voice_profile_id": { "type": ["string", "null"] },
+          "language": { "type": "string", "default": "en" },
+          "default_instructions": { "type": "string" },
+          "settings": { "type": "object" },
+          "avatar_color": { "type": "string", "default": "#4F46E5" }
+        }
+      },
+      "PatchCharacterRequest": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "voice_profile_id": { "type": ["string", "null"] },
+          "language": { "type": "string" },
+          "default_instructions": { "type": "string" },
+          "settings": { "type": "object" },
+          "avatar_color": { "type": "string" }
+        }
+      },
+      "SpeechRequest": {
+        "type": "object",
+        "required": ["input"],
+        "properties": {
+          "model": { "type": "string", "enum": ["drama-3", "moss-tts-v1.5", "fish-s2-pro", "drama-3-q4"], "default": "moss-tts-v1.5" },
+          "input": { "type": "string" },
+          "voice": { "type": "string" },
+          "voice_id": { "type": "string" },
+          "character_id": { "type": "string" },
+          "character": { "type": "string" },
+          "apply_character_defaults": { "type": "boolean", "default": true },
+          "language": { "type": "string", "default": "auto", "description": "Optional informational language code ('auto' default); engine handles multilingual text directly without engine-side language overrides." },
+          "response_format": { "type": "string", "enum": ["wav", "json"], "default": "wav" },
+          "max_new_frames": { "type": "integer", "minimum": 1, "maximum": 2000 },
+          "temperature": { "type": "number", "minimum": 0.0, "maximum": 2.0 },
+          "top_k": { "type": "integer", "minimum": 0 },
+          "top_p": { "type": "number", "exclusiveMinimum": 0.0, "maximum": 1.0 },
+          "seed": { "type": ["integer", "null"], "default": 42 },
+          "max_prompt_rows": { "type": "integer", "minimum": 1, "maximum": 4096, "default": 2048 },
+          "async": { "type": "boolean", "default": false },
+          "reference": {
+            "type": "object",
+            "required": ["text"],
+            "properties": {
+              "text": { "type": "string" },
+              "audio_path": { "type": "string", "description": "Must resolve inside application-managed data_dir" },
+              "codes_path": { "type": "string", "description": "Must resolve inside application-managed data_dir" }
+            }
+          }
+        }
+      },
+      "HealthResponse": { "type": "object" },
+      "SpeechJsonResponse": { "type": "object" },
+      "QueuedJobResponse": { "type": "object" }
+    }
+  }
+}

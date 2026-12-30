@@ -1,0 +1,32 @@
+{
+  "prod_sha256": "48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402",
+  "parity": {
+    "tokens": 319,
+    "frames": 29,
+    "eos": true,
+    "wav_sha256": "4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092"
+  },
+  "cache_state_matches_audit_promoted": {
+    "pf_exact": true,
+    "ar_exact": true
+  },
+  "timings_with_capture": {
+    "init_s": 1.3455,
+    "prefill_s": 13.7351,
+    "ar_s": 17.1452,
+    "e2e_s": 33.0443
+  },
+  "counts": {
+    "total_events": 22282,
+    "total_lookups": 12011,
+    "pf_lookups": 2731,
+    "ar_lookups": 9280,
+    "ar_hits": 1742,
+    "ar_misses": 7538,
+    "ar_admit_calls": 7538,
+    "ar_admitted": 1578,
+    "ar_evictions": 1578,
+    "ar_rejections": 5960
+  },
+  "trace_file_bytes": 7549599
+}

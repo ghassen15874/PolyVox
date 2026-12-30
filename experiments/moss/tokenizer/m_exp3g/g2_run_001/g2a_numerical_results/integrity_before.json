@@ -1,0 +1,542 @@
+{
+  "mexp3e_evidence": {
+    "experiments/moss_m_exp3e/README.md": {
+      "size_bytes": 1899,
+      "sha256": "31390482d936c775ebaf8adfbed5dcf3184e4f094f401a30e5dbed0867342bdb"
+    },
+    "experiments/moss_m_exp3e/child_environment.json": {
+      "size_bytes": 4033,
+      "sha256": "0abacb6f892e427eab87d6699675768f37fa3b0b90f26f1f29bdfa6f18b9af3a"
+    },
+    "experiments/moss_m_exp3e/child_process.json": {
+      "size_bytes": 12431,
+      "sha256": "7a7e78d884f52af8f5460f3be8c1fbbe7e72a7badebda9dfe1e7305ad780b87b"
+    },
+    "experiments/moss_m_exp3e/child_results.json": {
+      "size_bytes": 17336,
+      "sha256": "6ddf2210a97f60fa85634aa44ef43cc0de3a3045f76df4c635cee3d13ca07284"
+    },
+    "experiments/moss_m_exp3e/child_sampler.jsonl": {
+      "size_bytes": 258351,
+      "sha256": "0b93d173dea84af98ad697a621ee30465322e951809503bf16af8f1f2de81e32"
+    },
+    "experiments/moss_m_exp3e/exp3e_backbone_fp32_coexistence.py": {
+      "size_bytes": 32961,
+      "sha256": "25f873cba896cdefd2e18cf12bd2a7b9371ae07e4f81af1bca41baa91b1aaff8"
+    },
+    "experiments/moss_m_exp3e/fixture_hash_verification_after.json": {
+      "size_bytes": 1194,
+      "sha256": "90e80a2a8ac493462c3ad507d2171660ad4986a8284a377ad455b08075688c2a"
+    },
+    "experiments/moss_m_exp3e/fixture_hash_verification_before.json": {
+      "size_bytes": 2205,
+      "sha256": "68e0c02cd6d7072da939361f99e924b5467107a096f1c44fd15d6cd54ca77590"
+    },
+    "experiments/moss_m_exp3e/hash_verification_after.json": {
+      "size_bytes": 2688,
+      "sha256": "02f565933dac71e078dc3e3d11d761c2d8ca34a246616ee1c722c66be3e172af"
+    },
+    "experiments/moss_m_exp3e/hash_verification_before.json": {
+      "size_bytes": 2443,
+      "sha256": "6514815668fcaf493d5a6bee95eca43524c83bc8e3b880024aa51339227bb9b2"
+    },
+    "experiments/moss_m_exp3e/preflight_fixture_hashes.json": {
+      "size_bytes": 1635,
+      "sha256": "2474fced3662366dfa4dc6544eab37aae1271d771bc455ec3d10f4f9cb36800b"
+    },
+    "experiments/moss_m_exp3e/recovery_timeline.jsonl": {
+      "size_bytes": 305483,
+      "sha256": "dd74da199584a0a89dce4d821013c18164a7bd4c98144413483a72975a86d9b2"
+    },
+    "experiments/moss_m_exp3e/report_exp3e.md": {
+      "size_bytes": 3854,
+      "sha256": "af90884147a1f9803bc247a8806b9fccff45e23b40bf1f7a90bada7f6803b7e8"
+    },
+    "experiments/moss_m_exp3e/results.json": {
+      "size_bytes": 39514,
+      "sha256": "b2c039aa07a884d8dce3b39a5552cc6cc148c2e57fd2a4e74feca0d05d7c965b"
+    }
+  },
+  "mexp3f_evidence": {
+    "experiments/moss_m_exp3f/evidence_hashes.json": {
+      "size_bytes": 2271,
+      "sha256": "9d3fe9d007dd0f05d861bbad80eb25ad3518b1db0de1382300eef48e6d269115"
+    },
+    "experiments/moss_m_exp3f/forensic_timeline.json": {
+      "size_bytes": 78529,
+      "sha256": "0b84fe923dfe452c94269e1c1d56b663e50eec24928a6832c769de60b1021fb0"
+    },
+    "experiments/moss_m_exp3f/report_exp3f.md": {
+      "size_bytes": 13288,
+      "sha256": "6da2c62091ca77b00db332ef03d9b43de4e77e5990d7d3c85db5087668d315e9"
+    }
+  },
+  "mexp3b_fixtures_reports_and_results": {
+    "experiments/moss_m_exp3b/fixtures/capture_manifest.json": {
+      "size_bytes": 12170,
+      "sha256": "23583851d75ecbafb94734dab106795425d2ae8071bb9135837d2a316fd5902e"
+    },
+    "experiments/moss_m_exp3b/fixtures/long_ar_generated_ids.npy": {
+      "size_bytes": 1184,
+      "sha256": "9fc738bbc14cb3385866a7bf43838d5f40c817a0e2f24c6ed6aa878d64c323e3"
+    },
+    "experiments/moss_m_exp3b/fixtures/long_ar_hidden.npy": {
+      "size_bytes": 65664,
+      "sha256": "57d969e6e991e27c7e68c9a496ec3db3a0cb1ea88341653c1c20187fc883717e"
+    },
+    "experiments/moss_m_exp3b/fixtures/long_ar_metadata.json": {
+      "size_bytes": 1191,
+      "sha256": "db84a88c3663e609795c7be40cfe41ac995df706e950aa3ce2a44869fe5311d6"
+    },
+    "experiments/moss_m_exp3b/fixtures/long_ar_native_logits.npy": {
+      "size_bytes": 2490496,
+      "sha256": "7188d9a9717870db434d7ec7fdc8808402bf732d2a488b1096345ad029178a1c"
+    },
+    "experiments/moss_m_exp3b/fixtures/long_ar_prompt_ids.npy": {
+      "size_bytes": 24944,
+      "sha256": "36b3b204aa3da9c9cc37ccc187b30830c27d93a63c03a1f266c44db695fe5467"
+    },
+    "experiments/moss_m_exp3b/fixtures/long_en_generated_ids.npy": {
+      "size_bytes": 1184,
+      "sha256": "4971da4488bfd5aa5afd71f4ad1d22b4d1dd412439d0acaaa50a13feabae96c0"
+    },
+    "experiments/moss_m_exp3b/fixtures/long_en_hidden.npy": {
+      "size_bytes": 65664,
+      "sha256": "b02806f948a52796d992b7efa20ab77627b78c6a5d02fea4b837a67e5d4ae281"
+    },
+    "experiments/moss_m_exp3b/fixtures/long_en_metadata.json": {
+      "size_bytes": 1112,
+      "sha256": "f733df5acceec282a07b22d455347c80f7fab27a1e3ddb8b2d013f2010a9c615"
+    },
+    "experiments/moss_m_exp3b/fixtures/long_en_native_logits.npy": {
+      "size_bytes": 2490496,
+      "sha256": "457151eed526d9efed5460549dc4e9a733448a778ad87b24f78e91ae0d550287"
+    },
+    "experiments/moss_m_exp3b/fixtures/long_en_prompt_ids.npy": {
+      "size_bytes": 20456,
+      "sha256": "8d10b18d7482d442d467de68dad2e7c32d8c36116607cdee7402a01846626a19"
+    },
+    "experiments/moss_m_exp3b/fixtures/short_ar_generated_ids.npy": {
+      "size_bytes": 1184,
+      "sha256": "903c575f1c9e99347a04f853e38e59d0cbf13a5610f2d17ef7665a769009d169"
+    },
+    "experiments/moss_m_exp3b/fixtures/short_ar_hidden.npy": {
+      "size_bytes": 65664,
+      "sha256": "95d68e1662dfbfb8472020c47fb2a80851e2649403c97ca624ff7749619822cf"
+    },
+    "experiments/moss_m_exp3b/fixtures/short_ar_metadata.json": {
+      "size_bytes": 1056,
+      "sha256": "a21a6fe18f9cf5d4ef83053fc3c67a5798c6d43d4960c0b64ec4826ee68d11e6"
+    },
+    "experiments/moss_m_exp3b/fixtures/short_ar_native_logits.npy": {
+      "size_bytes": 2490496,
+      "sha256": "188ad9b85c0dbc36811f45fba06c7a28180b986871ea2c5c7a99bde380622d4d"
+    },
+    "experiments/moss_m_exp3b/fixtures/short_ar_prompt_ids.npy": {
+      "size_bytes": 18344,
+      "sha256": "f8acdcc002ce1a301f66832c35b78162ccd035fb835af72e816383eff26fb8c1"
+    },
+    "experiments/moss_m_exp3b/fixtures/short_en_generated_ids.npy": {
+      "size_bytes": 1184,
+      "sha256": "cad1aa674aa7c34e1b12485255c990fe9444c89bfda5e30174172925249ca79c"
+    },
+    "experiments/moss_m_exp3b/fixtures/short_en_hidden.npy": {
+      "size_bytes": 65664,
+      "sha256": "5729815b82da61f667d75c60cb480be0a39d030de6b24975452c31a2b8393284"
+    },
+    "experiments/moss_m_exp3b/fixtures/short_en_metadata.json": {
+      "size_bytes": 1028,
+      "sha256": "360228e41b4f35f06956426b660f533e847e09ae1b22991f5934aad49e0a9bde"
+    },
+    "experiments/moss_m_exp3b/fixtures/short_en_native_logits.npy": {
+      "size_bytes": 2490496,
+      "sha256": "65718e720e80c1ea10ef2e090815ab2422562e633cda7724ad6e50f615d47a11"
+    },
+    "experiments/moss_m_exp3b/fixtures/short_en_prompt_ids.npy": {
+      "size_bytes": 16232,
+      "sha256": "a9d656d436e2b9b51a72ece25d90ed76e7ea1469322b4487eef065bb5a797206"
+    },
+    "experiments/moss_m_exp3b/fixtures/tunisian_ar_generated_ids.npy": {
+      "size_bytes": 1184,
+      "sha256": "d15bd61832411bc950da7a2ea4c0e1db8a6bef048adf1e93a3bef9b1b3fd1971"
+    },
+    "experiments/moss_m_exp3b/fixtures/tunisian_ar_hidden.npy": {
+      "size_bytes": 65664,
+      "sha256": "93200c6e78bf6550edc35674c52aff7016eafb318a9db62d293cf8b961f4b973"
+    },
+    "experiments/moss_m_exp3b/fixtures/tunisian_ar_metadata.json": {
+      "size_bytes": 1194,
+      "sha256": "2dafb21aee8029b3d4729872b0a845c9fa853931f928af5f7d5e20323a09f6ba"
+    },
+    "experiments/moss_m_exp3b/fixtures/tunisian_ar_native_logits.npy": {
+      "size_bytes": 2490496,
+      "sha256": "4cd095e8264fb218ad16a0541ff1cdeac094e3417e5fd1f99999e0be3a48096f"
+    },
+    "experiments/moss_m_exp3b/fixtures/tunisian_ar_prompt_ids.npy": {
+      "size_bytes": 27056,
+      "sha256": "a91787ea04a700efa6e9552588a6c78f7df6454ae5eac9b9585b9f5a2457a7a0"
+    },
+    "experiments/moss_m_exp3b/fixtures_repeat/capture_manifest.json": {
+      "size_bytes": 12172,
+      "sha256": "e76ec7917e0a79c2c8eccb6557345ce610037b33e70824ae0c8dbbe64d8f6b14"
+    },
+    "experiments/moss_m_exp3b/fixtures_repeat/long_ar_generated_ids.npy": {
+      "size_bytes": 1184,
+      "sha256": "9fc738bbc14cb3385866a7bf43838d5f40c817a0e2f24c6ed6aa878d64c323e3"
+    },
+    "experiments/moss_m_exp3b/fixtures_repeat/long_ar_hidden.npy": {
+      "size_bytes": 65664,
+      "sha256": "57d969e6e991e27c7e68c9a496ec3db3a0cb1ea88341653c1c20187fc883717e"
+    },
+    "experiments/moss_m_exp3b/fixtures_repeat/long_ar_metadata.json": {
+      "size_bytes": 1191,
+      "sha256": "db84a88c3663e609795c7be40cfe41ac995df706e950aa3ce2a44869fe5311d6"
+    },
+    "experiments/moss_m_exp3b/fixtures_repeat/long_ar_native_logits.npy": {
+      "size_bytes": 2490496,
+      "sha256": "7188d9a9717870db434d7ec7fdc8808402bf732d2a488b1096345ad029178a1c"
+    },
+    "experiments/moss_m_exp3b/fixtures_repeat/long_ar_prompt_ids.npy": {
+      "size_bytes": 24944,
+      "sha256": "36b3b204aa3da9c9cc37ccc187b30830c27d93a63c03a1f266c44db695fe5467"
+    },
+    "experiments/moss_m_exp3b/fixtures_repeat/long_en_generated_ids.npy": {
+      "size_bytes": 1184,
+      "sha256": "4971da4488bfd5aa5afd71f4ad1d22b4d1dd412439d0acaaa50a13feabae96c0"
+    },
+    "experiments/moss_m_exp3b/fixtures_repeat/long_en_hidden.npy": {
+      "size_bytes": 65664,
+      "sha256": "b02806f948a52796d992b7efa20ab77627b78c6a5d02fea4b837a67e5d4ae281"
+    },
+    "experiments/moss_m_exp3b/fixtures_repeat/long_en_metadata.json": {
+      "size_bytes": 1112,
+      "sha256": "f733df5acceec282a07b22d455347c80f7fab27a1e3ddb8b2d013f2010a9c615"
+    },
+    "experiments/moss_m_exp3b/fixtures_repeat/long_en_native_logits.npy": {
+      "size_bytes": 2490496,
+      "sha256": "457151eed526d9efed5460549dc4e9a733448a778ad87b24f78e91ae0d550287"
+    },
+    "experiments/moss_m_exp3b/fixtures_repeat/long_en_prompt_ids.npy": {
+      "size_bytes": 20456,
+      "sha256": "8d10b18d7482d442d467de68dad2e7c32d8c36116607cdee7402a01846626a19"
+    },
+    "experiments/moss_m_exp3b/fixtures_repeat/short_ar_generated_ids.npy": {
+      "size_bytes": 1184,
+      "sha256": "903c575f1c9e99347a04f853e38e59d0cbf13a5610f2d17ef7665a769009d169"
+    },
+    "experiments/moss_m_exp3b/fixtures_repeat/short_ar_hidden.npy": {
+      "size_bytes": 65664,
+      "sha256": "95d68e1662dfbfb8472020c47fb2a80851e2649403c97ca624ff7749619822cf"
+    },
+    "experiments/moss_m_exp3b/fixtures_repeat/short_ar_metadata.json": {
+      "size_bytes": 1056,
+      "sha256": "a21a6fe18f9cf5d4ef83053fc3c67a5798c6d43d4960c0b64ec4826ee68d11e6"
+    },
+    "experiments/moss_m_exp3b/fixtures_repeat/short_ar_native_logits.npy": {
+      "size_bytes": 2490496,
+      "sha256": "188ad9b85c0dbc36811f45fba06c7a28180b986871ea2c5c7a99bde380622d4d"
+    },
+    "experiments/moss_m_exp3b/fixtures_repeat/short_ar_prompt_ids.npy": {
+      "size_bytes": 18344,
+      "sha256": "f8acdcc002ce1a301f66832c35b78162ccd035fb835af72e816383eff26fb8c1"
+    },
+    "experiments/moss_m_exp3b/fixtures_repeat/short_en_generated_ids.npy": {
+      "size_bytes": 1184,
+      "sha256": "cad1aa674aa7c34e1b12485255c990fe9444c89bfda5e30174172925249ca79c"
+    },
+    "experiments/moss_m_exp3b/fixtures_repeat/short_en_hidden.npy": {
+      "size_bytes": 65664,
+      "sha256": "5729815b82da61f667d75c60cb480be0a39d030de6b24975452c31a2b8393284"
+    },
+    "experiments/moss_m_exp3b/fixtures_repeat/short_en_metadata.json": {
+      "size_bytes": 1028,
+      "sha256": "360228e41b4f35f06956426b660f533e847e09ae1b22991f5934aad49e0a9bde"
+    },
+    "experiments/moss_m_exp3b/fixtures_repeat/short_en_native_logits.npy": {
+      "size_bytes": 2490496,
+      "sha256": "65718e720e80c1ea10ef2e090815ab2422562e633cda7724ad6e50f615d47a11"
+    },
+    "experiments/moss_m_exp3b/fixtures_repeat/short_en_prompt_ids.npy": {
+      "size_bytes": 16232,
+      "sha256": "a9d656d436e2b9b51a72ece25d90ed76e7ea1469322b4487eef065bb5a797206"
+    },
+    "experiments/moss_m_exp3b/fixtures_repeat/tunisian_ar_generated_ids.npy": {
+      "size_bytes": 1184,
+      "sha256": "d15bd61832411bc950da7a2ea4c0e1db8a6bef048adf1e93a3bef9b1b3fd1971"
+    },
+    "experiments/moss_m_exp3b/fixtures_repeat/tunisian_ar_hidden.npy": {
+      "size_bytes": 65664,
+      "sha256": "93200c6e78bf6550edc35674c52aff7016eafb318a9db62d293cf8b961f4b973"
+    },
+    "experiments/moss_m_exp3b/fixtures_repeat/tunisian_ar_metadata.json": {
+      "size_bytes": 1194,
+      "sha256": "2dafb21aee8029b3d4729872b0a845c9fa853931f928af5f7d5e20323a09f6ba"
+    },
+    "experiments/moss_m_exp3b/fixtures_repeat/tunisian_ar_native_logits.npy": {
+      "size_bytes": 2490496,
+      "sha256": "4cd095e8264fb218ad16a0541ff1cdeac094e3417e5fd1f99999e0be3a48096f"
+    },
+    "experiments/moss_m_exp3b/fixtures_repeat/tunisian_ar_prompt_ids.npy": {
+      "size_bytes": 27056,
+      "sha256": "a91787ea04a700efa6e9552588a6c78f7df6454ae5eac9b9585b9f5a2457a7a0"
+    },
+    "experiments/moss_m_exp3b/results/fixture_repeatability.json": {
+      "size_bytes": 7274,
+      "sha256": "b2f1ecee591ca22cd03bb9f09051740d4c1575f415fff19d84ca556ffd33ce04"
+    },
+    "experiments/moss_m_exp3b/results/hash_verification.json": {
+      "size_bytes": 2214,
+      "sha256": "df25b292cb81bda7923498aa08d819b95a06e393c561781e350f90ca88c6a054"
+    },
+    "experiments/moss_m_exp3b/results/long_ar.json": {
+      "size_bytes": 37740,
+      "sha256": "c8b583da442030c418df99c1a4d9173956858050361aa0d7e1b845b50c7765d6"
+    },
+    "experiments/moss_m_exp3b/results/long_ar_p00_fp16_logits.npy": {
+      "size_bytes": 622720,
+      "sha256": "481a4ca5575380a6fbec5e09a999c52dd904b04bc7d2caeb07adb928b243f068"
+    },
+    "experiments/moss_m_exp3b/results/long_ar_p00_fp32_logits.npy": {
+      "size_bytes": 622720,
+      "sha256": "481a4ca5575380a6fbec5e09a999c52dd904b04bc7d2caeb07adb928b243f068"
+    },
+    "experiments/moss_m_exp3b/results/long_ar_p01_fp16_logits.npy": {
+      "size_bytes": 622720,
+      "sha256": "a12151bc217ef4e80115cd3a21b77da6b901e10a3ef675461a80793f5916f764"
+    },
+    "experiments/moss_m_exp3b/results/long_ar_p01_fp32_logits.npy": {
+      "size_bytes": 622720,
+      "sha256": "a12151bc217ef4e80115cd3a21b77da6b901e10a3ef675461a80793f5916f764"
+    },
+    "experiments/moss_m_exp3b/results/long_ar_p02_fp16_logits.npy": {
+      "size_bytes": 622720,
+      "sha256": "4f1af42b26fc1f29abcee4e77e583bdab927049c6fb1e387540b826e4c34413e"
+    },
+    "experiments/moss_m_exp3b/results/long_ar_p02_fp32_logits.npy": {
+      "size_bytes": 622720,
+      "sha256": "4f1af42b26fc1f29abcee4e77e583bdab927049c6fb1e387540b826e4c34413e"
+    },
+    "experiments/moss_m_exp3b/results/long_ar_p03_fp16_logits.npy": {
+      "size_bytes": 622720,
+      "sha256": "c769fdf5b6cf56bef76e11a2d5ecbd2317de783214a729f61527b03e88f27568"
+    },
+    "experiments/moss_m_exp3b/results/long_ar_p03_fp32_logits.npy": {
+      "size_bytes": 622720,
+      "sha256": "c769fdf5b6cf56bef76e11a2d5ecbd2317de783214a729f61527b03e88f27568"
+    },
+    "experiments/moss_m_exp3b/results/long_en.json": {
+      "size_bytes": 37356,
+      "sha256": "3dd2e18a1feff6239f7c8668fef65bf72b1313fad7f668a69a392332fa017165"
+    },
+    "experiments/moss_m_exp3b/results/long_en_p00_fp16_logits.npy": {
+      "size_bytes": 622720,
+      "sha256": "da1407db95e6e9eafd320629d15af60fe92b71ed6fdf15aa9810419e8f79b107"
+    },
+    "experiments/moss_m_exp3b/results/long_en_p00_fp32_logits.npy": {
+      "size_bytes": 622720,
+      "sha256": "da1407db95e6e9eafd320629d15af60fe92b71ed6fdf15aa9810419e8f79b107"
+    },
+    "experiments/moss_m_exp3b/results/long_en_p01_fp16_logits.npy": {
+      "size_bytes": 622720,
+      "sha256": "bbc9f0ea555425b712df07a4612c8740cd905b3dc57084dcd92e3d43b5b6e134"
+    },
+    "experiments/moss_m_exp3b/results/long_en_p01_fp32_logits.npy": {
+      "size_bytes": 622720,
+      "sha256": "bbc9f0ea555425b712df07a4612c8740cd905b3dc57084dcd92e3d43b5b6e134"
+    },
+    "experiments/moss_m_exp3b/results/long_en_p02_fp16_logits.npy": {
+      "size_bytes": 622720,
+      "sha256": "5bad93192ed1d43ac43dd92dc233495b3a7dcf1011da9bd480f2f58b692917f6"
+    },
+    "experiments/moss_m_exp3b/results/long_en_p02_fp32_logits.npy": {
+      "size_bytes": 622720,
+      "sha256": "5bad93192ed1d43ac43dd92dc233495b3a7dcf1011da9bd480f2f58b692917f6"
+    },
+    "experiments/moss_m_exp3b/results/long_en_p03_fp16_logits.npy": {
+      "size_bytes": 622720,
+      "sha256": "a07c20379fc0c4b14b61635955c6313b5c80b220b56c33b70b85a2b2b8d44481"
+    },
+    "experiments/moss_m_exp3b/results/long_en_p03_fp32_logits.npy": {
+      "size_bytes": 622720,
+      "sha256": "a07c20379fc0c4b14b61635955c6313b5c80b220b56c33b70b85a2b2b8d44481"
+    },
+    "experiments/moss_m_exp3b/results/real_hidden_validation_report.md": {
+      "size_bytes": 38321,
+      "sha256": "c44d3b7d89a1193423a125097bae9e40c823a0ecf7bc7318a998575f318d5006"
+    },
+    "experiments/moss_m_exp3b/results/real_hidden_validation_report_short_original.md": {
+      "size_bytes": 6184,
+      "sha256": "aaa1bf7f6cca801aaffe72371e30773146c3dd1a0ae45225abc8eb60b6500de7"
+    },
+    "experiments/moss_m_exp3b/results/run_manifest.json": {
+      "size_bytes": 13175,
+      "sha256": "2f5cd3aa3f5f9e32030451fa1279f6c71445f9056f4e9157a9e0dae3be882df8"
+    },
+    "experiments/moss_m_exp3b/results/short_ar.json": {
+      "size_bytes": 37436,
+      "sha256": "a18ca576dafdbeb335710d9ed5980d7b36c11d294a3a47065a69dcde834af655"
+    },
+    "experiments/moss_m_exp3b/results/short_ar_p00_fp16_logits.npy": {
+      "size_bytes": 622720,
+      "sha256": "4c6b8110232de0ffacb44e1fb76d52e05711dfd2342c871d1d28380e3a82b05d"
+    },
+    "experiments/moss_m_exp3b/results/short_ar_p00_fp32_logits.npy": {
+      "size_bytes": 622720,
+      "sha256": "4c6b8110232de0ffacb44e1fb76d52e05711dfd2342c871d1d28380e3a82b05d"
+    },
+    "experiments/moss_m_exp3b/results/short_ar_p01_fp16_logits.npy": {
+      "size_bytes": 622720,
+      "sha256": "81178fd6bde07737b51c2d49de5adc2e0ce25b2f7499de89cf9cea725df42f92"
+    },
+    "experiments/moss_m_exp3b/results/short_ar_p01_fp32_logits.npy": {
+      "size_bytes": 622720,
+      "sha256": "81178fd6bde07737b51c2d49de5adc2e0ce25b2f7499de89cf9cea725df42f92"
+    },
+    "experiments/moss_m_exp3b/results/short_ar_p02_fp16_logits.npy": {
+      "size_bytes": 622720,
+      "sha256": "9201cbc2b6e83474ad2d9924b6c109946038ccf5ca15337e5a8de3d75f30d823"
+    },
+    "experiments/moss_m_exp3b/results/short_ar_p02_fp32_logits.npy": {
+      "size_bytes": 622720,
+      "sha256": "9201cbc2b6e83474ad2d9924b6c109946038ccf5ca15337e5a8de3d75f30d823"
+    },
+    "experiments/moss_m_exp3b/results/short_ar_p03_fp16_logits.npy": {
+      "size_bytes": 622720,
+      "sha256": "fab157c15a5d05b7996f056117ba4323b6c017f48a9d37121cad748f20e1c5d5"
+    },
+    "experiments/moss_m_exp3b/results/short_ar_p03_fp32_logits.npy": {
+      "size_bytes": 622720,
+      "sha256": "fab157c15a5d05b7996f056117ba4323b6c017f48a9d37121cad748f20e1c5d5"
+    },
+    "experiments/moss_m_exp3b/results/short_en.json": {
+      "size_bytes": 37587,
+      "sha256": "2007b2b19e334c0468bdab8a877398315a5652b4856ccf3b3a7862602290087d"
+    },
+    "experiments/moss_m_exp3b/results/short_en_p00_fp16_logits.npy": {
+      "size_bytes": 622720,
+      "sha256": "ecfe60f3bcc585ca03d3f73e2304b1f7f2f369215b4b67334c6e46f528a97dab"
+    },
+    "experiments/moss_m_exp3b/results/short_en_p00_fp32_logits.npy": {
+      "size_bytes": 622720,
+      "sha256": "ecfe60f3bcc585ca03d3f73e2304b1f7f2f369215b4b67334c6e46f528a97dab"
+    },
+    "experiments/moss_m_exp3b/results/short_en_p01_fp16_logits.npy": {
+      "size_bytes": 622720,
+      "sha256": "6413230122991797cc90dd8caac4214c1957ecab3192b9b752c03b331d9fa4bf"
+    },
+    "experiments/moss_m_exp3b/results/short_en_p01_fp32_logits.npy": {
+      "size_bytes": 622720,
+      "sha256": "6413230122991797cc90dd8caac4214c1957ecab3192b9b752c03b331d9fa4bf"
+    },
+    "experiments/moss_m_exp3b/results/short_en_p02_fp16_logits.npy": {
+      "size_bytes": 622720,
+      "sha256": "330961a420fc38a111d512c6732ca19cb870c6b317ecaf4374d974e439df0240"
+    },
+    "experiments/moss_m_exp3b/results/short_en_p02_fp32_logits.npy": {
+      "size_bytes": 622720,
+      "sha256": "330961a420fc38a111d512c6732ca19cb870c6b317ecaf4374d974e439df0240"
+    },
+    "experiments/moss_m_exp3b/results/short_en_p03_fp16_logits.npy": {
+      "size_bytes": 622720,
+      "sha256": "66184c7019cf0a7aac7dc5d3be8aa2bfa17a85484bcc04c466deddbe81749ce7"
+    },
+    "experiments/moss_m_exp3b/results/short_en_p03_fp32_logits.npy": {
+      "size_bytes": 622720,
+      "sha256": "66184c7019cf0a7aac7dc5d3be8aa2bfa17a85484bcc04c466deddbe81749ce7"
+    },
+    "experiments/moss_m_exp3b/results/tunisian_ar.json": {
+      "size_bytes": 37754,
+      "sha256": "f705051c3559c7854d8149346cb4dcd1ed9d4a550986e1a73367b785181d9547"
+    },
+    "experiments/moss_m_exp3b/results/tunisian_ar_p00_fp16_logits.npy": {
+      "size_bytes": 622720,
+      "sha256": "ad4c4bdf2b85e76cb85fcca66fd5a3f06741323e6fccb457b7cbcf7cea7654ec"
+    },
+    "experiments/moss_m_exp3b/results/tunisian_ar_p00_fp32_logits.npy": {
+      "size_bytes": 622720,
+      "sha256": "ad4c4bdf2b85e76cb85fcca66fd5a3f06741323e6fccb457b7cbcf7cea7654ec"
+    },
+    "experiments/moss_m_exp3b/results/tunisian_ar_p01_fp16_logits.npy": {
+      "size_bytes": 622720,
+      "sha256": "7a29f9f747d8cf32c78c763010eff04e288d90ab37f7d129918829bd560bb88d"
+    },
+    "experiments/moss_m_exp3b/results/tunisian_ar_p01_fp32_logits.npy": {
+      "size_bytes": 622720,
+      "sha256": "7a29f9f747d8cf32c78c763010eff04e288d90ab37f7d129918829bd560bb88d"
+    },
+    "experiments/moss_m_exp3b/results/tunisian_ar_p02_fp16_logits.npy": {
+      "size_bytes": 622720,
+      "sha256": "c8e3c01857d06af3cf122675f80ab1373dff875c5f6f226ca716cb2d6f03a4ad"
+    },
+    "experiments/moss_m_exp3b/results/tunisian_ar_p02_fp32_logits.npy": {
+      "size_bytes": 622720,
+      "sha256": "c8e3c01857d06af3cf122675f80ab1373dff875c5f6f226ca716cb2d6f03a4ad"
+    },
+    "experiments/moss_m_exp3b/results/tunisian_ar_p03_fp16_logits.npy": {
+      "size_bytes": 622720,
+      "sha256": "c6a569136b5fd1c8bd0cec1788c4ef7c60aec17e28e5db881e20265b763f03b1"
+    },
+    "experiments/moss_m_exp3b/results/tunisian_ar_p03_fp32_logits.npy": {
+      "size_bytes": 622720,
+      "sha256": "c6a569136b5fd1c8bd0cec1788c4ef7c60aec17e28e5db881e20265b763f03b1"
+    }
+  },
+  "protected_assets": {
+    "q4_k_m_gguf": {
+      "path": "experiments/moss_m_exp2/weights_v15/MOSS_TTS_v15_backbone_q4km.gguf",
+      "size_bytes": 5048889536,
+      "sha256": "4a80b1274ef2091046922c2f418de0adc9a032cff81dce2dcbd1534d8d1aabad",
+      "expected_sha256": "4a80b1274ef2091046922c2f418de0adc9a032cff81dce2dcbd1534d8d1aabad",
+      "matches_expected": true
+    },
+    "backbone_bridge": {
+      "path": "experiments/moss_m_exp2/bridge/libbackbone_bridge.so",
+      "size_bytes": 16800,
+      "sha256": "ef5daae495b109a4000b40784665b15bc7a0a65c379f6244ee01799a173407b2",
+      "expected_sha256": "ef5daae495b109a4000b40784665b15bc7a0a65c379f6244ee01799a173407b2",
+      "matches_expected": true
+    },
+    "source_fp16_text_head": {
+      "path": "experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_text.npy",
+      "size_bytes": 1275068544,
+      "sha256": "8aa716de6349980b0a550933afe5539ad24c1e17767760757aec0f7e702b4166",
+      "expected_sha256": "8aa716de6349980b0a550933afe5539ad24c1e17767760757aec0f7e702b4166",
+      "matches_expected": true
+    },
+    "drama3_engine": {
+      "path": "src/drama3_optimized_engine.py",
+      "size_bytes": 51071,
+      "sha256": "50c9570ecd0a3cf6d28344353923fc47c09661fd5fd66f3709fbf010ee117642",
+      "expected_sha256": "50c9570ecd0a3cf6d28344353923fc47c09661fd5fd66f3709fbf010ee117642",
+      "matches_expected": true
+    },
+    "inference": {
+      "path": "src/inference.py",
+      "size_bytes": 44387,
+      "sha256": "e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a",
+      "expected_sha256": "e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a",
+      "matches_expected": true
+    },
+    "dac_codec": {
+      "path": "src/dac_codec.py",
+      "size_bytes": 9503,
+      "sha256": "da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4",
+      "expected_sha256": "da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4",
+      "matches_expected": true
+    },
+    "backup_engine": {
+      "path": "experiments/exp23_1b4/promotion/drama3_optimized_engine.comb17_backup.py",
+      "size_bytes": 45004,
+      "sha256": "047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157",
+      "expected_sha256": "047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157",
+      "matches_expected": true
+    }
+  },
+  "summary": {
+    "mexp3e_files": 14,
+    "mexp3f_files": 3,
+    "mexp3b_files": 102,
+    "protected_assets": 7,
+    "all_expected_hashes_match": true
+  }
+}

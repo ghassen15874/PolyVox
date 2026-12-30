@@ -1,0 +1,25 @@
+{
+  "before_sha256": {
+    "experiments/moss_m_exp3e/child_sampler.jsonl": "0b93d173dea84af98ad697a621ee30465322e951809503bf16af8f1f2de81e32",
+    "experiments/moss_m_exp3e/child_results.json": "6ddf2210a97f60fa85634aa44ef43cc0de3a3045f76df4c635cee3d13ca07284",
+    "experiments/moss_m_exp3e/child_process.json": "7a7e78d884f52af8f5460f3be8c1fbbe7e72a7badebda9dfe1e7305ad780b87b",
+    "experiments/moss_m_exp3e/recovery_timeline.jsonl": "dd74da199584a0a89dce4d821013c18164a7bd4c98144413483a72975a86d9b2",
+    "experiments/moss_m_exp3e/results.json": "b2c039aa07a884d8dce3b39a5552cc6cc148c2e57fd2a4e74feca0d05d7c965b",
+    "experiments/moss_m_exp3e/report_exp3e.md": "af90884147a1f9803bc247a8806b9fccff45e23b40bf1f7a90bada7f6803b7e8",
+    "experiments/moss_m_exp3e/exp3e_backbone_fp32_coexistence.py": "25f873cba896cdefd2e18cf12bd2a7b9371ae07e4f81af1bca41baa91b1aaff8",
+    "experiments/moss_m_exp3e/README.md": "31390482d936c775ebaf8adfbed5dcf3184e4f094f401a30e5dbed0867342bdb",
+    "experiments/moss_m_exp3b/results/real_hidden_validation_report.md": "c44d3b7d89a1193423a125097bae9e40c823a0ecf7bc7318a998575f318d5006"
+  },
+  "after_sha256": {
+    "experiments/moss_m_exp3e/child_sampler.jsonl": "0b93d173dea84af98ad697a621ee30465322e951809503bf16af8f1f2de81e32",
+    "experiments/moss_m_exp3e/child_results.json": "6ddf2210a97f60fa85634aa44ef43cc0de3a3045f76df4c635cee3d13ca07284",
+    "experiments/moss_m_exp3e/child_process.json": "7a7e78d884f52af8f5460f3be8c1fbbe7e72a7badebda9dfe1e7305ad780b87b",
+    "experiments/moss_m_exp3e/recovery_timeline.jsonl": "dd74da199584a0a89dce4d821013c18164a7bd4c98144413483a72975a86d9b2",
+    "experiments/moss_m_exp3e/results.json": "b2c039aa07a884d8dce3b39a5552cc6cc148c2e57fd2a4e74feca0d05d7c965b",
+    "experiments/moss_m_exp3e/report_exp3e.md": "af90884147a1f9803bc247a8806b9fccff45e23b40bf1f7a90bada7f6803b7e8",
+    "experiments/moss_m_exp3e/exp3e_backbone_fp32_coexistence.py": "25f873cba896cdefd2e18cf12bd2a7b9371ae07e4f81af1bca41baa91b1aaff8",
+    "experiments/moss_m_exp3e/README.md": "31390482d936c775ebaf8adfbed5dcf3184e4f094f401a30e5dbed0867342bdb",
+    "experiments/moss_m_exp3b/results/real_hidden_validation_report.md": "c44d3b7d89a1193423a125097bae9e40c823a0ecf7bc7318a998575f318d5006"
+  },
+  "all_unchanged": true
+}

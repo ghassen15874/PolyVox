@@ -1,0 +1,204 @@
+{
+  "ram_cache_0": {
+    "ram_cache_mb": 0,
+    "frames_profiled": 6,
+    "prefill_s": 27.49668353800007,
+    "decode_wall_s": 32.22918645500022,
+    "mean_frame_s": 5.37153107583337,
+    "frame_wall_times_s": [
+      6.731915249999929,
+      4.53597179999997,
+      4.350646031999986,
+      5.1195868680001695,
+      3.9264166700004353,
+      7.538451124999938
+    ],
+    "nvme_actual_disk_read_mib": 3901.7578125,
+    "cpu_iowait_pct": 19.1,
+    "cpu_user_pct": 17.6,
+    "cpu_system_pct": 5.0,
+    "timings_per_frame_ms": {
+      "compute_linear_attn_s": 65.58706600048936,
+      "compute_moe_experts_s": 85.41970916833937,
+      "compute_norm_s": 12.658043333582706,
+      "compute_router_s": 9.849173166382267,
+      "compute_self_attn_s": 13.373305000034938,
+      "compute_shared_expert_s": 10.30243200057157,
+      "compute_tower_s": 28.220151832935397,
+      "fp8_dequant_s": 96.41717583501001,
+      "h2d_copy_s": 3961.178463837238,
+      "ssd_expert_s": 791.2087209995965,
+      "ssd_non_expert_s": 75.57322100107437,
+      "ssd_tower_s": 57.66962599924833
+    },
+    "cache_hits": 0,
+    "cache_misses": 16272,
+    "cache_hit_mib": 0.0,
+    "cache_miss_mib": 34310.19287109375,
+    "expert_adj_frame_overlap_mean": 0.405,
+    "expert_4frame_window_overlap_mean": 0.46875,
+    "expert_top16_coverage_mean": 0.7265625,
+    "expert_history_sample_layer0": [
+      [
+        1,
+        154,
+        155,
+        171,
+        72,
+        147,
+        184,
+        0
+      ],
+      [
+        126,
+        1,
+        120,
+        182,
+        34,
+        41,
+        91,
+        221
+      ],
+      [
+        233,
+        1,
+        87,
+        8,
+        146,
+        159,
+        139,
+        154
+      ],
+      [
+        214,
+        195,
+        115,
+        72,
+        169,
+        6,
+        42,
+        12
+      ],
+      [
+        151,
+        148,
+        23,
+        220,
+        92,
+        72,
+        76,
+        88
+      ]
+    ],
+    "memory_summary": {
+      "peak_gpu_allocated_mib": 247.39306640625,
+      "peak_gpu_reserved_mib": 450.0,
+      "peak_gpu_max_allocated_mib": 410.33349609375,
+      "peak_proc_rss_mib": 10928.21484375,
+      "min_ram_available_mib": 13030.6015625,
+      "peak_swap_used_mib": 6670.875,
+      "avg_cpu_percent": 24.066666666666666
+    }
+  },
+  "ram_cache_3200": {
+    "ram_cache_mb": 3200,
+    "frames_profiled": 6,
+    "prefill_s": 38.26135608599998,
+    "decode_wall_s": 37.945852880000075,
+    "mean_frame_s": 6.324308813333346,
+    "frame_wall_times_s": [
+      12.794571808,
+      4.848824242999854,
+      4.161917125999935,
+      4.329532171999745,
+      4.656377635999888,
+      7.109680540000227
+    ],
+    "nvme_actual_disk_read_mib": 5574.30859375,
+    "cpu_iowait_pct": 16.5,
+    "cpu_user_pct": 14.9,
+    "cpu_system_pct": 4.1,
+    "timings_per_frame_ms": {
+      "compute_linear_attn_s": 51.759994166862576,
+      "compute_moe_experts_s": 84.75418933107903,
+      "compute_norm_s": 12.345260333101274,
+      "compute_router_s": 9.4826031673468,
+      "compute_self_attn_s": 27.433541666596284,
+      "compute_shared_expert_s": 10.166448666495853,
+      "compute_tower_s": 28.60999766699024,
+      "fp8_dequant_s": 94.60640966472056,
+      "h2d_copy_s": 5040.651523328279,
+      "ssd_expert_s": 682.4858433370385,
+      "ssd_non_expert_s": 98.61240700176192,
+      "ssd_tower_s": 22.030569000435207
+    },
+    "cache_hits": 0,
+    "cache_misses": 16272,
+    "cache_hit_mib": 0.0,
+    "cache_miss_mib": 34310.19287109375,
+    "expert_adj_frame_overlap_mean": 0.405,
+    "expert_4frame_window_overlap_mean": 0.46875,
+    "expert_top16_coverage_mean": 0.7265625,
+    "expert_history_sample_layer0": [
+      [
+        1,
+        154,
+        155,
+        171,
+        72,
+        147,
+        184,
+        0
+      ],
+      [
+        126,
+        1,
+        120,
+        182,
+        34,
+        41,
+        91,
+        221
+      ],
+      [
+        233,
+        1,
+        87,
+        8,
+        146,
+        159,
+        139,
+        154
+      ],
+      [
+        214,
+        195,
+        115,
+        72,
+        169,
+        6,
+        42,
+        12
+      ],
+      [
+        151,
+        148,
+        23,
+        220,
+        92,
+        72,
+        76,
+        88
+      ]
+    ],
+    "memory_summary": {
+      "peak_gpu_allocated_mib": 247.39306640625,
+      "peak_gpu_reserved_mib": 450.0,
+      "peak_gpu_max_allocated_mib": 410.33349609375,
+      "peak_proc_rss_mib": 10834.12890625,
+      "min_ram_available_mib": 13322.28125,
+      "peak_swap_used_mib": 4720.91015625,
+      "avg_cpu_percent": 21.516666666666666
+    }
+  }
+}

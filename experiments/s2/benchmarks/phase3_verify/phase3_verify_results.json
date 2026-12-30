@@ -1,0 +1,55 @@
+{
+  "step1_upload_once": {
+    "voice_id": "voice_9d710145876a414989a81d3d9e425729",
+    "model_id": "unified",
+    "available_engines": [
+      "drama-3",
+      "fish-s2-pro"
+    ],
+    "drama3_status": "ready",
+    "s2_status": "not_generated",
+    "original_wav_count": 1
+  },
+  "step2_drama3_speech": {
+    "job_id": "job-6b5a3b65-0c6a-4702-9d24-d9de1008c663",
+    "generated_frames": 57,
+    "duration_s": 2.6471,
+    "wav_sha256": "088034cd9ed40d268e2646ca4ec62ab7bc2a99138c731436e2f23fe206db4bc9"
+  },
+  "step5_s2_autogen_and_reuse": {
+    "job_id": "job-9fcf23ca-fce5-4ad8-bddc-fe749d8cc6fd",
+    "generated_frames": 109,
+    "duration_s": 5.062,
+    "s2_reused_on_explicit_generate": true,
+    "files_in_voice_dir": [
+      "rec_ea708044f0074cf48511fb21016cafa8.codes.pt",
+      "rec_ea708044f0074cf48511fb21016cafa8.s2voice",
+      "rec_ea708044f0074cf48511fb21016cafa8.wav"
+    ]
+  },
+  "step6_and_9_drama3_reuse_and_baseline": {
+    "d3_reused": true,
+    "d3_repeat_sha_matches": true,
+    "baseline_frames": 29,
+    "baseline_wav_sha256": "4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092",
+    "baseline_parity_ok": true
+  },
+  "step7_and_8_restart_revoke_delete": {
+    "persisted_after_restart": {
+      "drama3_status": "ready",
+      "s2_status": "ready"
+    },
+    "consent_revoked_blocks": {
+      "drama3": 403,
+      "fish_s2_pro": 403,
+      "generate_profile": 403
+    },
+    "voice_dir_removed": true,
+    "character_unlinked_voice_id": null
+  },
+  "post_shutdown_gpu": {
+    "used_mib": 8.0,
+    "free_mib": 3891.0
+  },
+  "protected_hashes_unchanged": true
+}

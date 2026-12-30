@@ -1,0 +1,11 @@
+{
+  "duration_s": 60.0,
+  "samples": 120,
+  "minimum_MemAvailable_MiB": 12688.125,
+  "maximum_PSI_full_avg10_percent": 0.55,
+  "maximum_swap_delta_sample_MiB": 11.2656,
+  "peak_GPU_used_MiB": 8,
+  "final_MemAvailable_MiB": 12776.328,
+  "final_PSI_full_avg10_percent": 0.0,
+  "final_GPU_used_MiB": 8
+}

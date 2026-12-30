@@ -1,0 +1,3758 @@
+{
+  "hardware_runtime": {
+    "cpu_model": "11th Gen Intel(R) Core(TM) i5-11320H @ 3.20GHz",
+    "logical_cpus": 8,
+    "caches": [
+      {
+        "index": "index0",
+        "level": 1,
+        "type": "Data",
+        "size": "48K",
+        "ways": 12,
+        "line_size": 64,
+        "shared_cpu_list": "0,4"
+      },
+      {
+        "index": "index1",
+        "level": 1,
+        "type": "Instruction",
+        "size": "32K",
+        "ways": 8,
+        "line_size": 64,
+        "shared_cpu_list": "0,4"
+      },
+      {
+        "index": "index2",
+        "level": 2,
+        "type": "Unified",
+        "size": "1280K",
+        "ways": 20,
+        "line_size": 64,
+        "shared_cpu_list": "0,4"
+      },
+      {
+        "index": "index3",
+        "level": 3,
+        "type": "Unified",
+        "size": "8192K",
+        "ways": 8,
+        "line_size": 64,
+        "shared_cpu_list": "0-7"
+      }
+    ],
+    "simd_flags": [
+      "fma",
+      "avx",
+      "f16c",
+      "avx2",
+      "avx512f",
+      "avx512dq",
+      "avx512bw",
+      "avx512vl",
+      "avx512_vbmi2",
+      "avx512_vnni"
+    ],
+    "has_avx512_bf16": false,
+    "torch_version": "2.6.0+cu124",
+    "num_threads": 4,
+    "num_interop_threads": 4,
+    "mkldnn_enabled": true,
+    "page_size_bytes": 4096
+  },
+  "total_ad_keys_in_index": 192,
+  "materialized_ram_dense_count": 192,
+  "all_materialized_present": true,
+  "total_bytes": 2445558784,
+  "total_mib": 2332.2666015625,
+  "linear_mib": 1964.0,
+  "embedding_mib": 368.0,
+  "norm_mib": 0.2666015625,
+  "aligned_64_count": 192,
+  "aligned_4096_count": 2,
+  "contiguous_count": 192,
+  "linear_count": 87,
+  "non_zero_vaddr_gaps_between_consecutive_linears": 86,
+  "shard_distribution": {
+    "model-00014-of-00015.safetensors": 77,
+    "model-00015-of-00015.safetensors": 115
+  },
+  "intermediate_contiguity_probe": {
+    "wqkv_q_contig": true,
+    "wqkv_q_b_contig_before_sdpa": true,
+    "wqkv_q_b_stride": [
+      4096,
+      256,
+      4096,
+      1
+    ],
+    "k_cat_contig": true,
+    "k_rep_contig": true,
+    "k_rep_stride": [
+      69632,
+      4352,
+      256,
+      1
+    ],
+    "k_rep_bytes": 139264
+  },
+  "tensors": [
+    {
+      "runtime_order": 0,
+      "name": "audio_decoder.codebook_embeddings.weight",
+      "shape": [
+        40960,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 167772160,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe95daff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 835168
+    },
+    {
+      "runtime_order": 1,
+      "name": "audio_decoder_mtp_shared.layers.0.semantic_embedding.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x462f8880",
+      "align_mod_64": 0,
+      "align_mod_4096": 2176,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 399340128
+    },
+    {
+      "runtime_order": 2,
+      "name": "audio_decoder_mtp_shared.layers.0.enorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x44ce7380",
+      "align_mod_64": 0,
+      "align_mod_4096": 896,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 399327840
+    },
+    {
+      "runtime_order": 3,
+      "name": "audio_decoder_mtp_shared.layers.0.hnorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x44ce83c0",
+      "align_mod_64": 0,
+      "align_mod_4096": 960,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 399336032
+    },
+    {
+      "runtime_order": 4,
+      "name": "audio_decoder_mtp_shared.layers.0.eh_proj.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        4096,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x472f88c0",
+      "align_mod_64": 0,
+      "align_mod_4096": 2240,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 382550624
+    },
+    {
+      "runtime_order": 5,
+      "name": "audio_decoder_mtp_shared.layers.0.transformer_layer.attention_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x453a4e40",
+      "align_mod_64": 0,
+      "align_mod_4096": 3648,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 470644320
+    },
+    {
+      "runtime_order": 6,
+      "name": "audio_decoder_mtp_shared.layers.0.transformer_layer.attention.wqkv.weight",
+      "shape": [
+        9216,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 37748736,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe7e1bff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 432895584
+    },
+    {
+      "runtime_order": 7,
+      "name": "audio_decoder_mtp_shared.layers.0.transformer_layer.attention.q_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 512,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x453af6c0",
+      "align_mod_64": 0,
+      "align_mod_4096": 1728,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 416117856
+    },
+    {
+      "runtime_order": 8,
+      "name": "audio_decoder_mtp_shared.layers.0.transformer_layer.attention.k_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 512,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x455098c0",
+      "align_mod_64": 0,
+      "align_mod_4096": 2240,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 416117344
+    },
+    {
+      "runtime_order": 9,
+      "name": "audio_decoder_mtp_shared.layers.0.transformer_layer.attention.wo.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        4096,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x482f8900",
+      "align_mod_64": 0,
+      "align_mod_4096": 2304,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 416118368
+    },
+    {
+      "runtime_order": 10,
+      "name": "audio_decoder_mtp_shared.layers.0.transformer_layer.ffn_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x453b1f40",
+      "align_mod_64": 0,
+      "align_mod_4096": 3904,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 546145888
+    },
+    {
+      "runtime_order": 11,
+      "name": "audio_decoder_mtp_shared.layers.0.transformer_layer.feed_forward.w1.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 25165824,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe8fc7ff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 470648416
+    },
+    {
+      "runtime_order": 12,
+      "name": "audio_decoder_mtp_shared.layers.0.transformer_layer.feed_forward.w2.weight",
+      "shape": [
+        2048,
+        6144
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 25165824,
+      "strides": [
+        6144,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe8f47ff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 495814240
+    },
+    {
+      "runtime_order": 13,
+      "name": "audio_decoder_mtp_shared.layers.0.transformer_layer.feed_forward.w3.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 25165824,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe8ee7ff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 520980064
+    },
+    {
+      "runtime_order": 14,
+      "name": "audio_decoder_mtp_shared.layers.0.final_layernorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x4550c980",
+      "align_mod_64": 0,
+      "align_mod_4096": 2432,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 399331936
+    },
+    {
+      "runtime_order": 15,
+      "name": "audio_decoder_mtp_shared.layers.1.semantic_embedding.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x492f8940",
+      "align_mod_64": 0,
+      "align_mod_4096": 2368,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 562939488
+    },
+    {
+      "runtime_order": 16,
+      "name": "audio_decoder_mtp_shared.layers.1.enorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x4550d9c0",
+      "align_mod_64": 0,
+      "align_mod_4096": 2496,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 562927200
+    },
+    {
+      "runtime_order": 17,
+      "name": "audio_decoder_mtp_shared.layers.1.hnorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x453b5680",
+      "align_mod_64": 0,
+      "align_mod_4096": 1664,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 562935392
+    },
+    {
+      "runtime_order": 18,
+      "name": "audio_decoder_mtp_shared.layers.1.eh_proj.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        4096,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x4a2f8980",
+      "align_mod_64": 0,
+      "align_mod_4096": 2432,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 546149984
+    },
+    {
+      "runtime_order": 19,
+      "name": "audio_decoder_mtp_shared.layers.1.transformer_layer.attention_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x453b66c0",
+      "align_mod_64": 0,
+      "align_mod_4096": 1728,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 634243680
+    },
+    {
+      "runtime_order": 20,
+      "name": "audio_decoder_mtp_shared.layers.1.transformer_layer.attention.wqkv.weight",
+      "shape": [
+        9216,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 37748736,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe7d9bff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 596494944
+    },
+    {
+      "runtime_order": 21,
+      "name": "audio_decoder_mtp_shared.layers.1.transformer_layer.attention.q_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 512,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x453b0b40",
+      "align_mod_64": 0,
+      "align_mod_4096": 2880,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 579717216
+    },
+    {
+      "runtime_order": 22,
+      "name": "audio_decoder_mtp_shared.layers.1.transformer_layer.attention.k_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 512,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x453b16c0",
+      "align_mod_64": 0,
+      "align_mod_4096": 1728,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 579716704
+    },
+    {
+      "runtime_order": 23,
+      "name": "audio_decoder_mtp_shared.layers.1.transformer_layer.attention.wo.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        4096,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x4b2f89c0",
+      "align_mod_64": 0,
+      "align_mod_4096": 2496,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 579717728
+    },
+    {
+      "runtime_order": 24,
+      "name": "audio_decoder_mtp_shared.layers.1.transformer_layer.ffn_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x453b9180",
+      "align_mod_64": 0,
+      "align_mod_4096": 384,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 709745248
+    },
+    {
+      "runtime_order": 25,
+      "name": "audio_decoder_mtp_shared.layers.1.transformer_layer.feed_forward.w1.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 25165824,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe8e87ff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 634247776
+    },
+    {
+      "runtime_order": 26,
+      "name": "audio_decoder_mtp_shared.layers.1.transformer_layer.feed_forward.w2.weight",
+      "shape": [
+        2048,
+        6144
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 25165824,
+      "strides": [
+        6144,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe8e07ff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 659413600
+    },
+    {
+      "runtime_order": 27,
+      "name": "audio_decoder_mtp_shared.layers.1.transformer_layer.feed_forward.w3.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 25165824,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe8d87ff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 684579424
+    },
+    {
+      "runtime_order": 28,
+      "name": "audio_decoder_mtp_shared.layers.1.final_layernorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x455c3700",
+      "align_mod_64": 0,
+      "align_mod_4096": 1792,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 562931296
+    },
+    {
+      "runtime_order": 29,
+      "name": "audio_decoder_mtp_shared.layers.2.semantic_embedding.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x4c2f8a00",
+      "align_mod_64": 0,
+      "align_mod_4096": 2560,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 726538848
+    },
+    {
+      "runtime_order": 30,
+      "name": "audio_decoder_mtp_shared.layers.2.enorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x455c4740",
+      "align_mod_64": 0,
+      "align_mod_4096": 1856,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 726526560
+    },
+    {
+      "runtime_order": 31,
+      "name": "audio_decoder_mtp_shared.layers.2.hnorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x455c5780",
+      "align_mod_64": 0,
+      "align_mod_4096": 1920,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 726534752
+    },
+    {
+      "runtime_order": 32,
+      "name": "audio_decoder_mtp_shared.layers.2.eh_proj.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        4096,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x4d2f8a40",
+      "align_mod_64": 0,
+      "align_mod_4096": 2624,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 709749344
+    },
+    {
+      "runtime_order": 33,
+      "name": "audio_decoder_mtp_shared.layers.2.transformer_layer.attention_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x453b7700",
+      "align_mod_64": 0,
+      "align_mod_4096": 1792,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 797843040
+    },
+    {
+      "runtime_order": 34,
+      "name": "audio_decoder_mtp_shared.layers.2.transformer_layer.attention.wqkv.weight",
+      "shape": [
+        9216,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 37748736,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe7d1bff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 760094304
+    },
+    {
+      "runtime_order": 35,
+      "name": "audio_decoder_mtp_shared.layers.2.transformer_layer.attention.q_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 512,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x453bbb00",
+      "align_mod_64": 0,
+      "align_mod_4096": 2816,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 743316576
+    },
+    {
+      "runtime_order": 36,
+      "name": "audio_decoder_mtp_shared.layers.2.transformer_layer.attention.k_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 512,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x453b8a00",
+      "align_mod_64": 0,
+      "align_mod_4096": 2560,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 743316064
+    },
+    {
+      "runtime_order": 37,
+      "name": "audio_decoder_mtp_shared.layers.2.transformer_layer.attention.wo.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        4096,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x4e2f8a80",
+      "align_mod_64": 0,
+      "align_mod_4096": 2688,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 743317088
+    },
+    {
+      "runtime_order": 38,
+      "name": "audio_decoder_mtp_shared.layers.2.transformer_layer.ffn_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x45664b40",
+      "align_mod_64": 0,
+      "align_mod_4096": 2880,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 873344608
+    },
+    {
+      "runtime_order": 39,
+      "name": "audio_decoder_mtp_shared.layers.2.transformer_layer.feed_forward.w1.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 25165824,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe8d07ff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 797847136
+    },
+    {
+      "runtime_order": 40,
+      "name": "audio_decoder_mtp_shared.layers.2.transformer_layer.feed_forward.w2.weight",
+      "shape": [
+        2048,
+        6144
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 25165824,
+      "strides": [
+        6144,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe8ca7ff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 823012960
+    },
+    {
+      "runtime_order": 41,
+      "name": "audio_decoder_mtp_shared.layers.2.transformer_layer.feed_forward.w3.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 25165824,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe8c27ff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 848178784
+    },
+    {
+      "runtime_order": 42,
+      "name": "audio_decoder_mtp_shared.layers.2.final_layernorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x45666d00",
+      "align_mod_64": 0,
+      "align_mod_4096": 3328,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 726530656
+    },
+    {
+      "runtime_order": 43,
+      "name": "audio_decoder_mtp_shared.layers.3.semantic_embedding.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x4f2f8ac0",
+      "align_mod_64": 0,
+      "align_mod_4096": 2752,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 890138208
+    },
+    {
+      "runtime_order": 44,
+      "name": "audio_decoder_mtp_shared.layers.3.enorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x45668740",
+      "align_mod_64": 0,
+      "align_mod_4096": 1856,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 890125920
+    },
+    {
+      "runtime_order": 45,
+      "name": "audio_decoder_mtp_shared.layers.3.hnorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x45417f80",
+      "align_mod_64": 0,
+      "align_mod_4096": 3968,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 890134112
+    },
+    {
+      "runtime_order": 46,
+      "name": "audio_decoder_mtp_shared.layers.3.eh_proj.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        4096,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x502f8b00",
+      "align_mod_64": 0,
+      "align_mod_4096": 2816,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 873348704
+    },
+    {
+      "runtime_order": 47,
+      "name": "audio_decoder_mtp_shared.layers.3.transformer_layer.attention_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x455c75c0",
+      "align_mod_64": 0,
+      "align_mod_4096": 1472,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 961442400
+    },
+    {
+      "runtime_order": 48,
+      "name": "audio_decoder_mtp_shared.layers.3.transformer_layer.attention.wqkv.weight",
+      "shape": [
+        9216,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 37748736,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe7cf7fe040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 923693664
+    },
+    {
+      "runtime_order": 49,
+      "name": "audio_decoder_mtp_shared.layers.3.transformer_layer.attention.q_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 512,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x455c8a40",
+      "align_mod_64": 0,
+      "align_mod_4096": 2624,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 906915936
+    },
+    {
+      "runtime_order": 50,
+      "name": "audio_decoder_mtp_shared.layers.3.transformer_layer.attention.k_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 512,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x45669ac0",
+      "align_mod_64": 0,
+      "align_mod_4096": 2752,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 906915424
+    },
+    {
+      "runtime_order": 51,
+      "name": "audio_decoder_mtp_shared.layers.3.transformer_layer.attention.wo.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        4096,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x512f8b40",
+      "align_mod_64": 0,
+      "align_mod_4096": 2880,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 906916448
+    },
+    {
+      "runtime_order": 52,
+      "name": "audio_decoder_mtp_shared.layers.3.transformer_layer.ffn_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x45421700",
+      "align_mod_64": 0,
+      "align_mod_4096": 1792,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 1036943968
+    },
+    {
+      "runtime_order": 53,
+      "name": "audio_decoder_mtp_shared.layers.3.transformer_layer.feed_forward.w1.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 25165824,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe8ba7ff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 961446496
+    },
+    {
+      "runtime_order": 54,
+      "name": "audio_decoder_mtp_shared.layers.3.transformer_layer.feed_forward.w2.weight",
+      "shape": [
+        2048,
+        6144
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 25165824,
+      "strides": [
+        6144,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe8b47ff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 986612320
+    },
+    {
+      "runtime_order": 55,
+      "name": "audio_decoder_mtp_shared.layers.3.transformer_layer.feed_forward.w3.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 25165824,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe8ac7ff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 1011778144
+    },
+    {
+      "runtime_order": 56,
+      "name": "audio_decoder_mtp_shared.layers.3.final_layernorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x4546e740",
+      "align_mod_64": 0,
+      "align_mod_4096": 1856,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 890130016
+    },
+    {
+      "runtime_order": 57,
+      "name": "audio_decoder_mtp.layers.0.codebook_embedding.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x522f8b80",
+      "align_mod_64": 0,
+      "align_mod_4096": 2944,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 168607328
+    },
+    {
+      "runtime_order": 58,
+      "name": "audio_decoder_mtp.layers.0.enorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x4541f7c0",
+      "align_mod_64": 0,
+      "align_mod_4096": 1984,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 202161760
+    },
+    {
+      "runtime_order": 59,
+      "name": "audio_decoder_mtp.layers.0.hnorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x4546fbc0",
+      "align_mod_64": 0,
+      "align_mod_4096": 3008,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 202169952
+    },
+    {
+      "runtime_order": 60,
+      "name": "audio_decoder_mtp.layers.0.eh_proj.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        4096,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x532f8bc0",
+      "align_mod_64": 0,
+      "align_mod_4096": 3008,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 185384544
+    },
+    {
+      "runtime_order": 61,
+      "name": "audio_decoder_mtp.layers.0.transformer_layer.attention_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x45470c00",
+      "align_mod_64": 0,
+      "align_mod_4096": 3072,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 256701024
+    },
+    {
+      "runtime_order": 62,
+      "name": "audio_decoder_mtp.layers.0.transformer_layer.attention.wqkv.weight",
+      "shape": [
+        9216,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 37748736,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe7cd3fd040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 218952288
+    },
+    {
+      "runtime_order": 63,
+      "name": "audio_decoder_mtp.layers.0.transformer_layer.attention.q_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 512,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x45420b40",
+      "align_mod_64": 0,
+      "align_mod_4096": 2880,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 202174560
+    },
+    {
+      "runtime_order": 64,
+      "name": "audio_decoder_mtp.layers.0.transformer_layer.attention.k_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 512,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x45471f80",
+      "align_mod_64": 0,
+      "align_mod_4096": 3968,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 202174048
+    },
+    {
+      "runtime_order": 65,
+      "name": "audio_decoder_mtp.layers.0.transformer_layer.attention.wo.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        4096,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x542f8c00",
+      "align_mod_64": 0,
+      "align_mod_4096": 3072,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 202175072
+    },
+    {
+      "runtime_order": 66,
+      "name": "audio_decoder_mtp.layers.0.transformer_layer.ffn_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x453e56c0",
+      "align_mod_64": 0,
+      "align_mod_4096": 1728,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 332202592
+    },
+    {
+      "runtime_order": 67,
+      "name": "audio_decoder_mtp.layers.0.transformer_layer.feed_forward.w1.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 25165824,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe8a47ff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 256705120
+    },
+    {
+      "runtime_order": 68,
+      "name": "audio_decoder_mtp.layers.0.transformer_layer.feed_forward.w2.weight",
+      "shape": [
+        2048,
+        6144
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 25165824,
+      "strides": [
+        6144,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe89e7ff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 281870944
+    },
+    {
+      "runtime_order": 69,
+      "name": "audio_decoder_mtp.layers.0.transformer_layer.feed_forward.w3.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 25165824,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe8987ff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 307036768
+    },
+    {
+      "runtime_order": 70,
+      "name": "audio_decoder_mtp.layers.0.final_layernorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x453e7800",
+      "align_mod_64": 0,
+      "align_mod_4096": 2048,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 202165856
+    },
+    {
+      "runtime_order": 71,
+      "name": "audio_decoder_mtp.layers.1.codebook_embedding.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x552f8c40",
+      "align_mod_64": 0,
+      "align_mod_4096": 3136,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 332206688
+    },
+    {
+      "runtime_order": 72,
+      "name": "audio_decoder_mtp.layers.1.enorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x453e8b80",
+      "align_mod_64": 0,
+      "align_mod_4096": 2944,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 365761120
+    },
+    {
+      "runtime_order": 73,
+      "name": "audio_decoder_mtp.layers.1.hnorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x45440480",
+      "align_mod_64": 0,
+      "align_mod_4096": 1152,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 365765216
+    },
+    {
+      "runtime_order": 74,
+      "name": "audio_decoder_mtp.layers.1.eh_proj.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        4096,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x562f8c80",
+      "align_mod_64": 0,
+      "align_mod_4096": 3200,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 348983904
+    },
+    {
+      "runtime_order": 75,
+      "name": "audio_decoder_mtp.layers.1.transformer_layer.attention_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x454414c0",
+      "align_mod_64": 0,
+      "align_mod_4096": 1216,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 382546528
+    },
+    {
+      "runtime_order": 76,
+      "name": "audio_decoder_mtp.layers.1.transformer_layer.attention.wqkv.weight",
+      "shape": [
+        9216,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 37748736,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe7caffc040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 151015192
+    },
+    {
+      "runtime_order": 77,
+      "name": "audio_decoder_mtp.layers.1.transformer_layer.attention.q_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 512,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x454733c0",
+      "align_mod_64": 0,
+      "align_mod_4096": 960,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 151014680
+    },
+    {
+      "runtime_order": 78,
+      "name": "audio_decoder_mtp.layers.1.transformer_layer.attention.k_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 512,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x45473c80",
+      "align_mod_64": 0,
+      "align_mod_4096": 3200,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 151014168
+    },
+    {
+      "runtime_order": 79,
+      "name": "audio_decoder_mtp.layers.1.transformer_layer.attention.wo.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        4096,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x572f8cc0",
+      "align_mod_64": 0,
+      "align_mod_4096": 3264,
+      "shard": "model-00014-of-00015.safetensors",
+      "file_offset": 365769312
+    },
+    {
+      "runtime_order": 80,
+      "name": "audio_decoder_mtp.layers.1.transformer_layer.ffn_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x45444a80",
+      "align_mod_64": 0,
+      "align_mod_4096": 2688,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 264261400
+    },
+    {
+      "runtime_order": 81,
+      "name": "audio_decoder_mtp.layers.1.transformer_layer.feed_forward.w1.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 25165824,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe8907ff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 188763928
+    },
+    {
+      "runtime_order": 82,
+      "name": "audio_decoder_mtp.layers.1.transformer_layer.feed_forward.w2.weight",
+      "shape": [
+        2048,
+        6144
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 25165824,
+      "strides": [
+        6144,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe8887ff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 213929752
+    },
+    {
+      "runtime_order": 83,
+      "name": "audio_decoder_mtp.layers.1.transformer_layer.feed_forward.w3.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 25165824,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe8807ff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 239095576
+    },
+    {
+      "runtime_order": 84,
+      "name": "audio_decoder_mtp.layers.1.final_layernorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x45620300",
+      "align_mod_64": 0,
+      "align_mod_4096": 768,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 151010072
+    },
+    {
+      "runtime_order": 85,
+      "name": "audio_decoder_mtp.layers.2.codebook_embedding.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x582f8d00",
+      "align_mod_64": 0,
+      "align_mod_4096": 3328,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 264265496
+    },
+    {
+      "runtime_order": 86,
+      "name": "audio_decoder_mtp.layers.2.enorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x45622300",
+      "align_mod_64": 0,
+      "align_mod_4096": 768,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 297819928
+    },
+    {
+      "runtime_order": 87,
+      "name": "audio_decoder_mtp.layers.2.hnorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x45623340",
+      "align_mod_64": 0,
+      "align_mod_4096": 832,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 297828120
+    },
+    {
+      "runtime_order": 88,
+      "name": "audio_decoder_mtp.layers.2.eh_proj.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        4096,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x592f8d40",
+      "align_mod_64": 0,
+      "align_mod_4096": 3392,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 281042712
+    },
+    {
+      "runtime_order": 89,
+      "name": "audio_decoder_mtp.layers.2.transformer_layer.attention_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x454432c0",
+      "align_mod_64": 0,
+      "align_mod_4096": 704,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 352359192
+    },
+    {
+      "runtime_order": 90,
+      "name": "audio_decoder_mtp.layers.2.transformer_layer.attention.wqkv.weight",
+      "shape": [
+        9216,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 37748736,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe7c8bfb040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 314610456
+    },
+    {
+      "runtime_order": 91,
+      "name": "audio_decoder_mtp.layers.2.transformer_layer.attention.q_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 512,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x45444300",
+      "align_mod_64": 0,
+      "align_mod_4096": 768,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 297832728
+    },
+    {
+      "runtime_order": 92,
+      "name": "audio_decoder_mtp.layers.2.transformer_layer.attention.k_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 512,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x45444800",
+      "align_mod_64": 0,
+      "align_mod_4096": 2048,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 297832216
+    },
+    {
+      "runtime_order": 93,
+      "name": "audio_decoder_mtp.layers.2.transformer_layer.attention.wo.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        4096,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x5a2f8d80",
+      "align_mod_64": 0,
+      "align_mod_4096": 3456,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 297833240
+    },
+    {
+      "runtime_order": 94,
+      "name": "audio_decoder_mtp.layers.2.transformer_layer.ffn_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x45466a40",
+      "align_mod_64": 0,
+      "align_mod_4096": 2624,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 427860760
+    },
+    {
+      "runtime_order": 95,
+      "name": "audio_decoder_mtp.layers.2.transformer_layer.feed_forward.w1.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 25165824,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe87a7ff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 352363288
+    },
+    {
+      "runtime_order": 96,
+      "name": "audio_decoder_mtp.layers.2.transformer_layer.feed_forward.w2.weight",
+      "shape": [
+        2048,
+        6144
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 25165824,
+      "strides": [
+        6144,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe8747ff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 377529112
+    },
+    {
+      "runtime_order": 97,
+      "name": "audio_decoder_mtp.layers.2.transformer_layer.feed_forward.w3.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 25165824,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe86c7ff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 402694936
+    },
+    {
+      "runtime_order": 98,
+      "name": "audio_decoder_mtp.layers.2.final_layernorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x45567680",
+      "align_mod_64": 0,
+      "align_mod_4096": 1664,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 297824024
+    },
+    {
+      "runtime_order": 99,
+      "name": "audio_decoder_mtp.layers.3.codebook_embedding.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x5b2f8dc0",
+      "align_mod_64": 0,
+      "align_mod_4096": 3520,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 427864856
+    },
+    {
+      "runtime_order": 100,
+      "name": "audio_decoder_mtp.layers.3.enorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x455686c0",
+      "align_mod_64": 0,
+      "align_mod_4096": 1728,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 461419288
+    },
+    {
+      "runtime_order": 101,
+      "name": "audio_decoder_mtp.layers.3.hnorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x45569700",
+      "align_mod_64": 0,
+      "align_mod_4096": 1792,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 461427480
+    },
+    {
+      "runtime_order": 102,
+      "name": "audio_decoder_mtp.layers.3.eh_proj.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        4096,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x5c2f8e00",
+      "align_mod_64": 0,
+      "align_mod_4096": 3584,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 444642072
+    },
+    {
+      "runtime_order": 103,
+      "name": "audio_decoder_mtp.layers.3.transformer_layer.attention_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x4556a740",
+      "align_mod_64": 0,
+      "align_mod_4096": 1856,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 515958552
+    },
+    {
+      "runtime_order": 104,
+      "name": "audio_decoder_mtp.layers.3.transformer_layer.attention.wqkv.weight",
+      "shape": [
+        9216,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 37748736,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe7c67fa040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 478209816
+    },
+    {
+      "runtime_order": 105,
+      "name": "audio_decoder_mtp.layers.3.transformer_layer.attention.q_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 512,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x454662c0",
+      "align_mod_64": 0,
+      "align_mod_4096": 704,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 461432088
+    },
+    {
+      "runtime_order": 106,
+      "name": "audio_decoder_mtp.layers.3.transformer_layer.attention.k_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 512,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x4556b780",
+      "align_mod_64": 0,
+      "align_mod_4096": 1920,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 461431576
+    },
+    {
+      "runtime_order": 107,
+      "name": "audio_decoder_mtp.layers.3.transformer_layer.attention.wo.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        4096,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x5d2f8e40",
+      "align_mod_64": 0,
+      "align_mod_4096": 3648,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 461432600
+    },
+    {
+      "runtime_order": 108,
+      "name": "audio_decoder_mtp.layers.3.transformer_layer.ffn_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x454123c0",
+      "align_mod_64": 0,
+      "align_mod_4096": 960,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 591460120
+    },
+    {
+      "runtime_order": 109,
+      "name": "audio_decoder_mtp.layers.3.transformer_layer.feed_forward.w1.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 25165824,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe8647ff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 515962648
+    },
+    {
+      "runtime_order": 110,
+      "name": "audio_decoder_mtp.layers.3.transformer_layer.feed_forward.w2.weight",
+      "shape": [
+        2048,
+        6144
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 25165824,
+      "strides": [
+        6144,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe85c7ff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 541128472
+    },
+    {
+      "runtime_order": 111,
+      "name": "audio_decoder_mtp.layers.3.transformer_layer.feed_forward.w3.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 25165824,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe8567ff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 566294296
+    },
+    {
+      "runtime_order": 112,
+      "name": "audio_decoder_mtp.layers.3.final_layernorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x45413b00",
+      "align_mod_64": 0,
+      "align_mod_4096": 2816,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 461423384
+    },
+    {
+      "runtime_order": 113,
+      "name": "audio_decoder_mtp.layers.4.codebook_embedding.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x5e2f8e80",
+      "align_mod_64": 0,
+      "align_mod_4096": 3712,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 591464216
+    },
+    {
+      "runtime_order": 114,
+      "name": "audio_decoder_mtp.layers.4.enorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x45415040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 625018648
+    },
+    {
+      "runtime_order": 115,
+      "name": "audio_decoder_mtp.layers.4.hnorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x45416080",
+      "align_mod_64": 0,
+      "align_mod_4096": 128,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 625026840
+    },
+    {
+      "runtime_order": 116,
+      "name": "audio_decoder_mtp.layers.4.eh_proj.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        4096,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x5f2f8ec0",
+      "align_mod_64": 0,
+      "align_mod_4096": 3776,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 608241432
+    },
+    {
+      "runtime_order": 117,
+      "name": "audio_decoder_mtp.layers.4.transformer_layer.attention_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x45418fc0",
+      "align_mod_64": 0,
+      "align_mod_4096": 4032,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 679557912
+    },
+    {
+      "runtime_order": 118,
+      "name": "audio_decoder_mtp.layers.4.transformer_layer.attention.wqkv.weight",
+      "shape": [
+        9216,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 37748736,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe7c43f9040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 641809176
+    },
+    {
+      "runtime_order": 119,
+      "name": "audio_decoder_mtp.layers.4.transformer_layer.attention.q_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 512,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x45417400",
+      "align_mod_64": 0,
+      "align_mod_4096": 1024,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 625031448
+    },
+    {
+      "runtime_order": 120,
+      "name": "audio_decoder_mtp.layers.4.transformer_layer.attention.k_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 512,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x45417cc0",
+      "align_mod_64": 0,
+      "align_mod_4096": 3264,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 625030936
+    },
+    {
+      "runtime_order": 121,
+      "name": "audio_decoder_mtp.layers.4.transformer_layer.attention.wo.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        4096,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x602f8f00",
+      "align_mod_64": 0,
+      "align_mod_4096": 3840,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 625031960
+    },
+    {
+      "runtime_order": 122,
+      "name": "audio_decoder_mtp.layers.4.transformer_layer.ffn_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x4541bac0",
+      "align_mod_64": 0,
+      "align_mod_4096": 2752,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 755059480
+    },
+    {
+      "runtime_order": 123,
+      "name": "audio_decoder_mtp.layers.4.transformer_layer.feed_forward.w1.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 25165824,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe84e7ff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 679562008
+    },
+    {
+      "runtime_order": 124,
+      "name": "audio_decoder_mtp.layers.4.transformer_layer.feed_forward.w2.weight",
+      "shape": [
+        2048,
+        6144
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 25165824,
+      "strides": [
+        6144,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe8467ff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 704727832
+    },
+    {
+      "runtime_order": 125,
+      "name": "audio_decoder_mtp.layers.4.transformer_layer.feed_forward.w3.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 25165824,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe8407ff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 729893656
+    },
+    {
+      "runtime_order": 126,
+      "name": "audio_decoder_mtp.layers.4.final_layernorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x4541d880",
+      "align_mod_64": 0,
+      "align_mod_4096": 2176,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 625022744
+    },
+    {
+      "runtime_order": 127,
+      "name": "audio_decoder_mtp.layers.5.codebook_embedding.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x612f8f40",
+      "align_mod_64": 0,
+      "align_mod_4096": 3904,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 755063576
+    },
+    {
+      "runtime_order": 128,
+      "name": "audio_decoder_mtp.layers.5.enorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x4541a340",
+      "align_mod_64": 0,
+      "align_mod_4096": 832,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 788618008
+    },
+    {
+      "runtime_order": 129,
+      "name": "audio_decoder_mtp.layers.5.hnorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x4545d000",
+      "align_mod_64": 0,
+      "align_mod_4096": 0,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 788626200
+    },
+    {
+      "runtime_order": 130,
+      "name": "audio_decoder_mtp.layers.5.eh_proj.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        4096,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x622f8f80",
+      "align_mod_64": 0,
+      "align_mod_4096": 3968,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 771840792
+    },
+    {
+      "runtime_order": 131,
+      "name": "audio_decoder_mtp.layers.5.transformer_layer.attention_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x4545e040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 843157272
+    },
+    {
+      "runtime_order": 132,
+      "name": "audio_decoder_mtp.layers.5.transformer_layer.attention.wqkv.weight",
+      "shape": [
+        9216,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 37748736,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe7c1ff8040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 805408536
+    },
+    {
+      "runtime_order": 133,
+      "name": "audio_decoder_mtp.layers.5.transformer_layer.attention.q_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 512,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x4541b700",
+      "align_mod_64": 0,
+      "align_mod_4096": 1792,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 788630808
+    },
+    {
+      "runtime_order": 134,
+      "name": "audio_decoder_mtp.layers.5.transformer_layer.attention.k_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 512,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x4545f140",
+      "align_mod_64": 0,
+      "align_mod_4096": 320,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 788630296
+    },
+    {
+      "runtime_order": 135,
+      "name": "audio_decoder_mtp.layers.5.transformer_layer.attention.wo.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        4096,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x632f8fc0",
+      "align_mod_64": 0,
+      "align_mod_4096": 4032,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 788631320
+    },
+    {
+      "runtime_order": 136,
+      "name": "audio_decoder_mtp.layers.5.transformer_layer.ffn_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x44ce0f40",
+      "align_mod_64": 0,
+      "align_mod_4096": 3904,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 918658840
+    },
+    {
+      "runtime_order": 137,
+      "name": "audio_decoder_mtp.layers.5.transformer_layer.feed_forward.w1.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 25165824,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe8387ff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 843161368
+    },
+    {
+      "runtime_order": 138,
+      "name": "audio_decoder_mtp.layers.5.transformer_layer.feed_forward.w2.weight",
+      "shape": [
+        2048,
+        6144
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 25165824,
+      "strides": [
+        6144,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe8307ff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 868327192
+    },
+    {
+      "runtime_order": 139,
+      "name": "audio_decoder_mtp.layers.5.transformer_layer.feed_forward.w3.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 25165824,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe8287ff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 893493016
+    },
+    {
+      "runtime_order": 140,
+      "name": "audio_decoder_mtp.layers.5.final_layernorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x44ce29c0",
+      "align_mod_64": 0,
+      "align_mod_4096": 2496,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 788622104
+    },
+    {
+      "runtime_order": 141,
+      "name": "audio_decoder_mtp.layers.6.codebook_embedding.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x642f9000",
+      "align_mod_64": 0,
+      "align_mod_4096": 0,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 918662936
+    },
+    {
+      "runtime_order": 142,
+      "name": "audio_decoder_mtp.layers.6.enorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x45460580",
+      "align_mod_64": 0,
+      "align_mod_4096": 1408,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 952217368
+    },
+    {
+      "runtime_order": 143,
+      "name": "audio_decoder_mtp.layers.6.hnorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x44ce3e00",
+      "align_mod_64": 0,
+      "align_mod_4096": 3584,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 952225560
+    },
+    {
+      "runtime_order": 144,
+      "name": "audio_decoder_mtp.layers.6.eh_proj.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        4096,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x652f9040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 935440152
+    },
+    {
+      "runtime_order": 145,
+      "name": "audio_decoder_mtp.layers.6.transformer_layer.attention_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x44ce4e40",
+      "align_mod_64": 0,
+      "align_mod_4096": 3648,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 1006756632
+    },
+    {
+      "runtime_order": 146,
+      "name": "audio_decoder_mtp.layers.6.transformer_layer.attention.wqkv.weight",
+      "shape": [
+        9216,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 37748736,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe7bfbf7040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 969007896
+    },
+    {
+      "runtime_order": 147,
+      "name": "audio_decoder_mtp.layers.6.transformer_layer.attention.q_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 512,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x44ce5e80",
+      "align_mod_64": 0,
+      "align_mod_4096": 3712,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 952230168
+    },
+    {
+      "runtime_order": 148,
+      "name": "audio_decoder_mtp.layers.6.transformer_layer.attention.k_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 512,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x44ce61c0",
+      "align_mod_64": 0,
+      "align_mod_4096": 448,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 952229656
+    },
+    {
+      "runtime_order": 149,
+      "name": "audio_decoder_mtp.layers.6.transformer_layer.attention.wo.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        4096,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x662f9080",
+      "align_mod_64": 0,
+      "align_mod_4096": 128,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 952230680
+    },
+    {
+      "runtime_order": 150,
+      "name": "audio_decoder_mtp.layers.6.transformer_layer.ffn_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x45409880",
+      "align_mod_64": 0,
+      "align_mod_4096": 2176,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 1082258200
+    },
+    {
+      "runtime_order": 151,
+      "name": "audio_decoder_mtp.layers.6.transformer_layer.feed_forward.w1.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 25165824,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe8227ff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 1006760728
+    },
+    {
+      "runtime_order": 152,
+      "name": "audio_decoder_mtp.layers.6.transformer_layer.feed_forward.w2.weight",
+      "shape": [
+        2048,
+        6144
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 25165824,
+      "strides": [
+        6144,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe81a7ff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 1031926552
+    },
+    {
+      "runtime_order": 153,
+      "name": "audio_decoder_mtp.layers.6.transformer_layer.feed_forward.w3.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 25165824,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe8127ff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 1057092376
+    },
+    {
+      "runtime_order": 154,
+      "name": "audio_decoder_mtp.layers.6.final_layernorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x45400f40",
+      "align_mod_64": 0,
+      "align_mod_4096": 3904,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 952221464
+    },
+    {
+      "runtime_order": 155,
+      "name": "audio_decoder_mtp.layers.7.codebook_embedding.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x672f90c0",
+      "align_mod_64": 0,
+      "align_mod_4096": 192,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 1082262296
+    },
+    {
+      "runtime_order": 156,
+      "name": "audio_decoder_mtp.layers.7.enorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x45407740",
+      "align_mod_64": 0,
+      "align_mod_4096": 1856,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 1115816728
+    },
+    {
+      "runtime_order": 157,
+      "name": "audio_decoder_mtp.layers.7.hnorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x45401f80",
+      "align_mod_64": 0,
+      "align_mod_4096": 3968,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 1115824920
+    },
+    {
+      "runtime_order": 158,
+      "name": "audio_decoder_mtp.layers.7.eh_proj.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        4096,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x682f9100",
+      "align_mod_64": 0,
+      "align_mod_4096": 256,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 1099039512
+    },
+    {
+      "runtime_order": 159,
+      "name": "audio_decoder_mtp.layers.7.transformer_layer.attention_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x45402fc0",
+      "align_mod_64": 0,
+      "align_mod_4096": 4032,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 1170355992
+    },
+    {
+      "runtime_order": 160,
+      "name": "audio_decoder_mtp.layers.7.transformer_layer.attention.wqkv.weight",
+      "shape": [
+        9216,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 37748736,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe7bd7f6040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 1132607256
+    },
+    {
+      "runtime_order": 161,
+      "name": "audio_decoder_mtp.layers.7.transformer_layer.attention.q_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 512,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x45408ac0",
+      "align_mod_64": 0,
+      "align_mod_4096": 2752,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 1115829528
+    },
+    {
+      "runtime_order": 162,
+      "name": "audio_decoder_mtp.layers.7.transformer_layer.attention.k_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 512,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x4540c340",
+      "align_mod_64": 0,
+      "align_mod_4096": 832,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 1115829016
+    },
+    {
+      "runtime_order": 163,
+      "name": "audio_decoder_mtp.layers.7.transformer_layer.attention.wo.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        4096,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x692f9140",
+      "align_mod_64": 0,
+      "align_mod_4096": 320,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 1115830040
+    },
+    {
+      "runtime_order": 164,
+      "name": "audio_decoder_mtp.layers.7.transformer_layer.ffn_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x45659100",
+      "align_mod_64": 0,
+      "align_mod_4096": 256,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 1245857560
+    },
+    {
+      "runtime_order": 165,
+      "name": "audio_decoder_mtp.layers.7.transformer_layer.feed_forward.w1.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 25165824,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe80a7ff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 1170360088
+    },
+    {
+      "runtime_order": 166,
+      "name": "audio_decoder_mtp.layers.7.transformer_layer.feed_forward.w2.weight",
+      "shape": [
+        2048,
+        6144
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 25165824,
+      "strides": [
+        6144,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe8047ff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 1195525912
+    },
+    {
+      "runtime_order": 167,
+      "name": "audio_decoder_mtp.layers.7.transformer_layer.feed_forward.w3.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 25165824,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe7fc7ff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 1220691736
+    },
+    {
+      "runtime_order": 168,
+      "name": "audio_decoder_mtp.layers.7.final_layernorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x4565b3c0",
+      "align_mod_64": 0,
+      "align_mod_4096": 960,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 1115820824
+    },
+    {
+      "runtime_order": 169,
+      "name": "audio_decoder_mtp.layers.8.codebook_embedding.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x6a2f9180",
+      "align_mod_64": 0,
+      "align_mod_4096": 384,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 1245861656
+    },
+    {
+      "runtime_order": 170,
+      "name": "audio_decoder_mtp.layers.8.enorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x45404c80",
+      "align_mod_64": 0,
+      "align_mod_4096": 3200,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 1279416088
+    },
+    {
+      "runtime_order": 171,
+      "name": "audio_decoder_mtp.layers.8.hnorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x45434c40",
+      "align_mod_64": 0,
+      "align_mod_4096": 3136,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 1279424280
+    },
+    {
+      "runtime_order": 172,
+      "name": "audio_decoder_mtp.layers.8.eh_proj.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        4096,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x6b2f91c0",
+      "align_mod_64": 0,
+      "align_mod_4096": 448,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 1262638872
+    },
+    {
+      "runtime_order": 173,
+      "name": "audio_decoder_mtp.layers.8.transformer_layer.attention_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x45435c80",
+      "align_mod_64": 0,
+      "align_mod_4096": 3200,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 1333955352
+    },
+    {
+      "runtime_order": 174,
+      "name": "audio_decoder_mtp.layers.8.transformer_layer.attention.wqkv.weight",
+      "shape": [
+        9216,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 37748736,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe7bb3f5040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 1296206616
+    },
+    {
+      "runtime_order": 175,
+      "name": "audio_decoder_mtp.layers.8.transformer_layer.attention.q_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 512,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x45405dc0",
+      "align_mod_64": 0,
+      "align_mod_4096": 3520,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 1279428888
+    },
+    {
+      "runtime_order": 176,
+      "name": "audio_decoder_mtp.layers.8.transformer_layer.attention.k_norm.weight",
+      "shape": [
+        256
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 512,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x4565e240",
+      "align_mod_64": 0,
+      "align_mod_4096": 576,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 1279428376
+    },
+    {
+      "runtime_order": 177,
+      "name": "audio_decoder_mtp.layers.8.transformer_layer.attention.wo.weight",
+      "shape": [
+        2048,
+        4096
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        4096,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x6c2f9200",
+      "align_mod_64": 0,
+      "align_mod_4096": 512,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 1279429400
+    },
+    {
+      "runtime_order": 178,
+      "name": "audio_decoder_mtp.layers.8.transformer_layer.ffn_norm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x45438c00",
+      "align_mod_64": 0,
+      "align_mod_4096": 3072,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 1409456920
+    },
+    {
+      "runtime_order": 179,
+      "name": "audio_decoder_mtp.layers.8.transformer_layer.feed_forward.w1.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 25165824,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe7f67ff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 1333959448
+    },
+    {
+      "runtime_order": 180,
+      "name": "audio_decoder_mtp.layers.8.transformer_layer.feed_forward.w2.weight",
+      "shape": [
+        2048,
+        6144
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 25165824,
+      "strides": [
+        6144,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe7ee7ff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 1359125272
+    },
+    {
+      "runtime_order": 181,
+      "name": "audio_decoder_mtp.layers.8.transformer_layer.feed_forward.w3.weight",
+      "shape": [
+        6144,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 25165824,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7fe7e87ff040",
+      "align_mod_64": 0,
+      "align_mod_4096": 64,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 1384291096
+    },
+    {
+      "runtime_order": 182,
+      "name": "audio_decoder_mtp.layers.8.final_layernorm.weight",
+      "shape": [
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 4096,
+      "strides": [
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x456d7f80",
+      "align_mod_64": 0,
+      "align_mod_4096": 3968,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 1279420184
+    },
+    {
+      "runtime_order": 183,
+      "name": "audio_decoder_mtp.heads.0.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x75316200",
+      "align_mod_64": 0,
+      "align_mod_4096": 512,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 15128
+    },
+    {
+      "runtime_order": 184,
+      "name": "audio_decoder_mtp.heads.1.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x76316240",
+      "align_mod_64": 0,
+      "align_mod_4096": 576,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 16792344
+    },
+    {
+      "runtime_order": 185,
+      "name": "audio_decoder_mtp.heads.2.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x77316280",
+      "align_mod_64": 0,
+      "align_mod_4096": 640,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 33569560
+    },
+    {
+      "runtime_order": 186,
+      "name": "audio_decoder_mtp.heads.3.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x783162c0",
+      "align_mod_64": 0,
+      "align_mod_4096": 704,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 50346776
+    },
+    {
+      "runtime_order": 187,
+      "name": "audio_decoder_mtp.heads.4.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x79316300",
+      "align_mod_64": 0,
+      "align_mod_4096": 768,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 67123992
+    },
+    {
+      "runtime_order": 188,
+      "name": "audio_decoder_mtp.heads.5.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7a316340",
+      "align_mod_64": 0,
+      "align_mod_4096": 832,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 83901208
+    },
+    {
+      "runtime_order": 189,
+      "name": "audio_decoder_mtp.heads.6.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7b316380",
+      "align_mod_64": 0,
+      "align_mod_4096": 896,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 100678424
+    },
+    {
+      "runtime_order": 190,
+      "name": "audio_decoder_mtp.heads.7.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7c3163c0",
+      "align_mod_64": 0,
+      "align_mod_4096": 960,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 117455640
+    },
+    {
+      "runtime_order": 191,
+      "name": "audio_decoder_mtp.heads.8.weight",
+      "shape": [
+        4096,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 16777216,
+      "strides": [
+        2048,
+        1
+      ],
+      "is_contiguous": true,
+      "data_ptr_hex": "0x7d316400",
+      "align_mod_64": 0,
+      "align_mod_4096": 1024,
+      "shard": "model-00015-of-00015.safetensors",
+      "file_offset": 134232856
+    }
+  ]
+}

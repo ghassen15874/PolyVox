@@ -1,0 +1,3014 @@
+{
+  "experiment": "M-Exp3F forensic reconstruction of M-Exp3E",
+  "generated_utc": "2026-12-10T19:36:13.216218+00:00",
+  "source_evidence_sha256_before": {
+    "experiments/moss_m_exp3e/child_sampler.jsonl": "0b93d173dea84af98ad697a621ee30465322e951809503bf16af8f1f2de81e32",
+    "experiments/moss_m_exp3e/child_results.json": "6ddf2210a97f60fa85634aa44ef43cc0de3a3045f76df4c635cee3d13ca07284",
+    "experiments/moss_m_exp3e/child_process.json": "7a7e78d884f52af8f5460f3be8c1fbbe7e72a7badebda9dfe1e7305ad780b87b",
+    "experiments/moss_m_exp3e/recovery_timeline.jsonl": "dd74da199584a0a89dce4d821013c18164a7bd4c98144413483a72975a86d9b2",
+    "experiments/moss_m_exp3e/results.json": "b2c039aa07a884d8dce3b39a5552cc6cc148c2e57fd2a4e74feca0d05d7c965b",
+    "experiments/moss_m_exp3e/report_exp3e.md": "af90884147a1f9803bc247a8806b9fccff45e23b40bf1f7a90bada7f6803b7e8",
+    "experiments/moss_m_exp3e/exp3e_backbone_fp32_coexistence.py": "25f873cba896cdefd2e18cf12bd2a7b9371ae07e4f81af1bca41baa91b1aaff8",
+    "experiments/moss_m_exp3e/README.md": "31390482d936c775ebaf8adfbed5dcf3184e4f094f401a30e5dbed0867342bdb",
+    "experiments/moss_m_exp3b/results/real_hidden_validation_report.md": "c44d3b7d89a1193423a125097bae9e40c823a0ecf7bc7318a998575f318d5006"
+  },
+  "scope": "read-only; no model/CUDA/FP32 workload; no source evidence modified",
+  "milestones": {
+    "child_started": {
+      "unix": 1796929736.6817396,
+      "utc": "2026-12-10T19:08:56.681741+00:00",
+      "local": "2026-12-10T14:08:56.681750-05:00"
+    },
+    "backbone_loaded": {
+      "unix": 1796929738.521623,
+      "utc": "2026-12-10T19:08:58.521624+00:00",
+      "local": "2026-12-10T14:08:58.521634-05:00"
+    },
+    "FP32_allocation": {
+      "unix": 1796929741.1906059,
+      "utc": "2026-12-10T19:09:01.190609+00:00",
+      "local": "2026-12-10T14:09:01.190629-05:00"
+    },
+    "FP32_bytes": 2550136832,
+    "hold_completed": {
+      "unix": 1796929771.3360913,
+      "utc": "2026-12-10T19:09:31.336094+00:00",
+      "local": "2026-12-10T14:09:31.336129-05:00"
+    },
+    "hold_seconds": 30.027,
+    "first_PSI_crossing": {
+      "elapsed_s": 41.0,
+      "time": {
+        "unix": 1796929777.79384,
+        "utc": "2026-12-10T19:09:37.793842+00:00",
+        "local": "2026-12-10T14:09:37.793854-05:00"
+      },
+      "full": {
+        "avg10": 5.34,
+        "avg60": 1.3,
+        "avg300": 0.3,
+        "total": 76094900
+      }
+    },
+    "last_above_threshold": {
+      "elapsed_s": 48.0,
+      "utc": "2026-12-10T19:09:44.793897+00:00",
+      "full": {
+        "avg10": 7.53,
+        "avg60": 2.1,
+        "avg300": 0.49,
+        "total": 76755061
+      },
+      "interpretation": "PSI avg10 retains recent stalls after release; this is not evidence that the workload remained active."
+    },
+    "guard_reasons": [
+      "PSI full avg10 >= 5.0% sustained 5.000s; observed 6.32%",
+      "PSI full avg10 >= 5.0% sustained 5.500s; observed 6.32%",
+      "PSI full avg10 >= 5.0% sustained 6.000s; observed 7.53%",
+      "PSI full avg10 >= 5.0% sustained 6.500s; observed 7.53%"
+    ],
+    "teardown": {
+      "before_release": {
+        "unix": 1796929784.6162724,
+        "utc": "2026-12-10T19:09:44.616284+00:00",
+        "local": "2026-12-10T14:09:44.616363-05:00"
+      },
+      "fp32_released": {
+        "unix": 1796929784.694056,
+        "utc": "2026-12-10T19:09:44.694059+00:00",
+        "local": "2026-12-10T14:09:44.694078-05:00"
+      },
+      "backbone_free_seconds": 0.141,
+      "backbone_released": {
+        "unix": 1796929784.8346953,
+        "utc": "2026-12-10T19:09:44.834699+00:00",
+        "local": "2026-12-10T14:09:44.834719-05:00"
+      },
+      "after_release_snapshot": {
+        "label": "child_after_release",
+        "time": {
+          "unix": 1796929784.8423054,
+          "utc": "2026-12-10T19:09:44.842311+00:00",
+          "local": "2026-12-10T14:09:44.842340-05:00"
+        },
+        "meminfo": {
+          "MemTotal_MiB": 15778.8438,
+          "MemFree_MiB": 5393.6016,
+          "MemAvailable_MiB": 12054.207,
+          "Buffers_MiB": 180.7695,
+          "Cached_MiB": 6967.4492,
+          "SwapCached_MiB": 45.8008,
+          "Active_MiB": 4472.4648,
+          "Inactive_MiB": 4955.625,
+          "Active(anon)_MiB": 1494.6289,
+          "Inactive(anon)_MiB": 1210.543,
+          "Active(file)_MiB": 2977.8359,
+          "Inactive(file)_MiB": 3745.082,
+          "Unevictable_MiB": 47.7773,
+          "Mlocked_MiB": 0.2578,
+          "SwapTotal_MiB": 16165.9961,
+          "SwapFree_MiB": 15793.8672,
+          "Zswap_MiB": 0.0,
+          "Zswapped_MiB": 0.0,
+          "Dirty_MiB": 6.5039,
+          "Writeback_MiB": 0.0,
+          "AnonPages_MiB": 2286.4609,
+          "Mapped_MiB": 2187.0938,
+          "Shmem_MiB": 425.1836,
+          "KReclaimable_MiB": 338.5391,
+          "Slab_MiB": 524.75,
+          "SReclaimable_MiB": 338.5391,
+          "SUnreclaim_MiB": 186.2109,
+          "KernelStack_MiB": 15.625,
+          "PageTables_MiB": 53.4258,
+          "SecPageTables_MiB": 3.4648,
+          "NFS_Unstable_MiB": 0.0,
+          "Bounce_MiB": 0.0,
+          "WritebackTmp_MiB": 0.0,
+          "CommitLimit_MiB": 24055.418,
+          "Committed_AS_MiB": 16238.6445,
+          "VmallocTotal_MiB": 33554431.999,
+          "VmallocUsed_MiB": 148.3203,
+          "VmallocChunk_MiB": 0.0,
+          "Percpu_MiB": 7.875,
+          "HardwareCorrupted_MiB": 0.0,
+          "AnonHugePages_MiB": 416.0,
+          "ShmemHugePages_MiB": 320.0,
+          "ShmemPmdMapped_MiB": 0.0,
+          "FileHugePages_MiB": 224.0,
+          "FilePmdMapped_MiB": 172.0,
+          "CmaTotal_MiB": 0.0,
+          "CmaFree_MiB": 0.0,
+          "Unaccepted_MiB": 0.0,
+          "Balloon_MiB": 0.0,
+          "GPUActive_MiB": 0.0,
+          "GPUReclaim_MiB": 0.0,
+          "HugePages_Total_MiB": 0,
+          "HugePages_Free_MiB": 0,
+          "HugePages_Rsvd_MiB": 0,
+          "HugePages_Surp_MiB": 0,
+          "Hugepagesize_MiB": 2.0,
+          "Hugetlb_MiB": 0.0,
+          "DirectMap4k_MiB": 3003.6875,
+          "DirectMap2M_MiB": 13164.0,
+          "DirectMap1G_MiB": 0.0
+        },
+        "vmstat": {
+          "pgsteal_kswapd": 45857671,
+          "pgsteal_direct": 1621593,
+          "pgscan_kswapd": 53391448,
+          "pgscan_direct": 6891948,
+          "pswpin": 196753,
+          "pswpout": 442076,
+          "pgfault": 227820504,
+          "pgmajfault": 252974,
+          "compact_stall": 119102
+        },
+        "psi": {
+          "some": {
+            "avg10": 7.53,
+            "avg60": 2.1,
+            "avg300": 0.49,
+            "total": 78557128
+          },
+          "full": {
+            "avg10": 7.53,
+            "avg60": 2.1,
+            "avg300": 0.49,
+            "total": 76755061
+          }
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+          "total_MiB": 4096,
+          "used_MiB": 80,
+          "free_MiB": 3818,
+          "utilization_percent": 74
+        },
+        "process": {
+          "status": {
+            "VmSize": "7451080 kB",
+            "VmHWM": "9238372 kB",
+            "VmRSS": "1547212 kB",
+            "Threads": "6"
+          },
+          "smaps_rollup_MiB": {
+            "Rss": 1510.949,
+            "Pss": 1495.892,
+            "Pss_Anon": 150.207,
+            "Pss_File": 1337.685,
+            "Private_Clean": 1328.84,
+            "Private_Dirty": 161.512,
+            "Anonymous": 150.207,
+            "Swap": 0.0
+          }
+        }
+      }
+    },
+    "child_finished": {
+      "unix": 1796929785.2365832,
+      "utc": "2026-12-10T19:09:45.236596+00:00",
+      "local": "2026-12-10T14:09:45.236618-05:00"
+    },
+    "returncode": 2,
+    "last_above_threshold_while_both_allocations_active": {
+      "elapsed_s": 47.5,
+      "utc": "2026-12-10T19:09:44.294022+00:00",
+      "full": {
+        "avg10": 7.53,
+        "avg60": 2.1,
+        "avg300": 0.49,
+        "total": 76755061
+      }
+    },
+    "first_post_teardown_sample_still_above_threshold": {
+      "elapsed_s": 48.0,
+      "utc": "2026-12-10T19:09:44.793897+00:00",
+      "full": {
+        "avg10": 7.53,
+        "avg60": 2.1,
+        "avg300": 0.49,
+        "total": 76755061
+      },
+      "interpretation": "PSI avg10 retains recent stalls after release; this is not evidence that the workload remained active."
+    }
+  },
+  "critical_window_35_to_48s": [
+    {
+      "elapsed_s": 35.0,
+      "utc": "2026-12-10T19:09:31.793759+00:00",
+      "psi": {
+        "some": {
+          "avg10": 0.45,
+          "avg60": 0.27,
+          "avg300": 0.08,
+          "total": 77213647
+        },
+        "full": {
+          "avg10": 0.45,
+          "avg60": 0.27,
+          "avg300": 0.08,
+          "total": 75412897
+        }
+      },
+      "MemAvailable_MiB": 9255.1367,
+      "process": {
+        "Rss": 5939.57,
+        "Pss": 5924.549,
+        "Pss_Anon": 2969.57,
+        "Pss_File": 2940.912,
+        "Private_Clean": 2932.039,
+        "Private_Dirty": 2986.805,
+        "Anonymous": 2969.57,
+        "Swap": 0.0
+      },
+      "swap_delta_MiB": {
+        "in": 0.0,
+        "out": 0.0
+      },
+      "swap_rolling_10s_MiB": {
+        "in": 0.0,
+        "out": 0.0
+      },
+      "vmstat": {
+        "pgsteal_kswapd": 45308977,
+        "pgsteal_direct": 1490679,
+        "pgscan_kswapd": 52679522,
+        "pgscan_direct": 6664008,
+        "pswpin": 196694,
+        "pswpout": 440219,
+        "pgfault": 226649257,
+        "pgmajfault": 252273,
+        "compact_stall": 116830
+      },
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "total_MiB": 4096,
+        "used_MiB": 2330,
+        "free_MiB": 1568,
+        "utilization_percent": 0
+      }
+    },
+    {
+      "elapsed_s": 35.5,
+      "utc": "2026-12-10T19:09:32.293811+00:00",
+      "psi": {
+        "some": {
+          "avg10": 0.45,
+          "avg60": 0.27,
+          "avg300": 0.08,
+          "total": 77293854
+        },
+        "full": {
+          "avg10": 0.45,
+          "avg60": 0.27,
+          "avg300": 0.08,
+          "total": 75492438
+        }
+      },
+      "MemAvailable_MiB": 8865.6562,
+      "process": {
+        "Rss": 6488.898,
+        "Pss": 6473.877,
+        "Pss_Anon": 3333.57,
+        "Pss_File": 3126.24,
+        "Private_Clean": 3117.367,
+        "Private_Dirty": 3350.941,
+        "Anonymous": 3333.57,
+        "Swap": 0.0
+      },
+      "swap_delta_MiB": {
+        "in": 0.0,
+        "out": 2.1562
+      },
+      "swap_rolling_10s_MiB": {
+        "in": 0.0,
+        "out": 2.1562
+      },
+      "vmstat": {
+        "pgsteal_kswapd": 45407285,
+        "pgsteal_direct": 1501740,
+        "pgscan_kswapd": 52784187,
+        "pgscan_direct": 6676486,
+        "pswpin": 196694,
+        "pswpout": 440771,
+        "pgfault": 226739341,
+        "pgmajfault": 252286,
+        "compact_stall": 116920
+      },
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "total_MiB": 4096,
+        "used_MiB": 2330,
+        "free_MiB": 1568,
+        "utilization_percent": 0
+      }
+    },
+    {
+      "elapsed_s": 36.0,
+      "utc": "2026-12-10T19:09:32.793772+00:00",
+      "psi": {
+        "some": {
+          "avg10": 0.45,
+          "avg60": 0.27,
+          "avg300": 0.08,
+          "total": 77329888
+        },
+        "full": {
+          "avg10": 0.45,
+          "avg60": 0.27,
+          "avg300": 0.08,
+          "total": 75528405
+        }
+      },
+      "MemAvailable_MiB": 8400.1562,
+      "process": {
+        "Rss": 7207.238,
+        "Pss": 7192.217,
+        "Pss_Anon": 3813.57,
+        "Pss_File": 3364.58,
+        "Private_Clean": 3355.707,
+        "Private_Dirty": 3830.883,
+        "Anonymous": 3813.57,
+        "Swap": 0.0
+      },
+      "swap_delta_MiB": {
+        "in": 0.0,
+        "out": 0.5273
+      },
+      "swap_rolling_10s_MiB": {
+        "in": 0.0,
+        "out": 2.6836
+      },
+      "vmstat": {
+        "pgsteal_kswapd": 45506015,
+        "pgsteal_direct": 1516211,
+        "pgscan_kswapd": 52888097,
+        "pgscan_direct": 6691537,
+        "pswpin": 196694,
+        "pswpout": 440906,
+        "pgfault": 226868299,
+        "pgmajfault": 252286,
+        "compact_stall": 116959
+      },
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "total_MiB": 4096,
+        "used_MiB": 2330,
+        "free_MiB": 1568,
+        "utilization_percent": 0
+      }
+    },
+    {
+      "elapsed_s": 36.5,
+      "utc": "2026-12-10T19:09:33.293894+00:00",
+      "psi": {
+        "some": {
+          "avg10": 0.45,
+          "avg60": 0.27,
+          "avg300": 0.08,
+          "total": 77407620
+        },
+        "full": {
+          "avg10": 0.45,
+          "avg60": 0.27,
+          "avg300": 0.08,
+          "total": 75606115
+        }
+      },
+      "MemAvailable_MiB": 8006.6094,
+      "process": {
+        "Rss": 7689.383,
+        "Pss": 7674.361,
+        "Pss_Anon": 4143.57,
+        "Pss_File": 3516.725,
+        "Private_Clean": 3507.809,
+        "Private_Dirty": 4160.883,
+        "Anonymous": 4143.57,
+        "Swap": 0.0
+      },
+      "swap_delta_MiB": {
+        "in": 0.0117,
+        "out": 0.3945
+      },
+      "swap_rolling_10s_MiB": {
+        "in": 0.0117,
+        "out": 3.0781
+      },
+      "vmstat": {
+        "pgsteal_kswapd": 45576916,
+        "pgsteal_direct": 1529982,
+        "pgscan_kswapd": 52997510,
+        "pgscan_direct": 6715102,
+        "pswpin": 196697,
+        "pswpout": 441007,
+        "pgfault": 226945220,
+        "pgmajfault": 252321,
+        "compact_stall": 117056
+      },
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "total_MiB": 4096,
+        "used_MiB": 2330,
+        "free_MiB": 1568,
+        "utilization_percent": 0
+      }
+    },
+    {
+      "elapsed_s": 37.0,
+      "utc": "2026-12-10T19:09:33.793938+00:00",
+      "psi": {
+        "some": {
+          "avg10": 2.54,
+          "avg60": 0.66,
+          "avg300": 0.16,
+          "total": 77453553
+        },
+        "full": {
+          "avg10": 2.54,
+          "avg60": 0.66,
+          "avg300": 0.16,
+          "total": 75652046
+        }
+      },
+      "MemAvailable_MiB": 7818.7617,
+      "process": {
+        "Rss": 8155.602,
+        "Pss": 8140.58,
+        "Pss_Anon": 4453.688,
+        "Pss_File": 3672.826,
+        "Private_Clean": 3663.891,
+        "Private_Dirty": 4471.059,
+        "Anonymous": 4453.688,
+        "Swap": 0.0
+      },
+      "swap_delta_MiB": {
+        "in": 0.0,
+        "out": 0.625
+      },
+      "swap_rolling_10s_MiB": {
+        "in": 0.0117,
+        "out": 3.7031
+      },
+      "vmstat": {
+        "pgsteal_kswapd": 45650952,
+        "pgsteal_direct": 1539314,
+        "pgscan_kswapd": 53113037,
+        "pgscan_direct": 6731521,
+        "pswpin": 196697,
+        "pswpout": 441167,
+        "pgfault": 227018996,
+        "pgmajfault": 252518,
+        "compact_stall": 117161
+      },
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "total_MiB": 4096,
+        "used_MiB": 2330,
+        "free_MiB": 1568,
+        "utilization_percent": 0
+      }
+    },
+    {
+      "elapsed_s": 37.5,
+      "utc": "2026-12-10T19:09:34.293778+00:00",
+      "psi": {
+        "some": {
+          "avg10": 2.54,
+          "avg60": 0.66,
+          "avg300": 0.16,
+          "total": 77515206
+        },
+        "full": {
+          "avg10": 2.54,
+          "avg60": 0.66,
+          "avg300": 0.16,
+          "total": 75713608
+        }
+      },
+      "MemAvailable_MiB": 7533.418,
+      "process": {
+        "Rss": 8581.395,
+        "Pss": 8566.404,
+        "Pss_Anon": 4735.574,
+        "Pss_File": 3816.764,
+        "Private_Clean": 3807.922,
+        "Private_Dirty": 4752.945,
+        "Anonymous": 4735.574,
+        "Swap": 0.0
+      },
+      "swap_delta_MiB": {
+        "in": 0.0273,
+        "out": 3.5508
+      },
+      "swap_rolling_10s_MiB": {
+        "in": 0.0391,
+        "out": 7.2539
+      },
+      "vmstat": {
+        "pgsteal_kswapd": 45744819,
+        "pgsteal_direct": 1545378,
+        "pgscan_kswapd": 53222096,
+        "pgscan_direct": 6740768,
+        "pswpin": 196704,
+        "pswpout": 442076,
+        "pgfault": 227073969,
+        "pgmajfault": 252659,
+        "compact_stall": 117277
+      },
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "total_MiB": 4096,
+        "used_MiB": 2330,
+        "free_MiB": 1568,
+        "utilization_percent": 0
+      }
+    },
+    {
+      "elapsed_s": 38.0,
+      "utc": "2026-12-10T19:09:34.793936+00:00",
+      "psi": {
+        "some": {
+          "avg10": 2.54,
+          "avg60": 0.66,
+          "avg300": 0.16,
+          "total": 77527425
+        },
+        "full": {
+          "avg10": 2.54,
+          "avg60": 0.66,
+          "avg300": 0.16,
+          "total": 75725796
+        }
+      },
+      "MemAvailable_MiB": 7221.9062,
+      "process": {
+        "Rss": 9022.461,
+        "Pss": 9007.471,
+        "Pss_Anon": 5058.16,
+        "Pss_File": 3935.244,
+        "Private_Clean": 3926.402,
+        "Private_Dirty": 5075.531,
+        "Anonymous": 5058.16,
+        "Swap": 0.0
+      },
+      "swap_delta_MiB": {
+        "in": 0.0508,
+        "out": 0.0
+      },
+      "swap_rolling_10s_MiB": {
+        "in": 0.0898,
+        "out": 7.2539
+      },
+      "vmstat": {
+        "pgsteal_kswapd": 45857671,
+        "pgsteal_direct": 1548848,
+        "pgscan_kswapd": 53391448,
+        "pgscan_direct": 6746543,
+        "pswpin": 196717,
+        "pswpout": 442076,
+        "pgfault": 227104118,
+        "pgmajfault": 252831,
+        "compact_stall": 117291
+      },
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "total_MiB": 4096,
+        "used_MiB": 2330,
+        "free_MiB": 1568,
+        "utilization_percent": 0
+      }
+    },
+    {
+      "elapsed_s": 38.5,
+      "utc": "2026-12-10T19:09:35.293795+00:00",
+      "psi": {
+        "some": {
+          "avg10": 2.54,
+          "avg60": 0.66,
+          "avg300": 0.16,
+          "total": 77527426
+        },
+        "full": {
+          "avg10": 2.54,
+          "avg60": 0.66,
+          "avg300": 0.16,
+          "total": 75725797
+        }
+      },
+      "MemAvailable_MiB": 9334.125,
+      "process": {
+        "Rss": 6912.836,
+        "Pss": 6897.747,
+        "Pss_Anon": 2946.324,
+        "Pss_File": 3937.356,
+        "Private_Clean": 3928.48,
+        "Private_Dirty": 2963.695,
+        "Anonymous": 2946.324,
+        "Swap": 0.0
+      },
+      "swap_delta_MiB": {
+        "in": 0.0508,
+        "out": 0.0
+      },
+      "swap_rolling_10s_MiB": {
+        "in": 0.1406,
+        "out": 7.2539
+      },
+      "vmstat": {
+        "pgsteal_kswapd": 45857671,
+        "pgsteal_direct": 1548848,
+        "pgscan_kswapd": 53391448,
+        "pgscan_direct": 6746543,
+        "pswpin": 196730,
+        "pswpout": 442076,
+        "pgfault": 227107312,
+        "pgmajfault": 252885,
+        "compact_stall": 117291
+      },
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "total_MiB": 4096,
+        "used_MiB": 2330,
+        "free_MiB": 1568,
+        "utilization_percent": 0
+      }
+    },
+    {
+      "elapsed_s": 39.0,
+      "utc": "2026-12-10T19:09:35.793820+00:00",
+      "psi": {
+        "some": {
+          "avg10": 2.99,
+          "avg60": 0.8,
+          "avg300": 0.19,
+          "total": 77574671
+        },
+        "full": {
+          "avg10": 2.99,
+          "avg60": 0.8,
+          "avg300": 0.19,
+          "total": 75773042
+        }
+      },
+      "MemAvailable_MiB": 8819.043,
+      "process": {
+        "Rss": 7387.074,
+        "Pss": 7372.019,
+        "Pss_Anon": 3472.324,
+        "Pss_File": 3885.628,
+        "Private_Clean": 3876.715,
+        "Private_Dirty": 3489.691,
+        "Anonymous": 3472.324,
+        "Swap": 0.0
+      },
+      "swap_delta_MiB": {
+        "in": 0.0039,
+        "out": 0.0
+      },
+      "swap_rolling_10s_MiB": {
+        "in": 0.1445,
+        "out": 7.2539
+      },
+      "vmstat": {
+        "pgsteal_kswapd": 45857671,
+        "pgsteal_direct": 1550008,
+        "pgscan_kswapd": 53391448,
+        "pgscan_direct": 6747704,
+        "pswpin": 196731,
+        "pswpout": 442076,
+        "pgfault": 227114697,
+        "pgmajfault": 252905,
+        "compact_stall": 117399
+      },
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "total_MiB": 4096,
+        "used_MiB": 2330,
+        "free_MiB": 1568,
+        "utilization_percent": 0
+      }
+    },
+    {
+      "elapsed_s": 39.5,
+      "utc": "2026-12-10T19:09:36.293819+00:00",
+      "psi": {
+        "some": {
+          "avg10": 2.99,
+          "avg60": 0.8,
+          "avg300": 0.19,
+          "total": 77665145
+        },
+        "full": {
+          "avg10": 2.99,
+          "avg60": 0.8,
+          "avg300": 0.19,
+          "total": 75863516
+        }
+      },
+      "MemAvailable_MiB": 8473.6055,
+      "process": {
+        "Rss": 7667.957,
+        "Pss": 7652.899,
+        "Pss_Anon": 3816.328,
+        "Pss_File": 3822.505,
+        "Private_Clean": 3813.461,
+        "Private_Dirty": 3833.684,
+        "Anonymous": 3816.328,
+        "Swap": 0.0
+      },
+      "swap_delta_MiB": {
+        "in": 0.0078,
+        "out": 0.0
+      },
+      "swap_rolling_10s_MiB": {
+        "in": 0.1523,
+        "out": 7.2539
+      },
+      "vmstat": {
+        "pgsteal_kswapd": 45857671,
+        "pgsteal_direct": 1550085,
+        "pgscan_kswapd": 53391448,
+        "pgscan_direct": 6747781,
+        "pswpin": 196733,
+        "pswpout": 442076,
+        "pgfault": 227119878,
+        "pgmajfault": 252921,
+        "compact_stall": 117576
+      },
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "total_MiB": 4096,
+        "used_MiB": 2330,
+        "free_MiB": 1568,
+        "utilization_percent": 0
+      }
+    },
+    {
+      "elapsed_s": 40.0,
+      "utc": "2026-12-10T19:09:36.793823+00:00",
+      "psi": {
+        "some": {
+          "avg10": 2.99,
+          "avg60": 0.8,
+          "avg300": 0.19,
+          "total": 77735825
+        },
+        "full": {
+          "avg10": 2.99,
+          "avg60": 0.8,
+          "avg300": 0.19,
+          "total": 75934196
+        }
+      },
+      "MemAvailable_MiB": 8101.6328,
+      "process": {
+        "Rss": 8051.773,
+        "Pss": 8036.716,
+        "Pss_Anon": 4200.328,
+        "Pss_File": 3822.321,
+        "Private_Clean": 3813.473,
+        "Private_Dirty": 4217.633,
+        "Anonymous": 4200.328,
+        "Swap": 0.0
+      },
+      "swap_delta_MiB": {
+        "in": 0.0039,
+        "out": 0.0
+      },
+      "swap_rolling_10s_MiB": {
+        "in": 0.1562,
+        "out": 7.2539
+      },
+      "vmstat": {
+        "pgsteal_kswapd": 45857671,
+        "pgsteal_direct": 1555567,
+        "pgscan_kswapd": 53391448,
+        "pgscan_direct": 6753263,
+        "pswpin": 196734,
+        "pswpout": 442076,
+        "pgfault": 227161885,
+        "pgmajfault": 252937,
+        "compact_stall": 117788
+      },
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "total_MiB": 4096,
+        "used_MiB": 2330,
+        "free_MiB": 1568,
+        "utilization_percent": 0
+      }
+    },
+    {
+      "elapsed_s": 40.5,
+      "utc": "2026-12-10T19:09:37.293753+00:00",
+      "psi": {
+        "some": {
+          "avg10": 2.99,
+          "avg60": 0.8,
+          "avg300": 0.19,
+          "total": 77787501
+        },
+        "full": {
+          "avg10": 2.99,
+          "avg60": 0.8,
+          "avg300": 0.19,
+          "total": 75985872
+        }
+      },
+      "MemAvailable_MiB": 7652.3789,
+      "process": {
+        "Rss": 8505.02,
+        "Pss": 8489.962,
+        "Pss_Anon": 4633.457,
+        "Pss_File": 3842.438,
+        "Private_Clean": 3833.59,
+        "Private_Dirty": 4650.82,
+        "Anonymous": 4633.457,
+        "Swap": 0.0
+      },
+      "swap_delta_MiB": {
+        "in": 0.0,
+        "out": 0.0
+      },
+      "swap_rolling_10s_MiB": {
+        "in": 0.1562,
+        "out": 7.2539
+      },
+      "vmstat": {
+        "pgsteal_kswapd": 45857671,
+        "pgsteal_direct": 1566739,
+        "pgscan_kswapd": 53391448,
+        "pgscan_direct": 6764768,
+        "pswpin": 196734,
+        "pswpout": 442076,
+        "pgfault": 227250780,
+        "pgmajfault": 252948,
+        "compact_stall": 118054
+      },
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "total_MiB": 4096,
+        "used_MiB": 2330,
+        "free_MiB": 1568,
+        "utilization_percent": 0
+      }
+    },
+    {
+      "elapsed_s": 41.0,
+      "utc": "2026-12-10T19:09:37.793842+00:00",
+      "psi": {
+        "some": {
+          "avg10": 5.34,
+          "avg60": 1.3,
+          "avg300": 0.3,
+          "total": 77896541
+        },
+        "full": {
+          "avg10": 5.34,
+          "avg60": 1.3,
+          "avg300": 0.3,
+          "total": 76094900
+        }
+      },
+      "MemAvailable_MiB": 7423.7734,
+      "process": {
+        "Rss": 8667.234,
+        "Pss": 8652.177,
+        "Pss_Anon": 4796.328,
+        "Pss_File": 3841.782,
+        "Private_Clean": 3832.938,
+        "Private_Dirty": 4813.57,
+        "Anonymous": 4796.328,
+        "Swap": 0.0
+      },
+      "swap_delta_MiB": {
+        "in": 0.0,
+        "out": 0.0
+      },
+      "swap_rolling_10s_MiB": {
+        "in": 0.1562,
+        "out": 7.2539
+      },
+      "vmstat": {
+        "pgsteal_kswapd": 45857671,
+        "pgsteal_direct": 1571984,
+        "pgscan_kswapd": 53391448,
+        "pgscan_direct": 6771872,
+        "pswpin": 196734,
+        "pswpout": 442076,
+        "pgfault": 227300523,
+        "pgmajfault": 252948,
+        "compact_stall": 118164
+      },
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "total_MiB": 4096,
+        "used_MiB": 2330,
+        "free_MiB": 1568,
+        "utilization_percent": 0
+      }
+    },
+    {
+      "elapsed_s": 41.5,
+      "utc": "2026-12-10T19:09:38.293957+00:00",
+      "psi": {
+        "some": {
+          "avg10": 5.34,
+          "avg60": 1.3,
+          "avg300": 0.3,
+          "total": 77963676
+        },
+        "full": {
+          "avg10": 5.34,
+          "avg60": 1.3,
+          "avg300": 0.3,
+          "total": 76162027
+        }
+      },
+      "MemAvailable_MiB": 7149.5781,
+      "process": {
+        "Rss": 8943.055,
+        "Pss": 8927.997,
+        "Pss_Anon": 5062.324,
+        "Pss_File": 3851.606,
+        "Private_Clean": 3842.762,
+        "Private_Dirty": 5079.695,
+        "Anonymous": 5062.324,
+        "Swap": 0.0
+      },
+      "swap_delta_MiB": {
+        "in": 0.0,
+        "out": 0.0
+      },
+      "swap_rolling_10s_MiB": {
+        "in": 0.1562,
+        "out": 7.2539
+      },
+      "vmstat": {
+        "pgsteal_kswapd": 45857671,
+        "pgsteal_direct": 1579208,
+        "pgscan_kswapd": 53391448,
+        "pgscan_direct": 6788484,
+        "pswpin": 196734,
+        "pswpout": 442076,
+        "pgfault": 227374295,
+        "pgmajfault": 252948,
+        "compact_stall": 118230
+      },
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "total_MiB": 4096,
+        "used_MiB": 2330,
+        "free_MiB": 1568,
+        "utilization_percent": 0
+      }
+    },
+    {
+      "elapsed_s": 42.0,
+      "utc": "2026-12-10T19:09:38.793779+00:00",
+      "psi": {
+        "some": {
+          "avg10": 5.34,
+          "avg60": 1.3,
+          "avg300": 0.3,
+          "total": 77963676
+        },
+        "full": {
+          "avg10": 5.34,
+          "avg60": 1.3,
+          "avg300": 0.3,
+          "total": 76162027
+        }
+      },
+      "MemAvailable_MiB": 9221.9766,
+      "process": {
+        "Rss": 6864.812,
+        "Pss": 6849.755,
+        "Pss_Anon": 2982.328,
+        "Pss_File": 3853.36,
+        "Private_Clean": 3844.516,
+        "Private_Dirty": 2999.699,
+        "Anonymous": 2982.328,
+        "Swap": 0.0
+      },
+      "swap_delta_MiB": {
+        "in": 0.0195,
+        "out": 0.0
+      },
+      "swap_rolling_10s_MiB": {
+        "in": 0.1758,
+        "out": 7.2539
+      },
+      "vmstat": {
+        "pgsteal_kswapd": 45857671,
+        "pgsteal_direct": 1579272,
+        "pgscan_kswapd": 53391448,
+        "pgscan_direct": 6788484,
+        "pswpin": 196739,
+        "pswpout": 442076,
+        "pgfault": 227375887,
+        "pgmajfault": 252954,
+        "compact_stall": 118230
+      },
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "total_MiB": 4096,
+        "used_MiB": 2330,
+        "free_MiB": 1568,
+        "utilization_percent": 0
+      }
+    },
+    {
+      "elapsed_s": 42.5,
+      "utc": "2026-12-10T19:09:39.293788+00:00",
+      "psi": {
+        "some": {
+          "avg10": 5.34,
+          "avg60": 1.3,
+          "avg300": 0.3,
+          "total": 77963676
+        },
+        "full": {
+          "avg10": 5.34,
+          "avg60": 1.3,
+          "avg300": 0.3,
+          "total": 76162027
+        }
+      },
+      "MemAvailable_MiB": 8409.8359,
+      "process": {
+        "Rss": 7674.594,
+        "Pss": 7659.536,
+        "Pss_Anon": 3790.328,
+        "Pss_File": 3855.142,
+        "Private_Clean": 3846.297,
+        "Private_Dirty": 3807.699,
+        "Anonymous": 3790.328,
+        "Swap": 0.0
+      },
+      "swap_delta_MiB": {
+        "in": 0.0195,
+        "out": 0.0
+      },
+      "swap_rolling_10s_MiB": {
+        "in": 0.1953,
+        "out": 7.2539
+      },
+      "vmstat": {
+        "pgsteal_kswapd": 45857671,
+        "pgsteal_direct": 1579272,
+        "pgscan_kswapd": 53391448,
+        "pgscan_direct": 6788484,
+        "pswpin": 196744,
+        "pswpout": 442076,
+        "pgfault": 227379084,
+        "pgmajfault": 252959,
+        "compact_stall": 118230
+      },
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "total_MiB": 4096,
+        "used_MiB": 2330,
+        "free_MiB": 1568,
+        "utilization_percent": 0
+      }
+    },
+    {
+      "elapsed_s": 43.0,
+      "utc": "2026-12-10T19:09:39.793780+00:00",
+      "psi": {
+        "some": {
+          "avg10": 5.28,
+          "avg60": 1.42,
+          "avg300": 0.33,
+          "total": 78013493
+        },
+        "full": {
+          "avg10": 5.28,
+          "avg60": 1.42,
+          "avg300": 0.33,
+          "total": 76211845
+        }
+      },
+      "MemAvailable_MiB": 7870.2539,
+      "process": {
+        "Rss": 8220.781,
+        "Pss": 8205.724,
+        "Pss_Anon": 4343.438,
+        "Pss_File": 3848.22,
+        "Private_Clean": 3839.375,
+        "Private_Dirty": 4360.809,
+        "Anonymous": 4343.438,
+        "Swap": 0.0
+      },
+      "swap_delta_MiB": {
+        "in": 0.0,
+        "out": 0.0
+      },
+      "swap_rolling_10s_MiB": {
+        "in": 0.1953,
+        "out": 7.2539
+      },
+      "vmstat": {
+        "pgsteal_kswapd": 45857671,
+        "pgsteal_direct": 1582217,
+        "pgscan_kswapd": 53391448,
+        "pgscan_direct": 6792428,
+        "pswpin": 196744,
+        "pswpout": 442076,
+        "pgfault": 227404394,
+        "pgmajfault": 252959,
+        "compact_stall": 118320
+      },
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "total_MiB": 4096,
+        "used_MiB": 2330,
+        "free_MiB": 1568,
+        "utilization_percent": 0
+      }
+    },
+    {
+      "elapsed_s": 43.5,
+      "utc": "2026-12-10T19:09:40.293774+00:00",
+      "psi": {
+        "some": {
+          "avg10": 5.28,
+          "avg60": 1.42,
+          "avg300": 0.33,
+          "total": 78100559
+        },
+        "full": {
+          "avg10": 5.28,
+          "avg60": 1.42,
+          "avg300": 0.33,
+          "total": 76298907
+        }
+      },
+      "MemAvailable_MiB": 7590.3203,
+      "process": {
+        "Rss": 8503.805,
+        "Pss": 8488.747,
+        "Pss_Anon": 4632.332,
+        "Pss_File": 3842.349,
+        "Private_Clean": 3833.504,
+        "Private_Dirty": 4649.703,
+        "Anonymous": 4632.332,
+        "Swap": 0.0
+      },
+      "swap_delta_MiB": {
+        "in": 0.0039,
+        "out": 0.0
+      },
+      "swap_rolling_10s_MiB": {
+        "in": 0.1992,
+        "out": 7.2539
+      },
+      "vmstat": {
+        "pgsteal_kswapd": 45857671,
+        "pgsteal_direct": 1589252,
+        "pgscan_kswapd": 53391448,
+        "pgscan_direct": 6813200,
+        "pswpin": 196745,
+        "pswpout": 442076,
+        "pgfault": 227479522,
+        "pgmajfault": 252960,
+        "compact_stall": 118546
+      },
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "total_MiB": 4096,
+        "used_MiB": 2330,
+        "free_MiB": 1568,
+        "utilization_percent": 0
+      }
+    },
+    {
+      "elapsed_s": 44.0,
+      "utc": "2026-12-10T19:09:40.793941+00:00",
+      "psi": {
+        "some": {
+          "avg10": 5.28,
+          "avg60": 1.42,
+          "avg300": 0.33,
+          "total": 78192734
+        },
+        "full": {
+          "avg10": 5.28,
+          "avg60": 1.42,
+          "avg300": 0.33,
+          "total": 76390896
+        }
+      },
+      "MemAvailable_MiB": 7369.9453,
+      "process": {
+        "Rss": 8722.352,
+        "Pss": 8707.294,
+        "Pss_Anon": 4855.242,
+        "Pss_File": 3837.985,
+        "Private_Clean": 3829.141,
+        "Private_Dirty": 4872.613,
+        "Anonymous": 4855.242,
+        "Swap": 0.0
+      },
+      "swap_delta_MiB": {
+        "in": 0.0039,
+        "out": 0.0
+      },
+      "swap_rolling_10s_MiB": {
+        "in": 0.2031,
+        "out": 7.2539
+      },
+      "vmstat": {
+        "pgsteal_kswapd": 45857671,
+        "pgsteal_direct": 1594226,
+        "pgscan_kswapd": 53391448,
+        "pgscan_direct": 6835992,
+        "pswpin": 196746,
+        "pswpout": 442076,
+        "pgfault": 227541973,
+        "pgmajfault": 252964,
+        "compact_stall": 118650
+      },
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "total_MiB": 4096,
+        "used_MiB": 2330,
+        "free_MiB": 1568,
+        "utilization_percent": 0
+      }
+    },
+    {
+      "elapsed_s": 44.5,
+      "utc": "2026-12-10T19:09:41.294153+00:00",
+      "psi": {
+        "some": {
+          "avg10": 5.28,
+          "avg60": 1.42,
+          "avg300": 0.33,
+          "total": 78250141
+        },
+        "full": {
+          "avg10": 5.28,
+          "avg60": 1.42,
+          "avg300": 0.33,
+          "total": 76448188
+        }
+      },
+      "MemAvailable_MiB": 7149.3203,
+      "process": {
+        "Rss": 8929.039,
+        "Pss": 8913.981,
+        "Pss_Anon": 5062.332,
+        "Pss_File": 3837.583,
+        "Private_Clean": 3828.738,
+        "Private_Dirty": 5079.703,
+        "Anonymous": 5062.332,
+        "Swap": 0.0
+      },
+      "swap_delta_MiB": {
+        "in": 0.0039,
+        "out": 0.0
+      },
+      "swap_rolling_10s_MiB": {
+        "in": 0.207,
+        "out": 7.2539
+      },
+      "vmstat": {
+        "pgsteal_kswapd": 45857671,
+        "pgsteal_direct": 1600323,
+        "pgscan_kswapd": 53391448,
+        "pgscan_direct": 6849118,
+        "pswpin": 196747,
+        "pswpout": 442076,
+        "pgfault": 227602383,
+        "pgmajfault": 252965,
+        "compact_stall": 118716
+      },
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "total_MiB": 4096,
+        "used_MiB": 2330,
+        "free_MiB": 1568,
+        "utilization_percent": 0
+      }
+    },
+    {
+      "elapsed_s": 45.0,
+      "utc": "2026-12-10T19:09:41.793867+00:00",
+      "psi": {
+        "some": {
+          "avg10": 6.32,
+          "avg60": 1.73,
+          "avg300": 0.4,
+          "total": 78250141
+        },
+        "full": {
+          "avg10": 6.32,
+          "avg60": 1.73,
+          "avg300": 0.4,
+          "total": 76448188
+        }
+      },
+      "MemAvailable_MiB": 9262.9727,
+      "process": {
+        "Rss": 6817.047,
+        "Pss": 6801.989,
+        "Pss_Anon": 2950.34,
+        "Pss_File": 3837.583,
+        "Private_Clean": 3828.738,
+        "Private_Dirty": 2967.711,
+        "Anonymous": 2950.34,
+        "Swap": 0.0
+      },
+      "swap_delta_MiB": {
+        "in": 0.0,
+        "out": 0.0
+      },
+      "swap_rolling_10s_MiB": {
+        "in": 0.207,
+        "out": 7.2539
+      },
+      "vmstat": {
+        "pgsteal_kswapd": 45857671,
+        "pgsteal_direct": 1600387,
+        "pgscan_kswapd": 53391448,
+        "pgscan_direct": 6849118,
+        "pswpin": 196747,
+        "pswpout": 442076,
+        "pgfault": 227603697,
+        "pgmajfault": 252965,
+        "compact_stall": 118716
+      },
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "total_MiB": 4096,
+        "used_MiB": 2330,
+        "free_MiB": 1568,
+        "utilization_percent": 0
+      }
+    },
+    {
+      "elapsed_s": 45.5,
+      "utc": "2026-12-10T19:09:42.293874+00:00",
+      "psi": {
+        "some": {
+          "avg10": 6.32,
+          "avg60": 1.73,
+          "avg300": 0.4,
+          "total": 78250141
+        },
+        "full": {
+          "avg10": 6.32,
+          "avg60": 1.73,
+          "avg300": 0.4,
+          "total": 76448188
+        }
+      },
+      "MemAvailable_MiB": 8358.7891,
+      "process": {
+        "Rss": 7711.484,
+        "Pss": 7696.427,
+        "Pss_Anon": 3844.34,
+        "Pss_File": 3838.021,
+        "Private_Clean": 3829.176,
+        "Private_Dirty": 3861.711,
+        "Anonymous": 3844.34,
+        "Swap": 0.0
+      },
+      "swap_delta_MiB": {
+        "in": 0.0,
+        "out": 0.0
+      },
+      "swap_rolling_10s_MiB": {
+        "in": 0.207,
+        "out": 5.0977
+      },
+      "vmstat": {
+        "pgsteal_kswapd": 45857671,
+        "pgsteal_direct": 1600387,
+        "pgscan_kswapd": 53391448,
+        "pgscan_direct": 6849118,
+        "pswpin": 196747,
+        "pswpout": 442076,
+        "pgfault": 227606029,
+        "pgmajfault": 252965,
+        "compact_stall": 118716
+      },
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "total_MiB": 4096,
+        "used_MiB": 2330,
+        "free_MiB": 1568,
+        "utilization_percent": 0
+      }
+    },
+    {
+      "elapsed_s": 46.0,
+      "utc": "2026-12-10T19:09:42.793786+00:00",
+      "psi": {
+        "some": {
+          "avg10": 6.32,
+          "avg60": 1.73,
+          "avg300": 0.4,
+          "total": 78298575
+        },
+        "full": {
+          "avg10": 6.32,
+          "avg60": 1.73,
+          "avg300": 0.4,
+          "total": 76496622
+        }
+      },
+      "MemAvailable_MiB": 7796.3867,
+      "process": {
+        "Rss": 8265.547,
+        "Pss": 8250.489,
+        "Pss_Anon": 4430.922,
+        "Pss_File": 3805.501,
+        "Private_Clean": 3796.656,
+        "Private_Dirty": 4448.293,
+        "Anonymous": 4430.922,
+        "Swap": 0.0
+      },
+      "swap_delta_MiB": {
+        "in": 0.0,
+        "out": 0.0
+      },
+      "swap_rolling_10s_MiB": {
+        "in": 0.207,
+        "out": 4.5703
+      },
+      "vmstat": {
+        "pgsteal_kswapd": 45857671,
+        "pgsteal_direct": 1603265,
+        "pgscan_kswapd": 53391448,
+        "pgscan_direct": 6861346,
+        "pswpin": 196747,
+        "pswpout": 442076,
+        "pgfault": 227639267,
+        "pgmajfault": 252965,
+        "compact_stall": 118805
+      },
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "total_MiB": 4096,
+        "used_MiB": 2330,
+        "free_MiB": 1568,
+        "utilization_percent": 0
+      }
+    },
+    {
+      "elapsed_s": 46.5,
+      "utc": "2026-12-10T19:09:43.293745+00:00",
+      "psi": {
+        "some": {
+          "avg10": 6.32,
+          "avg60": 1.73,
+          "avg300": 0.4,
+          "total": 78404216
+        },
+        "full": {
+          "avg10": 6.32,
+          "avg60": 1.73,
+          "avg300": 0.4,
+          "total": 76602263
+        }
+      },
+      "MemAvailable_MiB": 7610.625,
+      "process": {
+        "Rss": 8453.922,
+        "Pss": 8438.864,
+        "Pss_Anon": 4617.984,
+        "Pss_File": 3806.813,
+        "Private_Clean": 3797.969,
+        "Private_Dirty": 4635.355,
+        "Anonymous": 4617.984,
+        "Swap": 0.0
+      },
+      "swap_delta_MiB": {
+        "in": 0.0039,
+        "out": 0.0
+      },
+      "swap_rolling_10s_MiB": {
+        "in": 0.2109,
+        "out": 4.5703
+      },
+      "vmstat": {
+        "pgsteal_kswapd": 45857671,
+        "pgsteal_direct": 1608121,
+        "pgscan_kswapd": 53391448,
+        "pgscan_direct": 6871922,
+        "pswpin": 196748,
+        "pswpout": 442076,
+        "pgfault": 227692001,
+        "pgmajfault": 252966,
+        "compact_stall": 118958
+      },
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "total_MiB": 4096,
+        "used_MiB": 2330,
+        "free_MiB": 1568,
+        "utilization_percent": 0
+      }
+    },
+    {
+      "elapsed_s": 47.0,
+      "utc": "2026-12-10T19:09:43.793765+00:00",
+      "psi": {
+        "some": {
+          "avg10": 7.53,
+          "avg60": 2.1,
+          "avg300": 0.49,
+          "total": 78510860
+        },
+        "full": {
+          "avg10": 7.53,
+          "avg60": 2.1,
+          "avg300": 0.49,
+          "total": 76708900
+        }
+      },
+      "MemAvailable_MiB": 7347.3398,
+      "process": {
+        "Rss": 8713.547,
+        "Pss": 8698.489,
+        "Pss_Anon": 4876.34,
+        "Pss_File": 3808.083,
+        "Private_Clean": 3799.238,
+        "Private_Dirty": 4893.711,
+        "Anonymous": 4876.34,
+        "Swap": 0.0
+      },
+      "swap_delta_MiB": {
+        "in": 0.0,
+        "out": 0.0
+      },
+      "swap_rolling_10s_MiB": {
+        "in": 0.1992,
+        "out": 4.1758
+      },
+      "vmstat": {
+        "pgsteal_kswapd": 45857671,
+        "pgsteal_direct": 1615238,
+        "pgscan_kswapd": 53391448,
+        "pgscan_direct": 6883409,
+        "pswpin": 196748,
+        "pswpout": 442076,
+        "pgfault": 227763470,
+        "pgmajfault": 252966,
+        "compact_stall": 119045
+      },
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "total_MiB": 4096,
+        "used_MiB": 2330,
+        "free_MiB": 1568,
+        "utilization_percent": 0
+      }
+    },
+    {
+      "elapsed_s": 47.5,
+      "utc": "2026-12-10T19:09:44.294022+00:00",
+      "psi": {
+        "some": {
+          "avg10": 7.53,
+          "avg60": 2.1,
+          "avg300": 0.49,
+          "total": 78557128
+        },
+        "full": {
+          "avg10": 7.53,
+          "avg60": 2.1,
+          "avg300": 0.49,
+          "total": 76755061
+        }
+      },
+      "MemAvailable_MiB": 7161.793,
+      "process": {
+        "Rss": 8907.387,
+        "Pss": 8892.329,
+        "Pss_Anon": 5062.336,
+        "Pss_File": 3815.927,
+        "Private_Clean": 3807.082,
+        "Private_Dirty": 5079.707,
+        "Anonymous": 5062.336,
+        "Swap": 0.0
+      },
+      "swap_delta_MiB": {
+        "in": 0.0195,
+        "out": 0.0
+      },
+      "swap_rolling_10s_MiB": {
+        "in": 0.1914,
+        "out": 0.0
+      },
+      "vmstat": {
+        "pgsteal_kswapd": 45857671,
+        "pgsteal_direct": 1621561,
+        "pgscan_kswapd": 53391448,
+        "pgscan_direct": 6891916,
+        "pswpin": 196753,
+        "pswpout": 442076,
+        "pgfault": 227817982,
+        "pgmajfault": 252972,
+        "compact_stall": 119102
+      },
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "total_MiB": 4096,
+        "used_MiB": 2330,
+        "free_MiB": 1568,
+        "utilization_percent": 0
+      }
+    },
+    {
+      "elapsed_s": 48.0,
+      "utc": "2026-12-10T19:09:44.793897+00:00",
+      "psi": {
+        "some": {
+          "avg10": 7.53,
+          "avg60": 2.1,
+          "avg300": 0.49,
+          "total": 78557128
+        },
+        "full": {
+          "avg10": 7.53,
+          "avg60": 2.1,
+          "avg300": 0.49,
+          "total": 76755061
+        }
+      },
+      "MemAvailable_MiB": 12045.8672,
+      "process": {
+        "Rss": 1516.891,
+        "Pss": 1501.833,
+        "Pss_Anon": 156.148,
+        "Pss_File": 1337.685,
+        "Private_Clean": 1328.84,
+        "Private_Dirty": 167.453,
+        "Anonymous": 156.148,
+        "Swap": 0.0
+      },
+      "swap_delta_MiB": {
+        "in": 0.0,
+        "out": 0.0
+      },
+      "swap_rolling_10s_MiB": {
+        "in": 0.1914,
+        "out": 0.0
+      },
+      "vmstat": {
+        "pgsteal_kswapd": 45857671,
+        "pgsteal_direct": 1621593,
+        "pgscan_kswapd": 53391448,
+        "pgscan_direct": 6891948,
+        "pswpin": 196753,
+        "pswpout": 442076,
+        "pgfault": 227819829,
+        "pgmajfault": 252974,
+        "compact_stall": 119102
+      },
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "total_MiB": 4096,
+        "used_MiB": 80,
+        "free_MiB": 3818,
+        "utilization_percent": 0
+      }
+    }
+  ],
+  "deltas_35_to_47_5s": {
+    "MemAvailable_MiB": -2093.344,
+    "RSS_MiB": 2967.817,
+    "PSS_MiB": 2967.78,
+    "Anonymous_MiB": 2092.766,
+    "system_global_vmstat_delta": {
+      "pgsteal_kswapd": 548694,
+      "pgsteal_direct": 130882,
+      "pgscan_kswapd": 711926,
+      "pgscan_direct": 227908,
+      "pswpin": 59,
+      "pswpout": 1857,
+      "pgfault": 1168725,
+      "pgmajfault": 699,
+      "compact_stall": 2272
+    },
+    "swap_delta_MiB": {
+      "in": 0.2305,
+      "out": 7.2539
+    }
+  },
+  "recovery_first_15s": {
+    "summary": {
+      "samples": 30,
+      "baseline_MemAvailable_MiB": 11954.7031,
+      "release_MemAvailable_MiB": 12293.0586,
+      "min_MemAvailable_MiB": 12206.2344,
+      "max_MemAvailable_MiB": 12306.4297,
+      "PSI_full_avg10_start_at15": [
+        7.53,
+        1.96
+      ],
+      "PSI_full_avg60_start_at15": [
+        2.1,
+        1.72
+      ],
+      "PSI_full_avg300_start_at15": [
+        0.49,
+        0.48
+      ],
+      "first_below_5pct_s": 5.0,
+      "pswpin_pages_delta": 21,
+      "pswpout_pages_delta": 0,
+      "SwapFree_start_end_MiB": [
+        15793.875,
+        15793.9883
+      ],
+      "last_sample_elapsed_s": 14.5,
+      "MemAvailable_last_sample_MiB": 12211.168
+    },
+    "samples": [
+      {
+        "seconds_after_release": 0.0,
+        "utc": "2026-12-10T19:09:45.236942+00:00",
+        "MemAvailable_MiB": 12293.0586,
+        "SwapFree_MiB": 15793.875,
+        "psi": {
+          "some": {
+            "avg10": 7.53,
+            "avg60": 2.1,
+            "avg300": 0.49,
+            "total": 78557128
+          },
+          "full": {
+            "avg10": 7.53,
+            "avg60": 2.1,
+            "avg300": 0.49,
+            "total": 76755061
+          }
+        },
+        "vmstat": {
+          "pgsteal_kswapd": 45857671,
+          "pgsteal_direct": 1621593,
+          "pgscan_kswapd": 53391448,
+          "pgscan_direct": 6891948,
+          "pswpin": 196755,
+          "pswpout": 442076,
+          "pgfault": 227824080,
+          "pgmajfault": 253694,
+          "compact_stall": 119102
+        },
+        "process": {
+          "Rss": 38.062,
+          "Pss": 28.253,
+          "Pss_Anon": 17.906,
+          "Pss_File": 10.347,
+          "Private_Clean": 9.582,
+          "Private_Dirty": 17.906,
+          "Anonymous": 17.906,
+          "Swap": 0.0
+        }
+      },
+      {
+        "seconds_after_release": 0.5,
+        "utc": "2026-12-10T19:09:45.737042+00:00",
+        "MemAvailable_MiB": 12291.1914,
+        "SwapFree_MiB": 15793.9102,
+        "psi": {
+          "some": {
+            "avg10": 7.53,
+            "avg60": 2.1,
+            "avg300": 0.49,
+            "total": 78557128
+          },
+          "full": {
+            "avg10": 7.53,
+            "avg60": 2.1,
+            "avg300": 0.49,
+            "total": 76755061
+          }
+        },
+        "vmstat": {
+          "pgsteal_kswapd": 45857671,
+          "pgsteal_direct": 1621593,
+          "pgscan_kswapd": 53391448,
+          "pgscan_direct": 6891948,
+          "pswpin": 196755,
+          "pswpout": 442076,
+          "pgfault": 227825022,
+          "pgmajfault": 253703,
+          "compact_stall": 119102
+        },
+        "process": {
+          "Rss": 38.07,
+          "Pss": 28.261,
+          "Pss_Anon": 17.914,
+          "Pss_File": 10.347,
+          "Private_Clean": 9.582,
+          "Private_Dirty": 17.914,
+          "Anonymous": 17.914,
+          "Swap": 0.0
+        }
+      },
+      {
+        "seconds_after_release": 1.0,
+        "utc": "2026-12-10T19:09:46.237036+00:00",
+        "MemAvailable_MiB": 12301.0781,
+        "SwapFree_MiB": 15793.9297,
+        "psi": {
+          "some": {
+            "avg10": 6.52,
+            "avg60": 2.1,
+            "avg300": 0.5,
+            "total": 78557128
+          },
+          "full": {
+            "avg10": 6.52,
+            "avg60": 2.1,
+            "avg300": 0.5,
+            "total": 76755061
+          }
+        },
+        "vmstat": {
+          "pgsteal_kswapd": 45857671,
+          "pgsteal_direct": 1621593,
+          "pgscan_kswapd": 53391448,
+          "pgscan_direct": 6891948,
+          "pswpin": 196760,
+          "pswpout": 442076,
+          "pgfault": 227827186,
+          "pgmajfault": 253708,
+          "compact_stall": 119102
+        },
+        "process": {
+          "Rss": 38.082,
+          "Pss": 28.272,
+          "Pss_Anon": 17.926,
+          "Pss_File": 10.347,
+          "Private_Clean": 9.582,
+          "Private_Dirty": 17.926,
+          "Anonymous": 17.926,
+          "Swap": 0.0
+        }
+      },
+      {
+        "seconds_after_release": 1.5,
+        "utc": "2026-12-10T19:09:46.737046+00:00",
+        "MemAvailable_MiB": 12306.4297,
+        "SwapFree_MiB": 15793.9297,
+        "psi": {
+          "some": {
+            "avg10": 6.52,
+            "avg60": 2.1,
+            "avg300": 0.5,
+            "total": 78557128
+          },
+          "full": {
+            "avg10": 6.52,
+            "avg60": 2.1,
+            "avg300": 0.5,
+            "total": 76755061
+          }
+        },
+        "vmstat": {
+          "pgsteal_kswapd": 45857671,
+          "pgsteal_direct": 1621593,
+          "pgscan_kswapd": 53391448,
+          "pgscan_direct": 6891948,
+          "pswpin": 196760,
+          "pswpout": 442076,
+          "pgfault": 227828012,
+          "pgmajfault": 253708,
+          "compact_stall": 119102
+        },
+        "process": {
+          "Rss": 38.094,
+          "Pss": 28.284,
+          "Pss_Anon": 17.938,
+          "Pss_File": 10.347,
+          "Private_Clean": 9.582,
+          "Private_Dirty": 17.938,
+          "Anonymous": 17.938,
+          "Swap": 0.0
+        }
+      },
+      {
+        "seconds_after_release": 2.0,
+        "utc": "2026-12-10T19:09:47.237049+00:00",
+        "MemAvailable_MiB": 12296.5898,
+        "SwapFree_MiB": 15793.9648,
+        "psi": {
+          "some": {
+            "avg10": 6.52,
+            "avg60": 2.1,
+            "avg300": 0.5,
+            "total": 78557812
+          },
+          "full": {
+            "avg10": 6.52,
+            "avg60": 2.1,
+            "avg300": 0.5,
+            "total": 76755449
+          }
+        },
+        "vmstat": {
+          "pgsteal_kswapd": 45857671,
+          "pgsteal_direct": 1621593,
+          "pgscan_kswapd": 53391448,
+          "pgscan_direct": 6891948,
+          "pswpin": 196770,
+          "pswpout": 442076,
+          "pgfault": 227830621,
+          "pgmajfault": 253718,
+          "compact_stall": 119102
+        },
+        "process": {
+          "Rss": 38.102,
+          "Pss": 28.292,
+          "Pss_Anon": 17.945,
+          "Pss_File": 10.347,
+          "Private_Clean": 9.582,
+          "Private_Dirty": 17.945,
+          "Anonymous": 17.945,
+          "Swap": 0.0
+        }
+      },
+      {
+        "seconds_after_release": 2.5,
+        "utc": "2026-12-10T19:09:47.737051+00:00",
+        "MemAvailable_MiB": 12283.3086,
+        "SwapFree_MiB": 15793.9648,
+        "psi": {
+          "some": {
+            "avg10": 6.52,
+            "avg60": 2.1,
+            "avg300": 0.5,
+            "total": 78557812
+          },
+          "full": {
+            "avg10": 6.52,
+            "avg60": 2.1,
+            "avg300": 0.5,
+            "total": 76755449
+          }
+        },
+        "vmstat": {
+          "pgsteal_kswapd": 45857671,
+          "pgsteal_direct": 1621593,
+          "pgscan_kswapd": 53391448,
+          "pgscan_direct": 6891948,
+          "pswpin": 196770,
+          "pswpout": 442076,
+          "pgfault": 227831312,
+          "pgmajfault": 253718,
+          "compact_stall": 119102
+        },
+        "process": {
+          "Rss": 38.117,
+          "Pss": 28.308,
+          "Pss_Anon": 17.961,
+          "Pss_File": 10.347,
+          "Private_Clean": 9.582,
+          "Private_Dirty": 17.961,
+          "Anonymous": 17.961,
+          "Swap": 0.0
+        }
+      },
+      {
+        "seconds_after_release": 3.0,
+        "utc": "2026-12-10T19:09:48.237041+00:00",
+        "MemAvailable_MiB": 12293.1367,
+        "SwapFree_MiB": 15793.9648,
+        "psi": {
+          "some": {
+            "avg10": 5.34,
+            "avg60": 2.03,
+            "avg300": 0.5,
+            "total": 78557812
+          },
+          "full": {
+            "avg10": 5.34,
+            "avg60": 2.03,
+            "avg300": 0.5,
+            "total": 76755449
+          }
+        },
+        "vmstat": {
+          "pgsteal_kswapd": 45857671,
+          "pgsteal_direct": 1621593,
+          "pgscan_kswapd": 53391448,
+          "pgscan_direct": 6891948,
+          "pswpin": 196770,
+          "pswpout": 442076,
+          "pgfault": 227833939,
+          "pgmajfault": 253718,
+          "compact_stall": 119102
+        },
+        "process": {
+          "Rss": 38.129,
+          "Pss": 28.319,
+          "Pss_Anon": 17.973,
+          "Pss_File": 10.347,
+          "Private_Clean": 9.582,
+          "Private_Dirty": 17.973,
+          "Anonymous": 17.973,
+          "Swap": 0.0
+        }
+      },
+      {
+        "seconds_after_release": 3.5,
+        "utc": "2026-12-10T19:09:48.737047+00:00",
+        "MemAvailable_MiB": 12296.8867,
+        "SwapFree_MiB": 15793.9648,
+        "psi": {
+          "some": {
+            "avg10": 5.34,
+            "avg60": 2.03,
+            "avg300": 0.5,
+            "total": 78557812
+          },
+          "full": {
+            "avg10": 5.34,
+            "avg60": 2.03,
+            "avg300": 0.5,
+            "total": 76755449
+          }
+        },
+        "vmstat": {
+          "pgsteal_kswapd": 45857671,
+          "pgsteal_direct": 1621593,
+          "pgscan_kswapd": 53391448,
+          "pgscan_direct": 6891948,
+          "pswpin": 196770,
+          "pswpout": 442076,
+          "pgfault": 227834643,
+          "pgmajfault": 253718,
+          "compact_stall": 119102
+        },
+        "process": {
+          "Rss": 38.141,
+          "Pss": 28.331,
+          "Pss_Anon": 17.984,
+          "Pss_File": 10.347,
+          "Private_Clean": 9.582,
+          "Private_Dirty": 17.984,
+          "Anonymous": 17.984,
+          "Swap": 0.0
+        }
+      },
+      {
+        "seconds_after_release": 4.0,
+        "utc": "2026-12-10T19:09:49.237053+00:00",
+        "MemAvailable_MiB": 12287.3906,
+        "SwapFree_MiB": 15793.9648,
+        "psi": {
+          "some": {
+            "avg10": 5.34,
+            "avg60": 2.03,
+            "avg300": 0.5,
+            "total": 78557812
+          },
+          "full": {
+            "avg10": 5.34,
+            "avg60": 2.03,
+            "avg300": 0.5,
+            "total": 76755449
+          }
+        },
+        "vmstat": {
+          "pgsteal_kswapd": 45857671,
+          "pgsteal_direct": 1621593,
+          "pgscan_kswapd": 53391448,
+          "pgscan_direct": 6891948,
+          "pswpin": 196770,
+          "pswpout": 442076,
+          "pgfault": 227836785,
+          "pgmajfault": 253718,
+          "compact_stall": 119102
+        },
+        "process": {
+          "Rss": 38.152,
+          "Pss": 28.343,
+          "Pss_Anon": 17.996,
+          "Pss_File": 10.347,
+          "Private_Clean": 9.582,
+          "Private_Dirty": 17.996,
+          "Anonymous": 17.996,
+          "Swap": 0.0
+        }
+      },
+      {
+        "seconds_after_release": 4.5,
+        "utc": "2026-12-10T19:09:49.737042+00:00",
+        "MemAvailable_MiB": 12283.3008,
+        "SwapFree_MiB": 15793.9648,
+        "psi": {
+          "some": {
+            "avg10": 5.34,
+            "avg60": 2.03,
+            "avg300": 0.5,
+            "total": 78557812
+          },
+          "full": {
+            "avg10": 5.34,
+            "avg60": 2.03,
+            "avg300": 0.5,
+            "total": 76755449
+          }
+        },
+        "vmstat": {
+          "pgsteal_kswapd": 45857671,
+          "pgsteal_direct": 1621593,
+          "pgscan_kswapd": 53391448,
+          "pgscan_direct": 6891948,
+          "pswpin": 196770,
+          "pswpout": 442076,
+          "pgfault": 227837495,
+          "pgmajfault": 253718,
+          "compact_stall": 119102
+        },
+        "process": {
+          "Rss": 38.164,
+          "Pss": 28.354,
+          "Pss_Anon": 18.008,
+          "Pss_File": 10.347,
+          "Private_Clean": 9.582,
+          "Private_Dirty": 18.008,
+          "Anonymous": 18.008,
+          "Swap": 0.0
+        }
+      },
+      {
+        "seconds_after_release": 5.0,
+        "utc": "2026-12-10T19:09:50.237088+00:00",
+        "MemAvailable_MiB": 12276.2305,
+        "SwapFree_MiB": 15793.9688,
+        "psi": {
+          "some": {
+            "avg10": 4.37,
+            "avg60": 1.96,
+            "avg300": 0.49,
+            "total": 78557812
+          },
+          "full": {
+            "avg10": 4.37,
+            "avg60": 1.96,
+            "avg300": 0.49,
+            "total": 76755449
+          }
+        },
+        "vmstat": {
+          "pgsteal_kswapd": 45857671,
+          "pgsteal_direct": 1621593,
+          "pgscan_kswapd": 53391448,
+          "pgscan_direct": 6891948,
+          "pswpin": 196771,
+          "pswpout": 442076,
+          "pgfault": 227841834,
+          "pgmajfault": 253719,
+          "compact_stall": 119102
+        },
+        "process": {
+          "Rss": 38.172,
+          "Pss": 28.362,
+          "Pss_Anon": 18.016,
+          "Pss_File": 10.347,
+          "Private_Clean": 9.582,
+          "Private_Dirty": 18.016,
+          "Anonymous": 18.016,
+          "Swap": 0.0
+        }
+      },
+      {
+        "seconds_after_release": 5.5,
+        "utc": "2026-12-10T19:09:50.737045+00:00",
+        "MemAvailable_MiB": 12278.3281,
+        "SwapFree_MiB": 15793.9688,
+        "psi": {
+          "some": {
+            "avg10": 4.37,
+            "avg60": 1.96,
+            "avg300": 0.49,
+            "total": 78557812
+          },
+          "full": {
+            "avg10": 4.37,
+            "avg60": 1.96,
+            "avg300": 0.49,
+            "total": 76755449
+          }
+        },
+        "vmstat": {
+          "pgsteal_kswapd": 45857671,
+          "pgsteal_direct": 1621593,
+          "pgscan_kswapd": 53391448,
+          "pgscan_direct": 6891948,
+          "pswpin": 196771,
+          "pswpout": 442076,
+          "pgfault": 227842523,
+          "pgmajfault": 253719,
+          "compact_stall": 119102
+        },
+        "process": {
+          "Rss": 38.184,
+          "Pss": 28.374,
+          "Pss_Anon": 18.027,
+          "Pss_File": 10.347,
+          "Private_Clean": 9.582,
+          "Private_Dirty": 18.027,
+          "Anonymous": 18.027,
+          "Swap": 0.0
+        }
+      },
+      {
+        "seconds_after_release": 6.0,
+        "utc": "2026-12-10T19:09:51.237038+00:00",
+        "MemAvailable_MiB": 12295.1602,
+        "SwapFree_MiB": 15793.9727,
+        "psi": {
+          "some": {
+            "avg10": 4.37,
+            "avg60": 1.96,
+            "avg300": 0.49,
+            "total": 78557812
+          },
+          "full": {
+            "avg10": 4.37,
+            "avg60": 1.96,
+            "avg300": 0.49,
+            "total": 76755449
+          }
+        },
+        "vmstat": {
+          "pgsteal_kswapd": 45857671,
+          "pgsteal_direct": 1621593,
+          "pgscan_kswapd": 53391448,
+          "pgscan_direct": 6891948,
+          "pswpin": 196772,
+          "pswpout": 442076,
+          "pgfault": 227844748,
+          "pgmajfault": 253720,
+          "compact_stall": 119102
+        },
+        "process": {
+          "Rss": 38.203,
+          "Pss": 28.394,
+          "Pss_Anon": 18.047,
+          "Pss_File": 10.347,
+          "Private_Clean": 9.582,
+          "Private_Dirty": 18.047,
+          "Anonymous": 18.047,
+          "Swap": 0.0
+        }
+      },
+      {
+        "seconds_after_release": 6.5,
+        "utc": "2026-12-10T19:09:51.737050+00:00",
+        "MemAvailable_MiB": 12296.1055,
+        "SwapFree_MiB": 15793.9727,
+        "psi": {
+          "some": {
+            "avg10": 4.37,
+            "avg60": 1.96,
+            "avg300": 0.49,
+            "total": 78557812
+          },
+          "full": {
+            "avg10": 4.37,
+            "avg60": 1.96,
+            "avg300": 0.49,
+            "total": 76755449
+          }
+        },
+        "vmstat": {
+          "pgsteal_kswapd": 45857671,
+          "pgsteal_direct": 1621593,
+          "pgscan_kswapd": 53391448,
+          "pgscan_direct": 6891948,
+          "pswpin": 196772,
+          "pswpout": 442076,
+          "pgfault": 227845706,
+          "pgmajfault": 253720,
+          "compact_stall": 119102
+        },
+        "process": {
+          "Rss": 38.207,
+          "Pss": 28.397,
+          "Pss_Anon": 18.051,
+          "Pss_File": 10.347,
+          "Private_Clean": 9.582,
+          "Private_Dirty": 18.051,
+          "Anonymous": 18.051,
+          "Swap": 0.0
+        }
+      },
+      {
+        "seconds_after_release": 7.0,
+        "utc": "2026-12-10T19:09:52.237036+00:00",
+        "MemAvailable_MiB": 12290.4766,
+        "SwapFree_MiB": 15793.9727,
+        "psi": {
+          "some": {
+            "avg10": 3.58,
+            "avg60": 1.9,
+            "avg300": 0.49,
+            "total": 78557812
+          },
+          "full": {
+            "avg10": 3.58,
+            "avg60": 1.9,
+            "avg300": 0.49,
+            "total": 76755449
+          }
+        },
+        "vmstat": {
+          "pgsteal_kswapd": 45857671,
+          "pgsteal_direct": 1621593,
+          "pgscan_kswapd": 53391448,
+          "pgscan_direct": 6891948,
+          "pswpin": 196772,
+          "pswpout": 442076,
+          "pgfault": 227848412,
+          "pgmajfault": 253720,
+          "compact_stall": 119102
+        },
+        "process": {
+          "Rss": 38.219,
+          "Pss": 28.409,
+          "Pss_Anon": 18.062,
+          "Pss_File": 10.347,
+          "Private_Clean": 9.582,
+          "Private_Dirty": 18.062,
+          "Anonymous": 18.062,
+          "Swap": 0.0
+        }
+      },
+      {
+        "seconds_after_release": 7.5,
+        "utc": "2026-12-10T19:09:52.737040+00:00",
+        "MemAvailable_MiB": 12251.4336,
+        "SwapFree_MiB": 15793.9766,
+        "psi": {
+          "some": {
+            "avg10": 3.58,
+            "avg60": 1.9,
+            "avg300": 0.49,
+            "total": 78557812
+          },
+          "full": {
+            "avg10": 3.58,
+            "avg60": 1.9,
+            "avg300": 0.49,
+            "total": 76755449
+          }
+        },
+        "vmstat": {
+          "pgsteal_kswapd": 45857671,
+          "pgsteal_direct": 1621593,
+          "pgscan_kswapd": 53391448,
+          "pgscan_direct": 6891948,
+          "pswpin": 196773,
+          "pswpout": 442076,
+          "pgfault": 227851450,
+          "pgmajfault": 253721,
+          "compact_stall": 119102
+        },
+        "process": {
+          "Rss": 38.227,
+          "Pss": 28.417,
+          "Pss_Anon": 18.07,
+          "Pss_File": 10.347,
+          "Private_Clean": 9.582,
+          "Private_Dirty": 18.07,
+          "Anonymous": 18.07,
+          "Swap": 0.0
+        }
+      },
+      {
+        "seconds_after_release": 8.0,
+        "utc": "2026-12-10T19:09:53.237056+00:00",
+        "MemAvailable_MiB": 12215.5859,
+        "SwapFree_MiB": 15793.9766,
+        "psi": {
+          "some": {
+            "avg10": 3.58,
+            "avg60": 1.9,
+            "avg300": 0.49,
+            "total": 78557812
+          },
+          "full": {
+            "avg10": 3.58,
+            "avg60": 1.9,
+            "avg300": 0.49,
+            "total": 76755449
+          }
+        },
+        "vmstat": {
+          "pgsteal_kswapd": 45857671,
+          "pgsteal_direct": 1621593,
+          "pgscan_kswapd": 53391448,
+          "pgscan_direct": 6891948,
+          "pswpin": 196773,
+          "pswpout": 442076,
+          "pgfault": 227865883,
+          "pgmajfault": 253721,
+          "compact_stall": 119102
+        },
+        "process": {
+          "Rss": 38.242,
+          "Pss": 28.433,
+          "Pss_Anon": 18.086,
+          "Pss_File": 10.347,
+          "Private_Clean": 9.582,
+          "Private_Dirty": 18.086,
+          "Anonymous": 18.086,
+          "Swap": 0.0
+        }
+      },
+      {
+        "seconds_after_release": 8.5,
+        "utc": "2026-12-10T19:09:53.737035+00:00",
+        "MemAvailable_MiB": 12223.6875,
+        "SwapFree_MiB": 15793.9805,
+        "psi": {
+          "some": {
+            "avg10": 3.58,
+            "avg60": 1.9,
+            "avg300": 0.49,
+            "total": 78557812
+          },
+          "full": {
+            "avg10": 3.58,
+            "avg60": 1.9,
+            "avg300": 0.49,
+            "total": 76755449
+          }
+        },
+        "vmstat": {
+          "pgsteal_kswapd": 45857671,
+          "pgsteal_direct": 1621593,
+          "pgscan_kswapd": 53391448,
+          "pgscan_direct": 6891948,
+          "pswpin": 196774,
+          "pswpout": 442076,
+          "pgfault": 227867765,
+          "pgmajfault": 253722,
+          "compact_stall": 119102
+        },
+        "process": {
+          "Rss": 38.25,
+          "Pss": 28.44,
+          "Pss_Anon": 18.094,
+          "Pss_File": 10.347,
+          "Private_Clean": 9.582,
+          "Private_Dirty": 18.094,
+          "Anonymous": 18.094,
+          "Swap": 0.0
+        }
+      },
+      {
+        "seconds_after_release": 9.0,
+        "utc": "2026-12-10T19:09:54.237040+00:00",
+        "MemAvailable_MiB": 12227.5938,
+        "SwapFree_MiB": 15793.9805,
+        "psi": {
+          "some": {
+            "avg10": 2.93,
+            "avg60": 1.83,
+            "avg300": 0.49,
+            "total": 78557812
+          },
+          "full": {
+            "avg10": 2.93,
+            "avg60": 1.83,
+            "avg300": 0.49,
+            "total": 76755449
+          }
+        },
+        "vmstat": {
+          "pgsteal_kswapd": 45857671,
+          "pgsteal_direct": 1621593,
+          "pgscan_kswapd": 53391448,
+          "pgscan_direct": 6891948,
+          "pswpin": 196774,
+          "pswpout": 442076,
+          "pgfault": 227870649,
+          "pgmajfault": 253722,
+          "compact_stall": 119102
+        },
+        "process": {
+          "Rss": 38.262,
+          "Pss": 28.452,
+          "Pss_Anon": 18.105,
+          "Pss_File": 10.347,
+          "Private_Clean": 9.582,
+          "Private_Dirty": 18.105,
+          "Anonymous": 18.105,
+          "Swap": 0.0
+        }
+      },
+      {
+        "seconds_after_release": 9.5,
+        "utc": "2026-12-10T19:09:54.737052+00:00",
+        "MemAvailable_MiB": 12229.4648,
+        "SwapFree_MiB": 15793.9844,
+        "psi": {
+          "some": {
+            "avg10": 2.93,
+            "avg60": 1.83,
+            "avg300": 0.49,
+            "total": 78557812
+          },
+          "full": {
+            "avg10": 2.93,
+            "avg60": 1.83,
+            "avg300": 0.49,
+            "total": 76755449
+          }
+        },
+        "vmstat": {
+          "pgsteal_kswapd": 45857671,
+          "pgsteal_direct": 1621593,
+          "pgscan_kswapd": 53391448,
+          "pgscan_direct": 6891948,
+          "pswpin": 196775,
+          "pswpout": 442076,
+          "pgfault": 227872196,
+          "pgmajfault": 253723,
+          "compact_stall": 119102
+        },
+        "process": {
+          "Rss": 38.27,
+          "Pss": 28.46,
+          "Pss_Anon": 18.113,
+          "Pss_File": 10.347,
+          "Private_Clean": 9.582,
+          "Private_Dirty": 18.113,
+          "Anonymous": 18.113,
+          "Swap": 0.0
+        }
+      },
+      {
+        "seconds_after_release": 10.0,
+        "utc": "2026-12-10T19:09:55.237038+00:00",
+        "MemAvailable_MiB": 12227.4609,
+        "SwapFree_MiB": 15793.9844,
+        "psi": {
+          "some": {
+            "avg10": 2.93,
+            "avg60": 1.83,
+            "avg300": 0.49,
+            "total": 78557812
+          },
+          "full": {
+            "avg10": 2.93,
+            "avg60": 1.83,
+            "avg300": 0.49,
+            "total": 76755449
+          }
+        },
+        "vmstat": {
+          "pgsteal_kswapd": 45857671,
+          "pgsteal_direct": 1621593,
+          "pgscan_kswapd": 53391448,
+          "pgscan_direct": 6891948,
+          "pswpin": 196775,
+          "pswpout": 442076,
+          "pgfault": 227874948,
+          "pgmajfault": 253724,
+          "compact_stall": 119102
+        },
+        "process": {
+          "Rss": 38.285,
+          "Pss": 28.476,
+          "Pss_Anon": 18.129,
+          "Pss_File": 10.347,
+          "Private_Clean": 9.582,
+          "Private_Dirty": 18.129,
+          "Anonymous": 18.129,
+          "Swap": 0.0
+        }
+      },
+      {
+        "seconds_after_release": 10.5,
+        "utc": "2026-12-10T19:09:55.737034+00:00",
+        "MemAvailable_MiB": 12227.8789,
+        "SwapFree_MiB": 15793.9844,
+        "psi": {
+          "some": {
+            "avg10": 2.93,
+            "avg60": 1.83,
+            "avg300": 0.49,
+            "total": 78557812
+          },
+          "full": {
+            "avg10": 2.93,
+            "avg60": 1.83,
+            "avg300": 0.49,
+            "total": 76755449
+          }
+        },
+        "vmstat": {
+          "pgsteal_kswapd": 45857671,
+          "pgsteal_direct": 1621593,
+          "pgscan_kswapd": 53391448,
+          "pgscan_direct": 6891948,
+          "pswpin": 196775,
+          "pswpout": 442076,
+          "pgfault": 227881927,
+          "pgmajfault": 253797,
+          "compact_stall": 119102
+        },
+        "process": {
+          "Rss": 38.297,
+          "Pss": 28.487,
+          "Pss_Anon": 18.141,
+          "Pss_File": 10.347,
+          "Private_Clean": 9.582,
+          "Private_Dirty": 18.141,
+          "Anonymous": 18.141,
+          "Swap": 0.0
+        }
+      },
+      {
+        "seconds_after_release": 11.0,
+        "utc": "2026-12-10T19:09:56.237030+00:00",
+        "MemAvailable_MiB": 12208.4414,
+        "SwapFree_MiB": 15793.9844,
+        "psi": {
+          "some": {
+            "avg10": 2.4,
+            "avg60": 1.77,
+            "avg300": 0.48,
+            "total": 78557812
+          },
+          "full": {
+            "avg10": 2.4,
+            "avg60": 1.77,
+            "avg300": 0.48,
+            "total": 76755449
+          }
+        },
+        "vmstat": {
+          "pgsteal_kswapd": 45857671,
+          "pgsteal_direct": 1621593,
+          "pgscan_kswapd": 53391448,
+          "pgscan_direct": 6891948,
+          "pswpin": 196775,
+          "pswpout": 442076,
+          "pgfault": 227890870,
+          "pgmajfault": 253797,
+          "compact_stall": 119102
+        },
+        "process": {
+          "Rss": 38.301,
+          "Pss": 28.491,
+          "Pss_Anon": 18.145,
+          "Pss_File": 10.347,
+          "Private_Clean": 9.582,
+          "Private_Dirty": 18.145,
+          "Anonymous": 18.145,
+          "Swap": 0.0
+        }
+      },
+      {
+        "seconds_after_release": 11.5,
+        "utc": "2026-12-10T19:09:56.737048+00:00",
+        "MemAvailable_MiB": 12207.2891,
+        "SwapFree_MiB": 15793.9844,
+        "psi": {
+          "some": {
+            "avg10": 2.4,
+            "avg60": 1.77,
+            "avg300": 0.48,
+            "total": 78557812
+          },
+          "full": {
+            "avg10": 2.4,
+            "avg60": 1.77,
+            "avg300": 0.48,
+            "total": 76755449
+          }
+        },
+        "vmstat": {
+          "pgsteal_kswapd": 45857671,
+          "pgsteal_direct": 1621593,
+          "pgscan_kswapd": 53391448,
+          "pgscan_direct": 6891948,
+          "pswpin": 196775,
+          "pswpout": 442076,
+          "pgfault": 227892846,
+          "pgmajfault": 253797,
+          "compact_stall": 119102
+        },
+        "process": {
+          "Rss": 38.312,
+          "Pss": 28.503,
+          "Pss_Anon": 18.156,
+          "Pss_File": 10.347,
+          "Private_Clean": 9.582,
+          "Private_Dirty": 18.156,
+          "Anonymous": 18.156,
+          "Swap": 0.0
+        }
+      },
+      {
+        "seconds_after_release": 12.0,
+        "utc": "2026-12-10T19:09:57.237047+00:00",
+        "MemAvailable_MiB": 12217.3086,
+        "SwapFree_MiB": 15793.9844,
+        "psi": {
+          "some": {
+            "avg10": 2.4,
+            "avg60": 1.77,
+            "avg300": 0.48,
+            "total": 78557812
+          },
+          "full": {
+            "avg10": 2.4,
+            "avg60": 1.77,
+            "avg300": 0.48,
+            "total": 76755449
+          }
+        },
+        "vmstat": {
+          "pgsteal_kswapd": 45857671,
+          "pgsteal_direct": 1621593,
+          "pgscan_kswapd": 53391448,
+          "pgscan_direct": 6891948,
+          "pswpin": 196775,
+          "pswpout": 442076,
+          "pgfault": 227895302,
+          "pgmajfault": 253797,
+          "compact_stall": 119102
+        },
+        "process": {
+          "Rss": 38.32,
+          "Pss": 28.511,
+          "Pss_Anon": 18.164,
+          "Pss_File": 10.347,
+          "Private_Clean": 9.582,
+          "Private_Dirty": 18.164,
+          "Anonymous": 18.164,
+          "Swap": 0.0
+        }
+      },
+      {
+        "seconds_after_release": 12.5,
+        "utc": "2026-12-10T19:09:57.737054+00:00",
+        "MemAvailable_MiB": 12223.7891,
+        "SwapFree_MiB": 15793.9844,
+        "psi": {
+          "some": {
+            "avg10": 2.4,
+            "avg60": 1.77,
+            "avg300": 0.48,
+            "total": 78557812
+          },
+          "full": {
+            "avg10": 2.4,
+            "avg60": 1.77,
+            "avg300": 0.48,
+            "total": 76755449
+          }
+        },
+        "vmstat": {
+          "pgsteal_kswapd": 45857671,
+          "pgsteal_direct": 1621593,
+          "pgscan_kswapd": 53391448,
+          "pgscan_direct": 6891948,
+          "pswpin": 196775,
+          "pswpout": 442076,
+          "pgfault": 227897441,
+          "pgmajfault": 253797,
+          "compact_stall": 119102
+        },
+        "process": {
+          "Rss": 38.34,
+          "Pss": 28.53,
+          "Pss_Anon": 18.184,
+          "Pss_File": 10.347,
+          "Private_Clean": 9.582,
+          "Private_Dirty": 18.184,
+          "Anonymous": 18.184,
+          "Swap": 0.0
+        }
+      },
+      {
+        "seconds_after_release": 13.0,
+        "utc": "2026-12-10T19:09:58.237034+00:00",
+        "MemAvailable_MiB": 12221.3828,
+        "SwapFree_MiB": 15793.9883,
+        "psi": {
+          "some": {
+            "avg10": 1.96,
+            "avg60": 1.72,
+            "avg300": 0.48,
+            "total": 78557812
+          },
+          "full": {
+            "avg10": 1.96,
+            "avg60": 1.72,
+            "avg300": 0.48,
+            "total": 76755449
+          }
+        },
+        "vmstat": {
+          "pgsteal_kswapd": 45857671,
+          "pgsteal_direct": 1621593,
+          "pgscan_kswapd": 53391448,
+          "pgscan_direct": 6891948,
+          "pswpin": 196776,
+          "pswpout": 442076,
+          "pgfault": 227899696,
+          "pgmajfault": 253798,
+          "compact_stall": 119102
+        },
+        "process": {
+          "Rss": 38.352,
+          "Pss": 28.542,
+          "Pss_Anon": 18.195,
+          "Pss_File": 10.347,
+          "Private_Clean": 9.582,
+          "Private_Dirty": 18.195,
+          "Anonymous": 18.195,
+          "Swap": 0.0
+        }
+      },
+      {
+        "seconds_after_release": 13.5,
+        "utc": "2026-12-10T19:09:58.737052+00:00",
+        "MemAvailable_MiB": 12206.2344,
+        "SwapFree_MiB": 15793.9883,
+        "psi": {
+          "some": {
+            "avg10": 1.96,
+            "avg60": 1.72,
+            "avg300": 0.48,
+            "total": 78557812
+          },
+          "full": {
+            "avg10": 1.96,
+            "avg60": 1.72,
+            "avg300": 0.48,
+            "total": 76755449
+          }
+        },
+        "vmstat": {
+          "pgsteal_kswapd": 45857671,
+          "pgsteal_direct": 1621593,
+          "pgscan_kswapd": 53391448,
+          "pgscan_direct": 6891948,
+          "pswpin": 196776,
+          "pswpout": 442076,
+          "pgfault": 227900816,
+          "pgmajfault": 253798,
+          "compact_stall": 119102
+        },
+        "process": {
+          "Rss": 38.363,
+          "Pss": 28.554,
+          "Pss_Anon": 18.207,
+          "Pss_File": 10.347,
+          "Private_Clean": 9.582,
+          "Private_Dirty": 18.207,
+          "Anonymous": 18.207,
+          "Swap": 0.0
+        }
+      },
+      {
+        "seconds_after_release": 14.0,
+        "utc": "2026-12-10T19:09:59.237025+00:00",
+        "MemAvailable_MiB": 12220.6133,
+        "SwapFree_MiB": 15793.9883,
+        "psi": {
+          "some": {
+            "avg10": 1.96,
+            "avg60": 1.72,
+            "avg300": 0.48,
+            "total": 78557812
+          },
+          "full": {
+            "avg10": 1.96,
+            "avg60": 1.72,
+            "avg300": 0.48,
+            "total": 76755449
+          }
+        },
+        "vmstat": {
+          "pgsteal_kswapd": 45857671,
+          "pgsteal_direct": 1621593,
+          "pgscan_kswapd": 53391448,
+          "pgscan_direct": 6891948,
+          "pswpin": 196776,
+          "pswpout": 442076,
+          "pgfault": 227907307,
+          "pgmajfault": 253798,
+          "compact_stall": 119102
+        },
+        "process": {
+          "Rss": 38.367,
+          "Pss": 28.558,
+          "Pss_Anon": 18.211,
+          "Pss_File": 10.347,
+          "Private_Clean": 9.582,
+          "Private_Dirty": 18.211,
+          "Anonymous": 18.211,
+          "Swap": 0.0
+        }
+      },
+      {
+        "seconds_after_release": 14.5,
+        "utc": "2026-12-10T19:09:59.737047+00:00",
+        "MemAvailable_MiB": 12211.168,
+        "SwapFree_MiB": 15793.9883,
+        "psi": {
+          "some": {
+            "avg10": 1.96,
+            "avg60": 1.72,
+            "avg300": 0.48,
+            "total": 78557812
+          },
+          "full": {
+            "avg10": 1.96,
+            "avg60": 1.72,
+            "avg300": 0.48,
+            "total": 76755449
+          }
+        },
+        "vmstat": {
+          "pgsteal_kswapd": 45857671,
+          "pgsteal_direct": 1621593,
+          "pgscan_kswapd": 53391448,
+          "pgscan_direct": 6891948,
+          "pswpin": 196776,
+          "pswpout": 442076,
+          "pgfault": 227910143,
+          "pgmajfault": 253798,
+          "compact_stall": 119102
+        },
+        "process": {
+          "Rss": 38.383,
+          "Pss": 28.573,
+          "Pss_Anon": 18.227,
+          "Pss_File": 10.347,
+          "Private_Clean": 9.582,
+          "Private_Dirty": 18.227,
+          "Anonymous": 18.227,
+          "Swap": 0.0
+        }
+      }
+    ]
+  },
+  "not_recorded": [
+    "per-process CPU time",
+    "per-process minor/major faults",
+    "/proc/self/io",
+    "block-device I/O",
+    "cgroup-scoped memory PSI/events",
+    "other-process memory activity"
+  ]
+}

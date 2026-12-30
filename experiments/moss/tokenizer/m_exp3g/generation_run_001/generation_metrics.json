@@ -1,0 +1,10 @@
+{
+  "classification": "PREFLIGHT_FAILED",
+  "generation_started": false,
+  "completed_steps": 0,
+  "all_32_audio_heads_used": false,
+  "fp32_text_projection_every_step": false,
+  "tokenizer_decode_success": false,
+  "guard_triggered": false,
+  "error": "Traceback (most recent call last):\n  File \"/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp3g/generation_run_001/run_generation.py\", line 485, in main\n    np.random.seed(SEED)\n    ^^\nNameError: name 'np' is not defined\n"
+}

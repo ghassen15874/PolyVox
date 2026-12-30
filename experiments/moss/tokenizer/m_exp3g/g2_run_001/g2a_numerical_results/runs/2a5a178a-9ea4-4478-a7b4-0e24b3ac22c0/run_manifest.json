@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "run_id": "2a5a178a-9ea4-4478-a7b4-0e24b3ac22c0",
+  "created_at": {
+    "unix": 1796932602.5175,
+    "utc": "2026-12-10T19:56:42.517504+00:00",
+    "local": "2026-12-10T14:56:42.517524-05:00"
+  },
+  "source_hashes": {
+    "lm_head_fp16": "8aa716de6349980b0a550933afe5539ad24c1e17767760757aec0f7e702b4166",
+    "drama3_engine": "50c9570ecd0a3cf6d28344353923fc47c09661fd5fd66f3709fbf010ee117642",
+    "inference": "e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a",
+    "dac_codec": "da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4",
+    "backup_engine": "047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157",
+    "backbone_gguf": "4a80b1274ef2091046922c2f418de0adc9a032cff81dce2dcbd1534d8d1aabad",
+    "backbone_bridge": "ef5daae495b109a4000b40784665b15bc7a0a65c379f6244ee01799a173407b2"
+  },
+  "fixture_hashes": {
+    "short_en": {
+      "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp3b/fixtures/short_en_hidden.npy",
+      "file_sha256": "5729815b82da61f667d75c60cb480be0a39d030de6b24975452c31a2b8393284",
+      "array_content_sha256": "2b54ba95402d6227608a511d9b2ea9bce93e652cd7f3a0a4f767f7e6e327d873",
+      "expected_array_sha256": "2b54ba95402d6227608a511d9b2ea9bce93e652cd7f3a0a4f767f7e6e327d873"
+    },
+    "long_en": {
+      "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp3b/fixtures/long_en_hidden.npy",
+      "file_sha256": "b02806f948a52796d992b7efa20ab77627b78c6a5d02fea4b837a67e5d4ae281",
+      "array_content_sha256": "b7cf81de8cc89bb7640ac3be1f3ba71405359ffd82377f93b49feba4e840269e",
+      "expected_array_sha256": "b7cf81de8cc89bb7640ac3be1f3ba71405359ffd82377f93b49feba4e840269e"
+    },
+    "short_ar": {
+      "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp3b/fixtures/short_ar_hidden.npy",
+      "file_sha256": "95d68e1662dfbfb8472020c47fb2a80851e2649403c97ca624ff7749619822cf",
+      "array_content_sha256": "03a92c78f80f9d8777bb3963e34a48d1561b7f3319df5244e0f594dbc366d7e5",
+      "expected_array_sha256": "03a92c78f80f9d8777bb3963e34a48d1561b7f3319df5244e0f594dbc366d7e5"
+    },
+    "long_ar": {
+      "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp3b/fixtures/long_ar_hidden.npy",
+      "file_sha256": "57d969e6e991e27c7e68c9a496ec3db3a0cb1ea88341653c1c20187fc883717e",
+      "array_content_sha256": "e93417e127461b71a18ecd8a5ea9fe8e1d289d561a59cf51586ecc877149511b",
+      "expected_array_sha256": "e93417e127461b71a18ecd8a5ea9fe8e1d289d561a59cf51586ecc877149511b"
+    },
+    "tunisian_ar": {
+      "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp3b/fixtures/tunisian_ar_hidden.npy",
+      "file_sha256": "93200c6e78bf6550edc35674c52aff7016eafb318a9db62d293cf8b961f4b973",
+      "array_content_sha256": "f781be0c33fe66a8fbb7914e7a10b36c4cbdc794b614006d8617e148e52455a6",
+      "expected_array_sha256": "f781be0c33fe66a8fbb7914e7a10b36c4cbdc794b614006d8617e148e52455a6"
+    }
+  },
+  "code_sha256": "707a008533d9908b04254ead0bce959eb80f2883003174a34e83f93f04697a9e",
+  "interpreter": {
+    "executable": "/home/kali/.pyshare/environments/drama3-airllm/bin/python",
+    "version": "3.13.15 (main, Aug 11 2026, 08:30:27) [GCC 16.2.0]",
+    "platform": "Linux-7.2.15+kali-amd64-x86_64-with-glibc2.43"
+  },
+  "libraries": {
+    "numpy_version": "2.5.5",
+    "blas_configuration": "Build Dependencies:\n  blas:\n    detection method: pkgconfig\n    found: true\n    include directory: /opt/_internal/cpython-3.13.18/lib/python3.13/site-packages/scipy_openblas64/include\n    lib directory: /opt/_internal/cpython-3.13.18/lib/python3.13/site-packages/scipy_openblas64/lib\n    name: scipy-openblas\n    openblas configuration: OpenBLAS 0.3.34.237.2  USE64BITINT DYNAMIC_ARCH NO_AFFINITY\n      Haswell MAX_THREADS=64\n    pc file directory: /project/.openblas\n    version: 0.3.34.237.2\n  lapack:\n    detection method: pkgconfig\n    found: true\n    include directory: /opt/_internal/cpython-3.13.18/lib/python3.13/site-packages/scipy_openblas64/include\n    lib directory: /opt/_internal/cpython-3.13.18/lib/python3.13/site-packages/scipy_openblas64/lib\n    name: scipy-openblas\n    openblas configuration: OpenBLAS 0.3.34.237.2  USE64BITINT DYNAMIC_ARCH NO_AFFINITY\n      Haswell MAX_THREADS=64\n    pc file directory: /project/.openblas\n    version: 0.3.34.237.2\nCompilers:\n  c:\n    commands: cc\n    linker: ld.bfd\n    name: gcc\n    version: 14.2.1\n  c++:\n    commands: c++\n    linker: ld.bfd\n    name: gcc\n    version: 14.2.1\n  cython:\n    commands: cython\n    linker: cython\n    name: cython\n    version: 3.3.1\nMachine Information:\n  build:\n    cpu: x86_64\n    endian: little\n    family: x86_64\n    system: linux\n  host:\n    cpu: x86_64\n    endian: little\n    family: x86_64\n    system: linux\nPython Information:\n  path: /tmp/build-env-bjey6b7g/bin/python\n  version: '3.13'\nSIMD Extensions:\n  baseline:\n  - X86_V2\n  found:\n  - X86_V3\n  - X86_V4\n  - AVX512_ICL\n  not found:\n  - AVX512_SPR\n\n",
+    "thread_configuration": {
+      "OMP_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null,
+      "BLIS_NUM_THREADS": null,
+      "VECLIB_MAXIMUM_THREADS": null,
+      "NUMEXPR_NUM_THREADS": null
+    }
+  },
+  "thread_configuration": {
+    "OMP_NUM_THREADS": null,
+    "OPENBLAS_NUM_THREADS": null,
+    "MKL_NUM_THREADS": null,
+    "BLIS_NUM_THREADS": null,
+    "VECLIB_MAXIMUM_THREADS": null,
+    "NUMEXPR_NUM_THREADS": null
+  },
+  "expected_state_order": [
+    {
+      "fixture_id": "short_en",
+      "hidden_state_index": 0,
+      "global_state_index": 0
+    },
+    {
+      "fixture_id": "short_en",
+      "hidden_state_index": 1,
+      "global_state_index": 1
+    },
+    {
+      "fixture_id": "short_en",
+      "hidden_state_index": 2,
+      "global_state_index": 2
+    },
+    {
+      "fixture_id": "short_en",
+      "hidden_state_index": 3,
+      "global_state_index": 3
+    },
+    {
+      "fixture_id": "long_en",
+      "hidden_state_index": 0,
+      "global_state_index": 4
+    },
+    {
+      "fixture_id": "long_en",
+      "hidden_state_index": 1,
+      "global_state_index": 5
+    },
+    {
+      "fixture_id": "long_en",
+      "hidden_state_index": 2,
+      "global_state_index": 6
+    },
+    {
+      "fixture_id": "long_en",
+      "hidden_state_index": 3,
+      "global_state_index": 7
+    },
+    {
+      "fixture_id": "short_ar",
+      "hidden_state_index": 0,
+      "global_state_index": 8
+    },
+    {
+      "fixture_id": "short_ar",
+      "hidden_state_index": 1,
+      "global_state_index": 9
+    },
+    {
+      "fixture_id": "short_ar",
+      "hidden_state_index": 2,
+      "global_state_index": 10
+    },
+    {
+      "fixture_id": "short_ar",
+      "hidden_state_index": 3,
+      "global_state_index": 11
+    },
+    {
+      "fixture_id": "long_ar",
+      "hidden_state_index": 0,
+      "global_state_index": 12
+    },
+    {
+      "fixture_id": "long_ar",
+      "hidden_state_index": 1,
+      "global_state_index": 13
+    },
+    {
+      "fixture_id": "long_ar",
+      "hidden_state_index": 2,
+      "global_state_index": 14
+    },
+    {
+      "fixture_id": "long_ar",
+      "hidden_state_index": 3,
+      "global_state_index": 15
+    },
+    {
+      "fixture_id": "tunisian_ar",
+      "hidden_state_index": 0,
+      "global_state_index": 16
+    },
+    {
+      "fixture_id": "tunisian_ar",
+      "hidden_state_index": 1,
+      "global_state_index": 17
+    },
+    {
+      "fixture_id": "tunisian_ar",
+      "hidden_state_index": 2,
+      "global_state_index": 18
+    },
+    {
+      "fixture_id": "tunisian_ar",
+      "hidden_state_index": 3,
+      "global_state_index": 19
+    }
+  ],
+  "safety_guards": {
+    "sample_interval_s": 0.5,
+    "minimum_start_MemAvailable_MiB": 5120.0,
+    "minimum_abort_MemAvailable_MiB": 3072.0,
+    "PSI_full_avg10_percent": 5.0,
+    "PSI_sustained_seconds": 5.0,
+    "rolling_10s_swap_in_plus_out_MiB": 128.0,
+    "coexistence_hold_s": 30.0,
+    "recovery_s": 60.0
+  },
+  "configuration": {
+    "backbone_quantization": "Q4_K_M",
+    "ngl": 16,
+    "n_ctx": 512,
+    "n_batch": 64,
+    "n_threads": 4,
+    "flash_attention": true,
+    "fp16_head_shape": [
+      155648,
+      4096
+    ],
+    "fp32_head_shape": [
+      155648,
+      4096
+    ],
+    "fp32_conversion": "np.array(source, dtype=np.float32, order=\"C\", copy=True)",
+    "matrix_orientation": "unchanged from M-Exp3E: [vocab, hidden] @ [hidden]"
+  },
+  "committed_state_files": [
+    {
+      "global_state_index": 0,
+      "fixture_id": "short_en",
+      "hidden_state_index": 0,
+      "file": "states/00_short_en_00.json",
+      "sha256": "cfc21b874f765961c78222a30fa0363b36ecad1b878445e90ff50f9f0791fadf"
+    },
+    {
+      "global_state_index": 1,
+      "fixture_id": "short_en",
+      "hidden_state_index": 1,
+      "file": "states/01_short_en_01.json",
+      "sha256": "3e086d8b449718940017ecf2838ac62f804151b0c77e1f26f0b989e4f1911b67"
+    },
+    {
+      "global_state_index": 2,
+      "fixture_id": "short_en",
+      "hidden_state_index": 2,
+      "file": "states/02_short_en_02.json",
+      "sha256": "3d2ce2d405706688b9d34705ab4a7bbf45265e5ff79110150c8e4294093dc67f"
+    },
+    {
+      "global_state_index": 3,
+      "fixture_id": "short_en",
+      "hidden_state_index": 3,
+      "file": "states/03_short_en_03.json",
+      "sha256": "1c198dc92bf916b6436d825eddb38a23ce5a6cf4ba2fbfc81da2c5ee8e749350"
+    },
+    {
+      "global_state_index": 4,
+      "fixture_id": "long_en",
+      "hidden_state_index": 0,
+      "file": "states/04_long_en_00.json",
+      "sha256": "14c0352d957b081bebd8c74705315bf58d57754901e1a113ba0e0573419a6349"
+    }
+  ],
+  "last_successful_global_state_index": 4,
+  "current_run_status": "SAFETY_ABORT",
+  "backbone": {
+    "loaded": true,
+    "load_seconds": 4.963782973005436,
+    "ngl": 16,
+    "dimensions": {
+      "n_embd": 4096,
+      "n_vocab": 155648
+    }
+  },
+  "fp32_allocation": {
+    "completed": true,
+    "shape": [
+      155648,
+      4096
+    ],
+    "dtype": "float32",
+    "c_contiguous": true,
+    "nbytes": 2550136832,
+    "conversion_ms": 3814.4037750025745
+  },
+  "simultaneous_residency_snapshot": {
+    "label": "backbone_plus_fp32",
+    "time": {
+      "unix": 1796932614.6040165,
+      "utc": "2026-12-10T19:56:54.604019+00:00",
+      "local": "2026-12-10T14:56:54.604032-05:00"
+    },
+    "monotonic": 37980.847621092,
+    "meminfo": {
+      "MemTotal_MiB": 15778.8438,
+      "MemFree_MiB": 1638.9375,
+      "MemAvailable_MiB": 9814.043,
+      "Buffers_MiB": 516.1719,
+      "Cached_MiB": 8144.2422,
+      "SwapCached_MiB": 47.8242,
+      "Active_MiB": 9326.6445,
+      "Inactive_MiB": 3765.4453,
+      "Active(anon)_MiB": 4397.0117,
+      "Inactive(anon)_MiB": 465.7656,
+      "Active(file)_MiB": 4929.6328,
+      "Inactive(file)_MiB": 3299.6797,
+      "Unevictable_MiB": 156.7031,
+      "Mlocked_MiB": 0.2578,
+      "SwapTotal_MiB": 16165.9961,
+      "SwapFree_MiB": 15814.3125,
+      "Zswap_MiB": 0.0,
+      "Zswapped_MiB": 0.0,
+      "Dirty_MiB": 4.6484,
+      "Writeback_MiB": 0.0,
+      "AnonPages_MiB": 4554.2188,
+      "Mapped_MiB": 3493.0078,
+      "Shmem_MiB": 431.0234,
+      "KReclaimable_MiB": 342.6445,
+      "Slab_MiB": 529.9453,
+      "SReclaimable_MiB": 342.6445,
+      "SUnreclaim_MiB": 187.3008,
+      "KernelStack_MiB": 15.6406,
+      "PageTables_MiB": 59.9336,
+      "SecPageTables_MiB": 3.4648,
+      "NFS_Unstable_MiB": 0.0,
+      "Bounce_MiB": 0.0,
+      "WritebackTmp_MiB": 0.0,
+      "CommitLimit_MiB": 24055.418,
+      "Committed_AS_MiB": 16796.8672,
+      "VmallocTotal_MiB": 33554431.999,
+      "VmallocUsed_MiB": 148.3672,
+      "VmallocChunk_MiB": 0.0,
+      "Percpu_MiB": 7.875,
+      "HardwareCorrupted_MiB": 0.0,
+      "AnonHugePages_MiB": 2494.0,
+      "ShmemHugePages_MiB": 294.0,
+      "ShmemPmdMapped_MiB": 0.0,
+      "FileHugePages_MiB": 238.0,
+      "FilePmdMapped_MiB": 170.0,
+      "CmaTotal_MiB": 0.0,
+      "CmaFree_MiB": 0.0,
+      "Unaccepted_MiB": 0.0,
+      "Balloon_MiB": 0.0,
+      "GPUActive_MiB": 0.0,
+      "GPUReclaim_MiB": 0.0,
+      "HugePages_Total_MiB": 0.0,
+      "HugePages_Free_MiB": 0.0,
+      "HugePages_Rsvd_MiB": 0.0,
+      "HugePages_Surp_MiB": 0.0,
+      "Hugepagesize_MiB": 2.0,
+      "Hugetlb_MiB": 0.0,
+      "DirectMap4k_MiB": 3243.6875,
+      "DirectMap2M_MiB": 12924.0,
+      "DirectMap1G_MiB": 0.0
+    },
+    "vmstat": {
+      "pgsteal_kswapd": 61045925,
+      "pgsteal_direct": 1633580,
+      "pgscan_kswapd": 68663363,
+      "pgscan_direct": 6911628,
+      "pswpin": 197846,
+      "pswpout": 443531,
+      "pgfault": 245038626,
+      "pgmajfault": 272041,
+      "compact_stall": 121852
+    },
+    "psi": {
+      "some": {
+        "avg10": 2.73,
+        "avg60": 0.51,
+        "avg300": 0.1,
+        "total": 79720059
+      },
+      "full": {
+        "avg10": 2.73,
+        "avg60": 0.51,
+        "avg300": 0.1,
+        "total": 77880835
+      }
+    },
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "total_MiB": 4096,
+      "used_MiB": 2330,
+      "free_MiB": 1568,
+      "utilization_percent": 0
+    },
+    "process": {
+      "status": {
+        "VmSize": "15303536 kB",
+        "VmHWM": "5626996 kB",
+        "VmRSS": "5626996 kB",
+        "Threads": "12"
+      },
+      "smaps_rollup_MiB": {
+        "Rss": 5495.129,
+        "Pss": 5484.757,
+        "Pss_Anon": 2628.77,
+        "Pss_File": 2841.921,
+        "Private_Clean": 2837.75,
+        "Private_Dirty": 2646.141,
+        "Anonymous": 2628.77,
+        "Swap": 0.0
+      },
+      "proc_stat_minflt": 170609,
+      "proc_stat_majflt": 576,
+      "proc_io": {
+        "rchar": 13987284291,
+        "wchar": 345594,
+        "syscr": 5940,
+        "syscw": 2268,
+        "read_bytes": 15644434432,
+        "write_bytes": 212992,
+        "cancelled_write_bytes": 0
+      },
+      "getrusage": {
+        "utime_s": 13.355462,
+        "stime_s": 9.835965999999999,
+        "maxrss_platform_units": 5626788,
+        "minor_faults": 170613,
+        "major_faults": 576,
+        "inblock": 30551480,
+        "oublock": 416
+      }
+    }
+  },
+  "manifest_updated_at": {
+    "unix": 1796932735.3243952,
+    "utc": "2026-12-10T19:58:55.324408+00:00",
+    "local": "2026-12-10T14:58:55.324519-05:00"
+  },
+  "simultaneous_residency_hold_s": 30.014575506000256,
+  "current_state": {
+    "fixture_id": "long_en",
+    "hidden_state_index": 1,
+    "global_state_index": 5,
+    "status": "STARTED",
+    "marker": "started/05_long_en_01.started.json"
+  },
+  "abort_file": "abort.json",
+  "abort_timestamp": {
+    "unix": 1796932661.20928,
+    "utc": "2026-12-10T19:57:41.209282+00:00",
+    "local": "2026-12-10T14:57:41.209294-05:00"
+  },
+  "exception": "MemoryError: PSI full avg10 >= 5.0% sustained 5.500s; observed 6.45%",
+  "fp32_head_released_at": {
+    "unix": 1796932662.7004597,
+    "utc": "2026-12-10T19:57:42.700463+00:00",
+    "local": "2026-12-10T14:57:42.700480-05:00"
+  },
+  "backbone_released_at": {
+    "unix": 1796932662.8035002,
+    "utc": "2026-12-10T19:57:42.803503+00:00",
+    "local": "2026-12-10T14:57:42.803520-05:00"
+  },
+  "non_contiguous_valid_state_indices": [],
+  "validation_errors": [],
+  "manifest_reconstructed_at": {
+    "unix": 1796932735.3056254,
+    "utc": "2026-12-10T19:58:55.305626+00:00",
+    "local": "2026-12-10T14:58:55.305636-05:00"
+  },
+  "integrity_status": "PASS",
+  "final_report": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp3g/g2_run_001/g2a_numerical_results/report_exp3g.md",
+  "final_decision": "SAFETY_ABORT"
+}

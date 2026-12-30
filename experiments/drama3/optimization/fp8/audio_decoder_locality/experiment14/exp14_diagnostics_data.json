@@ -1,0 +1,658 @@
+{
+  "ad_contention_suite": {
+    "A_isolated_burst": {
+      "name": "A_isolated_burst",
+      "frames": [
+        {
+          "idx": 0,
+          "ms": 64.48,
+          "mid_freq_mean_mhz": 4280.8,
+          "mid_freq_min_mhz": 4251.8,
+          "mid_freq_max_mhz": 4296.6,
+          "mid_temp_mean_c": 81.2
+        },
+        {
+          "idx": 1,
+          "ms": 63.17,
+          "mid_freq_mean_mhz": 4279.5,
+          "mid_freq_min_mhz": 4222.5,
+          "mid_freq_max_mhz": 4298.2,
+          "mid_temp_mean_c": 81.6
+        },
+        {
+          "idx": 2,
+          "ms": 66.55,
+          "mid_freq_mean_mhz": 4287.8,
+          "mid_freq_min_mhz": 4274.7,
+          "mid_freq_max_mhz": 4292.6,
+          "mid_temp_mean_c": 81.4
+        },
+        {
+          "idx": 3,
+          "ms": 65.18,
+          "mid_freq_mean_mhz": 4275.3,
+          "mid_freq_min_mhz": 4254.4,
+          "mid_freq_max_mhz": 4295.9,
+          "mid_temp_mean_c": 81.6
+        },
+        {
+          "idx": 4,
+          "ms": 69.76,
+          "mid_freq_mean_mhz": 4157.5,
+          "mid_freq_min_mhz": 3716.8,
+          "mid_freq_max_mhz": 4297.1,
+          "mid_temp_mean_c": 80.0
+        },
+        {
+          "idx": 5,
+          "ms": 69.19,
+          "mid_freq_mean_mhz": 4273.0,
+          "mid_freq_min_mhz": 4249.8,
+          "mid_freq_max_mhz": 4297.9,
+          "mid_temp_mean_c": 81.0
+        },
+        {
+          "idx": 6,
+          "ms": 63.52,
+          "mid_freq_mean_mhz": 4280.0,
+          "mid_freq_min_mhz": 4218.9,
+          "mid_freq_max_mhz": 4296.8,
+          "mid_temp_mean_c": 81.8
+        },
+        {
+          "idx": 7,
+          "ms": 65.01,
+          "mid_freq_mean_mhz": 4281.9,
+          "mid_freq_min_mhz": 4249.5,
+          "mid_freq_max_mhz": 4296.8,
+          "mid_temp_mean_c": 81.8
+        },
+        {
+          "idx": 8,
+          "ms": 63.9,
+          "mid_freq_mean_mhz": 4261.5,
+          "mid_freq_min_mhz": 4228.5,
+          "mid_freq_max_mhz": 4298.2,
+          "mid_temp_mean_c": 81.8
+        },
+        {
+          "idx": 9,
+          "ms": 64.02,
+          "mid_freq_mean_mhz": 4274.5,
+          "mid_freq_min_mhz": 4236.4,
+          "mid_freq_max_mhz": 4299.4,
+          "mid_temp_mean_c": 81.8
+        },
+        {
+          "idx": 10,
+          "ms": 63.52,
+          "mid_freq_mean_mhz": 4279.0,
+          "mid_freq_min_mhz": 4255.3,
+          "mid_freq_max_mhz": 4294.8,
+          "mid_temp_mean_c": 82.2
+        },
+        {
+          "idx": 11,
+          "ms": 64.69,
+          "mid_freq_mean_mhz": 4287.7,
+          "mid_freq_min_mhz": 4261.8,
+          "mid_freq_max_mhz": 4298.4,
+          "mid_temp_mean_c": 82.8
+        }
+      ],
+      "latency_ms": {
+        "n": 12,
+        "min": 63.17,
+        "p10": 63.52,
+        "median": 64.58500000000001,
+        "mean": 65.24916666666667,
+        "std": 2.1777864422111706,
+        "p95": 69.4465,
+        "max": 69.76
+      },
+      "fast_lt75_count": 12,
+      "slow_ge80_count": 0,
+      "fast_mid_freq_mean_mhz": 4268.2,
+      "slow_mid_freq_mean_mhz": null,
+      "h2d_gbps_during_test": null
+    },
+    "B_isolated_700ms_gap": {
+      "name": "B_isolated_700ms_gap",
+      "frames": [
+        {
+          "idx": 0,
+          "ms": 69.72,
+          "mid_freq_mean_mhz": 3814.8,
+          "mid_freq_min_mhz": 1977.0,
+          "mid_freq_max_mhz": 4296.1,
+          "mid_temp_mean_c": 58.8
+        },
+        {
+          "idx": 1,
+          "ms": 68.87,
+          "mid_freq_mean_mhz": 3726.8,
+          "mid_freq_min_mhz": 1711.3,
+          "mid_freq_max_mhz": 4299.2,
+          "mid_temp_mean_c": 58.2
+        },
+        {
+          "idx": 2,
+          "ms": 85.38,
+          "mid_freq_mean_mhz": 3321.2,
+          "mid_freq_min_mhz": 690.2,
+          "mid_freq_max_mhz": 4297.1,
+          "mid_temp_mean_c": 56.3
+        },
+        {
+          "idx": 3,
+          "ms": 72.35,
+          "mid_freq_mean_mhz": 3693.4,
+          "mid_freq_min_mhz": 674.5,
+          "mid_freq_max_mhz": 4299.4,
+          "mid_temp_mean_c": 57.7
+        },
+        {
+          "idx": 4,
+          "ms": 67.45,
+          "mid_freq_mean_mhz": 3671.9,
+          "mid_freq_min_mhz": 1173.6,
+          "mid_freq_max_mhz": 4298.5,
+          "mid_temp_mean_c": 57.8
+        },
+        {
+          "idx": 5,
+          "ms": 75.16,
+          "mid_freq_mean_mhz": 3118.6,
+          "mid_freq_min_mhz": 584.7,
+          "mid_freq_max_mhz": 4295.2,
+          "mid_temp_mean_c": 53.5
+        },
+        {
+          "idx": 6,
+          "ms": 91.77,
+          "mid_freq_mean_mhz": 4167.9,
+          "mid_freq_min_mhz": 3828.0,
+          "mid_freq_max_mhz": 4245.0,
+          "mid_temp_mean_c": 72.1
+        },
+        {
+          "idx": 7,
+          "ms": 71.65,
+          "mid_freq_mean_mhz": 3237.5,
+          "mid_freq_min_mhz": 657.9,
+          "mid_freq_max_mhz": 4299.4,
+          "mid_temp_mean_c": 55.8
+        },
+        {
+          "idx": 8,
+          "ms": 68.4,
+          "mid_freq_mean_mhz": 3689.0,
+          "mid_freq_min_mhz": 675.8,
+          "mid_freq_max_mhz": 4298.8,
+          "mid_temp_mean_c": 58.2
+        },
+        {
+          "idx": 9,
+          "ms": 74.53,
+          "mid_freq_mean_mhz": 3410.6,
+          "mid_freq_min_mhz": 1200.0,
+          "mid_freq_max_mhz": 4297.0,
+          "mid_temp_mean_c": 54.8
+        },
+        {
+          "idx": 10,
+          "ms": 77.85,
+          "mid_freq_mean_mhz": 3526.5,
+          "mid_freq_min_mhz": 976.8,
+          "mid_freq_max_mhz": 4298.4,
+          "mid_temp_mean_c": 55.3
+        },
+        {
+          "idx": 11,
+          "ms": 71.06,
+          "mid_freq_mean_mhz": 3668.9,
+          "mid_freq_min_mhz": 1197.0,
+          "mid_freq_max_mhz": 4298.6,
+          "mid_temp_mean_c": 57.0
+        }
+      ],
+      "latency_ms": {
+        "n": 12,
+        "min": 67.45,
+        "p10": 68.447,
+        "median": 72.0,
+        "mean": 74.51583333333333,
+        "std": 7.350446440780848,
+        "p95": 88.2555,
+        "max": 91.77
+      },
+      "fast_lt75_count": 8,
+      "slow_ge80_count": 2,
+      "fast_mid_freq_mean_mhz": 3614.1,
+      "slow_mid_freq_mean_mhz": 3744.5,
+      "h2d_gbps_during_test": null
+    },
+    "C_with_concurrent_gpu_gemm": {
+      "name": "C_with_concurrent_gpu_gemm",
+      "frames": [
+        {
+          "idx": 0,
+          "ms": 69.6,
+          "mid_freq_mean_mhz": 3886.9,
+          "mid_freq_min_mhz": 1908.2,
+          "mid_freq_max_mhz": 4298.3,
+          "mid_temp_mean_c": 77.0
+        },
+        {
+          "idx": 1,
+          "ms": 68.47,
+          "mid_freq_mean_mhz": 4284.2,
+          "mid_freq_min_mhz": 4275.3,
+          "mid_freq_max_mhz": 4295.8,
+          "mid_temp_mean_c": 84.0
+        },
+        {
+          "idx": 2,
+          "ms": 69.07,
+          "mid_freq_mean_mhz": 4263.4,
+          "mid_freq_min_mhz": 4230.8,
+          "mid_freq_max_mhz": 4287.5,
+          "mid_temp_mean_c": 86.0
+        },
+        {
+          "idx": 3,
+          "ms": 68.24,
+          "mid_freq_mean_mhz": 4288.6,
+          "mid_freq_min_mhz": 4280.5,
+          "mid_freq_max_mhz": 4294.3,
+          "mid_temp_mean_c": 87.4
+        },
+        {
+          "idx": 4,
+          "ms": 68.64,
+          "mid_freq_mean_mhz": 4279.9,
+          "mid_freq_min_mhz": 4246.0,
+          "mid_freq_max_mhz": 4295.6,
+          "mid_temp_mean_c": 88.2
+        },
+        {
+          "idx": 5,
+          "ms": 71.29,
+          "mid_freq_mean_mhz": 4275.6,
+          "mid_freq_min_mhz": 4253.0,
+          "mid_freq_max_mhz": 4298.0,
+          "mid_temp_mean_c": 88.2
+        },
+        {
+          "idx": 6,
+          "ms": 69.56,
+          "mid_freq_mean_mhz": 4276.5,
+          "mid_freq_min_mhz": 4244.2,
+          "mid_freq_max_mhz": 4292.4,
+          "mid_temp_mean_c": 88.8
+        },
+        {
+          "idx": 7,
+          "ms": 72.05,
+          "mid_freq_mean_mhz": 4271.4,
+          "mid_freq_min_mhz": 4257.4,
+          "mid_freq_max_mhz": 4286.3,
+          "mid_temp_mean_c": 89.4
+        },
+        {
+          "idx": 8,
+          "ms": 70.46,
+          "mid_freq_mean_mhz": 4278.7,
+          "mid_freq_min_mhz": 4256.6,
+          "mid_freq_max_mhz": 4299.6,
+          "mid_temp_mean_c": 88.8
+        },
+        {
+          "idx": 9,
+          "ms": 68.81,
+          "mid_freq_mean_mhz": 4279.7,
+          "mid_freq_min_mhz": 4270.8,
+          "mid_freq_max_mhz": 4294.6,
+          "mid_temp_mean_c": 89.7
+        },
+        {
+          "idx": 10,
+          "ms": 70.27,
+          "mid_freq_mean_mhz": 4262.3,
+          "mid_freq_min_mhz": 4243.1,
+          "mid_freq_max_mhz": 4296.6,
+          "mid_temp_mean_c": 89.8
+        },
+        {
+          "idx": 11,
+          "ms": 68.62,
+          "mid_freq_mean_mhz": 4270.6,
+          "mid_freq_min_mhz": 4244.0,
+          "mid_freq_max_mhz": 4299.3,
+          "mid_temp_mean_c": 90.0
+        }
+      ],
+      "latency_ms": {
+        "n": 12,
+        "min": 68.24,
+        "p10": 68.485,
+        "median": 69.315,
+        "mean": 69.59,
+        "std": 1.2045746137122433,
+        "p95": 71.632,
+        "max": 72.05
+      },
+      "fast_lt75_count": 12,
+      "slow_ge80_count": 0,
+      "fast_mid_freq_mean_mhz": 4243.1,
+      "slow_mid_freq_mean_mhz": null,
+      "h2d_gbps_during_test": null
+    },
+    "D1_with_concurrent_h2d_dma": {
+      "name": "D1_with_concurrent_h2d_dma",
+      "frames": [
+        {
+          "idx": 0,
+          "ms": 75.66,
+          "mid_freq_mean_mhz": 4271.2,
+          "mid_freq_min_mhz": 4249.1,
+          "mid_freq_max_mhz": 4286.2,
+          "mid_temp_mean_c": 76.6
+        },
+        {
+          "idx": 1,
+          "ms": 71.52,
+          "mid_freq_mean_mhz": 4283.7,
+          "mid_freq_min_mhz": 4268.6,
+          "mid_freq_max_mhz": 4295.4,
+          "mid_temp_mean_c": 83.8
+        },
+        {
+          "idx": 2,
+          "ms": 71.84,
+          "mid_freq_mean_mhz": 4280.6,
+          "mid_freq_min_mhz": 4258.8,
+          "mid_freq_max_mhz": 4292.8,
+          "mid_temp_mean_c": 86.5
+        },
+        {
+          "idx": 3,
+          "ms": 72.12,
+          "mid_freq_mean_mhz": 4275.5,
+          "mid_freq_min_mhz": 4260.6,
+          "mid_freq_max_mhz": 4289.4,
+          "mid_temp_mean_c": 87.4
+        },
+        {
+          "idx": 4,
+          "ms": 73.89,
+          "mid_freq_mean_mhz": 4285.4,
+          "mid_freq_min_mhz": 4275.8,
+          "mid_freq_max_mhz": 4295.0,
+          "mid_temp_mean_c": 88.6
+        },
+        {
+          "idx": 5,
+          "ms": 73.62,
+          "mid_freq_mean_mhz": 4275.7,
+          "mid_freq_min_mhz": 4235.2,
+          "mid_freq_max_mhz": 4295.6,
+          "mid_temp_mean_c": 88.7
+        },
+        {
+          "idx": 6,
+          "ms": 81.63,
+          "mid_freq_mean_mhz": 4275.0,
+          "mid_freq_min_mhz": 4258.6,
+          "mid_freq_max_mhz": 4293.4,
+          "mid_temp_mean_c": 89.0
+        },
+        {
+          "idx": 7,
+          "ms": 93.79,
+          "mid_freq_mean_mhz": 4271.7,
+          "mid_freq_min_mhz": 4239.3,
+          "mid_freq_max_mhz": 4291.0,
+          "mid_temp_mean_c": 87.1
+        },
+        {
+          "idx": 8,
+          "ms": 73.95,
+          "mid_freq_mean_mhz": 4275.4,
+          "mid_freq_min_mhz": 4255.2,
+          "mid_freq_max_mhz": 4287.4,
+          "mid_temp_mean_c": 89.5
+        },
+        {
+          "idx": 9,
+          "ms": 78.18,
+          "mid_freq_mean_mhz": 4248.6,
+          "mid_freq_min_mhz": 4149.6,
+          "mid_freq_max_mhz": 4285.5,
+          "mid_temp_mean_c": 89.3
+        },
+        {
+          "idx": 10,
+          "ms": 72.45,
+          "mid_freq_mean_mhz": 4266.4,
+          "mid_freq_min_mhz": 4249.6,
+          "mid_freq_max_mhz": 4280.2,
+          "mid_temp_mean_c": 90.0
+        },
+        {
+          "idx": 11,
+          "ms": 72.26,
+          "mid_freq_mean_mhz": 4271.9,
+          "mid_freq_min_mhz": 4239.7,
+          "mid_freq_max_mhz": 4294.1,
+          "mid_temp_mean_c": 90.0
+        }
+      ],
+      "latency_ms": {
+        "n": 12,
+        "min": 71.52,
+        "p10": 71.86800000000001,
+        "median": 73.755,
+        "mean": 75.90916666666668,
+        "std": 6.369597473129443,
+        "p95": 87.10199999999999,
+        "max": 93.79
+      },
+      "fast_lt75_count": 8,
+      "slow_ge80_count": 2,
+      "fast_mid_freq_mean_mhz": 4276.8,
+      "slow_mid_freq_mean_mhz": 4273.4,
+      "h2d_gbps_during_test": 3.51
+    },
+    "D2_with_concurrent_ram_read": {
+      "name": "D2_with_concurrent_ram_read",
+      "frames": [
+        {
+          "idx": 0,
+          "ms": 81.72,
+          "mid_freq_mean_mhz": 4126.4,
+          "mid_freq_min_mhz": 3709.7,
+          "mid_freq_max_mhz": 4278.5,
+          "mid_temp_mean_c": 59.3
+        },
+        {
+          "idx": 1,
+          "ms": 79.98,
+          "mid_freq_mean_mhz": 4153.4,
+          "mid_freq_min_mhz": 4087.4,
+          "mid_freq_max_mhz": 4248.2,
+          "mid_temp_mean_c": 67.0
+        },
+        {
+          "idx": 2,
+          "ms": 76.44,
+          "mid_freq_mean_mhz": 4201.3,
+          "mid_freq_min_mhz": 4133.7,
+          "mid_freq_max_mhz": 4292.5,
+          "mid_temp_mean_c": 71.5
+        },
+        {
+          "idx": 3,
+          "ms": 79.96,
+          "mid_freq_mean_mhz": 4140.7,
+          "mid_freq_min_mhz": 4050.6,
+          "mid_freq_max_mhz": 4273.7,
+          "mid_temp_mean_c": 72.2
+        },
+        {
+          "idx": 4,
+          "ms": 79.22,
+          "mid_freq_mean_mhz": 4172.9,
+          "mid_freq_min_mhz": 4017.2,
+          "mid_freq_max_mhz": 4274.0,
+          "mid_temp_mean_c": 72.8
+        },
+        {
+          "idx": 5,
+          "ms": 76.97,
+          "mid_freq_mean_mhz": 4195.2,
+          "mid_freq_min_mhz": 4137.1,
+          "mid_freq_max_mhz": 4264.2,
+          "mid_temp_mean_c": 73.8
+        },
+        {
+          "idx": 6,
+          "ms": 78.4,
+          "mid_freq_mean_mhz": 4172.5,
+          "mid_freq_min_mhz": 4019.8,
+          "mid_freq_max_mhz": 4282.9,
+          "mid_temp_mean_c": 74.3
+        },
+        {
+          "idx": 7,
+          "ms": 78.8,
+          "mid_freq_mean_mhz": 4196.1,
+          "mid_freq_min_mhz": 4066.2,
+          "mid_freq_max_mhz": 4296.2,
+          "mid_temp_mean_c": 74.3
+        },
+        {
+          "idx": 8,
+          "ms": 77.94,
+          "mid_freq_mean_mhz": 4165.7,
+          "mid_freq_min_mhz": 4086.5,
+          "mid_freq_max_mhz": 4298.8,
+          "mid_temp_mean_c": 75.0
+        },
+        {
+          "idx": 9,
+          "ms": 76.62,
+          "mid_freq_mean_mhz": 4179.6,
+          "mid_freq_min_mhz": 4048.6,
+          "mid_freq_max_mhz": 4294.5,
+          "mid_temp_mean_c": 74.5
+        },
+        {
+          "idx": 10,
+          "ms": 79.16,
+          "mid_freq_mean_mhz": 4218.2,
+          "mid_freq_min_mhz": 4063.9,
+          "mid_freq_max_mhz": 4298.9,
+          "mid_temp_mean_c": 74.8
+        },
+        {
+          "idx": 11,
+          "ms": 80.26,
+          "mid_freq_mean_mhz": 4164.4,
+          "mid_freq_min_mhz": 4042.8,
+          "mid_freq_max_mhz": 4274.5,
+          "mid_temp_mean_c": 74.7
+        }
+      ],
+      "latency_ms": {
+        "n": 12,
+        "min": 76.44,
+        "p10": 76.655,
+        "median": 78.97999999999999,
+        "mean": 78.78916666666667,
+        "std": 1.6031529067510193,
+        "p95": 80.917,
+        "max": 81.72
+      },
+      "fast_lt75_count": 0,
+      "slow_ge80_count": 2,
+      "fast_mid_freq_mean_mhz": null,
+      "slow_mid_freq_mean_mhz": 4145.4,
+      "h2d_gbps_during_test": null
+    }
+  },
+  "io_and_wait_analysis": {
+    "miss_order_analysis": {
+      "frame_1": {
+        "tot_fut0_wait_ms": 126.18,
+        "tot_futn_wait_ms": 373.63,
+        "layers_with_slow_fut0_and_ready_later": 17
+      },
+      "frame_14": {
+        "tot_fut0_wait_ms": 112.62,
+        "tot_futn_wait_ms": 341.8,
+        "layers_with_slow_fut0_and_ready_later": 17
+      },
+      "frame_28": {
+        "tot_fut0_wait_ms": 238.75,
+        "tot_futn_wait_ms": 561.14,
+        "layers_with_slow_fut0_and_ready_later": 35
+      }
+    },
+    "os_cache_hits_per_frame_summary": {
+      "n": 29,
+      "min": 0.0,
+      "p10": 5.0,
+      "median": 27.0,
+      "mean": 29.275862068965516,
+      "std": 17.23554581116789,
+      "p95": 63.999999999999986,
+      "max": 70.0
+    },
+    "nvme_read_mib_per_frame_summary": {
+      "n": 29,
+      "min": 266.73,
+      "p10": 336.25600000000003,
+      "median": 431.77,
+      "mean": 437.26241379310346,
+      "std": 104.73286091136727,
+      "p95": 609.6679999999999,
+      "max": 770.43
+    },
+    "isolated_preadv_worker_sweep": {
+      "workers_1": {
+        "sample_experts": 80,
+        "total_mib": 240.06,
+        "cold_trial0_ms": 326.4,
+        "cold_trial0_gbps": 0.771,
+        "warm_trials_ms": [
+          32.35,
+          32.03
+        ],
+        "warm_mean_gbps": 7.82
+      },
+      "workers_2": {
+        "sample_experts": 80,
+        "total_mib": 240.06,
+        "cold_trial0_ms": 252.94,
+        "cold_trial0_gbps": 0.995,
+        "warm_trials_ms": [
+          23.42,
+          23.3
+        ],
+        "warm_mean_gbps": 10.775
+      },
+      "workers_4": {
+        "sample_experts": 80,
+        "total_mib": 240.06,
+        "cold_trial0_ms": 213.53,
+        "cold_trial0_gbps": 1.179,
+        "warm_trials_ms": [
+          22.66,
+          22.62
+        ],
+        "warm_mean_gbps": 11.119
+      }
+    }
+  }
+}

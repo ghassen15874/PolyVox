@@ -1,0 +1,45 @@
+{
+  "run_id": "generation_run_005",
+  "created_at": {
+    "unix": 1797013527.1039414,
+    "utc": "2026-12-11T18:25:27.103948+00:00",
+    "local": "2026-12-11T13:25:27.103968-05:00"
+  },
+  "model": "OpenMOSS-Team/MOSS-TTS-v1.5",
+  "model_revision": "e67c3af90c539c7cd018ea9d11563b93126a5423",
+  "audio_tokenizer": "OpenMOSS-Team/MOSS-Audio-Tokenizer-v2",
+  "audio_tokenizer_revision": "f6e20e543b33d2c252a7ef71bdf8aa71e5ff9166",
+  "prompt_fixture": "tunisian_ar",
+  "prompt_text": "عسلامة، شنوة أحوالك؟ نحبك تحكيلي بالتونسي على نهار عادي في صفاقس وكيفاش الواحد ينظم وقتو.",
+  "language": "Tunisian Arabic",
+  "prompt_builder": "official build_generation_prompt",
+  "seed": 20261211,
+  "sampling": {
+    "text_temperature": 1.5,
+    "text_top_p": 1.0,
+    "text_top_k": 50,
+    "audio_temperature": 1.7,
+    "audio_top_p": 0.8,
+    "audio_top_k": 25,
+    "audio_repetition_penalty": 1.0,
+    "mode": "official_model_defaults"
+  },
+  "generation": {
+    "max_new_tokens": 1000,
+    "ngl": 16,
+    "n_ctx": 2048,
+    "n_batch": 64,
+    "n_threads": 4,
+    "all_audio_heads": 32,
+    "text_head_dtype": "float32",
+    "text_head_layout": "C-contiguous [vocab, hidden]"
+  },
+  "guards": {
+    "initial_MemAvailable_min_MiB": 5120.0,
+    "abort_MemAvailable_below_MiB": 3072.0,
+    "PSI_full_avg10_percent": 8.0,
+    "PSI_sustained_seconds": 5.0,
+    "rolling_10s_swap_in_plus_out_MiB": 128.0,
+    "sampler_interval_seconds": 0.5
+  }
+}

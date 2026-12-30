@@ -1,0 +1,681 @@
+{
+  "created_unix": 1796932754.499509,
+  "downloaded_models": {
+    "OpenMOSS-Team/MOSS-TTS-v1.5": {
+      "revision": "e67c3af90c539c7cd018ea9d11563b93126a5423",
+      "files": {
+        ".gitattributes": {
+          "size_bytes": 1612,
+          "sha256": "c78bc6b9ce15b46697e5daf0f73b888fa1eab303ef8250ad2f9ce686609db5d4",
+          "expected_sha256": "c78bc6b9ce15b46697e5daf0f73b888fa1eab303ef8250ad2f9ce686609db5d4",
+          "matches_manifest": true,
+          "unchanged_from_preflight": true
+        },
+        "README.md": {
+          "size_bytes": 13827,
+          "sha256": "464b5989381a1247a8d153e3e9d0d6f8a3bf531537a7b91307cb775e869ea019",
+          "expected_sha256": "464b5989381a1247a8d153e3e9d0d6f8a3bf531537a7b91307cb775e869ea019",
+          "matches_manifest": true,
+          "unchanged_from_preflight": true
+        },
+        "__init__.py": {
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "matches_manifest": true,
+          "unchanged_from_preflight": true
+        },
+        "added_tokens.json": {
+          "size_bytes": 704,
+          "sha256": "9dfb40d3a3f8654c8af17771d767a494e973b9a33d5c3aeffa1b21f77db8e6d3",
+          "expected_sha256": "9dfb40d3a3f8654c8af17771d767a494e973b9a33d5c3aeffa1b21f77db8e6d3",
+          "matches_manifest": true,
+          "unchanged_from_preflight": true
+        },
+        "chat_template.jinja": {
+          "size_bytes": 352,
+          "sha256": "894e3ace884e212ae34e1f46063686e7ebcc8b2fa0153af4579dfa5685f63184",
+          "expected_sha256": "894e3ace884e212ae34e1f46063686e7ebcc8b2fa0153af4579dfa5685f63184",
+          "matches_manifest": true,
+          "unchanged_from_preflight": true
+        },
+        "config.json": {
+          "size_bytes": 2275,
+          "sha256": "214fc997d98f51ab57925a5939afc6280e76044198b664221622e70d098ed06e",
+          "expected_sha256": "214fc997d98f51ab57925a5939afc6280e76044198b664221622e70d098ed06e",
+          "matches_manifest": true,
+          "unchanged_from_preflight": true
+        },
+        "configuration_moss_tts.py": {
+          "size_bytes": 5584,
+          "sha256": "257842f2fa90124307408f36d55b74e135ee32b7afacbe30280964f7feb329d1",
+          "expected_sha256": "257842f2fa90124307408f36d55b74e135ee32b7afacbe30280964f7feb329d1",
+          "matches_manifest": true,
+          "unchanged_from_preflight": true
+        },
+        "inference_utils.py": {
+          "size_bytes": 5092,
+          "sha256": "12cdf3260114e44c8cba816782f743779ab621e0ba4047e59a3f3579cfcb0e26",
+          "expected_sha256": "12cdf3260114e44c8cba816782f743779ab621e0ba4047e59a3f3579cfcb0e26",
+          "matches_manifest": true,
+          "unchanged_from_preflight": true
+        },
+        "merges.txt": {
+          "size_bytes": 1671853,
+          "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+          "expected_sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+          "matches_manifest": true,
+          "unchanged_from_preflight": true
+        },
+        "model-00001-of-00004.safetensors": {
+          "size_bytes": 4932667368,
+          "sha256": "749b82d07cebea77dd15af365e2efeb1dc0dd54537f7010795fdf42f520743a9",
+          "expected_sha256": "749b82d07cebea77dd15af365e2efeb1dc0dd54537f7010795fdf42f520743a9",
+          "matches_manifest": true,
+          "unchanged_from_preflight": true
+        },
+        "model-00002-of-00004.safetensors": {
+          "size_bytes": 4915961640,
+          "sha256": "4d891c8adb8bf9c135e8a44cd9f003f1dbf8b09278ced48d5af1fe7d989efb39",
+          "expected_sha256": "4d891c8adb8bf9c135e8a44cd9f003f1dbf8b09278ced48d5af1fe7d989efb39",
+          "matches_manifest": true,
+          "unchanged_from_preflight": true
+        },
+        "model-00003-of-00004.safetensors": {
+          "size_bytes": 4983069760,
+          "sha256": "111013e05174e67748443eafdd4d64c051292d0e5fce2cac23a16988b661eea1",
+          "expected_sha256": "111013e05174e67748443eafdd4d64c051292d0e5fce2cac23a16988b661eea1",
+          "matches_manifest": true,
+          "unchanged_from_preflight": true
+        },
+        "model-00004-of-00004.safetensors": {
+          "size_bytes": 2148040304,
+          "sha256": "951ee88cf85996ee5c39441ace6e50f52894adad5da42ad2314b9a9db7f940b8",
+          "expected_sha256": "951ee88cf85996ee5c39441ace6e50f52894adad5da42ad2314b9a9db7f940b8",
+          "matches_manifest": true,
+          "unchanged_from_preflight": true
+        },
+        "model.safetensors.index.json": {
+          "size_bytes": 40416,
+          "sha256": "021ef3f74a92ee33fc076dde096d4fa9b7b45c34c9bdbfe730bf79368ac86bb2",
+          "expected_sha256": "021ef3f74a92ee33fc076dde096d4fa9b7b45c34c9bdbfe730bf79368ac86bb2",
+          "matches_manifest": true,
+          "unchanged_from_preflight": true
+        },
+        "modeling_moss_tts.py": {
+          "size_bytes": 25330,
+          "sha256": "360ceee27c67831d820ff5324f8687f4408db1a91aef53683934544879aa90ca",
+          "expected_sha256": "360ceee27c67831d820ff5324f8687f4408db1a91aef53683934544879aa90ca",
+          "matches_manifest": true,
+          "unchanged_from_preflight": true
+        },
+        "processing_moss_tts.py": {
+          "size_bytes": 35531,
+          "sha256": "e591ff156e8fadcae34db5613a2221fab7ec5d814bfc0ec001e8ec4ef2782425",
+          "expected_sha256": "e591ff156e8fadcae34db5613a2221fab7ec5d814bfc0ec001e8ec4ef2782425",
+          "matches_manifest": true,
+          "unchanged_from_preflight": true
+        },
+        "processor_config.json": {
+          "size_bytes": 145,
+          "sha256": "6821d4805f10fb8b5cc743c021215097e03f1a25f7c220dfc4fb0d62b5dc97e0",
+          "expected_sha256": "6821d4805f10fb8b5cc743c021215097e03f1a25f7c220dfc4fb0d62b5dc97e0",
+          "matches_manifest": true,
+          "unchanged_from_preflight": true
+        },
+        "special_tokens_map.json": {
+          "size_bytes": 631,
+          "sha256": "55cbd0665670e196ce105db3f0d787e5eb35bce235fcb2bd50acbdd60c1e39c6",
+          "expected_sha256": "55cbd0665670e196ce105db3f0d787e5eb35bce235fcb2bd50acbdd60c1e39c6",
+          "matches_manifest": true,
+          "unchanged_from_preflight": true
+        },
+        "tokenizer.json": {
+          "size_bytes": 11422691,
+          "sha256": "cb3c8fa82993d515469c2800cc455bff4aaa3c4fed9da1f2b0c0668c304f335a",
+          "expected_sha256": "cb3c8fa82993d515469c2800cc455bff4aaa3c4fed9da1f2b0c0668c304f335a",
+          "matches_manifest": true,
+          "unchanged_from_preflight": true
+        },
+        "tokenizer_config.json": {
+          "size_bytes": 5501,
+          "sha256": "87b1f37a4a73e4c4b61637a1446763e8bdea274347f0418cd5c68ead488c8ea4",
+          "expected_sha256": "87b1f37a4a73e4c4b61637a1446763e8bdea274347f0418cd5c68ead488c8ea4",
+          "matches_manifest": true,
+          "unchanged_from_preflight": true
+        },
+        "tts_robust_normalizer_single_script.py": {
+          "size_bytes": 14544,
+          "sha256": "b7c1fab4fd7bdc8c779df99f6af310fd8cd0746b759db684bf147e0c182b3183",
+          "expected_sha256": "b7c1fab4fd7bdc8c779df99f6af310fd8cd0746b759db684bf147e0c182b3183",
+          "matches_manifest": true,
+          "unchanged_from_preflight": true
+        },
+        "vocab.json": {
+          "size_bytes": 2776833,
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+          "expected_sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+          "matches_manifest": true,
+          "unchanged_from_preflight": true
+        }
+      },
+      "file_count": 22,
+      "missing": [],
+      "mismatches": [],
+      "all_unchanged_and_match": true
+    },
+    "OpenMOSS-Team/MOSS-Audio-Tokenizer-v2": {
+      "revision": "f6e20e543b33d2c252a7ef71bdf8aa71e5ff9169",
+      "files": {
+        ".gitattributes": {
+          "size_bytes": 2159,
+          "sha256": "fcb6f23f2902ca00ae60e75c53b9cb718bfea427e44ed9311ac0415cec3d99ae",
+          "expected_sha256": "fcb6f23f2902ca00ae60e75c53b9cb718bfea427e44ed9311ac0415cec3d99ae",
+          "matches_manifest": true,
+          "unchanged_from_preflight": true
+        },
+        ".gitignore": {
+          "size_bytes": 36,
+          "sha256": "88b07aa0fbec7301d5483828a396bfbaaefa627c9a2d0f3a25b1389bb92c58e6",
+          "expected_sha256": "88b07aa0fbec7301d5483828a396bfbaaefa627c9a2d0f3a25b1389bb92c58e6",
+          "matches_manifest": true,
+          "unchanged_from_preflight": true
+        },
+        "LICENSE": {
+          "size_bytes": 11324,
+          "sha256": "50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a",
+          "expected_sha256": "50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a",
+          "matches_manifest": true,
+          "unchanged_from_preflight": true
+        },
+        "README.md": {
+          "size_bytes": 12976,
+          "sha256": "f491cd9d124156d854d6a3401dc1f227d5d70373b6584b1a5f8adb908a5f7a70",
+          "expected_sha256": "f491cd9d124156d854d6a3401dc1f227d5d70373b6584b1a5f8adb908a5f7a70",
+          "matches_manifest": true,
+          "unchanged_from_preflight": true
+        },
+        "__init__.py": {
+          "size_bytes": 52,
+          "sha256": "ed0b4910a5e53b1dfc3234cfcf96e2c6890d339f9134a3dfed8481d01b3768fd",
+          "expected_sha256": "ed0b4910a5e53b1dfc3234cfcf96e2c6890d339f9134a3dfed8481d01b3768fd",
+          "matches_manifest": true,
+          "unchanged_from_preflight": true
+        },
+        "config.json": {
+          "size_bytes": 10166,
+          "sha256": "aeb9a0e9d88c74bf9fbaa81ee54443d463e09b5f335b3306bb798e282a10e564",
+          "expected_sha256": "aeb9a0e9d88c74bf9fbaa81ee54443d463e09b5f335b3306bb798e282a10e564",
+          "matches_manifest": true,
+          "unchanged_from_preflight": true
+        },
+        "configuration_moss_audio_tokenizer.py": {
+          "size_bytes": 19772,
+          "sha256": "f87a7a975868ce3f0077f374f46ebd2aab610fd7a26cd7569d16827a14e29529",
+          "expected_sha256": "f87a7a975868ce3f0077f374f46ebd2aab610fd7a26cd7569d16827a14e29529",
+          "matches_manifest": true,
+          "unchanged_from_preflight": true
+        },
+        "demo/demo_gt.wav": {
+          "size_bytes": 243244,
+          "sha256": "631608f5c8b931ece1d45adc7f40a3b3b0ae2ec056a8a08a3565b04cc5750a4b",
+          "expected_sha256": "631608f5c8b931ece1d45adc7f40a3b3b0ae2ec056a8a08a3565b04cc5750a4b",
+          "matches_manifest": true,
+          "unchanged_from_preflight": true
+        },
+        "images/arch.png": {
+          "size_bytes": 214969,
+          "sha256": "6a7108429fc230ead608a22837a27615aae3458f86e5e47d12fd3bd5d95c7058",
+          "expected_sha256": "6a7108429fc230ead608a22837a27615aae3458f86e5e47d12fd3bd5d95c7058",
+          "matches_manifest": true,
+          "unchanged_from_preflight": true
+        },
+        "images/metric.png": {
+          "size_bytes": 2347923,
+          "sha256": "8908818d76057ed665f2e2406c6fc2e8e62eb75e8f63e2d189847a608396ca91",
+          "expected_sha256": "8908818d76057ed665f2e2406c6fc2e8e62eb75e8f63e2d189847a608396ca91",
+          "matches_manifest": true,
+          "unchanged_from_preflight": true
+        },
+        "model-00001-of-00003.safetensors": {
+          "size_bytes": 3978639168,
+          "sha256": "2d9f9182f17b143a23937feb87c63c08221bd28e685e4bc2fa55dcdce17fcde7",
+          "expected_sha256": "2d9f9182f17b143a23937feb87c63c08221bd28e685e4bc2fa55dcdce17fcde7",
+          "matches_manifest": true,
+          "unchanged_from_preflight": true
+        },
+        "model-00002-of-00003.safetensors": {
+          "size_bytes": 3992738352,
+          "sha256": "d4e48106d0254fe3b00ea0707e88fc6aee076993825e108dd9cef847f9db236e",
+          "expected_sha256": "d4e48106d0254fe3b00ea0707e88fc6aee076993825e108dd9cef847f9db236e",
+          "matches_manifest": true,
+          "unchanged_from_preflight": true
+        },
+        "model-00003-of-00003.safetensors": {
+          "size_bytes": 523681336,
+          "sha256": "d0449fe1b0ef1f6045946867148d8166b9a91a58d0feca4a18b641494d0b22da",
+          "expected_sha256": "d0449fe1b0ef1f6045946867148d8166b9a91a58d0feca4a18b641494d0b22da",
+          "matches_manifest": true,
+          "unchanged_from_preflight": true
+        },
+        "model.safetensors.index.json": {
+          "size_bytes": 191718,
+          "sha256": "912f52f053e04ff7e9abc8f05aa75dfbb40b31c86a0f4ad5c5a36e4aa28a624f",
+          "expected_sha256": "912f52f053e04ff7e9abc8f05aa75dfbb40b31c86a0f4ad5c5a36e4aa28a624f",
+          "matches_manifest": true,
+          "unchanged_from_preflight": true
+        },
+        "modeling_moss_audio_tokenizer.py": {
+          "size_bytes": 105970,
+          "sha256": "7f807e6ee77a60d512e5aa4a8f58a1d5af4e3722f4ab350d70dd538429391cb9",
+          "expected_sha256": "7f807e6ee77a60d512e5aa4a8f58a1d5af4e3722f4ab350d70dd538429391cb9",
+          "matches_manifest": true,
+          "unchanged_from_preflight": true
+        }
+      },
+      "file_count": 15,
+      "missing": [],
+      "mismatches": [],
+      "all_unchanged_and_match": true
+    }
+  },
+  "extracted_assets": {
+    "embeddings/emb_ext_00.npy": {
+      "size_bytes": 8396928,
+      "sha256": "20509de3bd00aa99b5c5cf5c239f727f9563fc143da7780f35fde566a8632d19",
+      "unchanged_from_preflight": true
+    },
+    "embeddings/emb_ext_01.npy": {
+      "size_bytes": 8396928,
+      "sha256": "4fcd58b4acffab1a2b3317ae9ef1a4336ff86b46715fc4b05cb31c002dca2cbf",
+      "unchanged_from_preflight": true
+    },
+    "embeddings/emb_ext_02.npy": {
+      "size_bytes": 8396928,
+      "sha256": "1e5e28967d44ef132699453cdef3a0a8f3a4c3655e129061c6eb290f8d3ab977",
+      "unchanged_from_preflight": true
+    },
+    "embeddings/emb_ext_03.npy": {
+      "size_bytes": 8396928,
+      "sha256": "872dba0d35da2a9e959a15b4a0aa1dc60525df33ee02ccc540083d9025438c67",
+      "unchanged_from_preflight": true
+    },
+    "embeddings/emb_ext_04.npy": {
+      "size_bytes": 8396928,
+      "sha256": "35f9ec962027a5e4b9ba75f672611becdf76a501f3f31d0a13eee602d62194ba",
+      "unchanged_from_preflight": true
+    },
+    "embeddings/emb_ext_05.npy": {
+      "size_bytes": 8396928,
+      "sha256": "5ad1f153d2f83451e824cda011eddcb61a5471b512c87e7d299993bb05f3a5e9",
+      "unchanged_from_preflight": true
+    },
+    "embeddings/emb_ext_06.npy": {
+      "size_bytes": 8396928,
+      "sha256": "66498f7706972d2fab59fea0eb9bd3824e332e2ff0de0a03db96ab65cd87001e",
+      "unchanged_from_preflight": true
+    },
+    "embeddings/emb_ext_07.npy": {
+      "size_bytes": 8396928,
+      "sha256": "2ee5278b67edd0b7c00f16ad43164369ee87a624e04f3712a5e5e1667a924f32",
+      "unchanged_from_preflight": true
+    },
+    "embeddings/emb_ext_08.npy": {
+      "size_bytes": 8396928,
+      "sha256": "ef52db96fdecb52d5fa944de9ffac70c225c6af842bdde39325afe1e794e5f59",
+      "unchanged_from_preflight": true
+    },
+    "embeddings/emb_ext_09.npy": {
+      "size_bytes": 8396928,
+      "sha256": "f76585fcb88bf086ff96f5ba0a7cb8462534c12b0114211cd262f509a0c3abe8",
+      "unchanged_from_preflight": true
+    },
+    "embeddings/emb_ext_10.npy": {
+      "size_bytes": 8396928,
+      "sha256": "e0c3912b5f0877f9ca415d34552aca28598751bdf6e248f840f7583f190da0a5",
+      "unchanged_from_preflight": true
+    },
+    "embeddings/emb_ext_11.npy": {
+      "size_bytes": 8396928,
+      "sha256": "84505e37799f3daebdf40d1a62e6b2292cd091301f722b5f4a7bbbe597d00bb4",
+      "unchanged_from_preflight": true
+    },
+    "embeddings/emb_ext_12.npy": {
+      "size_bytes": 8396928,
+      "sha256": "e0fc4ba2ca6c56b1eedef7910b5bca371ccd5b6770007e89e7bb20d0510b508c",
+      "unchanged_from_preflight": true
+    },
+    "embeddings/emb_ext_13.npy": {
+      "size_bytes": 8396928,
+      "sha256": "5a3f2ef871bc5b30bfadf9b606374a3e0aa4f036ff4d0b64a26fe0ddf254ee7b",
+      "unchanged_from_preflight": true
+    },
+    "embeddings/emb_ext_14.npy": {
+      "size_bytes": 8396928,
+      "sha256": "adad5f987ed17ca512bf64b99a099433bc9ed2e376239056aa8111cfa467b70f",
+      "unchanged_from_preflight": true
+    },
+    "embeddings/emb_ext_15.npy": {
+      "size_bytes": 8396928,
+      "sha256": "d14d42a871d75022c3f8e53e297dbe3c4141831b2724258ce717dbd270f69883",
+      "unchanged_from_preflight": true
+    },
+    "embeddings/emb_ext_16.npy": {
+      "size_bytes": 8396928,
+      "sha256": "eff90f8a9910e1b44e297afb33662edc9170189f443e23047304e97e43a4abf4",
+      "unchanged_from_preflight": true
+    },
+    "embeddings/emb_ext_17.npy": {
+      "size_bytes": 8396928,
+      "sha256": "708d27edfb457056708c1e4269eca13a12ba6b36da43d2d000b63efdf3738d2a",
+      "unchanged_from_preflight": true
+    },
+    "embeddings/emb_ext_18.npy": {
+      "size_bytes": 8396928,
+      "sha256": "7f97b730052b1b0388f17929b14f9da7f8172dba67b958623cb7be0cdf178215",
+      "unchanged_from_preflight": true
+    },
+    "embeddings/emb_ext_19.npy": {
+      "size_bytes": 8396928,
+      "sha256": "f4454a2577c410eb4627e8ea7f952dd01f1740b60867729820747fdb38997f53",
+      "unchanged_from_preflight": true
+    },
+    "embeddings/emb_ext_20.npy": {
+      "size_bytes": 8396928,
+      "sha256": "2f40d085e22eb8bfb23d1ec3b776b6387908d1f2ca179e014620e2fe586beb31",
+      "unchanged_from_preflight": true
+    },
+    "embeddings/emb_ext_21.npy": {
+      "size_bytes": 8396928,
+      "sha256": "b26f3b2ace772a380033ba6160fb3ce9f5e0079d38cbcb9a6efbc8392bd225b6",
+      "unchanged_from_preflight": true
+    },
+    "embeddings/emb_ext_22.npy": {
+      "size_bytes": 8396928,
+      "sha256": "6b4c46915382c866582213cd77301a0d3828d2dfddca623858dce11c5a2c58de",
+      "unchanged_from_preflight": true
+    },
+    "embeddings/emb_ext_23.npy": {
+      "size_bytes": 8396928,
+      "sha256": "8c6651baa552279abc49f63f0828d2ea854802088a0fe7ee3fe9289f9de7e0d5",
+      "unchanged_from_preflight": true
+    },
+    "embeddings/emb_ext_24.npy": {
+      "size_bytes": 8396928,
+      "sha256": "f3f9f789860b7f31506ca33a5799c0c15273a9f3def2dd9ade8650a63190a322",
+      "unchanged_from_preflight": true
+    },
+    "embeddings/emb_ext_25.npy": {
+      "size_bytes": 8396928,
+      "sha256": "61cf2a5367c60fe138f947205e61baeb86c457a720abb399eeb7d9c672594891",
+      "unchanged_from_preflight": true
+    },
+    "embeddings/emb_ext_26.npy": {
+      "size_bytes": 8396928,
+      "sha256": "e8692f414eadc64d3ed9e3098d05882dc3646afaa8a6e710c185b3022a8095e5",
+      "unchanged_from_preflight": true
+    },
+    "embeddings/emb_ext_27.npy": {
+      "size_bytes": 8396928,
+      "sha256": "43e7c73e822c0d14d746550fc91ee7124f49cd8e7c1e7dfaeda528925a6cbe83",
+      "unchanged_from_preflight": true
+    },
+    "embeddings/emb_ext_28.npy": {
+      "size_bytes": 8396928,
+      "sha256": "8417fc0539294ddfb2989532b9ccd83e2722122b51a1a720ccc55b42c3c47070",
+      "unchanged_from_preflight": true
+    },
+    "embeddings/emb_ext_29.npy": {
+      "size_bytes": 8396928,
+      "sha256": "29b680f67456eb163c6c2347c52635c8333044c7837e7535d84edccea01c4147",
+      "unchanged_from_preflight": true
+    },
+    "embeddings/emb_ext_30.npy": {
+      "size_bytes": 8396928,
+      "sha256": "40d61b8e8cab9fa59da56ab83a2721f54f85248fe44df351e01cf60609ba4740",
+      "unchanged_from_preflight": true
+    },
+    "embeddings/emb_ext_31.npy": {
+      "size_bytes": 8396928,
+      "sha256": "b75439379585796ab5c53b1fe1029801eeaa50b90a0f419f407a41996cfd97f8",
+      "unchanged_from_preflight": true
+    },
+    "embeddings/embed_tokens.npy": {
+      "size_bytes": 1275068544,
+      "sha256": "5811783dc91b7d9ca74e52c46ca16ea5583d612b70458e5a299014fb109a65c7",
+      "unchanged_from_preflight": true
+    },
+    "extraction_meta.json": {
+      "size_bytes": 2990,
+      "sha256": "4f710a20bad00b8085cc7a467b01d1ae274273c2f092ce7c4a527d0679295d1b",
+      "unchanged_from_preflight": true
+    },
+    "lm_heads/lm_head_audio_00.npy": {
+      "size_bytes": 8396928,
+      "sha256": "9b607c0eaa9782936c45bab41662fca01f82dbb5147871f549e7229ddb9e1ad8",
+      "unchanged_from_preflight": true
+    },
+    "lm_heads/lm_head_audio_01.npy": {
+      "size_bytes": 8396928,
+      "sha256": "ab35b5469c4e2a74577aa367419f12c6cb7da4dc04e067788b09266e5620cb17",
+      "unchanged_from_preflight": true
+    },
+    "lm_heads/lm_head_audio_02.npy": {
+      "size_bytes": 8396928,
+      "sha256": "967dc49fdc71ca3af68f14a9bfdaf9ae533c2fb109afca18a454894c65ffd450",
+      "unchanged_from_preflight": true
+    },
+    "lm_heads/lm_head_audio_03.npy": {
+      "size_bytes": 8396928,
+      "sha256": "026e2a3be9209145263f995900fe9f8231119924ded3f730b30aab53326df703",
+      "unchanged_from_preflight": true
+    },
+    "lm_heads/lm_head_audio_04.npy": {
+      "size_bytes": 8396928,
+      "sha256": "667af81866be7f64ac0f22f6b851d6116a30c820edd2663a6c3294b7431998dd",
+      "unchanged_from_preflight": true
+    },
+    "lm_heads/lm_head_audio_05.npy": {
+      "size_bytes": 8396928,
+      "sha256": "acfad86d6eaf0105f2be207f0def45cf8045d4168c607bc7d717f8f03a5a0b56",
+      "unchanged_from_preflight": true
+    },
+    "lm_heads/lm_head_audio_06.npy": {
+      "size_bytes": 8396928,
+      "sha256": "0eced2f27b100a497d92e8b811793a5beb895af13bdc0a5346819272d2e12b3e",
+      "unchanged_from_preflight": true
+    },
+    "lm_heads/lm_head_audio_07.npy": {
+      "size_bytes": 8396928,
+      "sha256": "19442f4d6302e2af219c3b771ca0050cb9586a20ea6d0380513305de8a24fc1e",
+      "unchanged_from_preflight": true
+    },
+    "lm_heads/lm_head_audio_08.npy": {
+      "size_bytes": 8396928,
+      "sha256": "9dc989504537c61b103ee1c4e03804170645a4d6863916b172b5cd9f84c0b2b1",
+      "unchanged_from_preflight": true
+    },
+    "lm_heads/lm_head_audio_09.npy": {
+      "size_bytes": 8396928,
+      "sha256": "d9238cfaa7e699aa3a67b2d7e67f2ceee3b2ed9c28c410e74e40da48a4003d1f",
+      "unchanged_from_preflight": true
+    },
+    "lm_heads/lm_head_audio_10.npy": {
+      "size_bytes": 8396928,
+      "sha256": "f0aef59ca1b206a7be9a40b8ae4476e5817dd5aceab0ff06aeecbef75bb411b0",
+      "unchanged_from_preflight": true
+    },
+    "lm_heads/lm_head_audio_11.npy": {
+      "size_bytes": 8396928,
+      "sha256": "734815c51dca5f8ef8ef631efea4c38b6149096007362c473f4de82aad6724c1",
+      "unchanged_from_preflight": true
+    },
+    "lm_heads/lm_head_audio_12.npy": {
+      "size_bytes": 8396928,
+      "sha256": "fbc4a2646554935a074f242a433ee1cf78c8248089cf4868dc27492345e846cc",
+      "unchanged_from_preflight": true
+    },
+    "lm_heads/lm_head_audio_13.npy": {
+      "size_bytes": 8396928,
+      "sha256": "8251aa8741733432d92a1a8d6cca22675ad9b01468cebd622d31454a8b08c8a7",
+      "unchanged_from_preflight": true
+    },
+    "lm_heads/lm_head_audio_14.npy": {
+      "size_bytes": 8396928,
+      "sha256": "0b9d4a34334d2604d7bfc95c733610a720fd7820c2928429c30e612896c0f2e8",
+      "unchanged_from_preflight": true
+    },
+    "lm_heads/lm_head_audio_15.npy": {
+      "size_bytes": 8396928,
+      "sha256": "e90afc71f6a53253d9937119566bdb7bb1826c9fb836c79613a611aaa32b1eeb",
+      "unchanged_from_preflight": true
+    },
+    "lm_heads/lm_head_audio_16.npy": {
+      "size_bytes": 8396928,
+      "sha256": "5e878c7573fc0b3ee2c8c54d5a5a74db4b8130dff89185985f9423d766f6d58f",
+      "unchanged_from_preflight": true
+    },
+    "lm_heads/lm_head_audio_17.npy": {
+      "size_bytes": 8396928,
+      "sha256": "304b2f061003eea15bc25a7aa58dd2b10420fd8dfe15fe7ff1f2937b3ab5f9b7",
+      "unchanged_from_preflight": true
+    },
+    "lm_heads/lm_head_audio_18.npy": {
+      "size_bytes": 8396928,
+      "sha256": "42556f6c55c196a67ffd61a42c551b9c8a94dedd473ddea26303269d5b73f156",
+      "unchanged_from_preflight": true
+    },
+    "lm_heads/lm_head_audio_19.npy": {
+      "size_bytes": 8396928,
+      "sha256": "ef4c21d14ea0dd6897007ffdf6c5764cc3c08c15035399d38e84b7363a8237e4",
+      "unchanged_from_preflight": true
+    },
+    "lm_heads/lm_head_audio_20.npy": {
+      "size_bytes": 8396928,
+      "sha256": "b8ad57543e640cf806c6f153333410501745ebe4bebf56a19ed5a777df60b613",
+      "unchanged_from_preflight": true
+    },
+    "lm_heads/lm_head_audio_21.npy": {
+      "size_bytes": 8396928,
+      "sha256": "2a409f8a7d5e7990553b43934f5f2c004ee2dcbaa6162073995f040011452d09",
+      "unchanged_from_preflight": true
+    },
+    "lm_heads/lm_head_audio_22.npy": {
+      "size_bytes": 8396928,
+      "sha256": "6fb07c98bf20b04c2a0c753e61178b0bd540b8ac1f8e6538e17bf3a93e48bba2",
+      "unchanged_from_preflight": true
+    },
+    "lm_heads/lm_head_audio_23.npy": {
+      "size_bytes": 8396928,
+      "sha256": "8affb3393dee309056be9acc5ff758bfe89f93a6aa9e872014690e99a1b6fb9a",
+      "unchanged_from_preflight": true
+    },
+    "lm_heads/lm_head_audio_24.npy": {
+      "size_bytes": 8396928,
+      "sha256": "5482f68788e55a3660d919837142795150bf355c614f26690b16ff7a845b1e66",
+      "unchanged_from_preflight": true
+    },
+    "lm_heads/lm_head_audio_25.npy": {
+      "size_bytes": 8396928,
+      "sha256": "4376a0459780622e6f61ce9fab5514c993fc4e871cd291e6911e5173291f8269",
+      "unchanged_from_preflight": true
+    },
+    "lm_heads/lm_head_audio_26.npy": {
+      "size_bytes": 8396928,
+      "sha256": "39366e48709080be987e7e3e87ec6d016147186e8793412cacc2037c85ee8283",
+      "unchanged_from_preflight": true
+    },
+    "lm_heads/lm_head_audio_27.npy": {
+      "size_bytes": 8396928,
+      "sha256": "5c2c67183d15e8dd1dc8fa8184c4fba4a2b00365176659085ae0d0549d87dc25",
+      "unchanged_from_preflight": true
+    },
+    "lm_heads/lm_head_audio_28.npy": {
+      "size_bytes": 8396928,
+      "sha256": "ad58fc5d612305abfebc4afe85eda8ce374515c8143a3e54ca21afb653d8d647",
+      "unchanged_from_preflight": true
+    },
+    "lm_heads/lm_head_audio_29.npy": {
+      "size_bytes": 8396928,
+      "sha256": "1fc939720699ac95432d40b6b757a83c8aa5e2a0282a47aad5c339fcbd7b4d75",
+      "unchanged_from_preflight": true
+    },
+    "lm_heads/lm_head_audio_30.npy": {
+      "size_bytes": 8396928,
+      "sha256": "fa11921a0821c8e0b66892a0260a958a1e888d4b6c9fcc686a0489c6e7614fa9",
+      "unchanged_from_preflight": true
+    },
+    "lm_heads/lm_head_audio_31.npy": {
+      "size_bytes": 8396928,
+      "sha256": "1125dc04dd784563666cac43a1afb85dc501ae4d3991fa96bc7fc1b11c38c08d",
+      "unchanged_from_preflight": true
+    },
+    "lm_heads/lm_head_text.npy": {
+      "size_bytes": 1275068544,
+      "sha256": "8aa716de6349980b0a550933afe5539ad24c1e17767760757aec0f7e702b4166",
+      "unchanged_from_preflight": true
+    },
+    "qwen3_backbone/added_tokens.json": {
+      "size_bytes": 704,
+      "sha256": "9dfb40d3a3f8654c8af17771d767a494e973b9a33d5c3aeffa1b21f77db8e6d3",
+      "unchanged_from_preflight": true
+    },
+    "qwen3_backbone/config.json": {
+      "size_bytes": 1537,
+      "sha256": "27ff64bd910f8ac9a2fa0b1d4f0ac629596278f4f0c5503e49a8422ab5692a26",
+      "unchanged_from_preflight": true
+    },
+    "qwen3_backbone/merges.txt": {
+      "size_bytes": 1671853,
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "unchanged_from_preflight": true
+    },
+    "qwen3_backbone/model-00001-of-00004.safetensors": {
+      "size_bytes": 5318568816,
+      "sha256": "724bed8fe395c8f2fdf5a08b4dbc925622c6d1277fbaea463f36e62660e7084c",
+      "unchanged_from_preflight": true
+    },
+    "qwen3_backbone/model-00002-of-00004.safetensors": {
+      "size_bytes": 5318630608,
+      "sha256": "952cd9140f9b5d2824401571f982ad40aa1faeb0baecc86e8b0f1fe04c344dc0",
+      "unchanged_from_preflight": true
+    },
+    "qwen3_backbone/model-00003-of-00004.safetensors": {
+      "size_bytes": 4530066184,
+      "sha256": "278416fcaacd7c18baa89e321d04e66886def324e75c8ba3107a8e1207195656",
+      "unchanged_from_preflight": true
+    },
+    "qwen3_backbone/model-00004-of-00004.safetensors": {
+      "size_bytes": 1275068512,
+      "sha256": "14435c4acbf2e61820b4f7ea22b4221d39271f85f82663020295573c57e43359",
+      "unchanged_from_preflight": true
+    },
+    "qwen3_backbone/model.safetensors.index.json": {
+      "size_bytes": 32877,
+      "sha256": "2efae40d695f8ec5dcdfcbb88c1d2d495fc09960ee88aa91a974e993eef48a57",
+      "unchanged_from_preflight": true
+    },
+    "qwen3_backbone/special_tokens_map.json": {
+      "size_bytes": 631,
+      "sha256": "55cbd0665670e196ce105db3f0d787e5eb35bce235fcb2bd50acbdd60c1e39c6",
+      "unchanged_from_preflight": true
+    },
+    "qwen3_backbone/tokenizer.json": {
+      "size_bytes": 11422691,
+      "sha256": "cb3c8fa82993d515469c2800cc455bff4aaa3c4fed9da1f2b0c0668c304f335a",
+      "unchanged_from_preflight": true
+    },
+    "qwen3_backbone/tokenizer_config.json": {
+      "size_bytes": 5501,
+      "sha256": "87b1f37a4a73e4c4b61637a1446763e8bdea274347f0418cd5c68ead488c8ea4",
+      "unchanged_from_preflight": true
+    },
+    "qwen3_backbone/vocab.json": {
+      "size_bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "unchanged_from_preflight": true
+    }
+  },
+  "extracted_file_count": 79,
+  "all_unchanged_and_match": true
+}

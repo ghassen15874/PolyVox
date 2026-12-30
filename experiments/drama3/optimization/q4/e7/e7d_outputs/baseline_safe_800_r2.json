@@ -1,0 +1,12 @@
+{
+  "variant": "baseline_safe_800",
+  "rep": 2,
+  "init_s": 1.7106,
+  "prefill_s": 7.6076,
+  "ar_s": 9.5392,
+  "dac_s": 1.2449,
+  "gen_e2e_s": 18.7737,
+  "startup_to_wav_s": 20.6204,
+  "peak_ar_reserved_mib": 3126.0,
+  "wav_sha256": "67a1d28bf32c03e9452cd3d6e1e5b7af0e4bab64db6539aa1440292227e25a9f"
+}

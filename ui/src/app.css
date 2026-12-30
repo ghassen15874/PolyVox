@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: #131318;
+  color: #E4E1E8;
+  min-height: 100%;
+}
+
+select, input, textarea {
+  color-scheme: dark;
+}
+
+select option {
+  background-color: #1B1B20;
+  color: #E4E1E8;
+}
+
+audio {
+  color-scheme: dark;
+}

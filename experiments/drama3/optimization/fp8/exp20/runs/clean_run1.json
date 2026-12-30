@@ -1,0 +1,98 @@
+{
+  "mode": "clean",
+  "tag": "clean_run1",
+  "prod_sha256": "48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402",
+  "parity": {
+    "parity_ok": true,
+    "frames": 29,
+    "tokens": 319,
+    "natural_eos": true,
+    "wav_sha256": "4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092",
+    "ar_cache_step": 12011
+  },
+  "timings": {
+    "init_s": 1.2671,
+    "prefill_total_s": 13.34,
+    "ar_s": 16.7448,
+    "dac_plus_tail_s": 2.7366,
+    "e2e_s": 32.8215,
+    "ar_expert_io_wait_s": 4.7264,
+    "ar_top_idx_sync_s": 2.6634,
+    "ar_audio_decoder_s": 2.6869,
+    "pinned_slot_sync_waits": 0
+  },
+  "nvme_diskstats": {
+    "phys_reads_completed": 166071,
+    "phys_reads_merged": 2191,
+    "phys_read_mib": 15842.67,
+    "phys_read_gb": 16.6122,
+    "avg_phys_req_kib": 97.69,
+    "rd_ticks_ms": 63017,
+    "io_ticks_ms": 18036,
+    "time_in_queue_ms": 64174,
+    "phys_bw_gbps_over_io_ticks": 0.9211,
+    "avg_qd_approx": 3.56
+  },
+  "nvme_temp_c": {
+    "before": 23.85,
+    "after": 31.85
+  },
+  "memory": {
+    "peak_ar_alloc_mib": 3493.24,
+    "peak_ar_reserved_mib": 3532.0,
+    "proc_status": {
+      "VmPin_MiB": 0.0,
+      "VmHWM_MiB": 4033.29,
+      "VmRSS_MiB": 2499.71,
+      "VmSwap_MiB": 0.0
+    },
+    "pinned_pool_mib": 72.02,
+    "vmstat_deltas": {
+      "pgsteal_kswapd": 4423226,
+      "pgsteal_direct": 10758,
+      "pgscan_kswapd": 4469920,
+      "pgscan_direct": 13387,
+      "pswpin": 4653,
+      "pswpout": 2324,
+      "pgmajfault": 3558
+    },
+    "mem_before": {
+      "MemAvailable": 12401.62,
+      "Cached": 11107.54,
+      "SwapTotal": 16166.0,
+      "SwapFree": 13288.81,
+      "Dirty": 4.69,
+      "Writeback": 0.0,
+      "SReclaimable": 232.11,
+      "SwapUsed": 2877.19
+    },
+    "mem_after": {
+      "MemAvailable": 10441.76,
+      "Cached": 9750.93,
+      "SwapTotal": 16166.0,
+      "SwapFree": 13285.68,
+      "Dirty": 1.23,
+      "Writeback": 0.0,
+      "SReclaimable": 232.01,
+      "SwapUsed": 2880.32
+    }
+  },
+  "gpu": {
+    "before": {
+      "gpu_util": 0.0,
+      "mem_util": 0.0,
+      "vram_used_mib": 8.0,
+      "power_w": 752.67,
+      "temp_c": 37.0,
+      "sm_mhz": 1500.0
+    },
+    "after": {
+      "gpu_util": 41.0,
+      "mem_util": 35.0,
+      "vram_used_mib": 160.0,
+      "power_w": 25.97,
+      "temp_c": 49.0,
+      "sm_mhz": 1972.0
+    }
+  }
+}

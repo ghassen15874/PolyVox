@@ -1,0 +1,65 @@
+{
+  "kind": "clean",
+  "cap": 160,
+  "tag": "c200_p1_s4a",
+  "parity": {
+    "tokens": 319,
+    "frames": 29,
+    "eos": true,
+    "wav_sha256": "4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092"
+  },
+  "timings": {
+    "init_s": 1.322,
+    "prefill_total_s": 13.1992,
+    "ar_s": 16.419,
+    "dac_plus_tail_s": 2.6772,
+    "e2e_s": 32.2954,
+    "ar_io_wait_s": 3.9287,
+    "ar_top_idx_sync_s": 2.9277,
+    "ar_audio_decoder_s": 2.7647
+  },
+  "ar_cache": {
+    "step_counter": 12011,
+    "hits": 1742,
+    "misses": 7538,
+    "hit_ratio_pct": 18.77,
+    "admissions": 1578,
+    "evictions": 1578,
+    "admission_rejections": 5960,
+    "bytes_h2d_gb": 23.7184,
+    "bytes_ssd_logical_gb": 23.7184
+  },
+  "nvme_phys": {
+    "phys_read_gb": 16.2999,
+    "phys_read_mib": 15544.8,
+    "io_ticks_ms": 17016,
+    "bw_gbps": 0.9579
+  },
+  "memory": {
+    "peak_ar_alloc_mib": 3493.24,
+    "peak_ar_reserved_mib": 3532.0,
+    "guard_headroom_mib": 256.8,
+    "rss_mib": 2570.94,
+    "vmstat_deltas": {
+      "pgsteal_kswapd": 4053479,
+      "pgscan_kswapd": 4062076,
+      "pswpin": 2226,
+      "pswpout": 36,
+      "pgmajfault": 3211
+    },
+    "mem_before": {
+      "MemAvailable": 12345.88,
+      "Cached": 9854.46,
+      "SwapTotal": 16166.0,
+      "SwapFree": 13310.14,
+      "SwapUsed": 2855.86
+    },
+    "mem_after": {
+      "MemAvailable": 10173.11,
+      "Cached": 9634.83,
+      "SwapTotal": 16166.0,
+      "SwapFree": 13313.88,
+      "SwapUsed": 2852.12
+    }
+  }
+}

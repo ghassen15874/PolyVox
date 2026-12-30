@@ -1,0 +1,72 @@
+{
+  "config": {
+    "name": "step4d_k16_c520_hello",
+    "cpu_dense_layers": 16,
+    "cache_cap": 520,
+    "cache_policy": "adaptive_lfu",
+    "decay_every": 20,
+    "seed": 42
+  },
+  "prompt_rows": 24,
+  "generated_frames": 24,
+  "prefill_time_s": 17.43052864799938,
+  "nvme_prefill_read_mib": 12262.38671875,
+  "decode_wall_s": 19.23641952700018,
+  "mean_frame_time_s": 0.800453219999857,
+  "steady_mean_frame_time_s": 0.7910976763911964,
+  "vocoder_time_s": 4.303518728000199,
+  "total_time_s": 41.38349304199983,
+  "init_reserved_mib": 1762.0,
+  "post_prefill_reserved_mib": 3500.0,
+  "peak_ar_vram_allocated_mib": 3464.34130859375,
+  "peak_ar_vram_reserved_mib": 3500.0,
+  "prefill_cache_stats": {
+    "prefill_cache_hits": 0,
+    "prefill_cache_misses": 2731,
+    "prefill_cache_evictions": 2211,
+    "prefill_end_resident_count": 520
+  },
+  "decode_telemetry": {
+    "decode_cache_hits": 2766,
+    "decode_cache_misses": 4914,
+    "decode_cache_hit_rate": 0.36015625,
+    "decode_cache_evictions": 2591,
+    "decode_admission_rejections": 2323,
+    "decode_pcie_h2d_mib": 14745.69287109375,
+    "decode_pcie_h2d_per_frame_mib": 614.4038696289062,
+    "decode_nvme_actual_mib": 8644.046875,
+    "decode_nvme_per_frame_mib": 360.1686197916667,
+    "cpu_dense_compute_per_frame_ms": 62.451149793711615,
+    "preadv_worker_sum_per_frame_ms": 554.2287978745813,
+    "expert_io_wait_per_frame_ms": 361.6524428342321,
+    "expert_compute_enqueue_per_frame_ms": 129.62119591702503,
+    "vram_dense_resident_mib": 1638.805908203125,
+    "vram_cache_pool_mib": 1560.380859375,
+    "ram_dense_resident_mib": 3423.4541015625,
+    "end_os_cached_mib": 8361.734375,
+    "end_rss_mib": 5117.88671875
+  },
+  "audio_validation": {
+    "audio_seconds": 1.1145578231292517,
+    "sample_rate": 44100,
+    "waveform_rms": 0.14594939351081848,
+    "waveform_peak_abs": 0.6975070238113403,
+    "waveform_has_nan_or_inf": false
+  },
+  "parity": {
+    "frames_compared": 24,
+    "exact_col0_token_matches": 1,
+    "exact_all_codebook_matches": 11,
+    "total_codebook_entries": 264
+  },
+  "memory_summary": {
+    "peak_gpu_allocated_mib": 3452.2353515625,
+    "peak_gpu_reserved_mib": 3488.0,
+    "peak_gpu_max_allocated_mib": 3464.34130859375,
+    "peak_proc_rss_mib": 5117.80859375,
+    "min_ram_available_mib": 8022.109375,
+    "peak_swap_used_mib": 3462.73828125,
+    "avg_cpu_percent": 37.770833333333336
+  },
+  "output_wav": "experiments/optimization/data_movement/step4d_k16_hello.wav"
+}

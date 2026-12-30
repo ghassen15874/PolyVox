@@ -1,0 +1,114 @@
+{
+  "profile": {
+    "cand": "e6_safe_800",
+    "cap": 800,
+    "timings": {
+      "cuda_init_s": 1.1356,
+      "reader_hdrs_and_plans_s": 0.2471,
+      "tokenizer_load_s": 0.4499,
+      "lm_head_cand_4097rows_s": 0.0229,
+      "cb_emb_160mib_s": 0.1709,
+      "pinned_and_executor_s": 0.0137,
+      "vram_cache_init_s": 0.0248,
+      "residency_load_s": 0.704,
+      "total_profiled_init_s": 2.7689
+    }
+  },
+  "runs": [
+    {
+      "variant": "baseline_safe_800",
+      "rep": 1,
+      "init_s": 1.2476,
+      "prefill_s": 8.8057,
+      "ar_s": 10.1666,
+      "dac_s": 2.2392,
+      "gen_e2e_s": 21.6223,
+      "startup_to_wav_s": 23.1506,
+      "peak_ar_reserved_mib": 3126.0,
+      "wav_sha256": "67a1d28bf32c03e9452cd3d6e1e5b7af0e4bab64db6539aa1440292227e25a9f"
+    },
+    {
+      "variant": "opt_parallel_res",
+      "rep": 1,
+      "init_s": 1.7925,
+      "prefill_s": 8.0948,
+      "ar_s": 11.6948,
+      "dac_s": 2.3492,
+      "gen_e2e_s": 22.5295,
+      "startup_to_wav_s": 24.4612,
+      "peak_ar_reserved_mib": 3128.0,
+      "wav_sha256": "67a1d28bf32c03e9452cd3d6e1e5b7af0e4bab64db6539aa1440292227e25a9f"
+    },
+    {
+      "variant": "opt_parallel_res_dense",
+      "rep": 1,
+      "init_s": 3.0525,
+      "prefill_s": 6.7124,
+      "ar_s": 11.0633,
+      "dac_s": 2.5544,
+      "gen_e2e_s": 22.5098,
+      "startup_to_wav_s": 25.75,
+      "peak_ar_reserved_mib": 3130.0,
+      "wav_sha256": "67a1d28bf32c03e9452cd3d6e1e5b7af0e4bab64db6539aa1440292227e25a9f"
+    },
+    {
+      "variant": "opt_parallel_res_dense",
+      "rep": 2,
+      "init_s": 2.8714,
+      "prefill_s": 6.6089,
+      "ar_s": 10.1436,
+      "dac_s": 2.2958,
+      "gen_e2e_s": 19.7095,
+      "startup_to_wav_s": 22.7137,
+      "peak_ar_reserved_mib": 3130.0,
+      "wav_sha256": "67a1d28bf32c03e9452cd3d6e1e5b7af0e4bab64db6539aa1440292227e25a9f"
+    },
+    {
+      "variant": "opt_parallel_res",
+      "rep": 2,
+      "init_s": 1.7859,
+      "prefill_s": 7.6066,
+      "ar_s": 9.3138,
+      "dac_s": 2.0584,
+      "gen_e2e_s": 19.3615,
+      "startup_to_wav_s": 21.2788,
+      "peak_ar_reserved_mib": 3128.0,
+      "wav_sha256": "67a1d28bf32c03e9452cd3d6e1e5b7af0e4bab64db6539aa1440292227e25a9f"
+    },
+    {
+      "variant": "baseline_safe_800",
+      "rep": 2,
+      "init_s": 1.7106,
+      "prefill_s": 7.6076,
+      "ar_s": 9.5392,
+      "dac_s": 1.2449,
+      "gen_e2e_s": 18.7737,
+      "startup_to_wav_s": 20.6204,
+      "peak_ar_reserved_mib": 3126.0,
+      "wav_sha256": "67a1d28bf32c03e9452cd3d6e1e5b7af0e4bab64db6539aa1440292227e25a9f"
+    }
+  ],
+  "summary": {
+    "baseline_safe_800": {
+      "mean_init_s": 1.4791,
+      "mean_prefill_s": 8.2066,
+      "mean_gen_e2e_s": 20.198,
+      "mean_startup_to_wav_s": 21.8855,
+      "peak_ar_reserved_mib": 3126.0
+    },
+    "opt_parallel_res": {
+      "mean_init_s": 1.7892,
+      "mean_prefill_s": 7.8507,
+      "mean_gen_e2e_s": 20.9455,
+      "mean_startup_to_wav_s": 22.87,
+      "peak_ar_reserved_mib": 3128.0
+    },
+    "opt_parallel_res_dense": {
+      "mean_init_s": 2.9619,
+      "mean_prefill_s": 6.6607,
+      "mean_gen_e2e_s": 21.1096,
+      "mean_startup_to_wav_s": 24.2319,
+      "peak_ar_reserved_mib": 3130.0
+    }
+  }
+}

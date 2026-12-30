@@ -1,0 +1,421 @@
+{
+  "frames_analyzed": 90,
+  "prefill_s": 23.67907148299946,
+  "peak_ar_vram_mib": 2997.13232421875,
+  "data_path_means": {
+    "frame_s": 0.8925637780111679,
+    "nvme_read_mib": 393.617578125,
+    "h2d_mib": 960.23828125,
+    "os_cache_hit_est_pct": 59.006709214226206,
+    "preadv_worker_sum_ms": 1041.5358779999224,
+    "h2d_copy_stream_sum_ms": 571.0649248017205,
+    "expert_gpu_compute_sum_ms": 578.9793855137295,
+    "dense_backbone_ms": 66.83190184418588,
+    "tower_cpu_ms": 108.735922433233,
+    "mem_avail_mib": 9312.29045138889,
+    "os_cached_mib": 9505.150434027777,
+    "swap_used_mib": 3547.406857638889,
+    "rss_mib": 4048.2654947916667
+  },
+  "data_path_steady_means": {
+    "frame_s": 0.8904845230000636,
+    "nvme_read_mib": 391.4407917837079,
+    "h2d_mib": 960.23828125,
+    "os_cache_hit_est_pct": 59.23341056199668,
+    "preadv_worker_sum_ms": 1036.8727023706833,
+    "h2d_copy_stream_sum_ms": 569.9591421063027,
+    "expert_gpu_compute_sum_ms": 577.8578261150403,
+    "dense_backbone_ms": 66.81883957277391,
+    "tower_cpu_ms": 108.59852661787647,
+    "mem_avail_mib": 9312.241573033707,
+    "os_cached_mib": 9505.444039676966,
+    "swap_used_mib": 3547.397823033708,
+    "rss_mib": 4048.359901685393
+  },
+  "reuse_stats": {
+    "adj_frame_overlap_mean": 0.3183988764044944,
+    "win4_overlap_mean": 0.4565660112359551,
+    "win8_overlap_mean": 0.5597612359550562,
+    "unique_growth": [
+      {
+        "after_frame": 1,
+        "unique_experts": 320,
+        "pct_of_10240": 3.125
+      },
+      {
+        "after_frame": 5,
+        "unique_experts": 1063,
+        "pct_of_10240": 10.380859375
+      },
+      {
+        "after_frame": 10,
+        "unique_experts": 1627,
+        "pct_of_10240": 15.888671874999998
+      },
+      {
+        "after_frame": 20,
+        "unique_experts": 2675,
+        "pct_of_10240": 26.123046875
+      },
+      {
+        "after_frame": 30,
+        "unique_experts": 3520,
+        "pct_of_10240": 34.375
+      },
+      {
+        "after_frame": 50,
+        "unique_experts": 4482,
+        "pct_of_10240": 43.76953125
+      },
+      {
+        "after_frame": 90,
+        "unique_experts": 5499,
+        "pct_of_10240": 53.701171875
+      }
+    ],
+    "mean_unique_per_layer": 137.475,
+    "mean_top8_cov": 0.2898611111111111,
+    "mean_top16_cov": 0.4259722222222222,
+    "mean_top32_cov": 0.6065625,
+    "most_skewed_layers_top5": [
+      {
+        "layer": 30,
+        "unique": 68,
+        "top8_cov": 0.6125,
+        "top16_cov": 0.7708333333333334,
+        "top32_cov": 0.9083333333333333
+      },
+      {
+        "layer": 32,
+        "unique": 85,
+        "top8_cov": 0.5236111111111111,
+        "top16_cov": 0.6805555555555556,
+        "top32_cov": 0.85
+      },
+      {
+        "layer": 26,
+        "unique": 91,
+        "top8_cov": 0.5152777777777777,
+        "top16_cov": 0.6708333333333333,
+        "top32_cov": 0.8527777777777777
+      },
+      {
+        "layer": 33,
+        "unique": 89,
+        "top8_cov": 0.5,
+        "top16_cov": 0.6611111111111111,
+        "top32_cov": 0.8194444444444444
+      },
+      {
+        "layer": 36,
+        "unique": 81,
+        "top8_cov": 0.5166666666666667,
+        "top16_cov": 0.6597222222222222,
+        "top32_cov": 0.8277777777777777
+      }
+    ],
+    "least_skewed_layers_top5": [
+      {
+        "layer": 2,
+        "unique": 219,
+        "top8_cov": 0.08888888888888889,
+        "top16_cov": 0.16111111111111112,
+        "top32_cov": 0.2916666666666667
+      },
+      {
+        "layer": 0,
+        "unique": 217,
+        "top8_cov": 0.09444444444444444,
+        "top16_cov": 0.17222222222222222,
+        "top32_cov": 0.30833333333333335
+      },
+      {
+        "layer": 1,
+        "unique": 220,
+        "top8_cov": 0.10555555555555556,
+        "top16_cov": 0.18472222222222223,
+        "top32_cov": 0.3138888888888889
+      },
+      {
+        "layer": 3,
+        "unique": 203,
+        "top8_cov": 0.1125,
+        "top16_cov": 0.19027777777777777,
+        "top32_cov": 0.3263888888888889
+      },
+      {
+        "layer": 4,
+        "unique": 199,
+        "top8_cov": 0.11527777777777778,
+        "top16_cov": 0.1986111111111111,
+        "top32_cov": 0.3416666666666667
+      }
+    ]
+  },
+  "cache_simulations": {
+    "160": {
+      "vram_mib": 480.1171875,
+      "global_lru": {
+        "hits": 0,
+        "misses": 28800,
+        "hit_rate": 0.0,
+        "evictions": 28640
+      },
+      "global_adaptive_lfu": {
+        "hits": 5525,
+        "misses": 23275,
+        "hit_rate": 0.1918402777777778,
+        "evictions": 3113
+      },
+      "per_layer_uniform_lru": {
+        "hits": 532,
+        "misses": 28268,
+        "hit_rate": 0.018472222222222223,
+        "evictions": 28108
+      },
+      "per_layer_uniform_lfu": {
+        "hits": 4812,
+        "misses": 23988,
+        "hit_rate": 0.16708333333333333,
+        "evictions": 2281
+      },
+      "static_oracle_top_k": {
+        "hits": 6122,
+        "misses": 22678,
+        "hit_rate": 0.21256944444444445,
+        "pinned_layers_dist": {
+          "39": 15,
+          "31": 9,
+          "27": 8,
+          "32": 8,
+          "30": 8,
+          "29": 7,
+          "36": 7,
+          "26": 7,
+          "16": 7,
+          "34": 6
+        }
+      }
+    },
+    "200": {
+      "vram_mib": 600.146484375,
+      "global_lru": {
+        "hits": 0,
+        "misses": 28800,
+        "hit_rate": 0.0,
+        "evictions": 28600
+      },
+      "global_adaptive_lfu": {
+        "hits": 6241,
+        "misses": 22559,
+        "hit_rate": 0.2167013888888889,
+        "evictions": 3549
+      },
+      "per_layer_uniform_lru": {
+        "hits": 1066,
+        "misses": 27734,
+        "hit_rate": 0.03701388888888889,
+        "evictions": 27534
+      },
+      "per_layer_uniform_lfu": {
+        "hits": 5557,
+        "misses": 23243,
+        "hit_rate": 0.19295138888888888,
+        "evictions": 2544
+      },
+      "static_oracle_top_k": {
+        "hits": 6882,
+        "misses": 21918,
+        "hit_rate": 0.23895833333333333,
+        "pinned_layers_dist": {
+          "39": 17,
+          "31": 11,
+          "27": 9,
+          "32": 9,
+          "30": 9,
+          "14": 9,
+          "16": 9,
+          "28": 8,
+          "26": 8,
+          "33": 8
+        }
+      }
+    },
+    "320": {
+      "vram_mib": 960.234375,
+      "global_lru": {
+        "hits": 6787,
+        "misses": 22013,
+        "hit_rate": 0.23565972222222223,
+        "evictions": 21693
+      },
+      "global_adaptive_lfu": {
+        "hits": 7986,
+        "misses": 20814,
+        "hit_rate": 0.27729166666666666,
+        "evictions": 5001
+      },
+      "per_layer_uniform_lru": {
+        "hits": 6787,
+        "misses": 22013,
+        "hit_rate": 0.23565972222222223,
+        "evictions": 21693
+      },
+      "per_layer_uniform_lfu": {
+        "hits": 7347,
+        "misses": 21453,
+        "hit_rate": 0.2551041666666667,
+        "evictions": 3111
+      },
+      "static_oracle_top_k": {
+        "hits": 8806,
+        "misses": 19994,
+        "hit_rate": 0.3057638888888889,
+        "pinned_layers_dist": {
+          "39": 22,
+          "37": 13,
+          "33": 13,
+          "15": 13,
+          "31": 13,
+          "27": 12,
+          "16": 12,
+          "14": 12,
+          "29": 12,
+          "32": 11
+        }
+      }
+    },
+    "500": {
+      "vram_mib": 1500.3662109375,
+      "global_lru": {
+        "hits": 9209,
+        "misses": 19591,
+        "hit_rate": 0.31975694444444447,
+        "evictions": 19091
+      },
+      "global_adaptive_lfu": {
+        "hits": 10056,
+        "misses": 18744,
+        "hit_rate": 0.3491666666666667,
+        "evictions": 6589
+      },
+      "per_layer_uniform_lru": {
+        "hits": 9549,
+        "misses": 19251,
+        "hit_rate": 0.3315625,
+        "evictions": 18771
+      },
+      "per_layer_uniform_lfu": {
+        "hits": 9151,
+        "misses": 19649,
+        "hit_rate": 0.31774305555555554,
+        "evictions": 3829
+      },
+      "static_oracle_top_k": {
+        "hits": 11109,
+        "misses": 17691,
+        "hit_rate": 0.3857291666666667,
+        "pinned_layers_dist": {
+          "39": 27,
+          "37": 19,
+          "27": 19,
+          "15": 19,
+          "35": 18,
+          "31": 18,
+          "34": 17,
+          "26": 17,
+          "38": 17,
+          "22": 16
+        }
+      }
+    },
+    "800": {
+      "vram_mib": 2400.5859375,
+      "global_lru": {
+        "hits": 11810,
+        "misses": 16990,
+        "hit_rate": 0.41006944444444443,
+        "evictions": 16190
+      },
+      "global_adaptive_lfu": {
+        "hits": 12499,
+        "misses": 16301,
+        "hit_rate": 0.43399305555555556,
+        "evictions": 8457
+      },
+      "per_layer_uniform_lru": {
+        "hits": 12028,
+        "misses": 16772,
+        "hit_rate": 0.4176388888888889,
+        "evictions": 15972
+      },
+      "per_layer_uniform_lfu": {
+        "hits": 11977,
+        "misses": 16823,
+        "hit_rate": 0.41586805555555556,
+        "evictions": 4525
+      },
+      "static_oracle_top_k": {
+        "hits": 14069,
+        "misses": 14731,
+        "hit_rate": 0.4885069444444444,
+        "pinned_layers_dist": {
+          "39": 31,
+          "25": 30,
+          "24": 29,
+          "31": 28,
+          "23": 27,
+          "27": 26,
+          "15": 26,
+          "22": 26,
+          "29": 26,
+          "12": 25
+        }
+      }
+    },
+    "1200": {
+      "vram_mib": 3600.87890625,
+      "global_lru": {
+        "hits": 14027,
+        "misses": 14773,
+        "hit_rate": 0.4870486111111111,
+        "evictions": 13573
+      },
+      "global_adaptive_lfu": {
+        "hits": 14925,
+        "misses": 13875,
+        "hit_rate": 0.5182291666666666,
+        "evictions": 9710
+      },
+      "per_layer_uniform_lru": {
+        "hits": 14140,
+        "misses": 14660,
+        "hit_rate": 0.4909722222222222,
+        "evictions": 13460
+      },
+      "per_layer_uniform_lfu": {
+        "hits": 14525,
+        "misses": 14275,
+        "hit_rate": 0.5043402777777778,
+        "evictions": 4953
+      },
+      "static_oracle_top_k": {
+        "hits": 17059,
+        "misses": 11741,
+        "hit_rate": 0.5923263888888889,
+        "pinned_layers_dist": {
+          "13": 42,
+          "24": 40,
+          "25": 39,
+          "23": 38,
+          "21": 37,
+          "38": 37,
+          "22": 36,
+          "39": 34,
+          "29": 34,
+          "12": 33
+        }
+      }
+    }
+  }
+}

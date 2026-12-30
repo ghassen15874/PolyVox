@@ -1,0 +1,23 @@
+{
+  "frames": 26,
+  "prefill_s": 16.327396761999807,
+  "decode_frame_ms": {
+    "count": 26,
+    "mean": 788.5892833846285,
+    "median": 769.4664930002091,
+    "p95": 986.3841319998983,
+    "min": 632.9534759997841,
+    "max": 995.0269649998518,
+    "std": 100.12597366087319
+  },
+  "audio_decoder_ms_per_frame": 103.1966223076779,
+  "dac_load_s": 1.3149402760000157,
+  "dac_vocode_s": 0.15056657200011614,
+  "wav_sha256": "c80004a5b60278cf000ee6ae7618fd1cf6b3c229fdcd8279f55fd4af9f4487ad",
+  "waveform_rms": 0.31842851638793945,
+  "waveform_peak_abs": 0.9668078422546387,
+  "parity": {
+    "vs_exp10_greedy_frames_match": 286,
+    "vs_exp10_greedy_total_entries": 286
+  }
+}

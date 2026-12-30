@@ -1,0 +1,26 @@
+{
+  "engine": "fp8_prod",
+  "workload": "clone_en",
+  "init_s": 0.9648,
+  "prefill_s": 33.6868,
+  "ar_s": 55.4657,
+  "e2e_s": 92.2854,
+  "per_frame_ms": 644.95,
+  "frames": 86,
+  "natural_eos": true,
+  "peak_ar_alloc_mib": 3529.6,
+  "peak_ar_reserved_mib": 3624.0,
+  "pswpout_delta": 57,
+  "wav_path": "/home/kali/Desktop/Drama3-AirLLM/experiments/optimization/q4_feasibility/vram_campaign/e7_quality_fp8_vs_q4/clone_en_fp8_prod.wav",
+  "wav_sha256": "fdd174158aae181894f38e9e3b6b050920294716f5791196b305a98ac2e63d80",
+  "audio_stats": {
+    "finite": true,
+    "duration_s": 3.9938321995464854,
+    "num_samples": 176128,
+    "sample_rate": 44100,
+    "rms": 0.03610580787062645,
+    "peak": 0.2837913930416107,
+    "zcr": 0.06803613156080246,
+    "non_silent": true
+  }
+}

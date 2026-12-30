@@ -1,0 +1,12 @@
+{
+  "variant": "opt_parallel_res",
+  "rep": 1,
+  "init_s": 1.7925,
+  "prefill_s": 8.0948,
+  "ar_s": 11.6948,
+  "dac_s": 2.3492,
+  "gen_e2e_s": 22.5295,
+  "startup_to_wav_s": 24.4612,
+  "peak_ar_reserved_mib": 3128.0,
+  "wav_sha256": "67a1d28bf32c03e9452cd3d6e1e5b7af0e4bab64db6539aa1440292227e25a9f"
+}

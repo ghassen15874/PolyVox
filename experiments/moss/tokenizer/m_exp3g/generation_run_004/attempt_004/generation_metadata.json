@@ -1,0 +1,337 @@
+{
+  "classification": "PREFLIGHT_FAILED",
+  "model": "OpenMOSS-Team/MOSS-TTS-v1.5",
+  "model_revision": "e67c3af90c539c7cd018ea9d11563b93126a5423",
+  "audio_tokenizer": "OpenMOSS-Team/MOSS-Audio-Tokenizer-v2",
+  "audio_tokenizer_revision": "f6e20e543b33d2c252a7ef71bdf8aa71e5ff9166",
+  "prompt_text": "عسلامة، اليوم باش نجربوا نظام تحويل النص إلى صوت باللهجة التونسية.",
+  "language": "Tunisian Arabic",
+  "seed": 20261210,
+  "sampling": {
+    "text_temperature": 0.0,
+    "text_top_p": 1.0,
+    "text_top_k": 50,
+    "audio_temperature": 0.0,
+    "audio_top_p": 0.8,
+    "audio_top_k": 25,
+    "audio_repetition_penalty": 1.0,
+    "mode": "greedy_deterministic"
+  },
+  "generation": {
+    "max_new_tokens": 1000,
+    "ngl": 16,
+    "n_ctx": 2048,
+    "n_batch": 64,
+    "n_threads": 4,
+    "all_audio_heads": 32,
+    "text_head_dtype": "float32",
+    "text_head_layout": "C-contiguous [vocab, hidden]"
+  },
+  "prompt_shape": [
+    88,
+    33
+  ],
+  "completed_autoregressive_steps": 0,
+  "audio_token_ids_count": 0,
+  "audio_token_frames": 0,
+  "stop_reason": null,
+  "generation_completed": false,
+  "generated_text": null,
+  "wav_path": null,
+  "error": "Traceback (most recent call last):\n  File \"/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp3g/generation_run_004/run_generation.py\", line 499, in main\n    raise RuntimeError(f'unexpected BPE vocab {tokenizer.vocab_size}')\nRuntimeError: unexpected BPE vocab 151669\n",
+  "verified_hashes": {
+    "backbone": "4a80b1274ef2091046922c2f418de0adc9a032cff81dce2dcbd1534d8d1aabad",
+    "bridge": "ef5daae495b109a4000b40784665b15bc7a0a65c379f6244ee01799a173407b2",
+    "text_head_fp16": "8aa716de6349980b0a550933afe5539ad24c1e17767760757aec0f7e702b4166"
+  },
+  "asset_hashes": {
+    "experiments/moss_m_exp2/weights_v15/extracted/embeddings/embed_tokens.npy": {
+      "sha256": "5811783dc91b7d9ca74e52c46ca16ea5583d612b70458e5a299014fb109a65c7",
+      "size_bytes": 1275068544
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/qwen3_backbone/tokenizer.json": {
+      "sha256": "cb3c8fa82993d515469c2800cc455bff4aaa3c4fed9da1f2b0c0668c304f335a",
+      "size_bytes": 11422691
+    },
+    "experiments/moss_m_exp2/models/MOSS-TTS-v1.5/config.json": {
+      "sha256": "214fc997d98f51ab57925a5939afc6280e76044198b664221622e70d098ed06e",
+      "size_bytes": 2275
+    },
+    "experiments/moss_m_exp2/models/MOSS-Audio-Tokenizer-v2/config.json": {
+      "sha256": "aeb9a0e9d88c74bf9fbaa81ee54443d463e09b5f335b3306bb798e282a10e564",
+      "size_bytes": 10166
+    },
+    "experiments/moss_m_exp2/models/MOSS-Audio-Tokenizer-v2/model.safetensors.index.json": {
+      "sha256": "912f52f053e04ff7e9abc8f05aa75dfbb40b31c86a0f4ad5c5a36e4aa28a624f",
+      "size_bytes": 191718
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_audio_00.npy": {
+      "sha256": "9b607c0eaa9782936c45bab41662fca01f82dbb5147871f549e7229ddb9e1ad8",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_audio_01.npy": {
+      "sha256": "ab35b5469c4e2a74577aa367419f12c6cb7da4dc04e067788b09266e5620cb17",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_audio_02.npy": {
+      "sha256": "967dc49fdc71ca3af68f14a9bfdaf9ae533c2fb109afca18a454894c65ffd450",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_audio_03.npy": {
+      "sha256": "026e2a3be9209145263f995900fe9f8231119924ded3f730b30aab53326df703",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_audio_04.npy": {
+      "sha256": "667af81866be7f64ac0f22f6b851d6116a30c820edd2663a6c3294b7431998dd",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_audio_05.npy": {
+      "sha256": "acfad86d6eaf0105f2be207f0def45cf8045d4168c607bc7d717f8f03a5a0b56",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_audio_06.npy": {
+      "sha256": "0eced2f27b100a497d92e8b811793a5beb895af13bdc0a5346819272d2e12b3e",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_audio_07.npy": {
+      "sha256": "19442f4d6302e2af219c3b771ca0050cb9586a20ea6d0380513305de8a24fc1e",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_audio_08.npy": {
+      "sha256": "9dc989504537c61b103ee1c4e03804170645a4d6863916b172b5cd9f84c0b2b1",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_audio_09.npy": {
+      "sha256": "d9238cfaa7e699aa3a67b2d7e67f2ceee3b2ed9c28c410e74e40da48a4003d1f",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_audio_10.npy": {
+      "sha256": "f0aef59ca1b206a7be9a40b8ae4476e5817dd5aceab0ff06aeecbef75bb411b0",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_audio_11.npy": {
+      "sha256": "734815c51dca5f8ef8ef631efea4c38b6149096007362c473f4de82aad6724c1",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_audio_12.npy": {
+      "sha256": "fbc4a2646554935a074f242a433ee1cf78c8248089cf4868dc27492345e846cc",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_audio_13.npy": {
+      "sha256": "8251aa8741733432d92a1a8d6cca22675ad9b01468cebd622d31454a8b08c8a7",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_audio_14.npy": {
+      "sha256": "0b9d4a34334d2604d7bfc95c733610a720fd7820c2928429c30e612896c0f2e8",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_audio_15.npy": {
+      "sha256": "e90afc71f6a53253d9937119566bdb7bb1826c9fb836c79613a611aaa32b1eeb",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_audio_16.npy": {
+      "sha256": "5e878c7573fc0b3ee2c8c54d5a5a74db4b8130dff89185985f9423d766f6d58f",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_audio_17.npy": {
+      "sha256": "304b2f061003eea15bc25a7aa58dd2b10420fd8dfe15fe7ff1f2937b3ab5f9b7",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_audio_18.npy": {
+      "sha256": "42556f6c55c196a67ffd61a42c551b9c8a94dedd473ddea26303269d5b73f156",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_audio_19.npy": {
+      "sha256": "ef4c21d14ea0dd6897007ffdf6c5764cc3c08c15035399d38e84b7363a8237e4",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_audio_20.npy": {
+      "sha256": "b8ad57543e640cf806c6f153333410501745ebe4bebf56a19ed5a777df60b613",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_audio_21.npy": {
+      "sha256": "2a409f8a7d5e7990553b43934f5f2c004ee2dcbaa6162073995f040011452d09",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_audio_22.npy": {
+      "sha256": "6fb07c98bf20b04c2a0c753e61178b0bd540b8ac1f8e6538e17bf3a93e48bba2",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_audio_23.npy": {
+      "sha256": "8affb3393dee309056be9acc5ff758bfe89f93a6aa9e872014690e99a1b6fb9a",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_audio_24.npy": {
+      "sha256": "5482f68788e55a3660d919837142795150bf355c614f26690b16ff7a845b1e66",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_audio_25.npy": {
+      "sha256": "4376a0459780622e6f61ce9fab5514c993fc4e871cd291e6911e5173291f8269",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_audio_26.npy": {
+      "sha256": "39366e48709080be987e7e3e87ec6d016147186e8793412cacc2037c85ee8283",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_audio_27.npy": {
+      "sha256": "5c2c67183d15e8dd1dc8fa8184c4fba4a2b00365176659085ae0d0549d87dc25",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_audio_28.npy": {
+      "sha256": "ad58fc5d612305abfebc4afe85eda8ce374515c8143a3e54ca21afb653d8d647",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_audio_29.npy": {
+      "sha256": "1fc939720699ac95432d40b6b757a83c8aa5e2a0282a47aad5c339fcbd7b4d75",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_audio_30.npy": {
+      "sha256": "fa11921a0821c8e0b66892a0260a958a1e888d4b6c9fcc686a0489c6e7614fa9",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_audio_31.npy": {
+      "sha256": "1125dc04dd784563666cac43a1afb85dc501ae4d3991fa96bc7fc1b11c38c08d",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/embeddings/emb_ext_00.npy": {
+      "sha256": "20509de3bd00aa99b5c5cf5c239f727f9563fc143da7780f35fde566a8632d19",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/embeddings/emb_ext_01.npy": {
+      "sha256": "4fcd58b4acffab1a2b3317ae9ef1a4336ff86b46715fc4b05cb31c002dca2cbf",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/embeddings/emb_ext_02.npy": {
+      "sha256": "1e5e28967d44ef132699453cdef3a0a8f3a4c3655e129061c6eb290f8d3ab977",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/embeddings/emb_ext_03.npy": {
+      "sha256": "872dba0d35da2a9e959a15b4a0aa1dc60525df33ee02ccc540083d9025438c67",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/embeddings/emb_ext_04.npy": {
+      "sha256": "35f9ec962027a5e4b9ba75f672611becdf76a501f3f31d0a13eee602d62194ba",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/embeddings/emb_ext_05.npy": {
+      "sha256": "5ad1f153d2f83451e824cda011eddcb61a5471b512c87e7d299993bb05f3a5e9",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/embeddings/emb_ext_06.npy": {
+      "sha256": "66498f7706972d2fab59fea0eb9bd3824e332e2ff0de0a03db96ab65cd87001e",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/embeddings/emb_ext_07.npy": {
+      "sha256": "2ee5278b67edd0b7c00f16ad43164369ee87a624e04f3712a5e5e1667a924f32",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/embeddings/emb_ext_08.npy": {
+      "sha256": "ef52db96fdecb52d5fa944de9ffac70c225c6af842bdde39325afe1e794e5f59",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/embeddings/emb_ext_09.npy": {
+      "sha256": "f76585fcb88bf086ff96f5ba0a7cb8462534c12b0114211cd262f509a0c3abe8",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/embeddings/emb_ext_10.npy": {
+      "sha256": "e0c3912b5f0877f9ca415d34552aca28598751bdf6e248f840f7583f190da0a5",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/embeddings/emb_ext_11.npy": {
+      "sha256": "84505e37799f3daebdf40d1a62e6b2292cd091301f722b5f4a7bbbe597d00bb4",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/embeddings/emb_ext_12.npy": {
+      "sha256": "e0fc4ba2ca6c56b1eedef7910b5bca371ccd5b6770007e89e7bb20d0510b508c",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/embeddings/emb_ext_13.npy": {
+      "sha256": "5a3f2ef871bc5b30bfadf9b606374a3e0aa4f036ff4d0b64a26fe0ddf254ee7b",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/embeddings/emb_ext_14.npy": {
+      "sha256": "adad5f987ed17ca512bf64b99a099433bc9ed2e376239056aa8111cfa467b70f",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/embeddings/emb_ext_15.npy": {
+      "sha256": "d14d42a871d75022c3f8e53e297dbe3c4141831b2724258ce717dbd270f69883",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/embeddings/emb_ext_16.npy": {
+      "sha256": "eff90f8a9910e1b44e297afb33662edc9170189f443e23047304e97e43a4abf4",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/embeddings/emb_ext_17.npy": {
+      "sha256": "708d27edfb457056708c1e4269eca13a12ba6b36da43d2d000b63efdf3738d2a",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/embeddings/emb_ext_18.npy": {
+      "sha256": "7f97b730052b1b0388f17929b14f9da7f8172dba67b958623cb7be0cdf178215",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/embeddings/emb_ext_19.npy": {
+      "sha256": "f4454a2577c410eb4627e8ea7f952dd01f1740b60867729820747fdb38997f53",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/embeddings/emb_ext_20.npy": {
+      "sha256": "2f40d085e22eb8bfb23d1ec3b776b6387908d1f2ca179e014620e2fe586beb31",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/embeddings/emb_ext_21.npy": {
+      "sha256": "b26f3b2ace772a380033ba6160fb3ce9f5e0079d38cbcb9a6efbc8392bd225b6",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/embeddings/emb_ext_22.npy": {
+      "sha256": "6b4c46915382c866582213cd77301a0d3828d2dfddca623858dce11c5a2c58de",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/embeddings/emb_ext_23.npy": {
+      "sha256": "8c6651baa552279abc49f63f0828d2ea854802088a0fe7ee3fe9289f9de7e0d5",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/embeddings/emb_ext_24.npy": {
+      "sha256": "f3f9f789860b7f31506ca33a5799c0c15273a9f3def2dd9ade8650a63190a322",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/embeddings/emb_ext_25.npy": {
+      "sha256": "61cf2a5367c60fe138f947205e61baeb86c457a720abb399eeb7d9c672594891",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/embeddings/emb_ext_26.npy": {
+      "sha256": "e8692f414eadc64d3ed9e3098d05882dc3646afaa8a6e710c185b3022a8095e5",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/embeddings/emb_ext_27.npy": {
+      "sha256": "43e7c73e822c0d14d746550fc91ee7124f49cd8e7c1e7dfaeda528925a6cbe83",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/embeddings/emb_ext_28.npy": {
+      "sha256": "8417fc0539294ddfb2989532b9ccd83e2722122b51a1a720ccc55b42c3c47070",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/embeddings/emb_ext_29.npy": {
+      "sha256": "29b680f67456eb163c6c2347c52635c8333044c7837e7535d84edccea01c4147",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/embeddings/emb_ext_30.npy": {
+      "sha256": "40d61b8e8cab9fa59da56ab83a2721f54f85248fe44df351e01cf60609ba4740",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/weights_v15/extracted/embeddings/emb_ext_31.npy": {
+      "sha256": "b75439379585796ab5c53b1fe1029801eeaa50b90a0f419f407a41996cfd97f8",
+      "size_bytes": 8396928
+    },
+    "experiments/moss_m_exp2/models/MOSS-Audio-Tokenizer-v2/model-00001-of-00003.safetensors": {
+      "sha256": "2d9f9182f17b143a23937feb87c63c08221bd28e685e4bc2fa55dcdce17fcde7",
+      "size_bytes": 3978639168
+    },
+    "experiments/moss_m_exp2/models/MOSS-Audio-Tokenizer-v2/model-00002-of-00003.safetensors": {
+      "sha256": "d4e48106d0254fe3b00ea0707e88fc6aee076993825e108dd9cef847f9db236e",
+      "size_bytes": 3992738352
+    },
+    "experiments/moss_m_exp2/models/MOSS-Audio-Tokenizer-v2/model-00003-of-00003.safetensors": {
+      "sha256": "d0449fe1b0ef1f6045946867148d8166b9a91a58d0feca4a18b641494d0b22da",
+      "size_bytes": 523681336
+    }
+  }
+}

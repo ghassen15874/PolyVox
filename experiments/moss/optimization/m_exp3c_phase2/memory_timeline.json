@@ -1,0 +1,1120 @@
+[
+  {
+    "timestamp_unix": 1796925365.063464,
+    "timestamp_local": "2026-12-10 12:56:05 -0500",
+    "label": "A_baseline_start",
+    "memory": {
+      "MemTotal_MiB": 15778.84,
+      "MemAvailable_MiB": 11025.03,
+      "Buffers_MiB": 189.27,
+      "Cached_MiB": 10272.65,
+      "SwapTotal_MiB": 16166.0,
+      "SwapFree_MiB": 15452.6,
+      "pswpin_pages": 189026,
+      "pswpout_pages": 430438,
+      "pgfault_pages": 202364434,
+      "pgmajfault_pages": 242266
+    },
+    "psi": {
+      "some": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 75365860
+      },
+      "full": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 73606290
+      }
+    },
+    "process": {
+      "VmSize": 155.89,
+      "VmHWM": 54.74,
+      "VmRSS": 39.4,
+      "VmSwap": 0.0,
+      "Threads": 2
+    },
+    "smaps_rollup": {
+      "Rss_MiB": 39.4,
+      "Pss_MiB": 29.09,
+      "Shared_Clean_MiB": 10.92,
+      "Shared_Dirty_MiB": 0.0,
+      "Private_Clean_MiB": 9.72,
+      "Private_Dirty_MiB": 18.76,
+      "Anonymous_MiB": 18.76
+    },
+    "gpu": {
+      "gpu": {
+        "ok": true,
+        "raw": "NVIDIA GeForce RTX 3050 Laptop GPU, 4096, 8, 3891, 0"
+      },
+      "processes": {
+        "ok": true,
+        "raw": ""
+      }
+    },
+    "cpu": {
+      "lscpu": {
+        "CPU(s)": "8",
+        "Model name": "11th Gen Intel(R) Core(TM) i5-11320H @ 3.20GHz",
+        "Thread(s) per core": "2",
+        "Core(s) per socket": "4",
+        "Socket(s)": "1",
+        "NUMA node(s)": "1"
+      },
+      "allowed_cpu_list": "0-7",
+      "loadavg": [
+        2.6708984375,
+        2.66943359375,
+        2.955078125
+      ]
+    },
+    "cpu_frequency": {
+      "per_cpu_MHz": [
+        3772.457,
+        3838.501,
+        3562.04,
+        4028.085,
+        2958.273,
+        3701.069,
+        4057.762,
+        3571.46
+      ],
+      "mean_MHz": 3686.2
+    },
+    "top_processes": [
+      {
+        "pid": 416790,
+        "ppid": 416396,
+        "rss_MiB": 816.47,
+        "mem_pct": 5.1,
+        "cpu_pct": 11.0,
+        "comm": "Isolated",
+        "args": "Web Co /usr/lib/firefox-esr/firefox-esr -contentproc -isForBrowser -prefsHandle 0:40938 -prefMapHandle 1:274703 -jsInitHandle 2:242716 -parentBuildID 20260609153453 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {5e2c9693-2568-4aa5-82cb-2dd7fb01bf7a} -parentPid 416396 -crashReport"
+      },
+      {
+        "pid": 416396,
+        "ppid": 21909,
+        "rss_MiB": 554.8,
+        "mem_pct": 3.5,
+        "cpu_pct": 4.1,
+        "comm": "firefox-esr",
+        "args": "/usr/lib/firefox-esr/firefox-esr"
+      },
+      {
+        "pid": 332437,
+        "ppid": 332361,
+        "rss_MiB": 490.53,
+        "mem_pct": 3.1,
+        "cpu_pct": 44.7,
+        "comm": "chat-on-steroid",
+        "args": "/opt/Chat On Steroids/chat-on-steroids --type=renderer --enable-crash-reporter=20ed3380-e454-4734-b2a6-e70242dfec90,no_channel --user-data-dir=/home/kali/.config/chat-on-steroids --app-path=/opt/Chat On Steroids/resources/app.asar --enable-sandbox --allow-file-access-from-files --ozone-platform=x11 "
+      },
+      {
+        "pid": 358531,
+        "ppid": 355059,
+        "rss_MiB": 410.82,
+        "mem_pct": 2.6,
+        "cpu_pct": 25.0,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=16 --launch-ti"
+      },
+      {
+        "pid": 355041,
+        "ppid": 332355,
+        "rss_MiB": 343.73,
+        "mem_pct": 2.1,
+        "cpu_pct": 1.7,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --window-size=800,600 https://chatgpt.com/c/6b1ace80-a8ac-83e9-a5b6-069edc78a58d"
+      },
+      {
+        "pid": 416714,
+        "ppid": 416396,
+        "rss_MiB": 292.27,
+        "mem_pct": 1.8,
+        "cpu_pct": 0.3,
+        "comm": "WebExtensions",
+        "args": "/usr/lib/firefox-esr/firefox-esr -contentproc -isForBrowser -prefsHandle 0:45587 -prefMapHandle 1:274703 -jsInitHandle 2:242716 -parentBuildID 20260609153453 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {2133c857-0578-4a2f-8566-98fac737d33f} -parentPid 416396 -crashReporter 6 -c"
+      },
+      {
+        "pid": 358435,
+        "ppid": 355059,
+        "rss_MiB": 286.75,
+        "mem_pct": 1.8,
+        "cpu_pct": 0.7,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=14 --launch-ti"
+      },
+      {
+        "pid": 332355,
+        "ppid": 322625,
+        "rss_MiB": 275.84,
+        "mem_pct": 1.7,
+        "cpu_pct": 1.4,
+        "comm": "chat-on-steroid",
+        "args": "/opt/Chat On Steroids/chat-on-steroids"
+      },
+      {
+        "pid": 355099,
+        "ppid": 355056,
+        "rss_MiB": 205.05,
+        "mem_pct": 1.2,
+        "cpu_pct": 13.3,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=gpu-process --ozone-platform=x11 --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --gpu-preferences=YAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAASAAAAAAAAAABAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAA"
+      },
+      {
+        "pid": 416524,
+        "ppid": 416396,
+        "rss_MiB": 197.98,
+        "mem_pct": 1.2,
+        "cpu_pct": 0.1,
+        "comm": "Privileged",
+        "args": "Cont /usr/lib/firefox-esr/firefox-esr -contentproc -isForBrowser -prefsHandle 0:37129 -prefMapHandle 1:274703 -jsInitHandle 2:242716 -parentBuildID 20260609153453 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {23f86598-a11f-4cc1-abe2-8eea0cb72077} -parentPid 416396 -crashReporter"
+      },
+      {
+        "pid": 393571,
+        "ppid": 355059,
+        "rss_MiB": 181.86,
+        "mem_pct": 1.1,
+        "cpu_pct": 0.3,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=22 --launch-ti"
+      },
+      {
+        "pid": 416678,
+        "ppid": 416396,
+        "rss_MiB": 172.21,
+        "mem_pct": 1.0,
+        "cpu_pct": 0.0,
+        "comm": "file://",
+        "args": "Content /usr/lib/firefox-esr/firefox-esr -contentproc -isForBrowser -prefsHandle 0:45587 -prefMapHandle 1:274703 -jsInitHandle 2:242716 -parentBuildID 20260609153453 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {364cb534-5b48-424d-b6c5-312621ca1f86} -parentPid 416396 -crashRepor"
+      },
+      {
+        "pid": 332429,
+        "ppid": 332358,
+        "rss_MiB": 168.99,
+        "mem_pct": 1.0,
+        "cpu_pct": 37.9,
+        "comm": "chat-on-steroid",
+        "args": "/opt/Chat On Steroids/chat-on-steroids --type=gpu-process --gpu-recent-crash-count=0 --ozone-platform=x11 --enable-crash-reporter=20ed3380-e454-4734-b2a6-e70242dfec90,no_channel --user-data-dir=/home/kali/.config/chat-on-steroids --gpu-preferences=YAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAASAAAAAAAAAABAAAAAAAA"
+      },
+      {
+        "pid": 1069,
+        "ppid": 1046,
+        "rss_MiB": 162.42,
+        "mem_pct": 1.0,
+        "cpu_pct": 7.7,
+        "comm": "Xorg",
+        "args": "/usr/lib/xorg/Xorg :0 -seat seat0 -auth /var/run/lightdm/root/:0 -nolisten tcp vt7 -novtswitch"
+      },
+      {
+        "pid": 416793,
+        "ppid": 416396,
+        "rss_MiB": 159.71,
+        "mem_pct": 1.0,
+        "cpu_pct": 0.2,
+        "comm": "Isolated",
+        "args": "Web Co /usr/lib/firefox-esr/firefox-esr -contentproc -isForBrowser -prefsHandle 0:40938 -prefMapHandle 1:274703 -jsInitHandle 2:242716 -parentBuildID 20260609153453 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {b5eca138-cc87-4bee-ae87-1a376edd6288} -parentPid 416396 -crashReport"
+      },
+      {
+        "pid": 355127,
+        "ppid": 355059,
+        "rss_MiB": 129.93,
+        "mem_pct": 0.8,
+        "cpu_pct": 0.0,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --top-chrome-webui --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-clien"
+      },
+      {
+        "pid": 417032,
+        "ppid": 416396,
+        "rss_MiB": 112.39,
+        "mem_pct": 0.7,
+        "cpu_pct": 0.0,
+        "comm": "Web",
+        "args": "Content     /usr/lib/firefox-esr/firefox-esr -contentproc -isForBrowser -prefsHandle 0:40938 -prefMapHandle 1:274703 -jsInitHandle 2:242716 -parentBuildID 20260609153453 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {219f7fb1-6964-4783-aa06-fb5b71264093} -parentPid 416396 -crashR"
+      },
+      {
+        "pid": 416797,
+        "ppid": 416396,
+        "rss_MiB": 111.84,
+        "mem_pct": 0.7,
+        "cpu_pct": 0.0,
+        "comm": "Web",
+        "args": "Content     /usr/lib/firefox-esr/firefox-esr -contentproc -isForBrowser -prefsHandle 0:40938 -prefMapHandle 1:274703 -jsInitHandle 2:242716 -parentBuildID 20260609153453 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {e1b85eb1-1637-417e-bd19-740bd1d2cc71} -parentPid 416396 -crashR"
+      },
+      {
+        "pid": 21572,
+        "ppid": 1965,
+        "rss_MiB": 111.56,
+        "mem_pct": 0.7,
+        "cpu_pct": 1.7,
+        "comm": "xfwm4",
+        "args": "xfwm4 --display :0.0 --sm-client-id 2c48d55fc-4c32-4a07-bfbb-efc5d2d8c67a"
+      },
+      {
+        "pid": 416921,
+        "ppid": 416396,
+        "rss_MiB": 111.23,
+        "mem_pct": 0.7,
+        "cpu_pct": 0.0,
+        "comm": "Web",
+        "args": "Content     /usr/lib/firefox-esr/firefox-esr -contentproc -isForBrowser -prefsHandle 0:40938 -prefMapHandle 1:274703 -jsInitHandle 2:242716 -parentBuildID 20260609153453 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {c3fd0159-8b01-46b2-bac7-96aef556c6bf} -parentPid 416396 -crashR"
+      },
+      {
+        "pid": 372267,
+        "ppid": 355059,
+        "rss_MiB": 103.16,
+        "mem_pct": 0.6,
+        "cpu_pct": 0.0,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=18 --launch-ti"
+      },
+      {
+        "pid": 361,
+        "ppid": 1,
+        "rss_MiB": 87.29,
+        "mem_pct": 0.5,
+        "cpu_pct": 0.0,
+        "comm": "systemd-journal",
+        "args": "/usr/lib/systemd/systemd-journald"
+      },
+      {
+        "pid": 355101,
+        "ppid": 355041,
+        "rss_MiB": 85.4,
+        "mem_pct": 0.5,
+        "cpu_pct": 0.7,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --shared-files=v8_context_snapshot_data:10"
+      },
+      {
+        "pid": 394104,
+        "ppid": 355041,
+        "rss_MiB": 79.88,
+        "mem_pct": 0.5,
+        "cpu_pct": 0.0,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=utility --utility-sub-type=audio.mojom.AudioService --lang=en-US --service-sandbox-type=none --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --shared-files=v8_context_snapshot_data:100 --"
+      },
+      {
+        "pid": 322617,
+        "ppid": 1,
+        "rss_MiB": 79.36,
+        "mem_pct": 0.5,
+        "cpu_pct": 0.0,
+        "comm": "qterminal",
+        "args": "/usr/bin/qterminal"
+      },
+      {
+        "pid": 19208,
+        "ppid": 1,
+        "rss_MiB": 74.6,
+        "mem_pct": 0.4,
+        "cpu_pct": 0.0,
+        "comm": "xfdesktop",
+        "args": "xfdesktop"
+      },
+      {
+        "pid": 355226,
+        "ppid": 355059,
+        "rss_MiB": 73.32,
+        "mem_pct": 0.4,
+        "cpu_pct": 0.4,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=7 --launch-tim"
+      },
+      {
+        "pid": 398270,
+        "ppid": 355059,
+        "rss_MiB": 71.08,
+        "mem_pct": 0.4,
+        "cpu_pct": 0.0,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=71 --launch-ti"
+      },
+      {
+        "pid": 355254,
+        "ppid": 355059,
+        "rss_MiB": 70.67,
+        "mem_pct": 0.4,
+        "cpu_pct": 0.4,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --extension-process --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-clie"
+      },
+      {
+        "pid": 416528,
+        "ppid": 416396,
+        "rss_MiB": 65.7,
+        "mem_pct": 0.4,
+        "cpu_pct": 0.0,
+        "comm": "RDD",
+        "args": "Process     /usr/lib/firefox-esr/firefox-esr -contentproc -parentBuildID 20260609153453 -prefsHandle 0:37129 -prefMapHandle 1:274703 -sandboxReporter 2 -chrootClient 3 -ipcHandle 4 -initialChannelId {7e733705-5d9a-4208-932f-7cc88b7c67b3} -parentPid 416396 -crashReporter 5 -crashHelper 6 -appDir /usr"
+      }
+    ]
+  },
+  {
+    "timestamp_unix": 1796925371.6327667,
+    "timestamp_local": "2026-12-10 12:56:11 -0500",
+    "label": "A_baseline_end",
+    "memory": {
+      "MemTotal_MiB": 15778.84,
+      "MemAvailable_MiB": 11034.52,
+      "Buffers_MiB": 189.28,
+      "Cached_MiB": 10271.91,
+      "SwapTotal_MiB": 16166.0,
+      "SwapFree_MiB": 15452.65,
+      "pswpin_pages": 189037,
+      "pswpout_pages": 430438,
+      "pgfault_pages": 202449866,
+      "pgmajfault_pages": 242269
+    },
+    "psi": {
+      "some": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 75365860
+      },
+      "full": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 73606290
+      }
+    },
+    "process": {
+      "VmSize": 155.89,
+      "VmHWM": 54.74,
+      "VmRSS": 39.89,
+      "VmSwap": 0.0,
+      "Threads": 2
+    },
+    "smaps_rollup": {
+      "Rss_MiB": 39.89,
+      "Pss_MiB": 29.59,
+      "Shared_Clean_MiB": 10.92,
+      "Shared_Dirty_MiB": 0.0,
+      "Private_Clean_MiB": 9.72,
+      "Private_Dirty_MiB": 19.25,
+      "Anonymous_MiB": 19.25
+    },
+    "gpu": {
+      "gpu": {
+        "ok": true,
+        "raw": "NVIDIA GeForce RTX 3050 Laptop GPU, 4096, 8, 3891, 0"
+      },
+      "processes": {
+        "ok": true,
+        "raw": ""
+      }
+    },
+    "cpu": {
+      "lscpu": {
+        "CPU(s)": "8",
+        "Model name": "11th Gen Intel(R) Core(TM) i5-11320H @ 3.20GHz",
+        "Thread(s) per core": "2",
+        "Core(s) per socket": "4",
+        "Socket(s)": "1",
+        "NUMA node(s)": "1"
+      },
+      "allowed_cpu_list": "0-7",
+      "loadavg": [
+        2.61669921875,
+        2.658203125,
+        2.94970703125
+      ]
+    },
+    "cpu_frequency": {
+      "per_cpu_MHz": [
+        3347.607,
+        3982.886,
+        3530.91,
+        3648.346,
+        3475.498,
+        3766.849,
+        3864.758,
+        3844.409
+      ],
+      "mean_MHz": 3682.7
+    },
+    "top_processes": [
+      {
+        "pid": 416790,
+        "ppid": 416396,
+        "rss_MiB": 813.55,
+        "mem_pct": 5.1,
+        "cpu_pct": 10.9,
+        "comm": "Isolated",
+        "args": "Web Co /usr/lib/firefox-esr/firefox-esr -contentproc -isForBrowser -prefsHandle 0:40938 -prefMapHandle 1:274703 -jsInitHandle 2:242716 -parentBuildID 20260609153453 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {5e2c9693-2568-4aa5-82cb-2dd7fb01bf7a} -parentPid 416396 -crashReport"
+      },
+      {
+        "pid": 416396,
+        "ppid": 21909,
+        "rss_MiB": 549.62,
+        "mem_pct": 3.4,
+        "cpu_pct": 4.1,
+        "comm": "firefox-esr",
+        "args": "/usr/lib/firefox-esr/firefox-esr"
+      },
+      {
+        "pid": 332437,
+        "ppid": 332361,
+        "rss_MiB": 491.97,
+        "mem_pct": 3.1,
+        "cpu_pct": 44.7,
+        "comm": "chat-on-steroid",
+        "args": "/opt/Chat On Steroids/chat-on-steroids --type=renderer --enable-crash-reporter=20ed3380-e454-4734-b2a6-e70242dfec90,no_channel --user-data-dir=/home/kali/.config/chat-on-steroids --app-path=/opt/Chat On Steroids/resources/app.asar --enable-sandbox --allow-file-access-from-files --ozone-platform=x11 "
+      },
+      {
+        "pid": 358531,
+        "ppid": 355059,
+        "rss_MiB": 410.92,
+        "mem_pct": 2.6,
+        "cpu_pct": 25.0,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=16 --launch-ti"
+      },
+      {
+        "pid": 355041,
+        "ppid": 332355,
+        "rss_MiB": 344.02,
+        "mem_pct": 2.1,
+        "cpu_pct": 1.7,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --window-size=800,600 https://chatgpt.com/c/6b1ace80-a8ac-83e9-a5b6-069edc78a58d"
+      },
+      {
+        "pid": 332355,
+        "ppid": 322625,
+        "rss_MiB": 295.55,
+        "mem_pct": 1.8,
+        "cpu_pct": 1.4,
+        "comm": "chat-on-steroid",
+        "args": "/opt/Chat On Steroids/chat-on-steroids"
+      },
+      {
+        "pid": 416714,
+        "ppid": 416396,
+        "rss_MiB": 292.27,
+        "mem_pct": 1.8,
+        "cpu_pct": 0.3,
+        "comm": "WebExtensions",
+        "args": "/usr/lib/firefox-esr/firefox-esr -contentproc -isForBrowser -prefsHandle 0:45587 -prefMapHandle 1:274703 -jsInitHandle 2:242716 -parentBuildID 20260609153453 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {2133c857-0578-4a2f-8566-98fac737d33f} -parentPid 416396 -crashReporter 6 -c"
+      },
+      {
+        "pid": 358435,
+        "ppid": 355059,
+        "rss_MiB": 286.63,
+        "mem_pct": 1.8,
+        "cpu_pct": 0.7,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=14 --launch-ti"
+      },
+      {
+        "pid": 355099,
+        "ppid": 355056,
+        "rss_MiB": 205.05,
+        "mem_pct": 1.2,
+        "cpu_pct": 13.3,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=gpu-process --ozone-platform=x11 --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --gpu-preferences=YAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAASAAAAAAAAAABAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAA"
+      },
+      {
+        "pid": 416524,
+        "ppid": 416396,
+        "rss_MiB": 196.56,
+        "mem_pct": 1.2,
+        "cpu_pct": 0.1,
+        "comm": "Privileged",
+        "args": "Cont /usr/lib/firefox-esr/firefox-esr -contentproc -isForBrowser -prefsHandle 0:37129 -prefMapHandle 1:274703 -jsInitHandle 2:242716 -parentBuildID 20260609153453 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {23f86598-a11f-4cc1-abe2-8eea0cb72077} -parentPid 416396 -crashReporter"
+      },
+      {
+        "pid": 393571,
+        "ppid": 355059,
+        "rss_MiB": 181.86,
+        "mem_pct": 1.1,
+        "cpu_pct": 0.3,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=22 --launch-ti"
+      },
+      {
+        "pid": 416678,
+        "ppid": 416396,
+        "rss_MiB": 172.21,
+        "mem_pct": 1.0,
+        "cpu_pct": 0.0,
+        "comm": "file://",
+        "args": "Content /usr/lib/firefox-esr/firefox-esr -contentproc -isForBrowser -prefsHandle 0:45587 -prefMapHandle 1:274703 -jsInitHandle 2:242716 -parentBuildID 20260609153453 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {364cb534-5b48-424d-b6c5-312621ca1f86} -parentPid 416396 -crashRepor"
+      },
+      {
+        "pid": 332429,
+        "ppid": 332358,
+        "rss_MiB": 169.02,
+        "mem_pct": 1.0,
+        "cpu_pct": 37.9,
+        "comm": "chat-on-steroid",
+        "args": "/opt/Chat On Steroids/chat-on-steroids --type=gpu-process --gpu-recent-crash-count=0 --ozone-platform=x11 --enable-crash-reporter=20ed3380-e454-4734-b2a6-e70242dfec90,no_channel --user-data-dir=/home/kali/.config/chat-on-steroids --gpu-preferences=YAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAASAAAAAAAAAABAAAAAAAA"
+      },
+      {
+        "pid": 1069,
+        "ppid": 1046,
+        "rss_MiB": 162.42,
+        "mem_pct": 1.0,
+        "cpu_pct": 7.7,
+        "comm": "Xorg",
+        "args": "/usr/lib/xorg/Xorg :0 -seat seat0 -auth /var/run/lightdm/root/:0 -nolisten tcp vt7 -novtswitch"
+      },
+      {
+        "pid": 416793,
+        "ppid": 416396,
+        "rss_MiB": 155.72,
+        "mem_pct": 0.9,
+        "cpu_pct": 0.2,
+        "comm": "Isolated",
+        "args": "Web Co /usr/lib/firefox-esr/firefox-esr -contentproc -isForBrowser -prefsHandle 0:40938 -prefMapHandle 1:274703 -jsInitHandle 2:242716 -parentBuildID 20260609153453 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {b5eca138-cc87-4bee-ae87-1a376edd6288} -parentPid 416396 -crashReport"
+      },
+      {
+        "pid": 355127,
+        "ppid": 355059,
+        "rss_MiB": 129.93,
+        "mem_pct": 0.8,
+        "cpu_pct": 0.0,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --top-chrome-webui --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-clien"
+      },
+      {
+        "pid": 417032,
+        "ppid": 416396,
+        "rss_MiB": 112.39,
+        "mem_pct": 0.7,
+        "cpu_pct": 0.0,
+        "comm": "Web",
+        "args": "Content     /usr/lib/firefox-esr/firefox-esr -contentproc -isForBrowser -prefsHandle 0:40938 -prefMapHandle 1:274703 -jsInitHandle 2:242716 -parentBuildID 20260609153453 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {219f7fb1-6964-4783-aa06-fb5b71264093} -parentPid 416396 -crashR"
+      },
+      {
+        "pid": 416797,
+        "ppid": 416396,
+        "rss_MiB": 111.84,
+        "mem_pct": 0.7,
+        "cpu_pct": 0.0,
+        "comm": "Web",
+        "args": "Content     /usr/lib/firefox-esr/firefox-esr -contentproc -isForBrowser -prefsHandle 0:40938 -prefMapHandle 1:274703 -jsInitHandle 2:242716 -parentBuildID 20260609153453 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {e1b85eb1-1637-417e-bd19-740bd1d2cc71} -parentPid 416396 -crashR"
+      },
+      {
+        "pid": 21572,
+        "ppid": 1965,
+        "rss_MiB": 111.56,
+        "mem_pct": 0.7,
+        "cpu_pct": 1.7,
+        "comm": "xfwm4",
+        "args": "xfwm4 --display :0.0 --sm-client-id 2c48d55fc-4c32-4a07-bfbb-efc5d2d8c67a"
+      },
+      {
+        "pid": 416921,
+        "ppid": 416396,
+        "rss_MiB": 111.23,
+        "mem_pct": 0.7,
+        "cpu_pct": 0.0,
+        "comm": "Web",
+        "args": "Content     /usr/lib/firefox-esr/firefox-esr -contentproc -isForBrowser -prefsHandle 0:40938 -prefMapHandle 1:274703 -jsInitHandle 2:242716 -parentBuildID 20260609153453 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {c3fd0159-8b01-46b2-bac7-96aef556c6bf} -parentPid 416396 -crashR"
+      },
+      {
+        "pid": 372267,
+        "ppid": 355059,
+        "rss_MiB": 103.16,
+        "mem_pct": 0.6,
+        "cpu_pct": 0.0,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=18 --launch-ti"
+      },
+      {
+        "pid": 361,
+        "ppid": 1,
+        "rss_MiB": 87.3,
+        "mem_pct": 0.5,
+        "cpu_pct": 0.0,
+        "comm": "systemd-journal",
+        "args": "/usr/lib/systemd/systemd-journald"
+      },
+      {
+        "pid": 355101,
+        "ppid": 355041,
+        "rss_MiB": 85.46,
+        "mem_pct": 0.5,
+        "cpu_pct": 0.7,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --shared-files=v8_context_snapshot_data:10"
+      },
+      {
+        "pid": 394104,
+        "ppid": 355041,
+        "rss_MiB": 79.88,
+        "mem_pct": 0.5,
+        "cpu_pct": 0.0,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=utility --utility-sub-type=audio.mojom.AudioService --lang=en-US --service-sandbox-type=none --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --shared-files=v8_context_snapshot_data:100 --"
+      },
+      {
+        "pid": 322617,
+        "ppid": 1,
+        "rss_MiB": 79.36,
+        "mem_pct": 0.5,
+        "cpu_pct": 0.0,
+        "comm": "qterminal",
+        "args": "/usr/bin/qterminal"
+      },
+      {
+        "pid": 19208,
+        "ppid": 1,
+        "rss_MiB": 74.6,
+        "mem_pct": 0.4,
+        "cpu_pct": 0.0,
+        "comm": "xfdesktop",
+        "args": "xfdesktop"
+      },
+      {
+        "pid": 355226,
+        "ppid": 355059,
+        "rss_MiB": 73.32,
+        "mem_pct": 0.4,
+        "cpu_pct": 0.4,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=7 --launch-tim"
+      },
+      {
+        "pid": 398270,
+        "ppid": 355059,
+        "rss_MiB": 71.08,
+        "mem_pct": 0.4,
+        "cpu_pct": 0.0,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=71 --launch-ti"
+      },
+      {
+        "pid": 355254,
+        "ppid": 355059,
+        "rss_MiB": 70.82,
+        "mem_pct": 0.4,
+        "cpu_pct": 0.4,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --extension-process --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-clie"
+      },
+      {
+        "pid": 416528,
+        "ppid": 416396,
+        "rss_MiB": 65.7,
+        "mem_pct": 0.4,
+        "cpu_pct": 0.0,
+        "comm": "RDD",
+        "args": "Process     /usr/lib/firefox-esr/firefox-esr -contentproc -parentBuildID 20260609153453 -prefsHandle 0:37129 -prefMapHandle 1:274703 -sandboxReporter 2 -chrootClient 3 -ipcHandle 4 -initialChannelId {7e733705-5d9a-4208-932f-7cc88b7c67b3} -parentPid 416396 -crashReporter 5 -crashHelper 6 -appDir /usr"
+      }
+    ]
+  },
+  {
+    "timestamp_unix": 1796925383.9011333,
+    "timestamp_local": "2026-12-10 12:56:23 -0500",
+    "label": "final_teardown_complete",
+    "memory": {
+      "MemTotal_MiB": 15778.84,
+      "MemAvailable_MiB": 10944.42,
+      "Buffers_MiB": 139.17,
+      "Cached_MiB": 8811.77,
+      "SwapTotal_MiB": 16166.0,
+      "SwapFree_MiB": 15412.99,
+      "pswpin_pages": 189255,
+      "pswpout_pages": 439949,
+      "pgfault_pages": 202832761,
+      "pgmajfault_pages": 242372
+    },
+    "psi": {
+      "some": {
+        "avg10": 5.66,
+        "avg60": 1.85,
+        "avg300": 0.42,
+        "total": 76685585
+      },
+      "full": {
+        "avg10": 5.58,
+        "avg60": 1.82,
+        "avg300": 0.41,
+        "total": 74895216
+      }
+    },
+    "process": {
+      "VmSize": 228.89,
+      "VmHWM": 3690.82,
+      "VmRSS": 43.45,
+      "VmSwap": 0.0,
+      "Threads": 2
+    },
+    "smaps_rollup": {
+      "Rss_MiB": 43.45,
+      "Pss_MiB": 33.02,
+      "Shared_Clean_MiB": 11.04,
+      "Shared_Dirty_MiB": 0.0,
+      "Private_Clean_MiB": 9.78,
+      "Private_Dirty_MiB": 22.63,
+      "Anonymous_MiB": 22.63
+    },
+    "gpu": {
+      "gpu": {
+        "ok": true,
+        "raw": "NVIDIA GeForce RTX 3050 Laptop GPU, 4096, 8, 3891, 0"
+      },
+      "processes": {
+        "ok": true,
+        "raw": ""
+      }
+    },
+    "cpu": {
+      "lscpu": {
+        "CPU(s)": "8",
+        "Model name": "11th Gen Intel(R) Core(TM) i5-11320H @ 3.20GHz",
+        "Thread(s) per core": "2",
+        "Core(s) per socket": "4",
+        "Socket(s)": "1",
+        "NUMA node(s)": "1"
+      },
+      "allowed_cpu_list": "0-7",
+      "loadavg": [
+        2.609375,
+        2.65771484375,
+        2.94482421875
+      ]
+    },
+    "cpu_frequency": {
+      "per_cpu_MHz": [
+        4297.514,
+        3123.786,
+        4282.408,
+        3749.533,
+        3823.337,
+        4002.545,
+        3723.189,
+        4016.605
+      ],
+      "mean_MHz": 3877.4
+    },
+    "top_processes": [
+      {
+        "pid": 416790,
+        "ppid": 416396,
+        "rss_MiB": 810.6,
+        "mem_pct": 5.1,
+        "cpu_pct": 10.7,
+        "comm": "Isolated",
+        "args": "Web Co /usr/lib/firefox-esr/firefox-esr -contentproc -isForBrowser -prefsHandle 0:40938 -prefMapHandle 1:274703 -jsInitHandle 2:242716 -parentBuildID 20260609153453 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {5e2c9693-2568-4aa5-82cb-2dd7fb01bf7a} -parentPid 416396 -crashReport"
+      },
+      {
+        "pid": 416396,
+        "ppid": 21909,
+        "rss_MiB": 548.13,
+        "mem_pct": 3.4,
+        "cpu_pct": 4.0,
+        "comm": "firefox-esr",
+        "args": "/usr/lib/firefox-esr/firefox-esr"
+      },
+      {
+        "pid": 332437,
+        "ppid": 332361,
+        "rss_MiB": 480.03,
+        "mem_pct": 3.0,
+        "cpu_pct": 44.7,
+        "comm": "chat-on-steroid",
+        "args": "/opt/Chat On Steroids/chat-on-steroids --type=renderer --enable-crash-reporter=20ed3380-e454-4734-b2a6-e70242dfec90,no_channel --user-data-dir=/home/kali/.config/chat-on-steroids --app-path=/opt/Chat On Steroids/resources/app.asar --enable-sandbox --allow-file-access-from-files --ozone-platform=x11 "
+      },
+      {
+        "pid": 358531,
+        "ppid": 355059,
+        "rss_MiB": 472.25,
+        "mem_pct": 2.9,
+        "cpu_pct": 25.0,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=16 --launch-ti"
+      },
+      {
+        "pid": 355041,
+        "ppid": 332355,
+        "rss_MiB": 337.61,
+        "mem_pct": 2.1,
+        "cpu_pct": 1.7,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --window-size=800,600 https://chatgpt.com/c/6b1ace80-a8ac-83e9-a5b6-069edc78a58d"
+      },
+      {
+        "pid": 358435,
+        "ppid": 355059,
+        "rss_MiB": 300.14,
+        "mem_pct": 1.9,
+        "cpu_pct": 0.7,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=14 --launch-ti"
+      },
+      {
+        "pid": 416714,
+        "ppid": 416396,
+        "rss_MiB": 292.27,
+        "mem_pct": 1.8,
+        "cpu_pct": 0.3,
+        "comm": "WebExtensions",
+        "args": "/usr/lib/firefox-esr/firefox-esr -contentproc -isForBrowser -prefsHandle 0:45587 -prefMapHandle 1:274703 -jsInitHandle 2:242716 -parentBuildID 20260609153453 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {2133c857-0578-4a2f-8566-98fac737d33f} -parentPid 416396 -crashReporter 6 -c"
+      },
+      {
+        "pid": 332355,
+        "ppid": 322625,
+        "rss_MiB": 271.64,
+        "mem_pct": 1.7,
+        "cpu_pct": 1.4,
+        "comm": "chat-on-steroid",
+        "args": "/opt/Chat On Steroids/chat-on-steroids"
+      },
+      {
+        "pid": 355099,
+        "ppid": 355056,
+        "rss_MiB": 205.6,
+        "mem_pct": 1.3,
+        "cpu_pct": 13.3,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=gpu-process --ozone-platform=x11 --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --gpu-preferences=YAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAASAAAAAAAAAABAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAA"
+      },
+      {
+        "pid": 416524,
+        "ppid": 416396,
+        "rss_MiB": 196.56,
+        "mem_pct": 1.2,
+        "cpu_pct": 0.1,
+        "comm": "Privileged",
+        "args": "Cont /usr/lib/firefox-esr/firefox-esr -contentproc -isForBrowser -prefsHandle 0:37129 -prefMapHandle 1:274703 -jsInitHandle 2:242716 -parentBuildID 20260609153453 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {23f86598-a11f-4cc1-abe2-8eea0cb72077} -parentPid 416396 -crashReporter"
+      },
+      {
+        "pid": 393571,
+        "ppid": 355059,
+        "rss_MiB": 181.65,
+        "mem_pct": 1.1,
+        "cpu_pct": 0.3,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=22 --launch-ti"
+      },
+      {
+        "pid": 416678,
+        "ppid": 416396,
+        "rss_MiB": 172.21,
+        "mem_pct": 1.0,
+        "cpu_pct": 0.0,
+        "comm": "file://",
+        "args": "Content /usr/lib/firefox-esr/firefox-esr -contentproc -isForBrowser -prefsHandle 0:45587 -prefMapHandle 1:274703 -jsInitHandle 2:242716 -parentBuildID 20260609153453 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {364cb534-5b48-424d-b6c5-312621ca1f86} -parentPid 416396 -crashRepor"
+      },
+      {
+        "pid": 1069,
+        "ppid": 1046,
+        "rss_MiB": 161.88,
+        "mem_pct": 1.0,
+        "cpu_pct": 7.7,
+        "comm": "Xorg",
+        "args": "/usr/lib/xorg/Xorg :0 -seat seat0 -auth /var/run/lightdm/root/:0 -nolisten tcp vt7 -novtswitch"
+      },
+      {
+        "pid": 416793,
+        "ppid": 416396,
+        "rss_MiB": 155.87,
+        "mem_pct": 0.9,
+        "cpu_pct": 0.2,
+        "comm": "Isolated",
+        "args": "Web Co /usr/lib/firefox-esr/firefox-esr -contentproc -isForBrowser -prefsHandle 0:40938 -prefMapHandle 1:274703 -jsInitHandle 2:242716 -parentBuildID 20260609153453 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {b5eca138-cc87-4bee-ae87-1a376edd6288} -parentPid 416396 -crashReport"
+      },
+      {
+        "pid": 332429,
+        "ppid": 332358,
+        "rss_MiB": 150.56,
+        "mem_pct": 0.9,
+        "cpu_pct": 37.9,
+        "comm": "chat-on-steroid",
+        "args": "/opt/Chat On Steroids/chat-on-steroids --type=gpu-process --gpu-recent-crash-count=0 --ozone-platform=x11 --enable-crash-reporter=20ed3380-e454-4734-b2a6-e70242dfec90,no_channel --user-data-dir=/home/kali/.config/chat-on-steroids --gpu-preferences=YAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAASAAAAAAAAAABAAAAAAAA"
+      },
+      {
+        "pid": 355127,
+        "ppid": 355059,
+        "rss_MiB": 129.92,
+        "mem_pct": 0.8,
+        "cpu_pct": 0.0,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --top-chrome-webui --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-clien"
+      },
+      {
+        "pid": 417032,
+        "ppid": 416396,
+        "rss_MiB": 112.39,
+        "mem_pct": 0.7,
+        "cpu_pct": 0.0,
+        "comm": "Web",
+        "args": "Content     /usr/lib/firefox-esr/firefox-esr -contentproc -isForBrowser -prefsHandle 0:40938 -prefMapHandle 1:274703 -jsInitHandle 2:242716 -parentBuildID 20260609153453 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {219f7fb1-6964-4783-aa06-fb5b71264093} -parentPid 416396 -crashR"
+      },
+      {
+        "pid": 416797,
+        "ppid": 416396,
+        "rss_MiB": 111.84,
+        "mem_pct": 0.7,
+        "cpu_pct": 0.0,
+        "comm": "Web",
+        "args": "Content     /usr/lib/firefox-esr/firefox-esr -contentproc -isForBrowser -prefsHandle 0:40938 -prefMapHandle 1:274703 -jsInitHandle 2:242716 -parentBuildID 20260609153453 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {e1b85eb1-1637-417e-bd19-740bd1d2cc71} -parentPid 416396 -crashR"
+      },
+      {
+        "pid": 416921,
+        "ppid": 416396,
+        "rss_MiB": 111.23,
+        "mem_pct": 0.7,
+        "cpu_pct": 0.0,
+        "comm": "Web",
+        "args": "Content     /usr/lib/firefox-esr/firefox-esr -contentproc -isForBrowser -prefsHandle 0:40938 -prefMapHandle 1:274703 -jsInitHandle 2:242716 -parentBuildID 20260609153453 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {c3fd0159-8b01-46b2-bac7-96aef556c6bf} -parentPid 416396 -crashR"
+      },
+      {
+        "pid": 21572,
+        "ppid": 1965,
+        "rss_MiB": 110.66,
+        "mem_pct": 0.7,
+        "cpu_pct": 1.7,
+        "comm": "xfwm4",
+        "args": "xfwm4 --display :0.0 --sm-client-id 2c48d55fc-4c32-4a07-bfbb-efc5d2d8c67a"
+      },
+      {
+        "pid": 372267,
+        "ppid": 355059,
+        "rss_MiB": 103.51,
+        "mem_pct": 0.6,
+        "cpu_pct": 0.0,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=18 --launch-ti"
+      },
+      {
+        "pid": 361,
+        "ppid": 1,
+        "rss_MiB": 86.91,
+        "mem_pct": 0.5,
+        "cpu_pct": 0.0,
+        "comm": "systemd-journal",
+        "args": "/usr/lib/systemd/systemd-journald"
+      },
+      {
+        "pid": 355101,
+        "ppid": 355041,
+        "rss_MiB": 85.27,
+        "mem_pct": 0.5,
+        "cpu_pct": 0.7,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --shared-files=v8_context_snapshot_data:10"
+      },
+      {
+        "pid": 394104,
+        "ppid": 355041,
+        "rss_MiB": 79.46,
+        "mem_pct": 0.5,
+        "cpu_pct": 0.0,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=utility --utility-sub-type=audio.mojom.AudioService --lang=en-US --service-sandbox-type=none --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --shared-files=v8_context_snapshot_data:100 --"
+      },
+      {
+        "pid": 19208,
+        "ppid": 1,
+        "rss_MiB": 74.0,
+        "mem_pct": 0.4,
+        "cpu_pct": 0.0,
+        "comm": "xfdesktop",
+        "args": "xfdesktop"
+      },
+      {
+        "pid": 355226,
+        "ppid": 355059,
+        "rss_MiB": 73.19,
+        "mem_pct": 0.4,
+        "cpu_pct": 0.4,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=7 --launch-tim"
+      },
+      {
+        "pid": 355254,
+        "ppid": 355059,
+        "rss_MiB": 71.29,
+        "mem_pct": 0.4,
+        "cpu_pct": 0.4,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --extension-process --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-clie"
+      },
+      {
+        "pid": 398270,
+        "ppid": 355059,
+        "rss_MiB": 71.08,
+        "mem_pct": 0.4,
+        "cpu_pct": 0.0,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=71 --launch-ti"
+      },
+      {
+        "pid": 322617,
+        "ppid": 1,
+        "rss_MiB": 65.92,
+        "mem_pct": 0.4,
+        "cpu_pct": 0.0,
+        "comm": "qterminal",
+        "args": "/usr/bin/qterminal"
+      },
+      {
+        "pid": 416528,
+        "ppid": 416396,
+        "rss_MiB": 65.7,
+        "mem_pct": 0.4,
+        "cpu_pct": 0.0,
+        "comm": "RDD",
+        "args": "Process     /usr/lib/firefox-esr/firefox-esr -contentproc -parentBuildID 20260609153453 -prefsHandle 0:37129 -prefMapHandle 1:274703 -sandboxReporter 2 -chrootClient 3 -ipcHandle 4 -initialChannelId {7e733705-5d9a-4208-932f-7cc88b7c67b3} -parentPid 416396 -crashReporter 5 -crashHelper 6 -appDir /usr"
+      }
+    ]
+  },
+  {
+    "timestamp_unix": 1796925577.3727746,
+    "timestamp_local": "2026-12-10 12:59:37 -0500",
+    "label": "post_process_exit_host_check",
+    "memory": {
+      "MemTotal_MiB": 15778.84,
+      "MemAvailable_MiB": 11014.15,
+      "Buffers_MiB": 140.09,
+      "Cached_MiB": 8791.08,
+      "SwapTotal_MiB": 16166.0,
+      "SwapFree_MiB": 15413.36,
+      "pswpin_pages": 189275,
+      "pswpout_pages": 439949,
+      "pgfault_pages": 203578503,
+      "pgmajfault_pages": 242466
+    },
+    "psi": {
+      "some": {
+        "avg10": 0.0,
+        "avg60": 0.06,
+        "avg300": 0.2,
+        "total": 76685975
+      },
+      "full": {
+        "avg10": 0.0,
+        "avg60": 0.06,
+        "avg300": 0.2,
+        "total": 74895538
+      }
+    },
+    "process": {},
+    "smaps_rollup": {},
+    "gpu": {
+      "gpu": {
+        "ok": true,
+        "raw": "NVIDIA GeForce RTX 3050 Laptop GPU, 4096, 8, 3891, 0"
+      },
+      "processes": {
+        "ok": true,
+        "raw": ""
+      }
+    },
+    "note": "Read-only host snapshot after the Phase 2 experiment process exited; no MOSS model instance remains."
+  }
+]

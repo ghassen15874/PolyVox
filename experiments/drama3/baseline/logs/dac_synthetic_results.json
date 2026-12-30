@@ -1,0 +1,16 @@
+{
+  "dac_fp32_weights_gib": 1.4580726064741611,
+  "frames_decoded": 50,
+  "audio_samples": 102400,
+  "audio_seconds": 2.3219954648526078,
+  "decode_time_s": 2.5018884370001615,
+  "memory_summary": {
+    "peak_gpu_allocated_mib": 1623.60009765625,
+    "peak_gpu_reserved_mib": 1952.0,
+    "peak_gpu_max_allocated_mib": 1869.35009765625,
+    "peak_proc_rss_mib": 1155.40625,
+    "min_ram_available_mib": 5524.0703125,
+    "peak_swap_used_mib": 5071.6015625,
+    "avg_cpu_percent": 19.166666666666668
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "before": {
+    "source_lm_head": {
+      "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_text.npy",
+      "size_bytes": 1275068544,
+      "sha256": "8aa716de6349980b0a550933afe5539ad24c1e17767760757aec0f7e702b4166"
+    },
+    "backbone_gguf": {
+      "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp2/weights_v15/MOSS_TTS_v15_backbone_q4km.gguf",
+      "size_bytes": 5048889536,
+      "sha256": "4a80b1274ef2091046922c2f418de0adc9a032cff81dce2dcbd1534d8d1aabad"
+    },
+    "bridge": {
+      "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp2/bridge/libbackbone_bridge.so",
+      "size_bytes": 16800,
+      "sha256": "ef5daae495b109a4000b40784665b15bc7a0a65c379f6244ee01799a173407b2"
+    },
+    "protected_files": {
+      "src/drama3_optimized_engine.py": {
+        "expected": "50c9570ecd0a3cf6d28344353923fc47c09661fd5fd66f3709fbf010ee117642",
+        "actual": "50c9570ecd0a3cf6d28344353923fc47c09661fd5fd66f3709fbf010ee117642",
+        "match": true
+      },
+      "src/inference.py": {
+        "expected": "e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a",
+        "actual": "e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a",
+        "match": true
+      },
+      "src/dac_codec.py": {
+        "expected": "da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4",
+        "actual": "da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4",
+        "match": true
+      },
+      "experiments/exp23_1b4/promotion/drama3_optimized_engine.comb17_backup.py": {
+        "expected": "047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157",
+        "actual": "047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157",
+        "match": true
+      }
+    }
+  },
+  "after": {
+    "source_lm_head": {
+      "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_text.npy",
+      "size_bytes": 1275068544,
+      "sha256": "8aa716de6349980b0a550933afe5539ad24c1e17767760757aec0f7e702b4166"
+    },
+    "backbone_gguf": {
+      "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp2/weights_v15/MOSS_TTS_v15_backbone_q4km.gguf",
+      "size_bytes": 5048889536,
+      "sha256": "4a80b1274ef2091046922c2f418de0adc9a032cff81dce2dcbd1534d8d1aabad"
+    },
+    "bridge": {
+      "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp2/bridge/libbackbone_bridge.so",
+      "size_bytes": 16800,
+      "sha256": "ef5daae495b109a4000b40784665b15bc7a0a65c379f6244ee01799a173407b2"
+    },
+    "protected_files": {
+      "src/drama3_optimized_engine.py": {
+        "expected": "50c9570ecd0a3cf6d28344353923fc47c09661fd5fd66f3709fbf010ee117642",
+        "actual": "50c9570ecd0a3cf6d28344353923fc47c09661fd5fd66f3709fbf010ee117642",
+        "match": true
+      },
+      "src/inference.py": {
+        "expected": "e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a",
+        "actual": "e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a",
+        "match": true
+      },
+      "src/dac_codec.py": {
+        "expected": "da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4",
+        "actual": "da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4",
+        "match": true
+      },
+      "experiments/exp23_1b4/promotion/drama3_optimized_engine.comb17_backup.py": {
+        "expected": "047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157",
+        "actual": "047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157",
+        "match": true
+      }
+    }
+  },
+  "source_lm_head_unchanged": true,
+  "gguf_unchanged": true,
+  "bridge_unchanged": true,
+  "protected_unchanged": true
+}

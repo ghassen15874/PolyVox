@@ -1,0 +1,566 @@
+{
+  "mode": "micro",
+  "e4m3_to_bf16_exact_vs_f32_to_bf16_for_all_256_codes": true,
+  "expert_sample_semantics": [
+    {
+      "eid": 0,
+      "proj": "gate_proj",
+      "w_shape": [
+        512,
+        2048
+      ],
+      "s_shape": [
+        4,
+        16
+      ],
+      "w_bytes": 1048576,
+      "s_bytes": 256,
+      "s_min": 0.0009024484315887094,
+      "s_max": 0.0036621091421693563,
+      "s_exact_bf16_frac": 0.0625,
+      "bf16_vs_f32_max_abs_diff": 0.00390625,
+      "bf16_vs_f32_nonzero_frac": 0.14527416229248047,
+      "w_nan_count": 0
+    },
+    {
+      "eid": 0,
+      "proj": "up_proj",
+      "w_shape": [
+        512,
+        2048
+      ],
+      "s_shape": [
+        4,
+        16
+      ],
+      "w_bytes": 1048576,
+      "s_bytes": 256,
+      "s_min": 0.0009373255888931453,
+      "s_max": 0.00164794921875,
+      "s_exact_bf16_frac": 0.03125,
+      "bf16_vs_f32_max_abs_diff": 0.00390625,
+      "bf16_vs_f32_nonzero_frac": 0.13739013671875,
+      "w_nan_count": 0
+    },
+    {
+      "eid": 0,
+      "proj": "down_proj",
+      "w_shape": [
+        2048,
+        512
+      ],
+      "s_shape": [
+        16,
+        4
+      ],
+      "w_bytes": 1048576,
+      "s_bytes": 256,
+      "s_min": 0.0008632115204818547,
+      "s_max": 0.0013166154967620969,
+      "s_exact_bf16_frac": 0.03125,
+      "bf16_vs_f32_max_abs_diff": 0.001953125,
+      "bf16_vs_f32_nonzero_frac": 0.11360359191894531,
+      "w_nan_count": 0
+    },
+    {
+      "eid": 1,
+      "proj": "gate_proj",
+      "w_shape": [
+        512,
+        2048
+      ],
+      "s_shape": [
+        4,
+        16
+      ],
+      "w_bytes": 1048576,
+      "s_bytes": 256,
+      "s_min": 0.0009068080107681453,
+      "s_max": 0.002702985657379031,
+      "s_exact_bf16_frac": 0.09375,
+      "bf16_vs_f32_max_abs_diff": 0.00390625,
+      "bf16_vs_f32_nonzero_frac": 0.11466026306152344,
+      "w_nan_count": 0
+    },
+    {
+      "eid": 1,
+      "proj": "up_proj",
+      "w_shape": [
+        512,
+        2048
+      ],
+      "s_shape": [
+        4,
+        16
+      ],
+      "w_bytes": 1048576,
+      "s_bytes": 256,
+      "s_min": 0.0009329659515060484,
+      "s_max": 0.0023193359375,
+      "s_exact_bf16_frac": 0.109375,
+      "bf16_vs_f32_max_abs_diff": 0.00390625,
+      "bf16_vs_f32_nonzero_frac": 0.1121358871459961,
+      "w_nan_count": 0
+    },
+    {
+      "eid": 1,
+      "proj": "down_proj",
+      "w_shape": [
+        2048,
+        512
+      ],
+      "s_shape": [
+        16,
+        4
+      ],
+      "w_bytes": 1048576,
+      "s_bytes": 256,
+      "s_min": 0.000946044921875,
+      "s_max": 0.0016130718868225813,
+      "s_exact_bf16_frac": 0.125,
+      "bf16_vs_f32_max_abs_diff": 0.00390625,
+      "bf16_vs_f32_nonzero_frac": 0.10330390930175781,
+      "w_nan_count": 0
+    },
+    {
+      "eid": 2,
+      "proj": "gate_proj",
+      "w_shape": [
+        512,
+        2048
+      ],
+      "s_shape": [
+        4,
+        16
+      ],
+      "w_bytes": 1048576,
+      "s_bytes": 256,
+      "s_min": 0.0009198869811370969,
+      "s_max": 0.002336774719879031,
+      "s_exact_bf16_frac": 0.078125,
+      "bf16_vs_f32_max_abs_diff": 0.00390625,
+      "bf16_vs_f32_nonzero_frac": 0.24273014068603516,
+      "w_nan_count": 0
+    },
+    {
+      "eid": 2,
+      "proj": "up_proj",
+      "w_shape": [
+        512,
+        2048
+      ],
+      "s_shape": [
+        4,
+        16
+      ],
+      "w_bytes": 1048576,
+      "s_bytes": 256,
+      "s_min": 0.0009155272855423391,
+      "s_max": 0.0028076171875,
+      "s_exact_bf16_frac": 0.078125,
+      "bf16_vs_f32_max_abs_diff": 0.00390625,
+      "bf16_vs_f32_nonzero_frac": 0.23104381561279297,
+      "w_nan_count": 0
+    },
+    {
+      "eid": 2,
+      "proj": "down_proj",
+      "w_shape": [
+        2048,
+        512
+      ],
+      "s_shape": [
+        16,
+        4
+      ],
+      "w_bytes": 1048576,
+      "s_bytes": 256,
+      "s_min": 0.0009591238922439516,
+      "s_max": 0.0020926338620483875,
+      "s_exact_bf16_frac": 0.078125,
+      "bf16_vs_f32_max_abs_diff": 0.00390625,
+      "bf16_vs_f32_nonzero_frac": 0.2710742950439453,
+      "w_nan_count": 0
+    },
+    {
+      "eid": 3,
+      "proj": "gate_proj",
+      "w_shape": [
+        512,
+        2048
+      ],
+      "s_shape": [
+        4,
+        16
+      ],
+      "w_bytes": 1048576,
+      "s_bytes": 256,
+      "s_min": 0.0009591238922439516,
+      "s_max": 0.0020664760377258062,
+      "s_exact_bf16_frac": 0.078125,
+      "bf16_vs_f32_max_abs_diff": 0.00390625,
+      "bf16_vs_f32_nonzero_frac": 0.10510540008544922,
+      "w_nan_count": 0
+    },
+    {
+      "eid": 3,
+      "proj": "up_proj",
+      "w_shape": [
+        512,
+        2048
+      ],
+      "s_shape": [
+        4,
+        16
+      ],
+      "w_bytes": 1048576,
+      "s_bytes": 256,
+      "s_min": 0.0009373255888931453,
+      "s_max": 0.0020490374881774187,
+      "s_exact_bf16_frac": 0.109375,
+      "bf16_vs_f32_max_abs_diff": 0.00390625,
+      "bf16_vs_f32_nonzero_frac": 0.11164283752441406,
+      "w_nan_count": 0
+    },
+    {
+      "eid": 3,
+      "proj": "down_proj",
+      "w_shape": [
+        2048,
+        512
+      ],
+      "s_shape": [
+        16,
+        4
+      ],
+      "w_bytes": 1048576,
+      "s_bytes": 256,
+      "s_min": 0.0008893694030120969,
+      "s_max": 0.0018484932370483875,
+      "s_exact_bf16_frac": 0.0625,
+      "bf16_vs_f32_max_abs_diff": 0.00390625,
+      "bf16_vs_f32_nonzero_frac": 0.08732223510742188,
+      "w_nan_count": 0
+    }
+  ],
+  "allocator_per_expert": {
+    "dequant_alloc_bytes": 12584448,
+    "dequant_alloc_mib": 12.0015,
+    "dequant_alloc_count": 9,
+    "swiglu_alloc_bytes": 12288,
+    "swiglu_alloc_count": 6
+  },
+  "profiler_top_events_per_expert": [
+    {
+      "key": "aten::copy_",
+      "count": 70,
+      "calls_per_expert": 7.0,
+      "self_cpu_us_total": 303.18,
+      "cpu_total_us": 911.67,
+      "self_cuda_us_total": 1294.6,
+      "cuda_us_per_expert": 129.46,
+      "cpu_us_per_expert": 91.167
+    },
+    {
+      "key": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+      "count": 30,
+      "calls_per_expert": 3.0,
+      "self_cpu_us_total": 0,
+      "cpu_total_us": 0,
+      "self_cuda_us_total": 1221.77,
+      "cuda_us_per_expert": 122.177,
+      "cpu_us_per_expert": 0.0
+    },
+    {
+      "key": "aten::mul",
+      "count": 50,
+      "calls_per_expert": 5.0,
+      "self_cpu_us_total": 355.9,
+      "cpu_total_us": 579.0,
+      "self_cuda_us_total": 1136.56,
+      "cuda_us_per_expert": 113.656,
+      "cpu_us_per_expert": 57.9
+    },
+    {
+      "key": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1})",
+      "count": 40,
+      "calls_per_expert": 4.0,
+      "self_cpu_us_total": 0,
+      "cpu_total_us": 0,
+      "self_cuda_us_total": 1118.32,
+      "cuda_us_per_expert": 111.832,
+      "cpu_us_per_expert": 0.0
+    },
+    {
+      "key": "aten::mm",
+      "count": 30,
+      "calls_per_expert": 3.0,
+      "self_cpu_us_total": 540.18,
+      "cpu_total_us": 668.79,
+      "self_cuda_us_total": 680.95,
+      "cuda_us_per_expert": 68.095,
+      "cpu_us_per_expert": 66.879
+    },
+    {
+      "key": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_32x6_tn_align8>(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_32x6_tn_align8::Params)",
+      "count": 20,
+      "calls_per_expert": 2.0,
+      "self_cpu_us_total": 0,
+      "cpu_total_us": 0,
+      "self_cuda_us_total": 535.7,
+      "cuda_us_per_expert": 53.57,
+      "cpu_us_per_expert": 0.0
+    },
+    {
+      "key": "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_64x1_tn_align8>(cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_64x1_tn_align8::Params)",
+      "count": 10,
+      "calls_per_expert": 1.0,
+      "self_cpu_us_total": 0,
+      "cpu_total_us": 0,
+      "self_cuda_us_total": 145.25,
+      "cuda_us_per_expert": 14.525,
+      "cpu_us_per_expert": 0.0
+    },
+    {
+      "key": "void at::native::vectorized_elementwise_kernel<4, at::native::bfloat16_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(float)#1}, std::array<char*, 2ul> >(int, at::native::bfloat16_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(float)#1}, std::array<char*, 2ul>)",
+      "count": 30,
+      "calls_per_expert": 3.0,
+      "self_cpu_us_total": 0,
+      "cpu_total_us": 0,
+      "self_cuda_us_total": 57.98,
+      "cuda_us_per_expert": 5.798,
+      "cpu_us_per_expert": 0.0
+    },
+    {
+      "key": "aten::silu",
+      "count": 10,
+      "calls_per_expert": 1.0,
+      "self_cpu_us_total": 78.15,
+      "cpu_total_us": 121.8,
+      "self_cuda_us_total": 26.56,
+      "cuda_us_per_expert": 2.656,
+      "cpu_us_per_expert": 12.18
+    },
+    {
+      "key": "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::silu_kernel(at::TensorIteratorBase&)::{lambda()#1}::operator()() const::{lambda()#6}::operator()() const::{lambda(c10::BFloat16)#1}, std::array<char*, 2ul> >(int, at::native::(anonymous namespace)::silu_kernel(at::TensorIteratorBase&)::{lambda()#1}::operator()() const::{lambda()#6}::operator()() const::{lambda(c10::BFloat16)#1}, std::array<char*, 2ul>)",
+      "count": 10,
+      "calls_per_expert": 1.0,
+      "self_cpu_us_total": 0,
+      "cpu_total_us": 0,
+      "self_cuda_us_total": 26.56,
+      "cuda_us_per_expert": 2.656,
+      "cpu_us_per_expert": 0.0
+    },
+    {
+      "key": "void at::native::vectorized_elementwise_kernel<4, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, std::array<char*, 3ul> >(int, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, std::array<char*, 3ul>)",
+      "count": 10,
+      "calls_per_expert": 1.0,
+      "self_cpu_us_total": 0,
+      "cpu_total_us": 0,
+      "self_cuda_us_total": 18.24,
+      "cuda_us_per_expert": 1.824,
+      "cpu_us_per_expert": 0.0
+    },
+    {
+      "key": "Memcpy DtoD (Device -> Device)",
+      "count": 10,
+      "calls_per_expert": 1.0,
+      "self_cpu_us_total": 0,
+      "cpu_total_us": 0,
+      "self_cuda_us_total": 14.85,
+      "cuda_us_per_expert": 1.485,
+      "cpu_us_per_expert": 0.0
+    },
+    {
+      "key": "aten::to",
+      "count": 70,
+      "calls_per_expert": 7.0,
+      "self_cpu_us_total": 452.2,
+      "cpu_total_us": 2937.62,
+      "self_cuda_us_total": 0.0,
+      "cuda_us_per_expert": 0.0,
+      "cpu_us_per_expert": 293.762
+    },
+    {
+      "key": "aten::_to_copy",
+      "count": 60,
+      "calls_per_expert": 6.0,
+      "self_cpu_us_total": 666.62,
+      "cpu_total_us": 2485.42,
+      "self_cuda_us_total": 0.0,
+      "cuda_us_per_expert": 0.0,
+      "cpu_us_per_expert": 248.542
+    },
+    {
+      "key": "aten::empty_strided",
+      "count": 60,
+      "calls_per_expert": 6.0,
+      "self_cpu_us_total": 1145.91,
+      "cpu_total_us": 1145.91,
+      "self_cuda_us_total": 0,
+      "cuda_us_per_expert": 0.0,
+      "cpu_us_per_expert": 114.591
+    },
+    {
+      "key": "cudaLaunchKernel",
+      "count": 120,
+      "calls_per_expert": 12.0,
+      "self_cpu_us_total": 682.82,
+      "cpu_total_us": 682.82,
+      "self_cuda_us_total": 0,
+      "cuda_us_per_expert": 0.0,
+      "cpu_us_per_expert": 68.282
+    },
+    {
+      "key": "aten::view",
+      "count": 60,
+      "calls_per_expert": 6.0,
+      "self_cpu_us_total": 80.57,
+      "cpu_total_us": 80.57,
+      "self_cuda_us_total": 0,
+      "cuda_us_per_expert": 0.0,
+      "cpu_us_per_expert": 8.057
+    },
+    {
+      "key": "aten::slice",
+      "count": 60,
+      "calls_per_expert": 6.0,
+      "self_cpu_us_total": 349.79,
+      "cpu_total_us": 374.1,
+      "self_cuda_us_total": 0,
+      "cuda_us_per_expert": 0.0,
+      "cpu_us_per_expert": 37.41
+    },
+    {
+      "key": "aten::as_strided",
+      "count": 160,
+      "calls_per_expert": 16.0,
+      "self_cpu_us_total": 60.61,
+      "cpu_total_us": 60.61,
+      "self_cuda_us_total": 0,
+      "cuda_us_per_expert": 0.0,
+      "cpu_us_per_expert": 6.061
+    },
+    {
+      "key": "aten::unsqueeze",
+      "count": 60,
+      "calls_per_expert": 6.0,
+      "self_cpu_us_total": 76.06,
+      "cpu_total_us": 92.84,
+      "self_cuda_us_total": 0,
+      "cuda_us_per_expert": 0.0,
+      "cpu_us_per_expert": 9.284
+    },
+    {
+      "key": "aten::reshape",
+      "count": 30,
+      "calls_per_expert": 3.0,
+      "self_cpu_us_total": 22.93,
+      "cpu_total_us": 54.65,
+      "self_cuda_us_total": 0,
+      "cuda_us_per_expert": 0.0,
+      "cpu_us_per_expert": 5.465
+    },
+    {
+      "key": "aten::linear",
+      "count": 30,
+      "calls_per_expert": 3.0,
+      "self_cpu_us_total": 156.96,
+      "cpu_total_us": 1188.45,
+      "self_cuda_us_total": 0.0,
+      "cuda_us_per_expert": 0.0,
+      "cpu_us_per_expert": 118.845
+    },
+    {
+      "key": "aten::t",
+      "count": 30,
+      "calls_per_expert": 3.0,
+      "self_cpu_us_total": 282.84,
+      "cpu_total_us": 324.64,
+      "self_cuda_us_total": 0,
+      "cuda_us_per_expert": 0.0,
+      "cpu_us_per_expert": 32.464
+    },
+    {
+      "key": "aten::transpose",
+      "count": 30,
+      "calls_per_expert": 3.0,
+      "self_cpu_us_total": 25.72,
+      "cpu_total_us": 41.8,
+      "self_cuda_us_total": 0,
+      "cuda_us_per_expert": 0.0,
+      "cpu_us_per_expert": 4.18
+    },
+    {
+      "key": "aten::matmul",
+      "count": 30,
+      "calls_per_expert": 3.0,
+      "self_cpu_us_total": 38.06,
+      "cpu_total_us": 706.85,
+      "self_cuda_us_total": 0.0,
+      "cuda_us_per_expert": 0.0,
+      "cpu_us_per_expert": 70.685
+    }
+  ],
+  "bench_320_experts": {
+    "dequant_only": {
+      "enqueue_ms": 48.351,
+      "wall_sync_ms": 74.845,
+      "gpu_ms": 74.75,
+      "per_expert_us": 233.59
+    },
+    "swiglu_m1_predequant": {
+      "enqueue_ms": 31.273,
+      "wall_sync_ms": 31.612,
+      "gpu_ms": 31.478,
+      "per_expert_us": 98.37
+    },
+    "dequant_plus_swiglu_m1": {
+      "enqueue_ms": 80.371,
+      "wall_sync_ms": 100.23,
+      "gpu_ms": 100.189,
+      "per_expert_us": 313.09
+    },
+    "dequant_share_of_expert_gpu_pct": 74.61
+  },
+  "standalone_h2d_100x": {
+    "bytes_per_transfer": 3146496,
+    "enqueue_ms_total_100x": 1.509,
+    "dma_ms": {
+      "n": 100,
+      "sum": 114.274,
+      "min": 1.006,
+      "p10": 1.0063,
+      "median": 1.0382,
+      "mean": 1.1427,
+      "std": 0.1522,
+      "p95": 1.363,
+      "max": 1.52
+    },
+    "bandwidth_gbps": {
+      "n": 100,
+      "sum": 280.0209,
+      "min": 2.07,
+      "p10": 2.3371,
+      "median": 3.0311,
+      "mean": 2.8002,
+      "std": 0.3521,
+      "p95": 3.1273,
+      "max": 3.1277
+    }
+  },
+  "standalone_d2d_admit_100x": {
+    "bytes_per_transfer": 3146496,
+    "dma_ms": {
+      "n": 100,
+      "sum": 4.2623,
+      "min": 0.0404,
+      "p10": 0.041,
+      "median": 0.042,
+      "mean": 0.0426,
+      "std": 0.0057,
+      "p95": 0.0441,
+      "max": 0.0985
+    }
+  }
+}

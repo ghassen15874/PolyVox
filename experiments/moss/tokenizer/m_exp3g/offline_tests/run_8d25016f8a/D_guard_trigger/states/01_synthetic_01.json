@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "run_id": "synthetic-D",
+  "fixture_id": "synthetic",
+  "hidden_state_index": 1,
+  "global_state_index": 1,
+  "input_array_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "source_head_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "started_at": {
+    "unix": 1796931989.9588494,
+    "utc": "2026-12-10T19:46:29.958852+00:00",
+    "local": "2026-12-10T14:46:29.958868-05:00"
+  },
+  "completed_at": {
+    "unix": 1796931989.9588847,
+    "utc": "2026-12-10T19:46:29.958884+00:00",
+    "local": "2026-12-10T14:46:29.958886-05:00"
+  },
+  "execution_duration_ms": 1.25,
+  "fp16_duration_ms": 0.625,
+  "fp32_duration_ms": 0.625,
+  "numerics": {
+    "exact_vector_match": true,
+    "max_abs_error": 0.0,
+    "mean_abs_error": 0.0,
+    "rms_error": 0.0,
+    "top1_match": true,
+    "top5_full_overlap": true,
+    "top10_full_overlap": true,
+    "fp16_top5": [
+      9,
+      8,
+      7,
+      6,
+      5
+    ],
+    "fp32_top5": [
+      9,
+      8,
+      7,
+      6,
+      5
+    ]
+  },
+  "status": "COMPLETED",
+  "record_sha256": "fc686522a6a82a0061934433b7e4ad5bb1a6a6e8a549b2676049d4aa545f9e2c"
+}

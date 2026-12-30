@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "run_id": "synthetic-D",
+  "exception_type": "MemoryError",
+  "exception_message": "PSI full avg10 >= 5.0% sustained 5.0 seconds",
+  "exact_exception": "MemoryError: PSI full avg10 >= 5.0% sustained 5.0 seconds",
+  "guard_name": "memory_psi_full_avg10",
+  "guard_reason": "PSI full avg10 >= 5.0% sustained 5.0 seconds",
+  "guard_threshold": {
+    "threshold_percent": 5.0,
+    "sustained_seconds": 5.0
+  },
+  "observed_guard_measurements": {
+    "psi_full_avg10_percent": 5.4,
+    "MemAvailable_MiB": 8000
+  },
+  "wall_clock_timestamp": {
+    "unix": 1796931989.9703593,
+    "utc": "2026-12-10T19:46:29.970362+00:00",
+    "local": "2026-12-10T14:46:29.970384-05:00"
+  },
+  "monotonic_timestamp": 37356.214057743,
+  "last_successful_global_state_index": 1,
+  "currently_executing": {
+    "fixture_id": "synthetic",
+    "hidden_state_index": 2,
+    "global_state_index": 2
+  },
+  "latest_sampler_observation": {
+    "elapsed_s": 8.0,
+    "psi_full_avg10_percent": 5.4
+  }
+}

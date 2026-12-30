@@ -1,0 +1,480 @@
+{
+  "experiment": "M-Exp 3C — FP32 LM-Head + Q4_K_M backbone memory coexistence",
+  "timestamp_local": "2026-12-10 12:38:08 -0500",
+  "python": "3.13.15 (main, Aug 11 2026, 08:30:27) [GCC 16.2.0]",
+  "python_executable": "/home/kali/.pyshare/environments/drama3-airllm/bin/python",
+  "numpy": "2.5.5",
+  "platform": "Linux-7.2.15+kali-amd64-x86_64-with-glibc2.43",
+  "cpu": {
+    "lscpu": {
+      "CPU(s)": "8",
+      "Model name": "11th Gen Intel(R) Core(TM) i5-11320H @ 3.20GHz",
+      "Thread(s) per core": "2",
+      "Core(s) per socket": "4",
+      "Socket(s)": "1",
+      "NUMA node(s)": "1"
+    },
+    "allowed_cpu_list": "0-7",
+    "loadavg": [
+      3.44580078125,
+      3.52197265625,
+      3.6962890625
+    ]
+  },
+  "baseline_memory": {
+    "MemTotal_MiB": 15778.84,
+    "MemAvailable_MiB": 12368.59,
+    "SwapTotal_MiB": 16166.0,
+    "SwapFree_MiB": 15441.38,
+    "pswpin_pages": 186049,
+    "pswpout_pages": 430385,
+    "pgfault_pages": 195596073,
+    "pgmajfault_pages": 240732
+  },
+  "baseline_psi": {
+    "some": {
+      "avg10": 0.0,
+      "avg60": 0.0,
+      "avg300": 0.0,
+      "total": 75034748
+    },
+    "full": {
+      "avg10": 0.0,
+      "avg60": 0.0,
+      "avg300": 0.0,
+      "total": 73276521
+    }
+  },
+  "baseline_gpu": {
+    "gpu": {
+      "ok": true,
+      "raw": "NVIDIA GeForce RTX 3050 Laptop GPU, 4096, 8, 3891, 0"
+    },
+    "processes": {
+      "ok": true,
+      "raw": ""
+    }
+  },
+  "baseline_processes": [
+    {
+      "pid": 358531,
+      "ppid": 355059,
+      "rss_MiB": 628.37,
+      "mem_pct": 3.9,
+      "cpu_pct": 24.1,
+      "comm": "chrome",
+      "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=16 --launch-time-ticks=24814052219 --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,12024149"
+    },
+    {
+      "pid": 332437,
+      "ppid": 332361,
+      "rss_MiB": 553.17,
+      "mem_pct": 3.5,
+      "cpu_pct": 42.5,
+      "comm": "chat-on-steroid",
+      "args": "/opt/Chat On Steroids/chat-on-steroids --type=renderer --enable-crash-reporter=20ed3380-e454-4734-b2a6-e70242dfec90,no_channel --user-data-dir=/home/kali/.config/chat-on-steroids --app-path=/opt/Chat On Steroids/resources/app.asar --enable-sandbox --allow-file-access-from-files --ozone-platform=x11 --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=4 --l"
+    },
+    {
+      "pid": 355041,
+      "ppid": 332355,
+      "rss_MiB": 342.52,
+      "mem_pct": 2.1,
+      "cpu_pct": 1.9,
+      "comm": "chrome",
+      "args": "/opt/google/chrome/chrome --window-size=800,600 https://chatgpt.com/c/6b1ace80-a8ac-83e9-a5b6-069edc78a58d"
+    },
+    {
+      "pid": 358435,
+      "ppid": 355059,
+      "rss_MiB": 290.76,
+      "mem_pct": 1.8,
+      "cpu_pct": 0.8,
+      "comm": "chrome",
+      "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=14 --launch-time-ticks=24806883813 --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,74785829"
+    },
+    {
+      "pid": 332355,
+      "ppid": 322625,
+      "rss_MiB": 226.73,
+      "mem_pct": 1.4,
+      "cpu_pct": 1.2,
+      "comm": "chat-on-steroid",
+      "args": "/opt/Chat On Steroids/chat-on-steroids"
+    },
+    {
+      "pid": 355099,
+      "ppid": 355056,
+      "rss_MiB": 205.89,
+      "mem_pct": 1.3,
+      "cpu_pct": 13.6,
+      "comm": "chrome",
+      "args": "/opt/google/chrome/chrome --type=gpu-process --ozone-platform=x11 --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --gpu-preferences=YAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAASAAAAAAAAAABAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAEAAAAAAAAACAAAAAAAAAAMAAAAAQAAAAAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --s"
+    },
+    {
+      "pid": 393571,
+      "ppid": 355059,
+      "rss_MiB": 181.86,
+      "mem_pct": 1.1,
+      "cpu_pct": 0.5,
+      "comm": "chrome",
+      "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=22 --launch-time-ticks=28189610820 --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,11916102"
+    },
+    {
+      "pid": 332429,
+      "ppid": 332358,
+      "rss_MiB": 170.25,
+      "mem_pct": 1.0,
+      "cpu_pct": 37.0,
+      "comm": "chat-on-steroid",
+      "args": "/opt/Chat On Steroids/chat-on-steroids --type=gpu-process --gpu-recent-crash-count=0 --ozone-platform=x11 --enable-crash-reporter=20ed3380-e454-4734-b2a6-e70242dfec90,no_channel --user-data-dir=/home/kali/.config/chat-on-steroids --gpu-preferences=YAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAASAAAAAAAAAABAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAEAAAAAAAAACAAAAAAAAAAMAAAAAQAAAAAA"
+    },
+    {
+      "pid": 1069,
+      "ppid": 1046,
+      "rss_MiB": 162.41,
+      "mem_pct": 1.0,
+      "cpu_pct": 7.4,
+      "comm": "Xorg",
+      "args": "/usr/lib/xorg/Xorg :0 -seat seat0 -auth /var/run/lightdm/root/:0 -nolisten tcp vt7 -novtswitch"
+    },
+    {
+      "pid": 355127,
+      "ppid": 355059,
+      "rss_MiB": 129.63,
+      "mem_pct": 0.8,
+      "cpu_pct": 0.0,
+      "comm": "chrome",
+      "args": "/opt/google/chrome/chrome --type=renderer --top-chrome-webui --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=5 --launch-time-ticks=24533282612 --shared-files=v8_context_snapshot_data:100 --metrics-shmem-h"
+    },
+    {
+      "pid": 21572,
+      "ppid": 1965,
+      "rss_MiB": 111.56,
+      "mem_pct": 0.7,
+      "cpu_pct": 1.7,
+      "comm": "xfwm4",
+      "args": "xfwm4 --display :0.0 --sm-client-id 2c48d55fc-4c32-4a07-bfbb-efc5d2d8c67a"
+    },
+    {
+      "pid": 372267,
+      "ppid": 355059,
+      "rss_MiB": 105.84,
+      "mem_pct": 0.6,
+      "cpu_pct": 0.0,
+      "comm": "chrome",
+      "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=18 --launch-time-ticks=25986948865 --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,13650226"
+    },
+    {
+      "pid": 355101,
+      "ppid": 355041,
+      "rss_MiB": 85.55,
+      "mem_pct": 0.5,
+      "cpu_pct": 0.8,
+      "comm": "chrome",
+      "args": "/opt/google/chrome/chrome --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,11076461724493731331,2185022979051864683,524288 --field-trial-handle=3,"
+    },
+    {
+      "pid": 361,
+      "ppid": 1,
+      "rss_MiB": 84.62,
+      "mem_pct": 0.5,
+      "cpu_pct": 0.0,
+      "comm": "systemd-journal",
+      "args": "/usr/lib/systemd/systemd-journald"
+    },
+    {
+      "pid": 394104,
+      "ppid": 355041,
+      "rss_MiB": 79.71,
+      "mem_pct": 0.5,
+      "cpu_pct": 0.0,
+      "comm": "chrome",
+      "args": "/opt/google/chrome/chrome --type=utility --utility-sub-type=audio.mojom.AudioService --lang=en-US --service-sandbox-type=none --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,1078188810187843464,16650884795865971401,524288 --field-trial-handle=3,i,15"
+    },
+    {
+      "pid": 322617,
+      "ppid": 1,
+      "rss_MiB": 79.36,
+      "mem_pct": 0.5,
+      "cpu_pct": 0.0,
+      "comm": "qterminal",
+      "args": "/usr/bin/qterminal"
+    },
+    {
+      "pid": 19208,
+      "ppid": 1,
+      "rss_MiB": 74.6,
+      "mem_pct": 0.4,
+      "cpu_pct": 0.0,
+      "comm": "xfdesktop",
+      "args": "xfdesktop"
+    },
+    {
+      "pid": 355226,
+      "ppid": 355059,
+      "rss_MiB": 73.34,
+      "mem_pct": 0.4,
+      "cpu_pct": 0.5,
+      "comm": "chrome",
+      "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=7 --launch-time-ticks=24533338449 --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,183954128"
+    },
+    {
+      "pid": 398270,
+      "ppid": 355059,
+      "rss_MiB": 70.61,
+      "mem_pct": 0.4,
+      "cpu_pct": 0.0,
+      "comm": "chrome",
+      "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=71 --launch-time-ticks=28594752230 --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,13141238"
+    },
+    {
+      "pid": 355254,
+      "ppid": 355059,
+      "rss_MiB": 70.06,
+      "mem_pct": 0.4,
+      "cpu_pct": 0.4,
+      "comm": "chrome",
+      "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --extension-process --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=8 --launch-time-ticks=24533363794 --shared-files=v8_context_snapshot_data:100 --metrics-shmem-"
+    },
+    {
+      "pid": 21909,
+      "ppid": 1,
+      "rss_MiB": 62.94,
+      "mem_pct": 0.3,
+      "cpu_pct": 0.1,
+      "comm": "xfce4-panel",
+      "args": "xfce4-panel"
+    },
+    {
+      "pid": 2125,
+      "ppid": 1965,
+      "rss_MiB": 61.58,
+      "mem_pct": 0.3,
+      "cpu_pct": 0.1,
+      "comm": "Thunar",
+      "args": "Thunar --daemon"
+    },
+    {
+      "pid": 7163,
+      "ppid": 1911,
+      "rss_MiB": 56.34,
+      "mem_pct": 0.3,
+      "cpu_pct": 0.0,
+      "comm": "xdg-desktop-por",
+      "args": "/usr/libexec/xdg-desktop-portal-gtk"
+    },
+    {
+      "pid": 349061,
+      "ppid": 332355,
+      "rss_MiB": 49.45,
+      "mem_pct": 0.3,
+      "cpu_pct": 0.1,
+      "comm": "tunnel-client",
+      "args": "/opt/Chat On Steroids/resources/tunnel/tunnel-client run --control-plane.tunnel-id tunnel_6b1accff3d7481919d733981a66d734c --health.listen-addr 127.0.0.1:0 --health.url-file /tmp/cglf-en1tUE/health.url --log.format json --log.level info"
+    },
+    {
+      "pid": 332432,
+      "ppid": 332355,
+      "rss_MiB": 47.39,
+      "mem_pct": 0.3,
+      "cpu_pct": 0.0,
+      "comm": "chat-on-steroid",
+      "args": "/opt/Chat On Steroids/chat-on-steroids --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --enable-crash-reporter=20ed3380-e454-4734-b2a6-e70242dfec90,no_channel --user-data-dir=/home/kali/.config/chat-on-steroids --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,4224846696991080653,10779587839613228147,262144 --enable-feature"
+    },
+    {
+      "pid": 1050,
+      "ppid": 1,
+      "rss_MiB": 46.48,
+      "mem_pct": 0.2,
+      "cpu_pct": 0.0,
+      "comm": "containerd",
+      "args": "/usr/bin/containerd"
+    },
+    {
+      "pid": 2508,
+      "ppid": 1965,
+      "rss_MiB": 44.03,
+      "mem_pct": 0.2,
+      "cpu_pct": 0.0,
+      "comm": "blueman-applet",
+      "args": "/usr/bin/python3 /usr/bin/blueman-applet"
+    },
+    {
+      "pid": 2511,
+      "ppid": 1965,
+      "rss_MiB": 43.62,
+      "mem_pct": 0.2,
+      "cpu_pct": 0.0,
+      "comm": "nm-applet",
+      "args": "nm-applet"
+    },
+    {
+      "pid": 21916,
+      "ppid": 21909,
+      "rss_MiB": 42.59,
+      "mem_pct": 0.2,
+      "cpu_pct": 0.0,
+      "comm": "wrapper-2.0",
+      "args": "/usr/lib/x86_64-linux-gnu/xfce4/panel/wrapper-2.0 /usr/lib/x86_64-linux-gnu/xfce4/panel/plugins/libwhiskermenu.so 1 14680071 whiskermenu Whisker Menu Show a menu to easily access installed applications"
+    },
+    {
+      "pid": 2506,
+      "ppid": 1965,
+      "rss_MiB": 41.73,
+      "mem_pct": 0.2,
+      "cpu_pct": 0.0,
+      "comm": "xfce4-screensav",
+      "args": "xfce4-screensaver"
+    }
+  ],
+  "openblas": {
+    "available": true,
+    "library": "/home/kali/.pyshare/environments/drama3-airllm/lib/python3.13/site-packages/numpy.libs/libscipy_openblas64_-4b78795a.so",
+    "effective_threads": 2,
+    "configuration": "OpenBLAS 0.3.34.237.2  USE64BITINT DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64"
+  },
+  "thread_environment": {
+    "OMP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "BLIS_NUM_THREADS": "2",
+    "VECLIB_MAXIMUM_THREADS": "2",
+    "NUMEXPR_NUM_THREADS": "2"
+  },
+  "backbone_configuration": {
+    "gguf": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp2/weights_v15/MOSS_TTS_v15_backbone_q4km.gguf",
+    "gguf_sha256": "4a80b1274ef2091046922c2f418de0adc9a032cff81dce2dcbd1534d8d1aabad",
+    "bridge": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp2/bridge/libbackbone_bridge.so",
+    "bridge_sha256": "ef5daae495b109a4000b40784665b15bc7a0a65c379f6244ee01799a173407b2",
+    "n_ctx": 512,
+    "n_batch": 64,
+    "n_threads": 4,
+    "n_gpu_layers": 16,
+    "type_k": "f16",
+    "type_v": "f16",
+    "flash_attn": "enabled"
+  },
+  "head_configuration": {
+    "source": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_text.npy",
+    "sha256": "8aa716de6349980b0a550933afe5539ad24c1e17767760757aec0f7e702b4166",
+    "shape": [
+      155648,
+      4096
+    ],
+    "dtype": "float16",
+    "fp32_bytes": 2550136832,
+    "fp32_GiB": 2.375,
+    "conversion": "np.asarray(w16, dtype=np.float32, order='C')"
+  },
+  "fixture_audit": [
+    {
+      "file": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp3b/fixtures/long_ar_hidden.npy",
+      "sha256": "57d969e6e991e27c7e68c9a496ec3db3a0cb1ea88341653c1c20187fc883717e",
+      "size_bytes": 65664
+    },
+    {
+      "file": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp3b/fixtures/long_en_hidden.npy",
+      "sha256": "b02806f948a52796d992b7efa20ab77627b78c6a5d02fea4b837a67e5d4ae281",
+      "size_bytes": 65664
+    },
+    {
+      "file": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp3b/fixtures/short_ar_hidden.npy",
+      "sha256": "95d68e1662dfbfb8472020c47fb2a80851e2649403c97ca624ff7749619822cf",
+      "size_bytes": 65664
+    },
+    {
+      "file": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp3b/fixtures/short_en_hidden.npy",
+      "sha256": "5729815b82da61f667d75c60cb480be0a39d030de6b24975452c31a2b8393284",
+      "size_bytes": 65664
+    },
+    {
+      "file": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp3b/fixtures/tunisian_ar_hidden.npy",
+      "sha256": "93200c6e78bf6550edc35674c52aff7016eafb318a9db62d293cf8b961f4b973",
+      "size_bytes": 65664
+    }
+  ],
+  "safety_guards": {
+    "start_min_MemAvailable_MiB": 5120.0,
+    "abort_min_MemAvailable_MiB": 3072.0,
+    "max_memory_psi_full_avg10_percent": 1.0,
+    "max_swap_in_out_delta_MiB_per_10s": 128.0,
+    "no_swap_changes": true,
+    "no_unrelated_process_termination": true,
+    "memory_psi_sustain_seconds": 0.0,
+    "actual_psi_guard_rule_for_this_run": "Immediate abort on any sampler observation with PSI full avg10 >= 1.0%; this was overly sensitive to a transient global PSI rise and was not sustained for a 5-second window."
+  },
+  "hashes_before": {
+    "source_lm_head": {
+      "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_text.npy",
+      "size_bytes": 1275068544,
+      "sha256": "8aa716de6349980b0a550933afe5539ad24c1e17767760757aec0f7e702b4166"
+    },
+    "backbone_gguf": {
+      "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp2/weights_v15/MOSS_TTS_v15_backbone_q4km.gguf",
+      "size_bytes": 5048889536,
+      "sha256": "4a80b1274ef2091046922c2f418de0adc9a032cff81dce2dcbd1534d8d1aabad"
+    },
+    "bridge": {
+      "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp2/bridge/libbackbone_bridge.so",
+      "size_bytes": 16800,
+      "sha256": "ef5daae495b109a4000b40784665b15bc7a0a65c379f6244ee01799a173407b2"
+    },
+    "protected_files": {
+      "src/drama3_optimized_engine.py": {
+        "expected": "50c9570ecd0a3cf6d28344353923fc47c09661fd5fd66f3709fbf010ee117642",
+        "actual": "50c9570ecd0a3cf6d28344353923fc47c09661fd5fd66f3709fbf010ee117642",
+        "match": true
+      },
+      "src/inference.py": {
+        "expected": "e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a",
+        "actual": "e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a",
+        "match": true
+      },
+      "src/dac_codec.py": {
+        "expected": "da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4",
+        "actual": "da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4",
+        "match": true
+      },
+      "experiments/exp23_1b4/promotion/drama3_optimized_engine.comb17_backup.py": {
+        "expected": "047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157",
+        "actual": "047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157",
+        "match": true
+      }
+    }
+  },
+  "inspected_reference_files": {
+    "exp3b_validation_script": {
+      "path": "experiments/M-Exp3A-PyShare-and-Experiments/exp3b_real_hidden_validation.py",
+      "size_bytes": 29211,
+      "sha256": "607659af15a070e62d100b63d72a439f956b4cdaf44279fa48da13c9c0fa0ac5"
+    },
+    "exp3b_capture_script": {
+      "path": "experiments/M-Exp3A-PyShare-and-Experiments/capture_moss_real_hidden_states.py",
+      "size_bytes": 15859,
+      "sha256": "bb97fd832e4e1b61c7d9791dbfdd683b129f390ecf85d0ffa1b8cf22a98122ca"
+    },
+    "moss_tts_v15_config": {
+      "path": "experiments/moss_m_exp2/models/MOSS-TTS-v1.5/config.json",
+      "size_bytes": 2275,
+      "sha256": "214fc997d98f51ab57925a5939afc6280e76044198b664221622e70d098ed06e"
+    },
+    "exp3b_report": {
+      "path": "experiments/moss_m_exp3b/results/real_hidden_validation_report.md",
+      "size_bytes": 38321,
+      "sha256": "c44d3b7d89a1193423a125097bae9e40c823a0ecf7bc7318a998575f318d5006"
+    }
+  },
+  "model_configuration_metadata": {
+    "path": "experiments/moss_m_exp2/models/MOSS-TTS-v1.5/config.json",
+    "model_type": "moss_tts_delay",
+    "architectures": [
+      "MossTTSDelayModel"
+    ],
+    "source_dtype": "bfloat16",
+    "hidden_size": 4096,
+    "num_hidden_layers": 36,
+    "vocab_size": 155648,
+    "n_vq": 32,
+    "audio_vocab_size": 1024
+  }
+}

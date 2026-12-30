@@ -1,0 +1,17 @@
+{
+  "created_at": {
+    "unix": 1796934998.938124,
+    "utc": "2026-12-10T20:36:38.938126+00:00",
+    "local": "2026-12-10T15:36:38.938138-05:00"
+  },
+  "finished_at": {
+    "unix": 1796935021.8844068,
+    "utc": "2026-12-10T20:37:01.884414+00:00",
+    "local": "2026-12-10T15:37:01.884466-05:00"
+  },
+  "classification": "PREFLIGHT_FAILED",
+  "completed_steps": 0,
+  "generation_steps": [],
+  "monitor_path": "memory_psi_monitor.jsonl",
+  "recovery_path": "recovery_monitor.json"
+}

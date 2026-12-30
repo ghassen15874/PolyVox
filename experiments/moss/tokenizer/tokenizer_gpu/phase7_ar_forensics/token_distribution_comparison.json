@@ -1,0 +1,42 @@
+{
+  "known_good": {
+    "name": "known_good",
+    "shape": [
+      14,
+      32
+    ],
+    "dtype": "int64",
+    "min": 0,
+    "max": 1022,
+    "unique_per_cb_min": 12,
+    "unique_per_cb_median": 14.0,
+    "unique_per_cb_max": 14,
+    "entropy_bits_min": 3.522,
+    "entropy_bits_median": 3.807,
+    "entropy_bits_max": 3.807,
+    "repeated_frames": 0,
+    "repeated_frames_pct": 0.0,
+    "constant_codebooks_pct": 0.0,
+    "frame_to_frame_diff_ratio": 0.9952
+  },
+  "failed_phase_c": {
+    "name": "failed_phase_c",
+    "shape": [
+      87,
+      32
+    ],
+    "dtype": "int64",
+    "min": 0,
+    "max": 1023,
+    "unique_per_cb_min": 63,
+    "unique_per_cb_median": 69.0,
+    "unique_per_cb_max": 75,
+    "entropy_bits_min": 5.403,
+    "entropy_bits_median": 5.569,
+    "entropy_bits_max": 5.992,
+    "repeated_frames": 0,
+    "repeated_frames_pct": 0.0,
+    "constant_codebooks_pct": 0.0,
+    "frame_to_frame_diff_ratio": 0.9669
+  }
+}

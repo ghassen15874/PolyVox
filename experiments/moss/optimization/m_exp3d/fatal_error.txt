@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp3d/exp3d_memory_diagnostics.py", line 302, in <module>
+    try:main()
+        ~~~~^^
+  File "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp3d/exp3d_memory_diagnostics.py", line 243, in main
+    proc={"baseline_to_allocation_end":proc_diff(pbase,palloc),"baseline_to_recovery_end":proc_diff(pbase,prec)}
+                                       ~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp3d/exp3d_memory_diagnostics.py", line 161, in proc_diff
+    aa={x["pid"]:x for x in a};bb={x["pid"]:x for x in b};out=[]
+                            ^
+TypeError: 'NoneType' object is not iterable

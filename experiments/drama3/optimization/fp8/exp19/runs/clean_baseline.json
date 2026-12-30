@@ -1,0 +1,27 @@
+{
+  "mode": "s4a_clean_baseline",
+  "prefill_total_s": 13.7424,
+  "ar_s": 17.649,
+  "e2e_s": 33.8173,
+  "frames": 29,
+  "tokens": 319,
+  "eos": true,
+  "wav_sha256": "4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092",
+  "peak_ar_alloc_mib": 3493.24,
+  "peak_ar_reserved_mib": 3532.0,
+  "rss_mib": 2556.58,
+  "mem_before": {
+    "MemAvailable": 12229.86,
+    "Cached": 9092.29,
+    "SwapTotal": 16166.0,
+    "SwapFree": 14124.29,
+    "SwapUsed": 2041.71
+  },
+  "mem_after": {
+    "MemAvailable": 10162.14,
+    "Cached": 9234.01,
+    "SwapTotal": 16166.0,
+    "SwapFree": 14111.74,
+    "SwapUsed": 2054.26
+  }
+}

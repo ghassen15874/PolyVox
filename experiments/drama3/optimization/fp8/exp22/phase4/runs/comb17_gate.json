@@ -1,0 +1,117 @@
+{
+  "mode": "gate",
+  "protected_hashes": {
+    "src_drama3_optimized_engine.py": "48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402",
+    "src_inference.py": "e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a",
+    "src_dac_codec.py": "da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4"
+  },
+  "pool_wrap_delta": {
+    "alloc_delta_bytes": 0,
+    "reserved_delta_bytes": 0,
+    "pool_bytes": 503439360
+  },
+  "parity": {
+    "tokens_exact": true,
+    "tokens": 319,
+    "frames": 29,
+    "natural_eos": true,
+    "eos_token_id": 248046,
+    "wav_sha256": "4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092",
+    "wav_exact": true,
+    "audio_finite": true
+  },
+  "runtime_vs_offline_equivalence": {
+    "total_lookups_compared": 12011,
+    "lookup_divergences": 0,
+    "total_admits_compared": 9640,
+    "admit_divergences": 0,
+    "ar_start_residency_exact": true,
+    "ar_start_residency": {
+      "total": 64,
+      "L0_31": 0,
+      "L32_39": 64
+    },
+    "pf_scalars": {
+      "pf_hits": 0,
+      "pf_misses": 2731,
+      "pf_admissions": 2104,
+      "pf_evictions": 1944,
+      "pf_rejections": 627
+    },
+    "ar_scalars": {
+      "step_counter": 12011,
+      "hits": 2371,
+      "misses": 6909,
+      "admissions": 2075,
+      "evictions": 1979,
+      "admission_rejections": 4834
+    },
+    "offline_ref_summary": {
+      "ar_start_res": {
+        "total": 64,
+        "L0_31": 0,
+        "L32_39": 64
+      },
+      "ar_hits": 2371,
+      "ar_misses": 6909,
+      "ar_admissions": 2075,
+      "ar_evictions": 1979,
+      "ar_rejections": 4834
+    }
+  },
+  "invariants": {
+    "max_global_occupancy": 160,
+    "max_layer_quota_violations": 0,
+    "end_integrity": {
+      "valid_keys": true,
+      "unique_valid_sids": true,
+      "per_layer_quota_ok": true,
+      "all_resident_scales_finite": true,
+      "resident_count": 160,
+      "per_band": {
+        "L00_L07": 0,
+        "L08_L15": 16,
+        "L16_L23": 32,
+        "L24_L31": 48,
+        "L32_L39": 64
+      }
+    },
+    "pinned_integrity": {
+      "pinned_restored_count": 24,
+      "pinned_exact_set_restored": true,
+      "pinned_slot_sync_waits": 0
+    },
+    "post_release_writes_blocked": {
+      "lookup": true,
+      "admit": true
+    }
+  },
+  "memory": {
+    "peak_ar_alloc_mib": 3493.24,
+    "peak_ar_reserved_mib": 3532.0,
+    "guard_headroom_mib": 256.8,
+    "VmHWM_MiB": 4030.36,
+    "VmRSS_MiB": 2545.61,
+    "VmSwap_MiB": 0.0,
+    "vmstat_deltas": {
+      "pgsteal_kswapd": 7571669,
+      "pswpin": 994,
+      "pswpout": 5498,
+      "pgmajfault": 2217
+    },
+    "mem_before": {
+      "MemAvailable": 10371.32,
+      "Cached": 10423.48,
+      "SwapTotal": 16166.0,
+      "SwapFree": 12994.59,
+      "SwapUsed": 3171.41
+    },
+    "mem_after": {
+      "MemAvailable": 8562.12,
+      "Cached": 5273.64,
+      "SwapTotal": 16166.0,
+      "SwapFree": 12980.26,
+      "SwapUsed": 3185.74
+    }
+  }
+}

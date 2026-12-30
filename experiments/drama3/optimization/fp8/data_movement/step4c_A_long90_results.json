@@ -1,0 +1,71 @@
+{
+  "config": {
+    "name": "step4c_A_none_long90",
+    "fadvise_mode": "none",
+    "cache_policy": "adaptive_lfu",
+    "cache_cap": 160,
+    "decay_every": 20,
+    "seed": 42
+  },
+  "prompt_rows": 62,
+  "generated_frames": 90,
+  "prefill_time_s": 23.690895028999876,
+  "nvme_prefill_read_mib": 15799.16796875,
+  "fadvise_telemetry": {
+    "fadvise_mode": "none",
+    "prefill_unique_experts": 4545,
+    "fadvise_experts_advised": 0,
+    "fadvise_bytes_advised_mib": 0.0,
+    "fadvise_wall_ms": 0.0,
+    "os_cached_before_mib": 6650.9453125,
+    "os_cached_after_mib": 6650.9453125
+  },
+  "decode_wall_s": 75.22779535600057,
+  "mean_frame_time_s": 0.8347280176332788,
+  "steady_mean_frame_time_s": 0.8293930062134248,
+  "vocoder_time_s": 0.0,
+  "total_time_s": 99.15416362900032,
+  "peak_ar_vram_allocated_mib": 3477.17431640625,
+  "peak_ar_vram_reserved_mib": 3514.0,
+  "prefill_cache_stats": {
+    "prefill_cache_hits": 0,
+    "prefill_cache_misses": 4545,
+    "prefill_cache_evictions": 4385,
+    "prefill_end_resident_count": 160
+  },
+  "decode_telemetry": {
+    "decode_cache_hits": 5508,
+    "decode_cache_misses": 23292,
+    "decode_cache_hit_rate": 0.19125,
+    "decode_cache_evictions": 3129,
+    "decode_admission_rejections": 20163,
+    "decode_pcie_h2d_mib": 69893.4111328125,
+    "decode_pcie_h2d_per_frame_mib": 776.59345703125,
+    "decode_nvme_actual_mib": 34256.37109375,
+    "decode_nvme_per_frame_mib": 380.6263454861111,
+    "preadv_worker_sum_per_frame_ms": 1013.3504372439551,
+    "expert_io_wait_per_frame_ms": 447.3993135210953,
+    "expert_compute_enqueue_per_frame_ms": 106.80343007995057,
+    "discarded_reused_in_decode_calls": 0,
+    "discarded_reused_unique_experts": 0,
+    "end_os_cached_mib": 8150.92578125,
+    "end_rss_mib": 4054.68359375
+  },
+  "audio_validation": {},
+  "parity": {
+    "frames_compared": 90,
+    "exact_col0_token_matches": 90,
+    "exact_all_codebook_matches": 990,
+    "total_codebook_entries": 990
+  },
+  "memory_summary": {
+    "peak_gpu_allocated_mib": 3465.068359375,
+    "peak_gpu_reserved_mib": 3514.0,
+    "peak_gpu_max_allocated_mib": 3477.17431640625,
+    "peak_proc_rss_mib": 4054.68359375,
+    "min_ram_available_mib": 7575.15234375,
+    "peak_swap_used_mib": 3530.75390625,
+    "avg_cpu_percent": 23.39
+  },
+  "output_wav": "experiments/optimization/data_movement/step4c_A_long90.wav"
+}

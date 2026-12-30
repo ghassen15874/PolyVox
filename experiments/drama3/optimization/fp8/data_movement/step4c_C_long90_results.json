@@ -1,0 +1,73 @@
+{
+  "config": {
+    "name": "step4c_C_conservative_long90",
+    "fadvise_mode": "conservative_prefill",
+    "cache_policy": "adaptive_lfu",
+    "cache_cap": 160,
+    "decay_every": 20,
+    "seed": 42
+  },
+  "prompt_rows": 62,
+  "generated_frames": 90,
+  "prefill_time_s": 24.900706837001053,
+  "nvme_prefill_read_mib": 17991.5234375,
+  "fadvise_telemetry": {
+    "fadvise_mode": "conservative_prefill",
+    "prefill_unique_experts": 4545,
+    "prefill_single_hit_experts": 1534,
+    "fadvise_experts_advised": 1402,
+    "fadvise_bytes_advised_mib": 4189.5703125,
+    "fadvise_wall_ms": 12.21014999828185,
+    "os_cached_before_mib": 8000.953125,
+    "os_cached_after_mib": 7967.99609375,
+    "os_cached_freed_mib": 32.95703125
+  },
+  "decode_wall_s": 77.2274647560007,
+  "mean_frame_time_s": 0.85692344713332,
+  "steady_mean_frame_time_s": 0.8542304858314351,
+  "vocoder_time_s": 0.0,
+  "total_time_s": 102.43492231800155,
+  "peak_ar_vram_allocated_mib": 3477.17431640625,
+  "peak_ar_vram_reserved_mib": 3514.0,
+  "prefill_cache_stats": {
+    "prefill_cache_hits": 0,
+    "prefill_cache_misses": 4545,
+    "prefill_cache_evictions": 4385,
+    "prefill_end_resident_count": 160
+  },
+  "decode_telemetry": {
+    "decode_cache_hits": 5508,
+    "decode_cache_misses": 23292,
+    "decode_cache_hit_rate": 0.19125,
+    "decode_cache_evictions": 3129,
+    "decode_admission_rejections": 20163,
+    "decode_pcie_h2d_mib": 69893.4111328125,
+    "decode_pcie_h2d_per_frame_mib": 776.59345703125,
+    "decode_nvme_actual_mib": 38430.609375,
+    "decode_nvme_per_frame_mib": 427.00677083333335,
+    "preadv_worker_sum_per_frame_ms": 1066.8716971101983,
+    "expert_io_wait_per_frame_ms": 469.92977266561667,
+    "expert_compute_enqueue_per_frame_ms": 109.99502454570676,
+    "discarded_reused_in_decode_calls": 3524,
+    "discarded_reused_unique_experts": 809,
+    "end_os_cached_mib": 8154.7265625,
+    "end_rss_mib": 4055.89453125
+  },
+  "audio_validation": {},
+  "parity": {
+    "frames_compared": 90,
+    "exact_col0_token_matches": 90,
+    "exact_all_codebook_matches": 990,
+    "total_codebook_entries": 990
+  },
+  "memory_summary": {
+    "peak_gpu_allocated_mib": 3465.068359375,
+    "peak_gpu_reserved_mib": 3514.0,
+    "peak_gpu_max_allocated_mib": 3477.17431640625,
+    "peak_proc_rss_mib": 4055.89453125,
+    "min_ram_available_mib": 7617.109375,
+    "peak_swap_used_mib": 3497.2890625,
+    "avg_cpu_percent": 22.755555555555556
+  },
+  "output_wav": "experiments/optimization/data_movement/step4c_C_long90.wav"
+}

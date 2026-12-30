@@ -1,0 +1,23 @@
+{
+  "full_backbone_or_moe_capture": {
+    "feasible": false,
+    "reasons": [
+      "Dynamic Top-8 MoE expert routing changes active expert IDs every layer and frame.",
+      "CPU-side HybridComb17 cache lookup/eviction/admission controls execution flow dynamically.",
+      "ThreadPoolExecutor NVMe os.preadv + wait(FIRST_COMPLETED) + variable m (0..8) H2D copy_stream DMA cannot occur inside a CUDA Graph.",
+      "Even if split around MoE (80 separate graphs/frame across 40 layers), Python must interrupt between every graph for router tolist() + preadv + DMA."
+    ]
+  },
+  "gdn_dense_subgraph_microbench": {
+    "gdn_dense_capture_ok": true,
+    "eager_1layer_ms": 0.9237,
+    "graph_1layer_ms": 0.6316,
+    "saved_per_frame_30layers_ms": 8.77
+  },
+  "tower_static_kv_subgraph_microbench": {
+    "tower_shared_capture_ok": true,
+    "eager_1layer_ms": 1.1543,
+    "graph_1layer_ms": 1.1077,
+    "saved_per_frame_10layers_ms": 0.47
+  }
+}

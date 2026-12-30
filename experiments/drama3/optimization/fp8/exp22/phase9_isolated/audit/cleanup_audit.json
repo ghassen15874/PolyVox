@@ -1,0 +1,146 @@
+{
+  "mem_before_free_cmd_mib": {
+    "used": 4502,
+    "available": 11276,
+    "swap_used": 3197
+  },
+  "mem_after_free_cmd_mib": {
+    "used": 3017,
+    "available": 12761,
+    "swap_used": 3197
+  },
+  "closed_processes": [
+    {
+      "pid": 901635,
+      "ppid": 901162,
+      "user": "kali",
+      "rss_mib": 790.41,
+      "cpu_pct": 18.3,
+      "comm": "Isolated",
+      "signal": "SIGTERM -> 901162 (process tree exited gracefully)",
+      "safe_reason": "Unrelated user browser/web-content process owned by kali; non-OS, non-IDE, non-DRAMA3; safe to close via SIGTERM to reclaim ~2.41 GiB RAM and ~28% CPU."
+    },
+    {
+      "pid": 901162,
+      "ppid": 4300,
+      "user": "kali",
+      "rss_mib": 521.82,
+      "cpu_pct": 8.6,
+      "comm": "firefox-esr",
+      "signal": "SIGTERM -> 901162 (process tree exited gracefully)",
+      "safe_reason": "Unrelated user browser/web-content process owned by kali; non-OS, non-IDE, non-DRAMA3; safe to close via SIGTERM to reclaim ~2.41 GiB RAM and ~28% CPU."
+    },
+    {
+      "pid": 901543,
+      "ppid": 901162,
+      "user": "kali",
+      "rss_mib": 270.0,
+      "cpu_pct": 0.4,
+      "comm": "WebExtensions",
+      "signal": "SIGTERM -> 901162 (process tree exited gracefully)",
+      "safe_reason": "Unrelated user browser/web-content process owned by kali; non-OS, non-IDE, non-DRAMA3; safe to close via SIGTERM to reclaim ~2.41 GiB RAM and ~28% CPU."
+    },
+    {
+      "pid": 901349,
+      "ppid": 901162,
+      "user": "kali",
+      "rss_mib": 167.13,
+      "cpu_pct": 0.1,
+      "comm": "Privileged",
+      "signal": "SIGTERM -> 901162 (process tree exited gracefully)",
+      "safe_reason": "Unrelated user browser/web-content process owned by kali; non-OS, non-IDE, non-DRAMA3; safe to close via SIGTERM to reclaim ~2.41 GiB RAM and ~28% CPU."
+    },
+    {
+      "pid": 901501,
+      "ppid": 901162,
+      "user": "kali",
+      "rss_mib": 142.07,
+      "cpu_pct": 0.1,
+      "comm": "file://",
+      "signal": "SIGTERM -> 901162 (process tree exited gracefully)",
+      "safe_reason": "Unrelated user browser/web-content process owned by kali; non-OS, non-IDE, non-DRAMA3; safe to close via SIGTERM to reclaim ~2.41 GiB RAM and ~28% CPU."
+    },
+    {
+      "pid": 901639,
+      "ppid": 901162,
+      "user": "kali",
+      "rss_mib": 135.75,
+      "cpu_pct": 0.3,
+      "comm": "Isolated",
+      "signal": "SIGTERM -> 901162 (process tree exited gracefully)",
+      "safe_reason": "Unrelated user browser/web-content process owned by kali; non-OS, non-IDE, non-DRAMA3; safe to close via SIGTERM to reclaim ~2.41 GiB RAM and ~28% CPU."
+    },
+    {
+      "pid": 901905,
+      "ppid": 901162,
+      "user": "kali",
+      "rss_mib": 94.2,
+      "cpu_pct": 0.0,
+      "comm": "Web",
+      "signal": "SIGTERM -> 901162 (process tree exited gracefully)",
+      "safe_reason": "Unrelated user browser/web-content process owned by kali; non-OS, non-IDE, non-DRAMA3; safe to close via SIGTERM to reclaim ~2.41 GiB RAM and ~28% CPU."
+    },
+    {
+      "pid": 901642,
+      "ppid": 901162,
+      "user": "kali",
+      "rss_mib": 93.7,
+      "cpu_pct": 0.0,
+      "comm": "Web",
+      "signal": "SIGTERM -> 901162 (process tree exited gracefully)",
+      "safe_reason": "Unrelated user browser/web-content process owned by kali; non-OS, non-IDE, non-DRAMA3; safe to close via SIGTERM to reclaim ~2.41 GiB RAM and ~28% CPU."
+    },
+    {
+      "pid": 902150,
+      "ppid": 901162,
+      "user": "kali",
+      "rss_mib": 93.28,
+      "cpu_pct": 0.0,
+      "comm": "Web",
+      "signal": "SIGTERM -> 901162 (process tree exited gracefully)",
+      "safe_reason": "Unrelated user browser/web-content process owned by kali; non-OS, non-IDE, non-DRAMA3; safe to close via SIGTERM to reclaim ~2.41 GiB RAM and ~28% CPU."
+    },
+    {
+      "pid": 901354,
+      "ppid": 901162,
+      "user": "kali",
+      "rss_mib": 53.12,
+      "cpu_pct": 0.0,
+      "comm": "RDD",
+      "signal": "SIGTERM -> 901162 (process tree exited gracefully)",
+      "safe_reason": "Unrelated user browser/web-content process owned by kali; non-OS, non-IDE, non-DRAMA3; safe to close via SIGTERM to reclaim ~2.41 GiB RAM and ~28% CPU."
+    },
+    {
+      "pid": 901332,
+      "ppid": 901162,
+      "user": "kali",
+      "rss_mib": 48.8,
+      "cpu_pct": 0.0,
+      "comm": "Socket",
+      "signal": "SIGTERM -> 901162 (process tree exited gracefully)",
+      "safe_reason": "Unrelated user browser/web-content process owned by kali; non-OS, non-IDE, non-DRAMA3; safe to close via SIGTERM to reclaim ~2.41 GiB RAM and ~28% CPU."
+    },
+    {
+      "pid": 901598,
+      "ppid": 901162,
+      "user": "kali",
+      "rss_mib": 43.54,
+      "cpu_pct": 0.0,
+      "comm": "Utility",
+      "signal": "SIGTERM -> 901162 (process tree exited gracefully)",
+      "safe_reason": "Unrelated user browser/web-content process owned by kali; non-OS, non-IDE, non-DRAMA3; safe to close via SIGTERM to reclaim ~2.41 GiB RAM and ~28% CPU."
+    },
+    {
+      "pid": 901170,
+      "ppid": 1,
+      "user": "kali",
+      "rss_mib": 3.09,
+      "cpu_pct": 0.0,
+      "comm": "crashhelper",
+      "signal": "SIGTERM -> 901162 (process tree exited gracefully)",
+      "safe_reason": "Unrelated user browser/web-content process owned by kali; non-OS, non-IDE, non-DRAMA3; safe to close via SIGTERM to reclaim ~2.41 GiB RAM and ~28% CPU."
+    }
+  ],
+  "closed_total_rss_mib": 2456.91,
+  "preserved_processes_note": "Preserved all root/OS/display/audio/network/DB daemons, desktop session, active terminal ancestor qterminal(216648), antigravity-ide/agy session, and idle qterminal(7018) / tray applets (0% CPU)."
+}

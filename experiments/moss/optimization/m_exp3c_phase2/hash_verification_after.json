@@ -1,0 +1,45 @@
+{
+  "backbone_gguf": {
+    "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp2/weights_v15/MOSS_TTS_v15_backbone_q4km.gguf",
+    "size_bytes": 5048889536,
+    "sha256": "4a80b1274ef2091046922c2f418de0adc9a032cff81dce2dcbd1534d8d1aabad",
+    "expected_sha256": "4a80b1274ef2091046922c2f418de0adc9a032cff81dce2dcbd1534d8d1aabad",
+    "matches_phase1_audit": true
+  },
+  "source_lm_head": {
+    "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_text.npy",
+    "size_bytes": 1275068544,
+    "sha256": "8aa716de6349980b0a550933afe5539ad24c1e17767760757aec0f7e702b4166",
+    "expected_sha256": "8aa716de6349980b0a550933afe5539ad24c1e17767760757aec0f7e702b4166",
+    "matches_phase1_audit": true
+  },
+  "bridge": {
+    "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp2/bridge/libbackbone_bridge.so",
+    "size_bytes": 16800,
+    "sha256": "ef5daae495b109a4000b40784665b15bc7a0a65c379f6244ee01799a173407b2",
+    "expected_sha256": "ef5daae495b109a4000b40784665b15bc7a0a65c379f6244ee01799a173407b2",
+    "matches_phase1_audit": true
+  },
+  "protected_files": {
+    "src/drama3_optimized_engine.py": {
+      "expected_sha256": "50c9570ecd0a3cf6d28344353923fc47c09661fd5fd66f3709fbf010ee117642",
+      "sha256": "50c9570ecd0a3cf6d28344353923fc47c09661fd5fd66f3709fbf010ee117642",
+      "matches": true
+    },
+    "src/inference.py": {
+      "expected_sha256": "e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a",
+      "sha256": "e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a",
+      "matches": true
+    },
+    "src/dac_codec.py": {
+      "expected_sha256": "da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4",
+      "sha256": "da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4",
+      "matches": true
+    },
+    "experiments/exp23_1b4/promotion/drama3_optimized_engine.comb17_backup.py": {
+      "expected_sha256": "047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157",
+      "sha256": "047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157",
+      "matches": true
+    }
+  }
+}

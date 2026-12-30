@@ -1,0 +1,110 @@
+{
+  "cap": 160,
+  "parity_ok": true,
+  "tokens": 319,
+  "frames": 29,
+  "natural_eos": true,
+  "wav_sha256": "4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092",
+  "vram": {
+    "cache_pool_alloc_mib": 480.117,
+    "cache_pool_reserved_delta_mib": 482.0,
+    "peak_ar_alloc_mib": 3493.24,
+    "peak_ar_reserved_mib": 3532.0,
+    "guard_limit_mib": 3788.8,
+    "guard_headroom_mib": 256.8,
+    "passes_64mib_margin": true
+  },
+  "host_memory": {
+    "proc": {
+      "VmHWM_MiB": 4039.42,
+      "VmRSS_MiB": 2575.41,
+      "VmSwap_MiB": 0.0
+    },
+    "mem_before": {
+      "MemAvailable": 12197.27,
+      "Cached": 10100.0,
+      "SwapTotal": 16166.0,
+      "SwapFree": 13325.94,
+      "SwapUsed": 2840.06
+    },
+    "mem_after": {
+      "MemAvailable": 10220.12,
+      "Cached": 9749.75,
+      "SwapTotal": 16166.0,
+      "SwapFree": 13337.44,
+      "SwapUsed": 2828.56
+    },
+    "vmstat_deltas": {
+      "pgsteal_kswapd": 4156276,
+      "pgscan_kswapd": 4171097,
+      "pswpin": 649,
+      "pswpout": 69,
+      "pgmajfault": 2474
+    }
+  },
+  "ar_cache_behavior": {
+    "step_counter": 12011,
+    "hits": 1742,
+    "misses": 7538,
+    "hit_ratio_pct": 18.77,
+    "admissions": 1578,
+    "evictions": 1578,
+    "admission_rejections": 5960,
+    "unique_ar_miss_keys": 3343,
+    "repeated_miss_reads_within_ar": 4195,
+    "reloaded_after_prior_eviction": 1388,
+    "unique_ar_total_keys": 3343,
+    "pinned_slot_sync_waits": 0
+  },
+  "cache_end_integrity": {
+    "valid_keys": true,
+    "unique_valid_sids": true,
+    "sample_scales_finite": true,
+    "resident_count": 160,
+    "shallow_l0_l7_resident": 5,
+    "mid_l8_l23_resident": 46,
+    "deep_l24_l39_resident": 109,
+    "per_layer_resident": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 1,
+      "6": 3,
+      "7": 1,
+      "8": 3,
+      "9": 0,
+      "10": 2,
+      "11": 1,
+      "12": 0,
+      "13": 2,
+      "14": 5,
+      "15": 3,
+      "16": 5,
+      "17": 5,
+      "18": 2,
+      "19": 2,
+      "20": 6,
+      "21": 3,
+      "22": 4,
+      "23": 3,
+      "24": 4,
+      "25": 3,
+      "26": 6,
+      "27": 7,
+      "28": 6,
+      "29": 8,
+      "30": 9,
+      "31": 7,
+      "32": 8,
+      "33": 9,
+      "34": 5,
+      "35": 8,
+      "36": 7,
+      "37": 5,
+      "38": 8,
+      "39": 9
+    }
+  }
+}

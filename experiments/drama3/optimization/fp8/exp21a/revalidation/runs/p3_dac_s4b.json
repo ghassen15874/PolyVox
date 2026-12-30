@@ -1,0 +1,163 @@
+{
+  "mode": "phase3_dac_diag",
+  "tag": "p3_dac_s4b",
+  "variant": "S4_B",
+  "cache_cap": 216,
+  "timings": {
+    "prefill_s": 12.6264,
+    "ar_s": 16.5921,
+    "dac_plus_tail_s": 1.9118,
+    "codec_load_wall_s": 1.1407,
+    "vocode_and_tail_s": 0.7711,
+    "e2e_s": 31.1303,
+    "codec_loader_internal": {
+      "meta_1": [],
+      "read_or_load_s": [
+        "quantizer.pre_module.freqs_cis",
+        "quantizer.pre_module.causal_mask",
+        "quantizer.post_module.freqs_cis",
+        "quantizer.post_module.causal_mask"
+      ],
+      "extra": {
+        "import_modules_s": 0.004821570000785869,
+        "construct_meta_s": 0.5035078079999948,
+        "torch_load_mmap_s": 0.04287573900001007,
+        "filter_and_assign_s": 0.005703208998966147,
+        "materialize_freqs_s": 0.06382528900030593,
+        "eval_fold_weight_norm_s": 0.03002335200108064,
+        "to_cuda_s": 0.48997079499895335,
+        "total_codec_load_s": 1.1407277620000968,
+        "h2d_model_mib": 1279.935245513916
+      }
+    }
+  },
+  "vm_deltas": {
+    "total_run": {
+      "pgsteal_kswapd": 4233312,
+      "pgsteal_direct": 2350,
+      "pgscan_kswapd": 4233341,
+      "pgscan_direct": 2350,
+      "pswpin": 46,
+      "pswpout": 0,
+      "pgmajfault": 294
+    },
+    "during_prefill_ar_teardown": {
+      "pgsteal_kswapd": 4233312,
+      "pgsteal_direct": 2350,
+      "pgscan_kswapd": 4233341,
+      "pgscan_direct": 2350,
+      "pswpin": 41,
+      "pswpout": 0,
+      "pgmajfault": 284
+    },
+    "during_codec_load": {
+      "pgsteal_kswapd": 0,
+      "pgsteal_direct": 0,
+      "pgscan_kswapd": 0,
+      "pgscan_direct": 0,
+      "pswpin": 5,
+      "pswpout": 0,
+      "pgmajfault": 4
+    },
+    "during_vocode_and_tail": {
+      "pgsteal_kswapd": 0,
+      "pgsteal_direct": 0,
+      "pgscan_kswapd": 0,
+      "pgscan_direct": 0,
+      "pswpin": 0,
+      "pswpout": 0,
+      "pgmajfault": 6
+    }
+  },
+  "mem_phases": {
+    "start": {
+      "MemTotal": 15778.85,
+      "MemFree": 3590.23,
+      "MemAvailable": 12196.34,
+      "Cached": 8943.7,
+      "SwapCached": 602.45,
+      "Active(anon)": 1831.6,
+      "Inactive(anon)": 700.56,
+      "Active(file)": 6919.61,
+      "Inactive(file)": 1798.42,
+      "SwapTotal": 16166.0,
+      "SwapFree": 13189.32,
+      "AnonPages": 2408.75,
+      "SwapUsed": 2976.68
+    },
+    "pre_dac": {
+      "MemTotal": 15778.85,
+      "MemFree": 1725.18,
+      "MemAvailable": 10333.21,
+      "Cached": 9026.36,
+      "SwapCached": 602.68,
+      "Active(anon)": 3695.96,
+      "Inactive(anon)": 699.79,
+      "Active(file)": 6923.07,
+      "Inactive(file)": 1796.87,
+      "SwapTotal": 16166.0,
+      "SwapFree": 13189.35,
+      "AnonPages": 4166.94,
+      "SwapUsed": 2976.65
+    },
+    "post_load": {
+      "MemTotal": 15778.85,
+      "MemFree": 1630.16,
+      "MemAvailable": 10253.37,
+      "Cached": 9049.46,
+      "SwapCached": 602.72,
+      "Active(anon)": 3718.22,
+      "Inactive(anon)": 699.83,
+      "Active(file)": 6923.07,
+      "Inactive(file)": 1812.05,
+      "SwapTotal": 16166.0,
+      "SwapFree": 13189.35,
+      "AnonPages": 4187.14,
+      "SwapUsed": 2976.65
+    },
+    "end": {
+      "MemTotal": 15778.85,
+      "MemFree": 1609.77,
+      "MemAvailable": 10234.83,
+      "Cached": 9049.25,
+      "SwapCached": 602.72,
+      "Active(anon)": 3724.28,
+      "Inactive(anon)": 699.83,
+      "Active(file)": 6923.07,
+      "Inactive(file)": 1813.91,
+      "SwapTotal": 16166.0,
+      "SwapFree": 13189.35,
+      "AnonPages": 4195.29,
+      "SwapUsed": 2976.65
+    },
+    "VmHWM_MiB": 4035.79,
+    "VmRSS_MiB": 2554.27,
+    "VmSwap_MiB": 0.0
+  },
+  "fincore_phases": {
+    "start": {
+      "res_mib": 1201.61,
+      "size_mib": 1784.42,
+      "pages": 307612,
+      "res_pct": 67.34
+    },
+    "pre_dac": {
+      "res_mib": 1200.88,
+      "size_mib": 1784.42,
+      "pages": 307426,
+      "res_pct": 67.3
+    },
+    "post_load": {
+      "res_mib": 1201.61,
+      "size_mib": 1784.42,
+      "pages": 307612,
+      "res_pct": 67.34
+    },
+    "end": {
+      "res_mib": 1201.61,
+      "size_mib": 1784.42,
+      "pages": 307612,
+      "res_pct": 67.34
+    }
+  }
+}

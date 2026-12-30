@@ -1,0 +1,284 @@
+{
+  "experiment": "M-Exp 3B — real hidden-state capture",
+  "timestamp_local": "2026-12-10 11:53:18 -0500",
+  "python": "3.13.15 (main, Aug 11 2026, 08:30:27) [GCC 16.2.0]",
+  "python_executable": "/home/kali/.pyshare/environments/drama3-airllm/bin/python",
+  "numpy": "2.5.5",
+  "platform": "Linux-7.2.15+kali-amd64-x86_64-with-glibc2.43",
+  "thread_environment": {
+    "OMP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "BLIS_NUM_THREADS": "2",
+    "VECLIB_MAXIMUM_THREADS": "2",
+    "NUMEXPR_NUM_THREADS": "2"
+  },
+  "model": {
+    "gguf": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp2/weights_v15/MOSS_TTS_v15_backbone_q4km.gguf",
+    "gguf_file_size_bytes": 5048889536,
+    "gguf_sha256": null,
+    "bridge": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp2/bridge/libbackbone_bridge.so",
+    "bridge_sha256": "ef5daae495b109a4000b40784665b15bc7a0a65c379f6244ee01799a173407b2",
+    "quantization": "Q4_K_M backbone; GGUF output.weight is Q6_K; output_norm.weight is F32",
+    "n_ctx": 512,
+    "n_batch": 64,
+    "n_threads": 4,
+    "n_gpu_layers": 16,
+    "kv_type_k": "f16",
+    "kv_type_v": "f16",
+    "flash_attn": "enabled",
+    "hidden_capture_api": "llama_get_embeddings_ith(ctx, -1) via bridge_get_embeddings",
+    "capture_point": "Qwen3 graph: build_norm(last transformer output, output_norm) -> res->t_embd; immediately before build_lora_mm(model.output, cur)",
+    "capture_semantics": "FP32 vector after final RMSNorm and immediately before text output projection",
+    "native_logits_api": "llama_get_logits_ith(ctx, -1) via bridge_get_logits",
+    "native_logits_head": "GGUF output.weight Q6_K, sourced from lm_heads.0.weight via the existing MOSS extraction remap to lm_head.weight; used by the current backbone.get_logits() path",
+    "source_head": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_text.npy",
+    "source_head_sha256": "8aa716de6349980b0a550933afe5539ad24c1e17767760757aec0f7e702b4166",
+    "embedding_semantics": "MOSS 33-channel sum: token embedding plus all 32 audio-codebook embeddings; generated tokens use delay_state step",
+    "load_seconds": 5.083,
+    "n_embd": 4096,
+    "n_vocab": 155648
+  },
+  "prompts": [
+    {
+      "id": "short_en",
+      "language": "English",
+      "text": "Hello there.",
+      "fixture_id": "short_en",
+      "prompt_tokens": 61,
+      "positions_captured": 4,
+      "hidden_shape": [
+        4,
+        4096
+      ],
+      "hidden_dtype": "float32",
+      "native_logits_shape": [
+        4,
+        155648
+      ],
+      "native_logits_dtype": "float32",
+      "generated_ids_shape": [
+        4,
+        33
+      ],
+      "prompt_ids_sha256": "679a97f24b7412e3fc8a03fdb65fbf286945870a33454e1eda459c30255a3010",
+      "hidden_sha256": "2b54ba95402d6227608a511d9b2ea9bce93e652cd7f3a0a4f767f7e6e327d873",
+      "native_logits_sha256": "5d7884d82847241a6da1a0d1fc3d9cb07b1c301e0a7d812b5cf90af618fa3380",
+      "capture_point": "Qwen3 graph: build_norm(last transformer output, output_norm) -> res->t_embd; immediately before build_lora_mm(model.output, cur)",
+      "model_quantization": "Q4_K_M backbone; GGUF output.weight is Q6_K; output_norm.weight is F32",
+      "generation": "Existing MOSS delay-state machine; deterministic greedy text/audio decisions; GGUF native text logits and extracted FP32 audio heads"
+    },
+    {
+      "id": "long_en",
+      "language": "English",
+      "text": "Please explain how to prepare a traditional meal, step by step, using clear and friendly language.",
+      "fixture_id": "long_en",
+      "prompt_tokens": 77,
+      "positions_captured": 4,
+      "hidden_shape": [
+        4,
+        4096
+      ],
+      "hidden_dtype": "float32",
+      "native_logits_shape": [
+        4,
+        155648
+      ],
+      "native_logits_dtype": "float32",
+      "generated_ids_shape": [
+        4,
+        33
+      ],
+      "prompt_ids_sha256": "256b7210eb8a46dfe180fbbcaf74d4bf9940aa0a51864dfba278b8f9f13bc51e",
+      "hidden_sha256": "b7cf81de8cc89bb7640ac3be1f3ba71405359ffd82377f93b49feba4e840269e",
+      "native_logits_sha256": "b679ab49a82a3f8462d4256f7b5e7443328a9199d28ae6dbfa1d07ee0bb6f871",
+      "capture_point": "Qwen3 graph: build_norm(last transformer output, output_norm) -> res->t_embd; immediately before build_lora_mm(model.output, cur)",
+      "model_quantization": "Q4_K_M backbone; GGUF output.weight is Q6_K; output_norm.weight is F32",
+      "generation": "Existing MOSS delay-state machine; deterministic greedy text/audio decisions; GGUF native text logits and extracted FP32 audio heads"
+    },
+    {
+      "id": "short_ar",
+      "language": "Arabic",
+      "text": "مرحبا، كيف حالك اليوم؟",
+      "fixture_id": "short_ar",
+      "prompt_tokens": 69,
+      "positions_captured": 4,
+      "hidden_shape": [
+        4,
+        4096
+      ],
+      "hidden_dtype": "float32",
+      "native_logits_shape": [
+        4,
+        155648
+      ],
+      "native_logits_dtype": "float32",
+      "generated_ids_shape": [
+        4,
+        33
+      ],
+      "prompt_ids_sha256": "ed3be597f15fb2734620d496bf33b66eb1228a1c86fd87dec55ad68177cef8f2",
+      "hidden_sha256": "03a92c78f80f9d8777bb3963e34a48d1561b7f3319df5244e0f594dbc366d7e5",
+      "native_logits_sha256": "7f0b9e65c1a71bc2cecdf89bf87d922f96ee25101010b195da2d754806b04202",
+      "capture_point": "Qwen3 graph: build_norm(last transformer output, output_norm) -> res->t_embd; immediately before build_lora_mm(model.output, cur)",
+      "model_quantization": "Q4_K_M backbone; GGUF output.weight is Q6_K; output_norm.weight is F32",
+      "generation": "Existing MOSS delay-state machine; deterministic greedy text/audio decisions; GGUF native text logits and extracted FP32 audio heads"
+    },
+    {
+      "id": "long_ar",
+      "language": "Arabic",
+      "text": "أريد أن تشرح لي بالتفصيل كيف أستعد ليوم عمل طويل، مع نصائح بسيطة لتنظيم الوقت والحفاظ على التركيز.",
+      "fixture_id": "long_ar",
+      "prompt_tokens": 94,
+      "positions_captured": 4,
+      "hidden_shape": [
+        4,
+        4096
+      ],
+      "hidden_dtype": "float32",
+      "native_logits_shape": [
+        4,
+        155648
+      ],
+      "native_logits_dtype": "float32",
+      "generated_ids_shape": [
+        4,
+        33
+      ],
+      "prompt_ids_sha256": "63b2dea4ebda45df6d1f53b1722f48dc853ba601d980db4d476a82504f2b9c1e",
+      "hidden_sha256": "e93417e127461b71a18ecd8a5ea9fe8e1d289d561a59cf51586ecc877149511b",
+      "native_logits_sha256": "114bd7a6e37fc81393489eeb29b3110f066768a3c64a47e2bc9a642a51754f86",
+      "capture_point": "Qwen3 graph: build_norm(last transformer output, output_norm) -> res->t_embd; immediately before build_lora_mm(model.output, cur)",
+      "model_quantization": "Q4_K_M backbone; GGUF output.weight is Q6_K; output_norm.weight is F32",
+      "generation": "Existing MOSS delay-state machine; deterministic greedy text/audio decisions; GGUF native text logits and extracted FP32 audio heads"
+    },
+    {
+      "id": "tunisian_ar",
+      "language": "Tunisian Arabic",
+      "text": "عسلامة، شنوة أحوالك؟ نحبك تحكيلي بالتونسي على نهار عادي في صفاقس وكيفاش الواحد ينظم وقتو.",
+      "fixture_id": "tunisian_ar",
+      "prompt_tokens": 102,
+      "positions_captured": 4,
+      "hidden_shape": [
+        4,
+        4096
+      ],
+      "hidden_dtype": "float32",
+      "native_logits_shape": [
+        4,
+        155648
+      ],
+      "native_logits_dtype": "float32",
+      "generated_ids_shape": [
+        4,
+        33
+      ],
+      "prompt_ids_sha256": "c89b51aa35fbbf14a6b76ba210eb8aa3b34ff12934a9d1ade944fa81cd941bbe",
+      "hidden_sha256": "f781be0c33fe66a8fbb7914e7a10b36c4cbdc794b614006d8617e148e52455a6",
+      "native_logits_sha256": "68ea525b14b044a0f2db8731475f67876dafcbc2fda4a8a70d0afe30532ce011",
+      "capture_point": "Qwen3 graph: build_norm(last transformer output, output_norm) -> res->t_embd; immediately before build_lora_mm(model.output, cur)",
+      "model_quantization": "Q4_K_M backbone; GGUF output.weight is Q6_K; output_norm.weight is F32",
+      "generation": "Existing MOSS delay-state machine; deterministic greedy text/audio decisions; GGUF native text logits and extracted FP32 audio heads"
+    }
+  ],
+  "memory_before": {
+    "MemTotal_MiB": 15778.84,
+    "MemAvailable_MiB": 12502.12,
+    "SwapTotal_MiB": 16166.0,
+    "SwapFree_MiB": 15896.43,
+    "pswpin_pages": 128573,
+    "pswpout_pages": 273776
+  },
+  "memory_after": {
+    "MemTotal_MiB": 15778.84,
+    "MemAvailable_MiB": 11851.2,
+    "SwapTotal_MiB": 16166.0,
+    "SwapFree_MiB": 15862.4,
+    "pswpin_pages": 128578,
+    "pswpout_pages": 282417
+  },
+  "gpu_before": {
+    "raw": "NVIDIA GeForce RTX 3050 Laptop GPU, 4096, 8, 3891, 38"
+  },
+  "gpu_after": {
+    "raw": "NVIDIA GeForce RTX 3050 Laptop GPU, 4096, 122, 3776, 44"
+  },
+  "process_peak_rss_mib": 5644.74,
+  "integrity_before": {
+    "source_lm_head_sha256": "8aa716de6349980b0a550933afe5539ad24c1e17767760757aec0f7e702b4166",
+    "protected_files": {
+      "src/drama3_optimized_engine.py": {
+        "expected": "50c9570ecd0a3cf6d28344353923fc47c09661fd5fd66f3709fbf010ee117642",
+        "actual": "50c9570ecd0a3cf6d28344353923fc47c09661fd5fd66f3709fbf010ee117642",
+        "match": true
+      },
+      "src/inference.py": {
+        "expected": "e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a",
+        "actual": "e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a",
+        "match": true
+      },
+      "src/dac_codec.py": {
+        "expected": "da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4",
+        "actual": "da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4",
+        "match": true
+      },
+      "experiments/exp23_1b4/promotion/drama3_optimized_engine.comb17_backup.py": {
+        "expected": "047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157",
+        "actual": "047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157",
+        "match": true
+      }
+    }
+  },
+  "integrity_after": {
+    "source_lm_head_sha256": "8aa716de6349980b0a550933afe5539ad24c1e17767760757aec0f7e702b4166",
+    "protected_files": {
+      "src/drama3_optimized_engine.py": {
+        "expected": "50c9570ecd0a3cf6d28344353923fc47c09661fd5fd66f3709fbf010ee117642",
+        "actual": "50c9570ecd0a3cf6d28344353923fc47c09661fd5fd66f3709fbf010ee117642",
+        "match": true
+      },
+      "src/inference.py": {
+        "expected": "e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a",
+        "actual": "e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a",
+        "match": true
+      },
+      "src/dac_codec.py": {
+        "expected": "da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4",
+        "actual": "da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4",
+        "match": true
+      },
+      "experiments/exp23_1b4/promotion/drama3_optimized_engine.comb17_backup.py": {
+        "expected": "047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157",
+        "actual": "047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157",
+        "match": true
+      }
+    }
+  },
+  "fixture_files": [
+    "long_ar_generated_ids.npy",
+    "long_ar_hidden.npy",
+    "long_ar_metadata.json",
+    "long_ar_native_logits.npy",
+    "long_ar_prompt_ids.npy",
+    "long_en_generated_ids.npy",
+    "long_en_hidden.npy",
+    "long_en_metadata.json",
+    "long_en_native_logits.npy",
+    "long_en_prompt_ids.npy",
+    "short_ar_generated_ids.npy",
+    "short_ar_hidden.npy",
+    "short_ar_metadata.json",
+    "short_ar_native_logits.npy",
+    "short_ar_prompt_ids.npy",
+    "short_en_generated_ids.npy",
+    "short_en_hidden.npy",
+    "short_en_metadata.json",
+    "short_en_native_logits.npy",
+    "short_en_prompt_ids.npy",
+    "tunisian_ar_generated_ids.npy",
+    "tunisian_ar_hidden.npy",
+    "tunisian_ar_metadata.json",
+    "tunisian_ar_native_logits.npy",
+    "tunisian_ar_prompt_ids.npy"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "cand": "e6_fast_360",
+  "workload": "clone_en",
+  "pressure_mib": 200,
+  "status": "rejected_or_oom",
+  "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 3.81 GiB of which 35.12 MiB is free. Process 244446 has 278.00 MiB memory in use. Including non-PyTorch memory, this process has 3.49 GiB memory in use. Of the allocated memory 3.30 GiB is allocated by PyTorch, and 71.88 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)",
+  "cuda_total_mib": 3897.5,
+  "free_before_load_mib": 3537.1,
+  "free_after_init_mib": 1043.1,
+  "free_after_unload_mib": 3471.1,
+  "recovery_delta_mib": -66.0,
+  "init_s": 2.6547
+}

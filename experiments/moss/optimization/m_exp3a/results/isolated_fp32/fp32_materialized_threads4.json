@@ -1,0 +1,180 @@
+{
+  "candidate": "fp32_materialized",
+  "threads_requested": 4,
+  "thread_environment": {
+    "OMP_NUM_THREADS": "4",
+    "OPENBLAS_NUM_THREADS": "4",
+    "MKL_NUM_THREADS": "4",
+    "BLIS_NUM_THREADS": "4",
+    "VECLIB_MAXIMUM_THREADS": "4",
+    "NUMEXPR_NUM_THREADS": "4"
+  },
+  "runtime_threadpools": [
+    {
+      "note": "threadpoolctl unavailable; NumPy OpenBLAS build configuration recorded in audit."
+    }
+  ],
+  "openblas_runtime": {
+    "available": true,
+    "library": "/home/kali/.pyshare/environments/drama3-airllm/lib/python3.13/site-packages/numpy.libs/libscipy_openblas64_-4b78795a.so",
+    "effective_threads": 4,
+    "configuration": "OpenBLAS 0.3.34.237.2  USE64BITINT DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64"
+  },
+  "weights_shape": [
+    155648,
+    4096
+  ],
+  "source_dtype": "float16",
+  "compute_dtype": "float32",
+  "input_dtype": "float32",
+  "output_dtype": "float32",
+  "cold_start": {
+    "subprocess_elapsed_ms": 10654.979,
+    "matrix_map_load_ms": 0.5685,
+    "first_matvec_wall_ms": 123.0539,
+    "first_matvec_cpu_ms": 481.3274
+  },
+  "conversion_ms": 1463.4614,
+  "matvec_wall": {
+    "n": 50,
+    "median_ms": 127.8372,
+    "mean_ms": 127.6149,
+    "p90_ms": 130.9333,
+    "std_ms": 2.7535,
+    "min_ms": 117.42,
+    "max_ms": 133.9086
+  },
+  "matvec_process_cpu": {
+    "n": 50,
+    "median_ms": 510.3716,
+    "mean_ms": 507.2086,
+    "p90_ms": 525.5769,
+    "std_ms": 14.6112,
+    "min_ms": 444.9301,
+    "max_ms": 528.8132
+  },
+  "argmax_wall": {
+    "n": 50,
+    "median_ms": 0.0781,
+    "mean_ms": 0.0924,
+    "p90_ms": 0.1334,
+    "std_ms": 0.0472,
+    "min_ms": 0.0615,
+    "max_ms": 0.3438
+  },
+  "argmax_process_cpu": {
+    "n": 50,
+    "median_ms": 0.0785,
+    "mean_ms": 0.3441,
+    "p90_ms": 0.1789,
+    "std_ms": 1.6791,
+    "min_ms": 0.0619,
+    "max_ms": 12.0796
+  },
+  "correctness_vs_fp16_mmap": {
+    "max_abs_error": 0.0,
+    "mean_abs_error": 0.0,
+    "cosine_similarity": 1.0,
+    "top1_agreement": true,
+    "top5_overlap": 5,
+    "deterministic_repeatability": true,
+    "reference_top1": 151645,
+    "candidate_top1": 151645
+  },
+  "memory": {
+    "before": {
+      "MemTotal_MiB": 15778.84,
+      "MemFree_MiB": 6446.02,
+      "MemAvailable_MiB": 12229.29,
+      "Cached_MiB": 5358.2,
+      "SwapTotal_MiB": 16166.0,
+      "SwapFree_MiB": 15878.59,
+      "pswpin_pages": 126998,
+      "pswpout_pages": 273776
+    },
+    "after_map": {
+      "VmSize": 1445.49,
+      "VmHWM": 39.7,
+      "VmRSS": 39.7,
+      "Threads": 4
+    },
+    "after_conversion": {
+      "MemTotal_MiB": 15778.84,
+      "MemFree_MiB": 4184.72,
+      "MemAvailable_MiB": 9968.0,
+      "Cached_MiB": 5363.01,
+      "SwapTotal_MiB": 16166.0,
+      "SwapFree_MiB": 15878.59,
+      "pswpin_pages": 126998,
+      "pswpout_pages": 273776
+    },
+    "after": {
+      "MemTotal_MiB": 15778.84,
+      "MemFree_MiB": 4260.15,
+      "MemAvailable_MiB": 10043.36,
+      "Cached_MiB": 5346.31,
+      "SwapTotal_MiB": 16166.0,
+      "SwapFree_MiB": 15878.59,
+      "pswpin_pages": 126998,
+      "pswpout_pages": 273776
+    },
+    "status_after_map": {
+      "VmSize": 1445.49,
+      "VmHWM": 39.7,
+      "VmRSS": 39.7,
+      "Threads": 4
+    },
+    "status_after_conversion": {
+      "VmSize": 3877.53,
+      "VmHWM": 3688.29,
+      "VmRSS": 3688.29,
+      "Threads": 4
+    },
+    "status_peak": {
+      "VmSize": 3913.69,
+      "VmHWM": 6114.88,
+      "VmRSS": 3685.84,
+      "Threads": 4
+    },
+    "source_mapping_rss_after_map": {
+      "rss_mib": 0.0,
+      "pss_mib": 0.0,
+      "mapping_count": 1
+    },
+    "source_mapping_rss_after_conversion": {
+      "rss_mib": 1216.0,
+      "pss_mib": 1216.0,
+      "mapping_count": 1
+    },
+    "minor_page_faults": 26635,
+    "major_page_faults": 0,
+    "swap_in_pages_delta": 0,
+    "swap_out_pages_delta": 0
+  },
+  "cpu_frequency_temperature": {
+    "cpu0_scaling_cur_freq_khz": 3775569,
+    "thermal_zones_c": {
+      "thermal_zone2": 20.0,
+      "thermal_zone0": 64.0,
+      "thermal_zone9": 66.0,
+      "thermal_zone7": 66.05,
+      "thermal_zone5": 64.05,
+      "thermal_zone3": 43.05,
+      "thermal_zone1": 39.05,
+      "thermal_zone8": 34.0,
+      "thermal_zone6": 51.05,
+      "thermal_zone4": 37.05
+    }
+  },
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "source_sha256": "8aa716de6349980b0a550933afe5539ad24c1e17767760757aec0f7e702b4166"
+}

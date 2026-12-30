@@ -1,0 +1,312 @@
+{
+  "created_at": {
+    "unix": 1796976190.3621857,
+    "utc": "2026-12-11T08:03:10.362188+00:00",
+    "local": "2026-12-11T03:03:10.362200-05:00"
+  },
+  "finished_at": {
+    "unix": 1796976343.0930467,
+    "utc": "2026-12-11T08:05:43.093049+00:00",
+    "local": "2026-12-11T03:05:43.093067-05:00"
+  },
+  "classification": "AUDIO_GENERATION_SUCCESS",
+  "completed_steps": 47,
+  "generation_steps": [
+    {
+      "text_fp32_projection": 110.62646599998516,
+      "all_32_audio_heads_projection": 23.254328999996687,
+      "delay_sampling": 34.88879299999326,
+      "backbone_decode": 402.2968009999772
+    },
+    {
+      "text_fp32_projection": 96.86630800001694,
+      "all_32_audio_heads_projection": 21.99976299999662,
+      "delay_sampling": 6.666074999998273,
+      "backbone_decode": 340.61251400004267
+    },
+    {
+      "text_fp32_projection": 100.11149199999636,
+      "all_32_audio_heads_projection": 26.107284999966396,
+      "delay_sampling": 6.52884300001233,
+      "backbone_decode": 342.6561720000336
+    },
+    {
+      "text_fp32_projection": 126.99894500002529,
+      "all_32_audio_heads_projection": 26.95403900003157,
+      "delay_sampling": 6.158830000003945,
+      "backbone_decode": 370.0445810000019
+    },
+    {
+      "text_fp32_projection": 108.8729090000129,
+      "all_32_audio_heads_projection": 30.03422700004421,
+      "delay_sampling": 6.040063999989798,
+      "backbone_decode": 344.2702749999853
+    },
+    {
+      "text_fp32_projection": 102.48005400001148,
+      "all_32_audio_heads_projection": 20.242005000000063,
+      "delay_sampling": 6.512413999985256,
+      "backbone_decode": 318.41984999999795
+    },
+    {
+      "text_fp32_projection": 113.24742199997218,
+      "all_32_audio_heads_projection": 25.604358000009597,
+      "delay_sampling": 11.313648999987436,
+      "backbone_decode": 372.56368900000325
+    },
+    {
+      "text_fp32_projection": 122.46480900000734,
+      "all_32_audio_heads_projection": 24.31145700001025,
+      "delay_sampling": 12.384384000029058,
+      "backbone_decode": 392.23900299998604
+    },
+    {
+      "text_fp32_projection": 108.49421000000348,
+      "all_32_audio_heads_projection": 26.788729000031708,
+      "delay_sampling": 8.808088000023417,
+      "backbone_decode": 348.1611860000271
+    },
+    {
+      "text_fp32_projection": 118.1256500000245,
+      "all_32_audio_heads_projection": 21.24140900002658,
+      "delay_sampling": 22.97580000004018,
+      "backbone_decode": 361.0026169999969
+    },
+    {
+      "text_fp32_projection": 114.79703499998095,
+      "all_32_audio_heads_projection": 27.654986000015924,
+      "delay_sampling": 7.02947799999265,
+      "backbone_decode": 351.7745560000094
+    },
+    {
+      "text_fp32_projection": 120.77025700000377,
+      "all_32_audio_heads_projection": 26.752034000026015,
+      "delay_sampling": 10.95008599997982,
+      "backbone_decode": 361.9852400000241
+    },
+    {
+      "text_fp32_projection": 143.75905800000055,
+      "all_32_audio_heads_projection": 34.752506000018,
+      "delay_sampling": 14.638176999994812,
+      "backbone_decode": 384.86806100002013
+    },
+    {
+      "text_fp32_projection": 98.78421299998763,
+      "all_32_audio_heads_projection": 22.076913000034892,
+      "delay_sampling": 16.218530000003284,
+      "backbone_decode": 313.3640199999945
+    },
+    {
+      "text_fp32_projection": 104.34887000002391,
+      "all_32_audio_heads_projection": 20.221099000025333,
+      "delay_sampling": 1.6014619999964452,
+      "backbone_decode": 326.36381800000436
+    },
+    {
+      "text_fp32_projection": 107.34003599998232,
+      "all_32_audio_heads_projection": 22.872695999978987,
+      "delay_sampling": 3.334123999991334,
+      "backbone_decode": 366.72935500001813
+    },
+    {
+      "text_fp32_projection": 111.00320100001682,
+      "all_32_audio_heads_projection": 22.688477999963652,
+      "delay_sampling": 0.8545910000066215,
+      "backbone_decode": 364.4989520000195
+    },
+    {
+      "text_fp32_projection": 122.73360399996136,
+      "all_32_audio_heads_projection": 24.792645999980323,
+      "delay_sampling": 0.4247830000281283,
+      "backbone_decode": 368.79762600000277
+    },
+    {
+      "text_fp32_projection": 120.18639500001882,
+      "all_32_audio_heads_projection": 27.831452999976136,
+      "delay_sampling": 0.6212899999695765,
+      "backbone_decode": 341.9754270000226
+    },
+    {
+      "text_fp32_projection": 141.25172100000327,
+      "all_32_audio_heads_projection": 36.685585999975956,
+      "delay_sampling": 3.540106000002652,
+      "backbone_decode": 374.7095450000302
+    },
+    {
+      "text_fp32_projection": 108.44627599999512,
+      "all_32_audio_heads_projection": 22.281375999966713,
+      "delay_sampling": 0.44569099998170714,
+      "backbone_decode": 371.38636299999916
+    },
+    {
+      "text_fp32_projection": 95.53267199999027,
+      "all_32_audio_heads_projection": 33.05217399997673,
+      "delay_sampling": 0.413223000009566,
+      "backbone_decode": 319.7598399999606
+    },
+    {
+      "text_fp32_projection": 104.06632600000876,
+      "all_32_audio_heads_projection": 27.984005999996953,
+      "delay_sampling": 0.6457740000200829,
+      "backbone_decode": 326.6199319999714
+    },
+    {
+      "text_fp32_projection": 106.41787899999144,
+      "all_32_audio_heads_projection": 22.7257980000104,
+      "delay_sampling": 0.805178000007345,
+      "backbone_decode": 344.85277199996744
+    },
+    {
+      "text_fp32_projection": 98.83133400001043,
+      "all_32_audio_heads_projection": 23.94243200001256,
+      "delay_sampling": 0.6059330000312002,
+      "backbone_decode": 372.41633099995397
+    },
+    {
+      "text_fp32_projection": 102.47724500004551,
+      "all_32_audio_heads_projection": 23.868459000027542,
+      "delay_sampling": 0.44343900003696035,
+      "backbone_decode": 361.002496000026
+    },
+    {
+      "text_fp32_projection": 102.93925299998818,
+      "all_32_audio_heads_projection": 22.795969000014793,
+      "delay_sampling": 0.5795920000082333,
+      "backbone_decode": 345.8655160000035
+    },
+    {
+      "text_fp32_projection": 106.0928520000175,
+      "all_32_audio_heads_projection": 30.652352000004157,
+      "delay_sampling": 0.43450999999095075,
+      "backbone_decode": 342.86237200001324
+    },
+    {
+      "text_fp32_projection": 118.99910300002148,
+      "all_32_audio_heads_projection": 26.150485000016488,
+      "delay_sampling": 0.44407699999737815,
+      "backbone_decode": 350.25149099999453
+    },
+    {
+      "text_fp32_projection": 105.9729309999966,
+      "all_32_audio_heads_projection": 24.686469000016587,
+      "delay_sampling": 0.40988700004618295,
+      "backbone_decode": 329.9866950000023
+    },
+    {
+      "text_fp32_projection": 107.13417300001993,
+      "all_32_audio_heads_projection": 32.311603999971794,
+      "delay_sampling": 0.46085700000730867,
+      "backbone_decode": 369.26223700004357
+    },
+    {
+      "text_fp32_projection": 117.48967099998708,
+      "all_32_audio_heads_projection": 27.543342000001303,
+      "delay_sampling": 0.48388099997964673,
+      "backbone_decode": 356.4632920000008
+    },
+    {
+      "text_fp32_projection": 113.62700099999756,
+      "all_32_audio_heads_projection": 31.20253099996262,
+      "delay_sampling": 0.42948699996259165,
+      "backbone_decode": 351.39182500000743
+    },
+    {
+      "text_fp32_projection": 108.7012489999779,
+      "all_32_audio_heads_projection": 24.1493240000068,
+      "delay_sampling": 0.44150200000103723,
+      "backbone_decode": 328.49842900003523
+    },
+    {
+      "text_fp32_projection": 103.27800100003515,
+      "all_32_audio_heads_projection": 23.103880999997273,
+      "delay_sampling": 0.42758600000070146,
+      "backbone_decode": 330.22226700001056
+    },
+    {
+      "text_fp32_projection": 94.81947299997273,
+      "all_32_audio_heads_projection": 22.43702900000244,
+      "delay_sampling": 0.41407800000570205,
+      "backbone_decode": 299.12209999997685
+    },
+    {
+      "text_fp32_projection": 107.49011499996186,
+      "all_32_audio_heads_projection": 24.611383000035403,
+      "delay_sampling": 1.4812509999728718,
+      "backbone_decode": 320.2760839999996
+    },
+    {
+      "text_fp32_projection": 111.05751200000213,
+      "all_32_audio_heads_projection": 22.32849699998951,
+      "delay_sampling": 0.5322399999840854,
+      "backbone_decode": 351.8212189999872
+    },
+    {
+      "text_fp32_projection": 122.02700900002128,
+      "all_32_audio_heads_projection": 24.800259000016922,
+      "delay_sampling": 0.6021940000096038,
+      "backbone_decode": 367.4587430000429
+    },
+    {
+      "text_fp32_projection": 122.86861100000124,
+      "all_32_audio_heads_projection": 28.18151899998611,
+      "delay_sampling": 0.37849099999220925,
+      "backbone_decode": 349.38956299998836
+    },
+    {
+      "text_fp32_projection": 106.65271300001677,
+      "all_32_audio_heads_projection": 31.54380600000195,
+      "delay_sampling": 0.3695420000440208,
+      "backbone_decode": 321.1069100000259
+    },
+    {
+      "text_fp32_projection": 104.6968320000019,
+      "all_32_audio_heads_projection": 25.767554000026394,
+      "delay_sampling": 0.37740799996299756,
+      "backbone_decode": 348.04307500002096
+    },
+    {
+      "text_fp32_projection": 110.86472900001354,
+      "all_32_audio_heads_projection": 22.720591999984663,
+      "delay_sampling": 0.3872190000038245,
+      "backbone_decode": 314.37880900000437
+    },
+    {
+      "text_fp32_projection": 106.2005420000105,
+      "all_32_audio_heads_projection": 22.349036999969485,
+      "delay_sampling": 0.3436929999907079,
+      "backbone_decode": 334.2701899999838
+    },
+    {
+      "text_fp32_projection": 128.69835499998317,
+      "all_32_audio_heads_projection": 28.417842000010296,
+      "delay_sampling": 0.3776170000264756,
+      "backbone_decode": 374.9673109999776
+    },
+    {
+      "text_fp32_projection": 124.60412299998325,
+      "all_32_audio_heads_projection": 22.477101000049515,
+      "delay_sampling": 0.10259999999107094,
+      "backbone_decode": 369.20391199998903
+    },
+    {
+      "text_fp32_projection": 106.73453699996571,
+      "all_32_audio_heads_projection": 22.410411000009844,
+      "delay_sampling": 0.9770530000423605,
+      "backbone_decode": 321.3585240000043
+    }
+  ],
+  "milestones": {
+    "backbone_loaded": true,
+    "fp32_text_head_loaded": true,
+    "audio_heads_loaded_count": 32,
+    "embeddings_loaded": true,
+    "prefill_completed": true,
+    "first_audio_token_generated": true,
+    "generation_completed": true,
+    "tokenizer_v2_loaded": true,
+    "wav_decoded": true,
+    "wav_validated": true
+  },
+  "monitor_path": "memory_psi_monitor.jsonl",
+  "recovery_path": "recovery_monitor.json"
+}

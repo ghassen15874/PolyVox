@@ -1,0 +1,40 @@
+{
+  "phase1_static_audit": {
+    "cache_policy": "hybrid_comb17",
+    "cache_cap": 160,
+    "io_workers": 4,
+    "pinned_pool_moe_slots": 24,
+    "n_miss_gpu_slots": 8,
+    "dense_stage_num_bufs": 2,
+    "dense_stage_chunk_mib": 8.0,
+    "dense_stage_total_mib": 16.0,
+    "total_pinned_pool_plus_stage_mib": 88.02,
+    "coalesced_experts_verified": 10240,
+    "vram_dense_limit_mib": 2740.0,
+    "copy_stream_distinct_from_moe": true
+  },
+  "phase2_fault_and_bytes": {
+    "expert_layers_byte_exact": 40,
+    "dense_tensors_bit_exact": 12,
+    "short_dense_preadv_caught": true,
+    "short_expert_weight_preadv_caught": true,
+    "short_expert_scale_preadv_caught": true,
+    "cuda_copy_failure_caught": true,
+    "vram_after_cuda_err_delta_bytes": 0,
+    "worker_fault_propagated": true,
+    "moe_pinned_restored_after_fault": 24,
+    "post_release_blocked": true,
+    "double_close_safe": true,
+    "cache_resident_after_close": 0,
+    "staging_bufs_after_close": 0
+  },
+  "hashes": {
+    "src_drama3_optimized_engine.py": "047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157",
+    "s4a_immutable_backup.py": "48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402",
+    "src_inference.py": "e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a",
+    "src_dac_codec.py": "da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4",
+    "standalone_b2_exp23_1b2_candidate.py": "b722d4f70596f0d0130c2e0eef11e0a20e68cfb800518b8ac0b8acd7aa878649",
+    "standalone_b3_exp23_1b3_candidate.py": "21e9b5cce93b867746f6821c947c7296eb96dc25108da89897765143ce7bf5ff",
+    "combined_exp23_1b4_candidate.py": "e560bad46fd34d84802c7ea238245aa443b811887dbdfe55709c034f11e22a64"
+  }
+}

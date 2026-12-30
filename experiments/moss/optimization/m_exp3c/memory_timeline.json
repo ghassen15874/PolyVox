@@ -1,0 +1,514 @@
+[
+  {
+    "timestamp_unix": 1796924288.1013708,
+    "timestamp_local": "2026-12-10 12:38:08 -0500",
+    "label": "A_system_baseline",
+    "memory": {
+      "MemTotal_MiB": 15778.84,
+      "MemAvailable_MiB": 12371.23,
+      "SwapTotal_MiB": 16166.0,
+      "SwapFree_MiB": 15441.38,
+      "pswpin_pages": 186049,
+      "pswpout_pages": 430385,
+      "pgfault_pages": 195597893,
+      "pgmajfault_pages": 240732
+    },
+    "psi": {
+      "some": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 75034748
+      },
+      "full": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 73276521
+      }
+    },
+    "process": {
+      "VmSize": 155.63,
+      "VmHWM": 53.98,
+      "VmRSS": 38.34,
+      "VmSwap": 0.0,
+      "Threads": 2
+    },
+    "smaps_rollup": {
+      "Rss_MiB": 38.34,
+      "Pss_MiB": 28.31,
+      "Shared_Clean_MiB": 10.7,
+      "Shared_Dirty_MiB": 0.0,
+      "Private_Clean_MiB": 9.61,
+      "Private_Dirty_MiB": 18.03,
+      "Anonymous_MiB": 18.03
+    },
+    "gpu": {
+      "gpu": {
+        "ok": true,
+        "raw": "NVIDIA GeForce RTX 3050 Laptop GPU, 4096, 8, 3891, 0"
+      },
+      "processes": {
+        "ok": true,
+        "raw": ""
+      }
+    },
+    "cpu": {
+      "lscpu": {
+        "CPU(s)": "8",
+        "Model name": "11th Gen Intel(R) Core(TM) i5-11320H @ 3.20GHz",
+        "Thread(s) per core": "2",
+        "Core(s) per socket": "4",
+        "Socket(s)": "1",
+        "NUMA node(s)": "1"
+      },
+      "allowed_cpu_list": "0-7",
+      "loadavg": [
+        3.44580078125,
+        3.52197265625,
+        3.6962890625
+      ]
+    }
+  },
+  {
+    "timestamp_unix": 1796924289.8846788,
+    "timestamp_local": "2026-12-10 12:38:09 -0500",
+    "label": "B_backbone_initialized",
+    "memory": {
+      "MemTotal_MiB": 15778.84,
+      "MemAvailable_MiB": 12054.14,
+      "SwapTotal_MiB": 16166.0,
+      "SwapFree_MiB": 15441.38,
+      "pswpin_pages": 186049,
+      "pswpout_pages": 430385,
+      "pgfault_pages": 195683350,
+      "pgmajfault_pages": 240738
+    },
+    "psi": {
+      "some": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 75034748
+      },
+      "full": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 73276521
+      }
+    },
+    "process": {
+      "VmSize": 11046.69,
+      "VmHWM": 5118.98,
+      "VmRSS": 2990.45,
+      "VmSwap": 0.0,
+      "Threads": 6
+    },
+    "smaps_rollup": {
+      "Rss_MiB": 2990.45,
+      "Pss_MiB": 2980.0,
+      "Shared_Clean_MiB": 11.27,
+      "Shared_Dirty_MiB": 0.0,
+      "Private_Clean_MiB": 2763.81,
+      "Private_Dirty_MiB": 215.38,
+      "Anonymous_MiB": 198.01
+    },
+    "gpu": {
+      "gpu": {
+        "ok": true,
+        "raw": "NVIDIA GeForce RTX 3050 Laptop GPU, 4096, 2330, 1568, 89"
+      },
+      "processes": {
+        "ok": true,
+        "raw": "412052, /home/kali/.pyshare/environments/drama3-airllm/bin/python, 2318"
+      }
+    },
+    "cpu": {
+      "lscpu": {
+        "CPU(s)": "8",
+        "Model name": "11th Gen Intel(R) Core(TM) i5-11320H @ 3.20GHz",
+        "Thread(s) per core": "2",
+        "Core(s) per socket": "4",
+        "Socket(s)": "1",
+        "NUMA node(s)": "1"
+      },
+      "allowed_cpu_list": "0-7",
+      "loadavg": [
+        3.44580078125,
+        3.52197265625,
+        3.6962890625
+      ]
+    },
+    "extra": {
+      "load_ms": 1704.379,
+      "n_embd": 4096,
+      "n_vocab": 155648
+    }
+  },
+  {
+    "timestamp_unix": 1796924293.1621892,
+    "timestamp_local": "2026-12-10 12:38:13 -0500",
+    "label": "B_after_backbone_inference",
+    "memory": {
+      "MemTotal_MiB": 15778.84,
+      "MemAvailable_MiB": 11914.47,
+      "SwapTotal_MiB": 16166.0,
+      "SwapFree_MiB": 15441.42,
+      "pswpin_pages": 186049,
+      "pswpout_pages": 430385,
+      "pgfault_pages": 195750616,
+      "pgmajfault_pages": 240780
+    },
+    "psi": {
+      "some": {
+        "avg10": 0.47,
+        "avg60": 0.09,
+        "avg300": 0.02,
+        "total": 75106568
+      },
+      "full": {
+        "avg10": 0.47,
+        "avg60": 0.09,
+        "avg300": 0.02,
+        "total": 73348022
+      }
+    },
+    "process": {
+      "VmSize": 44304.01,
+      "VmHWM": 5118.98,
+      "VmRSS": 3201.63,
+      "VmSwap": 0.0,
+      "Threads": 8
+    },
+    "smaps_rollup": {
+      "Rss_MiB": 3201.63,
+      "Pss_MiB": 3191.1,
+      "Shared_Clean_MiB": 11.34,
+      "Shared_Dirty_MiB": 0.0,
+      "Private_Clean_MiB": 2794.88,
+      "Private_Dirty_MiB": 395.41,
+      "Anonymous_MiB": 338.14
+    },
+    "gpu": {
+      "gpu": {
+        "ok": true,
+        "raw": "NVIDIA GeForce RTX 3050 Laptop GPU, 4096, 2344, 1554, 7"
+      },
+      "processes": {
+        "ok": true,
+        "raw": "412052, /home/kali/.pyshare/environments/drama3-airllm/bin/python, 2332"
+      }
+    },
+    "cpu": {
+      "lscpu": {
+        "CPU(s)": "8",
+        "Model name": "11th Gen Intel(R) Core(TM) i5-11320H @ 3.20GHz",
+        "Thread(s) per core": "2",
+        "Core(s) per socket": "4",
+        "Socket(s)": "1",
+        "NUMA node(s)": "1"
+      },
+      "allowed_cpu_list": "0-7",
+      "loadavg": [
+        4.05078125,
+        3.646484375,
+        3.73583984375
+      ]
+    },
+    "extra": {
+      "prefill_ms": 1230.909,
+      "decode_ms": [
+        220.306,
+        159.064,
+        140.9
+      ],
+      "positions": 3
+    }
+  },
+  {
+    "timestamp_unix": 1796924295.3734548,
+    "timestamp_local": "2026-12-10 12:38:15 -0500",
+    "label": "B_backbone_released",
+    "memory": {
+      "MemTotal_MiB": 15778.84,
+      "MemAvailable_MiB": 11981.67,
+      "SwapTotal_MiB": 16166.0,
+      "SwapFree_MiB": 15441.42,
+      "pswpin_pages": 186049,
+      "pswpout_pages": 430385,
+      "pgfault_pages": 195769471,
+      "pgmajfault_pages": 240780
+    },
+    "psi": {
+      "some": {
+        "avg10": 0.39,
+        "avg60": 0.09,
+        "avg300": 0.02,
+        "total": 75106568
+      },
+      "full": {
+        "avg10": 0.39,
+        "avg60": 0.09,
+        "avg300": 0.02,
+        "total": 73348022
+      }
+    },
+    "process": {
+      "VmSize": 6523.65,
+      "VmHWM": 5118.98,
+      "VmRSS": 483.13,
+      "VmSwap": 0.0,
+      "Threads": 8
+    },
+    "smaps_rollup": {
+      "Rss_MiB": 483.13,
+      "Pss_MiB": 472.6,
+      "Shared_Clean_MiB": 11.34,
+      "Shared_Dirty_MiB": 0.0,
+      "Private_Clean_MiB": 159.85,
+      "Private_Dirty_MiB": 311.93,
+      "Anonymous_MiB": 295.9
+    },
+    "gpu": {
+      "gpu": {
+        "ok": true,
+        "raw": "NVIDIA GeForce RTX 3050 Laptop GPU, 4096, 92, 3806, 0"
+      },
+      "processes": {
+        "ok": true,
+        "raw": "412052, /home/kali/.pyshare/environments/drama3-airllm/bin/python, 80"
+      }
+    },
+    "cpu": {
+      "lscpu": {
+        "CPU(s)": "8",
+        "Model name": "11th Gen Intel(R) Core(TM) i5-11320H @ 3.20GHz",
+        "Thread(s) per core": "2",
+        "Core(s) per socket": "4",
+        "Socket(s)": "1",
+        "NUMA node(s)": "1"
+      },
+      "allowed_cpu_list": "0-7",
+      "loadavg": [
+        4.05078125,
+        3.646484375,
+        3.73583984375
+      ]
+    },
+    "extra": {
+      "gpu_release_check": "sampled after close + gc + 2s"
+    }
+  },
+  {
+    "timestamp_unix": 1796924298.3231473,
+    "timestamp_local": "2026-12-10 12:38:18 -0500",
+    "label": "experiment_aborted_or_failed",
+    "memory": {
+      "MemTotal_MiB": 15778.84,
+      "MemAvailable_MiB": 11990.38,
+      "SwapTotal_MiB": 16166.0,
+      "SwapFree_MiB": 15441.21,
+      "pswpin_pages": 186049,
+      "pswpout_pages": 430438,
+      "pgfault_pages": 196003361,
+      "pgmajfault_pages": 240796
+    },
+    "psi": {
+      "some": {
+        "avg10": 1.22,
+        "avg60": 0.25,
+        "avg300": 0.05,
+        "total": 75351131
+      },
+      "full": {
+        "avg10": 1.22,
+        "avg60": 0.25,
+        "avg300": 0.05,
+        "total": 73592547
+      }
+    },
+    "process": {
+      "VmSize": 6523.65,
+      "VmHWM": 5118.98,
+      "VmRSS": 483.68,
+      "VmSwap": 0.0,
+      "Threads": 8
+    },
+    "smaps_rollup": {
+      "Rss_MiB": 483.68,
+      "Pss_MiB": 473.14,
+      "Shared_Clean_MiB": 11.34,
+      "Shared_Dirty_MiB": 0.0,
+      "Private_Clean_MiB": 159.79,
+      "Private_Dirty_MiB": 312.54,
+      "Anonymous_MiB": 296.51
+    },
+    "gpu": {
+      "gpu": {
+        "ok": true,
+        "raw": "NVIDIA GeForce RTX 3050 Laptop GPU, 4096, 92, 3806, 0"
+      },
+      "processes": {
+        "ok": true,
+        "raw": "412052, /home/kali/.pyshare/environments/drama3-airllm/bin/python, 80"
+      }
+    },
+    "cpu": {
+      "lscpu": {
+        "CPU(s)": "8",
+        "Model name": "11th Gen Intel(R) Core(TM) i5-11320H @ 3.20GHz",
+        "Thread(s) per core": "2",
+        "Core(s) per socket": "4",
+        "Socket(s)": "1",
+        "NUMA node(s)": "1"
+      },
+      "allowed_cpu_list": "0-7",
+      "loadavg": [
+        4.04638671875,
+        3.65283203125,
+        3.7373046875
+      ]
+    },
+    "extra": {
+      "reason": "MemoryError: C_head_only: runtime memory guard triggered: ['memory PSI full avg10 >= 1.0%: 1.22', 'memory PSI full avg10 >= 1.0%: 1.22', 'memory PSI full avg10 >= 1.0%: 1.22']",
+      "stage": "C_head_only",
+      "conversion_completed": true,
+      "matrix_released_before_outer_abort_snapshot": true,
+      "psi_full_avg10_guard_percent": 1.22,
+      "guard_sample_count": 3,
+      "memavailable_after_cleanup_MiB": 11990.38
+    }
+  },
+  {
+    "timestamp_unix": 1796924300.3694065,
+    "timestamp_local": "2026-12-10 12:38:20 -0500",
+    "label": "final_teardown_complete",
+    "memory": {
+      "MemTotal_MiB": 15778.84,
+      "MemAvailable_MiB": 11946.57,
+      "SwapTotal_MiB": 16166.0,
+      "SwapFree_MiB": 15441.21,
+      "pswpin_pages": 186049,
+      "pswpout_pages": 430438,
+      "pgfault_pages": 196009085,
+      "pgmajfault_pages": 240796
+    },
+    "psi": {
+      "some": {
+        "avg10": 2.09,
+        "avg60": 0.44,
+        "avg300": 0.09,
+        "total": 75351131
+      },
+      "full": {
+        "avg10": 2.09,
+        "avg60": 0.44,
+        "avg300": 0.09,
+        "total": 73592547
+      }
+    },
+    "process": {
+      "VmSize": 6523.65,
+      "VmHWM": 5118.98,
+      "VmRSS": 483.68,
+      "VmSwap": 0.0,
+      "Threads": 8
+    },
+    "smaps_rollup": {
+      "Rss_MiB": 483.68,
+      "Pss_MiB": 473.14,
+      "Shared_Clean_MiB": 11.34,
+      "Shared_Dirty_MiB": 0.0,
+      "Private_Clean_MiB": 159.79,
+      "Private_Dirty_MiB": 312.54,
+      "Anonymous_MiB": 296.51
+    },
+    "gpu": {
+      "gpu": {
+        "ok": true,
+        "raw": "NVIDIA GeForce RTX 3050 Laptop GPU, 4096, 92, 3806, 0"
+      },
+      "processes": {
+        "ok": true,
+        "raw": "412052, /home/kali/.pyshare/environments/drama3-airllm/bin/python, 80"
+      }
+    },
+    "cpu": {
+      "lscpu": {
+        "CPU(s)": "8",
+        "Model name": "11th Gen Intel(R) Core(TM) i5-11320H @ 3.20GHz",
+        "Thread(s) per core": "2",
+        "Core(s) per socket": "4",
+        "Socket(s)": "1",
+        "NUMA node(s)": "1"
+      },
+      "allowed_cpu_list": "0-7",
+      "loadavg": [
+        4.04638671875,
+        3.65283203125,
+        3.7373046875
+      ]
+    }
+  },
+  {
+    "timestamp_unix": 1796924629.7567706,
+    "timestamp_local": "2026-12-10 12:43:49 -0500",
+    "label": "post_process_exit_release_check",
+    "memory": {
+      "MemTotal_MiB": 15778.84,
+      "MemAvailable_MiB": 12326.14,
+      "SwapTotal_MiB": 16166.0,
+      "SwapFree_MiB": 15442.34,
+      "pswpin_pages": 186195,
+      "pswpout_pages": 430438,
+      "pgfault_pages": 197315671,
+      "pgmajfault_pages": 241173
+    },
+    "psi": {
+      "some": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 75354179
+      },
+      "full": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 73595308
+      }
+    },
+    "process": {},
+    "smaps_rollup": {},
+    "gpu": {
+      "gpu": {
+        "ok": true,
+        "raw": "NVIDIA GeForce RTX 3050 Laptop GPU, 4096, 8, 3891, 0"
+      },
+      "processes": {
+        "ok": true,
+        "raw": ""
+      }
+    },
+    "cpu": {
+      "lscpu": {
+        "CPU(s)": "8",
+        "Model name": "11th Gen Intel(R) Core(TM) i5-11320H @ 3.20GHz",
+        "Thread(s) per core": "2",
+        "Core(s) per socket": "4",
+        "Socket(s)": "1",
+        "NUMA node(s)": "1"
+      },
+      "allowed_cpu_list": "0-7",
+      "loadavg": [
+        3.00146484375,
+        3.1328125,
+        3.47705078125
+      ]
+    },
+    "extra": {
+      "note": "Read-only host check after the experiment Python process exited; no MOSS model process remained."
+    }
+  }
+]

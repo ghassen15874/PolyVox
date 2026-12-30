@@ -1,0 +1,1 @@
+No audio token files were produced. The rolling 10-second swap guard stopped runtime preparation before prefill and before the first autoregressive step. The authoritative abort details are in ../abort.json.

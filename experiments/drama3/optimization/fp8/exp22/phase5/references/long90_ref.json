@@ -1,0 +1,13 @@
+{
+  "workload_id": "long90",
+  "prompt": "Hello! Today we are profiling Fish Audio Drama 3 streaming across forty mixture of experts layers on a four gigabyte graphics card, measuring expert reuse and NVMe page cache behavior across a long speech clip.",
+  "prompt_rows": 62,
+  "tokens": 990,
+  "frames": 90,
+  "natural_eos": false,
+  "eos_token_id": null,
+  "sample_rate": 44100,
+  "audio_samples": 184320,
+  "duration_s": 4.1796,
+  "wav_sha256": "e47a0df3e341facf9013e70838b7aa9eb2308ce2ceb222bd00269539e842036c"
+}

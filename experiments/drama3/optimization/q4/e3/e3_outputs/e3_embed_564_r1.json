@@ -1,0 +1,28 @@
+{
+  "cfg": "e3_embed_564",
+  "rep": 1,
+  "vram_extra_mib": 16.0,
+  "e2e_s": 18.68383576799897,
+  "prefill_s": 7.16519361599785,
+  "ar_s": 9.90267413499896,
+  "dac_s": 1.1967269859997032,
+  "audio_dec_s": 2.6389452789917414,
+  "io_wait_s": 1.504785525954503,
+  "compute_s": 2.4927482066341327,
+  "per_frame_ms": 275.0742815277489,
+  "frames": 36,
+  "natural_eos": true,
+  "peak_ar_reserved_mib": 2138.0,
+  "pswpout_delta": 0,
+  "wav_sha256": "f474b6d831773b4e356eba088a00fe3eff6592469286c427ea3910e7ef9bc49e",
+  "audio_stats": {
+    "finite": true,
+    "duration_s": 1.6718367346938776,
+    "num_samples": 73728,
+    "sample_rate": 44100,
+    "rms": 0.08121955394744873,
+    "peak": 0.4380282163619995,
+    "zcr": 0.05740095302462578,
+    "non_silent": true
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "short_en": {
+    "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp3b/fixtures/short_en_hidden.npy",
+    "file_sha256": "5729815b82da61f667d75c60cb480be0a39d030de6b24975452c31a2b8393284",
+    "array_content_sha256": "2b54ba95402d6227608a511d9b2ea9bce93e652cd7f3a0a4f767f7e6e327d873",
+    "expected_array_content_sha256": "2b54ba95402d6227608a511d9b2ea9bce93e652cd7f3a0a4f767f7e6e327d873",
+    "matches_expected": true
+  },
+  "long_en": {
+    "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp3b/fixtures/long_en_hidden.npy",
+    "file_sha256": "b02806f948a52796d992b7efa20ab77627b78c6a5d02fea4b837a67e5d4ae281",
+    "array_content_sha256": "b7cf81de8cc89bb7640ac3be1f3ba71405359ffd82377f93b49feba4e840269e",
+    "expected_array_content_sha256": "b7cf81de8cc89bb7640ac3be1f3ba71405359ffd82377f93b49feba4e840269e",
+    "matches_expected": true
+  },
+  "short_ar": {
+    "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp3b/fixtures/short_ar_hidden.npy",
+    "file_sha256": "95d68e1662dfbfb8472020c47fb2a80851e2649403c97ca624ff7749619822cf",
+    "array_content_sha256": "03a92c78f80f9d8777bb3963e34a48d1561b7f3319df5244e0f594dbc366d7e5",
+    "expected_array_content_sha256": "03a92c78f80f9d8777bb3963e34a48d1561b7f3319df5244e0f594dbc366d7e5",
+    "matches_expected": true
+  },
+  "long_ar": {
+    "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp3b/fixtures/long_ar_hidden.npy",
+    "file_sha256": "57d969e6e991e27c7e68c9a496ec3db3a0cb1ea88341653c1c20187fc883717e",
+    "array_content_sha256": "e93417e127461b71a18ecd8a5ea9fe8e1d289d561a59cf51586ecc877149511b",
+    "expected_array_content_sha256": "e93417e127461b71a18ecd8a5ea9fe8e1d289d561a59cf51586ecc877149511b",
+    "matches_expected": true
+  },
+  "tunisian_ar": {
+    "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp3b/fixtures/tunisian_ar_hidden.npy",
+    "file_sha256": "93200c6e78bf6550edc35674c52aff7016eafb318a9db62d293cf8b961f4b973",
+    "array_content_sha256": "f781be0c33fe66a8fbb7914e7a10b36c4cbdc794b614006d8617e148e52455a6",
+    "expected_array_content_sha256": "f781be0c33fe66a8fbb7914e7a10b36c4cbdc794b614006d8617e148e52455a6",
+    "matches_expected": true
+  }
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "name": "e2e_baseline_ref",
+    "num_threads": 4,
+    "interop_threads": 4,
+    "affinity_cpus": null,
+    "scoped_ad_affinity": false,
+    "env": {"OMP_NUM_THREADS": "4", "MKL_NUM_THREADS": "4"},
+    "repeats": 3
+  },
+  {
+    "name": "e2e_candA_phys_interop1",
+    "num_threads": 4,
+    "interop_threads": 1,
+    "affinity_cpus": [0, 1, 2, 3],
+    "scoped_ad_affinity": false,
+    "env": {"OMP_NUM_THREADS": "4", "MKL_NUM_THREADS": "4"},
+    "repeats": 3
+  },
+  {
+    "name": "e2e_candA_phys_scoped_interop1",
+    "num_threads": 4,
+    "interop_threads": 1,
+    "affinity_cpus": [0, 1, 2, 3],
+    "scoped_ad_affinity": true,
+    "env": {"OMP_NUM_THREADS": "4", "MKL_NUM_THREADS": "4"},
+    "repeats": 3
+  }
+]

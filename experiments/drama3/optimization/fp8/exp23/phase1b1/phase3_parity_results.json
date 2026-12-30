@@ -1,0 +1,63 @@
+{
+  "threads_before": 1,
+  "threads_after": 1,
+  "runs": [
+    {
+      "repeat_idx": 1,
+      "tokens": 319,
+      "frames": 29,
+      "natural_eos": true,
+      "wav_sha256": "4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092",
+      "prefill_s": 14.1992,
+      "prefill_tower_s": 2.6103,
+      "prefill_tower_async_submitted": 168,
+      "prefill_tower_async_wait_s": 1.216,
+      "ar_s": 20.9052,
+      "e2e_s": 38.0829,
+      "peak_ar_alloc_mib": 3493.24,
+      "peak_ar_reserved_mib": 3532.0,
+      "post_close_alloc_mib": 8.189,
+      "post_close_reserved_mib": 26.0,
+      "ram_dense_count": 0,
+      "ram_dense_mib": 0.0,
+      "active_threads": 1,
+      "proc_vm": {
+        "VmHWM_MiB": 4036.25,
+        "VmRSS_MiB": 2551.46,
+        "VmSwap_MiB": 0.52
+      }
+    },
+    {
+      "repeat_idx": 2,
+      "tokens": 319,
+      "frames": 29,
+      "natural_eos": true,
+      "wav_sha256": "4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092",
+      "prefill_s": 13.3616,
+      "prefill_tower_s": 2.5702,
+      "prefill_tower_async_submitted": 168,
+      "prefill_tower_async_wait_s": 1.3,
+      "ar_s": 22.05,
+      "e2e_s": 36.942,
+      "peak_ar_alloc_mib": 3495.11,
+      "peak_ar_reserved_mib": 3532.0,
+      "post_close_alloc_mib": 8.189,
+      "post_close_reserved_mib": 24.0,
+      "ram_dense_count": 0,
+      "ram_dense_mib": 0.0,
+      "active_threads": 1,
+      "proc_vm": {
+        "VmHWM_MiB": 4426.15,
+        "VmRSS_MiB": 2729.0,
+        "VmSwap_MiB": 0.51
+      }
+    }
+  ],
+  "hashes": {
+    "src_drama3_optimized_engine.py": "047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157",
+    "s4a_immutable_backup.py": "48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402",
+    "src_inference.py": "e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a",
+    "src_dac_codec.py": "da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4",
+    "candidate_exp23_1b1.py": "91e42b70ce06adf4d89393ad2fb58c689b905de1f31758d04ae45ba419e44682"
+  }
+}

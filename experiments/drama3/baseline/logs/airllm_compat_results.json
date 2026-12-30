@@ -1,0 +1,31 @@
+{
+  "drama3_architectures": [
+    "FishOmniModel"
+  ],
+  "drama3_model_type": "fish_omni",
+  "drama3_quantization_config": {
+    "quant_method": "bsgemm-moe",
+    "weight_block_size": [
+      128,
+      128
+    ],
+    "activation_scheme": "dynamic"
+  },
+  "airllm_arch_overrides_keys": [
+    "BaiChuanForCausalLM",
+    "BaichuanForCausalLM",
+    "ChatGLMForConditionalGeneration",
+    "ChatGLMModel",
+    "InternLMForCausalLM",
+    "KimiK3ForConditionalGeneration",
+    "QWenLMHeadModel",
+    "Qwen3_5ForConditionalGeneration",
+    "Qwen4ExpForConditionalGeneration"
+  ],
+  "in_arch_overrides": false,
+  "autoconfig_error": "ValueError: The checkpoint you are trying to load has model type `fish_omni` but Transformers does not recognize this architecture. This could be because of an issue with the checkpoint, or because your version of Transformers is out of date.\n\nYou can update Transformers with the command `pip install --upgrade transformers`. If this does not work, and the checkpoint is very new, then there may not be a release version that supports this model yet. In this case, you can get the most up-to-date code by installing Transformers from source with the command `pip install git+https://github.com/huggingface/transformers.git`",
+  "automodel_error": "ValueError: The checkpoint you are trying to load has model type `fish_omni` but Transformers does not recognize this architecture. This could be because of an issue with the checkpoint, or because your version of Transformers is out of date.\n\nYou can update Transformers with the command `pip install --upgrade transformers`. If this does not work, and the checkpoint is very new, then there may not be a release version that supports this model yet. In this case, you can get the most up-to-date code by installing Transformers from source with the command `pip install git+https://github.com/huggingface/transformers.git`",
+  "qwen3_5_available_in_transformers": true,
+  "quantizer_error": "ValueError: Unknown quantization type, got bsgemm-moe - supported types are: ['awq', 'bitsandbytes_4bit', 'bitsandbytes_8bit', 'gptq', 'aqlm', 'quanto', 'quark', 'fouroversix', 'fp_quant', 'eetq', 'higgs', 'hqq', 'compressed-tensors', 'fbgemm_fp8', 'torchao', 'bitnet', 'vptq', 'spqr', 'fp8', 'gguf', 'nvfp4', 'mxfp8', 'auto-round', 'mxfp4', 'metal', 'sinq', 'gemma']",
+  "qwen3_5_class": "Qwen3_5MoeForCausalLM"
+}

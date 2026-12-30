@@ -1,0 +1,80 @@
+{
+  "config": {
+    "name": "step4c_C_conservative_hello",
+    "fadvise_mode": "conservative_prefill",
+    "cache_policy": "adaptive_lfu",
+    "cache_cap": 160,
+    "decay_every": 20,
+    "seed": 42
+  },
+  "prompt_rows": 24,
+  "generated_frames": 29,
+  "prefill_time_s": 17.62247402399953,
+  "nvme_prefill_read_mib": 12463.99609375,
+  "fadvise_telemetry": {
+    "fadvise_mode": "conservative_prefill",
+    "prefill_unique_experts": 2731,
+    "prefill_single_hit_experts": 1255,
+    "fadvise_experts_advised": 1096,
+    "fadvise_bytes_advised_mib": 3275.15625,
+    "fadvise_wall_ms": 10.278268000547541,
+    "os_cached_before_mib": 7905.65625,
+    "os_cached_after_mib": 7790.41015625,
+    "os_cached_freed_mib": 115.24609375
+  },
+  "decode_wall_s": 23.965275264999946,
+  "mean_frame_time_s": 0.8253544800002067,
+  "steady_mean_frame_time_s": 0.8166828968930661,
+  "vocoder_time_s": 4.301735196999289,
+  "total_time_s": 46.32977961300094,
+  "peak_ar_vram_allocated_mib": 3475.23779296875,
+  "peak_ar_vram_reserved_mib": 3512.0,
+  "prefill_cache_stats": {
+    "prefill_cache_hits": 0,
+    "prefill_cache_misses": 2731,
+    "prefill_cache_evictions": 2571,
+    "prefill_end_resident_count": 160
+  },
+  "decode_telemetry": {
+    "decode_cache_hits": 1742,
+    "decode_cache_misses": 7538,
+    "decode_cache_hit_rate": 0.1877155172413793,
+    "decode_cache_evictions": 1578,
+    "decode_admission_rejections": 5960,
+    "decode_pcie_h2d_mib": 22619.63427734375,
+    "decode_pcie_h2d_per_frame_mib": 779.9873888739224,
+    "decode_nvme_actual_mib": 11380.7265625,
+    "decode_nvme_per_frame_mib": 392.4388469827586,
+    "preadv_worker_sum_per_frame_ms": 995.9178595564827,
+    "expert_io_wait_per_frame_ms": 432.04938358789593,
+    "expert_compute_enqueue_per_frame_ms": 111.31413437785874,
+    "discarded_reused_in_decode_calls": 976,
+    "discarded_reused_unique_experts": 403,
+    "end_os_cached_mib": 8239.87109375,
+    "end_rss_mib": 4034.12890625
+  },
+  "audio_validation": {
+    "audio_seconds": 1.3467573696145125,
+    "sample_rate": 44100,
+    "waveform_rms": 0.17887097597122192,
+    "waveform_peak_abs": 0.778811514377594,
+    "waveform_has_nan_or_inf": false,
+    "bit_exact_wav_vs_ref": true
+  },
+  "parity": {
+    "frames_compared": 29,
+    "exact_col0_token_matches": 29,
+    "exact_all_codebook_matches": 319,
+    "total_codebook_entries": 319
+  },
+  "memory_summary": {
+    "peak_gpu_allocated_mib": 3463.1318359375,
+    "peak_gpu_reserved_mib": 3512.0,
+    "peak_gpu_max_allocated_mib": 3475.23779296875,
+    "peak_proc_rss_mib": 4034.12890625,
+    "min_ram_available_mib": 7627.0625,
+    "peak_swap_used_mib": 3496.1484375,
+    "avg_cpu_percent": 22.717241379310344
+  },
+  "output_wav": "experiments/optimization/data_movement/step4c_C_hello.wav"
+}

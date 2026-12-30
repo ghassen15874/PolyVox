@@ -1,0 +1,103 @@
+{
+  "reference": "full_numpy_matvec_then_argmax",
+  "blocked_candidates": [
+    {
+      "block_rows": 256,
+      "latency": {
+        "n": 30,
+        "median_ms": 2020.344,
+        "mean_ms": 1976.831,
+        "p90_ms": 2285.985,
+        "std_ms": 302.804,
+        "min_ms": 1490.191,
+        "max_ms": 2670.656
+      },
+      "top1_agreement": true,
+      "reference_top1": 151645,
+      "candidate_top1": 151645,
+      "peak_rss_mib": 1275.96
+    },
+    {
+      "block_rows": 512,
+      "latency": {
+        "n": 30,
+        "median_ms": 1671.047,
+        "mean_ms": 1777.471,
+        "p90_ms": 2169.719,
+        "std_ms": 307.417,
+        "min_ms": 1521.557,
+        "max_ms": 2842.003
+      },
+      "top1_agreement": true,
+      "reference_top1": 151645,
+      "candidate_top1": 151645,
+      "peak_rss_mib": 1279.96
+    },
+    {
+      "block_rows": 1024,
+      "latency": {
+        "n": 30,
+        "median_ms": 1742.39,
+        "mean_ms": 1792.532,
+        "p90_ms": 1924.638,
+        "std_ms": 215.715,
+        "min_ms": 1599.097,
+        "max_ms": 2676.776
+      },
+      "top1_agreement": true,
+      "reference_top1": 151645,
+      "candidate_top1": 151645,
+      "peak_rss_mib": 1287.96
+    },
+    {
+      "block_rows": 2048,
+      "latency": {
+        "n": 30,
+        "median_ms": 2000.063,
+        "mean_ms": 2053.233,
+        "p90_ms": 2421.652,
+        "std_ms": 234.606,
+        "min_ms": 1700.272,
+        "max_ms": 2642.335
+      },
+      "top1_agreement": true,
+      "reference_top1": 151645,
+      "candidate_top1": 151645,
+      "peak_rss_mib": 1287.96
+    },
+    {
+      "block_rows": 4096,
+      "latency": {
+        "n": 30,
+        "median_ms": 1744.343,
+        "mean_ms": 1785.182,
+        "p90_ms": 1924.129,
+        "std_ms": 104.23,
+        "min_ms": 1659.172,
+        "max_ms": 2039.011
+      },
+      "top1_agreement": true,
+      "reference_top1": 151645,
+      "candidate_top1": 151645,
+      "peak_rss_mib": 1287.96
+    },
+    {
+      "block_rows": 8192,
+      "latency": {
+        "n": 30,
+        "median_ms": 1769.581,
+        "mean_ms": 1764.865,
+        "p90_ms": 1899.78,
+        "std_ms": 88.489,
+        "min_ms": 1625.089,
+        "max_ms": 1955.347
+      },
+      "top1_agreement": true,
+      "reference_top1": 151645,
+      "candidate_top1": 151645,
+      "peak_rss_mib": 1287.97
+    }
+  ],
+  "python": "3.13.15 (main, Aug 11 2026, 08:30:27) [GCC 16.2.0]",
+  "platform": "Linux-7.2.15+kali-amd64-x86_64-with-glibc2.43"
+}

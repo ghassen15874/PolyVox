@@ -1,0 +1,937 @@
+{
+  "hashes": {
+    "src_drama3_optimized_engine.py": "047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157",
+    "s4a_immutable_backup.py": "48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402",
+    "src_inference.py": "e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a",
+    "src_dac_codec.py": "da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4"
+  },
+  "fincore_pre": {
+    "total_res_mib": 7317.28,
+    "total_size_mib": 39553.31,
+    "total_pct": 18.5,
+    "codec_res_mib": 1202.29,
+    "codec_size_mib": 1784.42,
+    "codec_pct": 67.38
+  },
+  "fincore_post": {
+    "total_res_mib": 7317.28,
+    "total_size_mib": 39553.31,
+    "total_pct": 18.5,
+    "codec_res_mib": 1202.29,
+    "codec_size_mib": 1784.42,
+    "codec_pct": 67.38
+  },
+  "initial_processes": {
+    "browsers": [
+      {
+        "pid": 217996,
+        "user": "kali",
+        "rss_mib": 2.3,
+        "cpu_pct": 0.0,
+        "comm": "chrome_crashpad"
+      }
+    ],
+    "top_kali_rss": [
+      {
+        "pid": 957194,
+        "rss_mib": 392.3,
+        "cpu_pct": 139.0,
+        "comm": "python"
+      },
+      {
+        "pid": 218546,
+        "rss_mib": 381.7,
+        "cpu_pct": 0.5,
+        "comm": "agy"
+      },
+      {
+        "pid": 218565,
+        "rss_mib": 346.4,
+        "cpu_pct": 13.0,
+        "comm": "antigravity-ide"
+      },
+      {
+        "pid": 218078,
+        "rss_mib": 337.4,
+        "cpu_pct": 2.0,
+        "comm": "antigravity-ide"
+      },
+      {
+        "pid": 218223,
+        "rss_mib": 171.6,
+        "cpu_pct": 0.3,
+        "comm": "antigravity-ide"
+      },
+      {
+        "pid": 217967,
+        "rss_mib": 171.3,
+        "cpu_pct": 0.5,
+        "comm": "antigravity-ide"
+      },
+      {
+        "pid": 233476,
+        "rss_mib": 108.5,
+        "cpu_pct": 0.0,
+        "comm": "pyrefly"
+      },
+      {
+        "pid": 218199,
+        "rss_mib": 78.7,
+        "cpu_pct": 0.1,
+        "comm": "antigravity-ide"
+      },
+      {
+        "pid": 218025,
+        "rss_mib": 77.6,
+        "cpu_pct": 17.9,
+        "comm": "antigravity-ide"
+      },
+      {
+        "pid": 218205,
+        "rss_mib": 54.3,
+        "cpu_pct": 0.4,
+        "comm": "antigravity-ide"
+      },
+      {
+        "pid": 216648,
+        "rss_mib": 37.8,
+        "cpu_pct": 0.0,
+        "comm": "qterminal"
+      },
+      {
+        "pid": 218238,
+        "rss_mib": 36.9,
+        "cpu_pct": 0.0,
+        "comm": "antigravity-ide"
+      }
+    ]
+  },
+  "total_60s_pswpout": 0,
+  "total_60s_pgmajfault": 587,
+  "total_60s_pgsteal_kswapd": 0,
+  "min_MemAvailable_MiB": 12346.95,
+  "max_MemAvailable_MiB": 12453.1,
+  "MemAvailable_spread_MiB": 106.15,
+  "mean_cpu_util_pct": 8.27,
+  "max_gpu_util_pct": 0.0,
+  "mean_nvme_read_mbs": 0.115,
+  "host_stable": true,
+  "samples_5s": [
+    {
+      "sample_idx": 1,
+      "elapsed_s": 5.07,
+      "MemAvailable_MiB": 12395.62,
+      "Cached_MiB": 9490.79,
+      "AnonPages_MiB": 2191.7,
+      "SwapUsed_MiB": 3163.54,
+      "pswpin_delta": 0,
+      "pswpout_delta": 0,
+      "pgmajfault_delta": 2,
+      "pgsteal_kswapd_delta": 0,
+      "cpu_util_pct": 11.96,
+      "cpu_freq_mhz_mean": 1763.9,
+      "load_1m": 1.33,
+      "gpu_util_pct": 0.0,
+      "gpu_vram_used_mib": 8.0,
+      "gpu_temp_c": 40.0,
+      "gpu_sm_clock_mhz": 210.0,
+      "nvme_read_mbs": 0.001,
+      "nvme_write_mbs": 0.254,
+      "browsers_present": [
+        {
+          "pid": 217996,
+          "user": "kali",
+          "rss_mib": 2.3,
+          "cpu_pct": 0.0,
+          "comm": "chrome_crashpad"
+        }
+      ],
+      "top_kali_rss": [
+        {
+          "pid": 957194,
+          "rss_mib": 392.3,
+          "cpu_pct": 26.2,
+          "comm": "python"
+        },
+        {
+          "pid": 218546,
+          "rss_mib": 381.7,
+          "cpu_pct": 0.5,
+          "comm": "agy"
+        },
+        {
+          "pid": 218565,
+          "rss_mib": 345.2,
+          "cpu_pct": 13.0,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218078,
+          "rss_mib": 337.8,
+          "cpu_pct": 2.0,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218223,
+          "rss_mib": 171.6,
+          "cpu_pct": 0.3,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 217967,
+          "rss_mib": 171.3,
+          "cpu_pct": 0.5,
+          "comm": "antigravity-ide"
+        }
+      ]
+    },
+    {
+      "sample_idx": 2,
+      "elapsed_s": 10.13,
+      "MemAvailable_MiB": 12383.5,
+      "Cached_MiB": 9501.22,
+      "AnonPages_MiB": 2213.12,
+      "SwapUsed_MiB": 3163.54,
+      "pswpin_delta": 1,
+      "pswpout_delta": 0,
+      "pgmajfault_delta": 4,
+      "pgsteal_kswapd_delta": 0,
+      "cpu_util_pct": 13.17,
+      "cpu_freq_mhz_mean": 3019.7,
+      "load_1m": 1.3,
+      "gpu_util_pct": 0.0,
+      "gpu_vram_used_mib": 8.0,
+      "gpu_temp_c": 40.0,
+      "gpu_sm_clock_mhz": 210.0,
+      "nvme_read_mbs": 0.002,
+      "nvme_write_mbs": 0.074,
+      "browsers_present": [
+        {
+          "pid": 217996,
+          "user": "kali",
+          "rss_mib": 2.3,
+          "cpu_pct": 0.0,
+          "comm": "chrome_crashpad"
+        }
+      ],
+      "top_kali_rss": [
+        {
+          "pid": 957194,
+          "rss_mib": 392.3,
+          "cpu_pct": 14.5,
+          "comm": "python"
+        },
+        {
+          "pid": 218546,
+          "rss_mib": 381.7,
+          "cpu_pct": 0.5,
+          "comm": "agy"
+        },
+        {
+          "pid": 218565,
+          "rss_mib": 347.8,
+          "cpu_pct": 13.0,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218078,
+          "rss_mib": 344.7,
+          "cpu_pct": 2.0,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218223,
+          "rss_mib": 175.5,
+          "cpu_pct": 0.3,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 217967,
+          "rss_mib": 171.9,
+          "cpu_pct": 0.5,
+          "comm": "antigravity-ide"
+        }
+      ]
+    },
+    {
+      "sample_idx": 3,
+      "elapsed_s": 15.19,
+      "MemAvailable_MiB": 12346.95,
+      "Cached_MiB": 9506.42,
+      "AnonPages_MiB": 2213.76,
+      "SwapUsed_MiB": 3160.63,
+      "pswpin_delta": 1437,
+      "pswpout_delta": 0,
+      "pgmajfault_delta": 527,
+      "pgsteal_kswapd_delta": 0,
+      "cpu_util_pct": 14.75,
+      "cpu_freq_mhz_mean": 2541.6,
+      "load_1m": 1.35,
+      "gpu_util_pct": 0.0,
+      "gpu_vram_used_mib": 8.0,
+      "gpu_temp_c": 40.0,
+      "gpu_sm_clock_mhz": 210.0,
+      "nvme_read_mbs": 1.352,
+      "nvme_write_mbs": 0.087,
+      "browsers_present": [
+        {
+          "pid": 217996,
+          "user": "kali",
+          "rss_mib": 2.3,
+          "cpu_pct": 0.0,
+          "comm": "chrome_crashpad"
+        }
+      ],
+      "top_kali_rss": [
+        {
+          "pid": 957194,
+          "rss_mib": 392.3,
+          "cpu_pct": 10.0,
+          "comm": "python"
+        },
+        {
+          "pid": 218546,
+          "rss_mib": 387.1,
+          "cpu_pct": 0.5,
+          "comm": "agy"
+        },
+        {
+          "pid": 218565,
+          "rss_mib": 349.0,
+          "cpu_pct": 13.0,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218078,
+          "rss_mib": 338.6,
+          "cpu_pct": 2.0,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218223,
+          "rss_mib": 176.0,
+          "cpu_pct": 0.3,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 217967,
+          "rss_mib": 171.3,
+          "cpu_pct": 0.5,
+          "comm": "antigravity-ide"
+        }
+      ]
+    },
+    {
+      "sample_idx": 4,
+      "elapsed_s": 20.25,
+      "MemAvailable_MiB": 12408.32,
+      "Cached_MiB": 9481.37,
+      "AnonPages_MiB": 2209.94,
+      "SwapUsed_MiB": 3160.59,
+      "pswpin_delta": 0,
+      "pswpout_delta": 0,
+      "pgmajfault_delta": 13,
+      "pgsteal_kswapd_delta": 0,
+      "cpu_util_pct": 6.27,
+      "cpu_freq_mhz_mean": 610.9,
+      "load_1m": 1.33,
+      "gpu_util_pct": 0.0,
+      "gpu_vram_used_mib": 8.0,
+      "gpu_temp_c": 40.0,
+      "gpu_sm_clock_mhz": 210.0,
+      "nvme_read_mbs": 0.002,
+      "nvme_write_mbs": 0.018,
+      "browsers_present": [
+        {
+          "pid": 217996,
+          "user": "kali",
+          "rss_mib": 2.3,
+          "cpu_pct": 0.0,
+          "comm": "chrome_crashpad"
+        }
+      ],
+      "top_kali_rss": [
+        {
+          "pid": 957194,
+          "rss_mib": 392.3,
+          "cpu_pct": 7.7,
+          "comm": "python"
+        },
+        {
+          "pid": 218546,
+          "rss_mib": 387.1,
+          "cpu_pct": 0.5,
+          "comm": "agy"
+        },
+        {
+          "pid": 218565,
+          "rss_mib": 346.0,
+          "cpu_pct": 13.0,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218078,
+          "rss_mib": 338.2,
+          "cpu_pct": 2.0,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218223,
+          "rss_mib": 174.8,
+          "cpu_pct": 0.3,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 217967,
+          "rss_mib": 171.9,
+          "cpu_pct": 0.5,
+          "comm": "antigravity-ide"
+        }
+      ]
+    },
+    {
+      "sample_idx": 5,
+      "elapsed_s": 25.31,
+      "MemAvailable_MiB": 12398.56,
+      "Cached_MiB": 9481.38,
+      "AnonPages_MiB": 2203.91,
+      "SwapUsed_MiB": 3160.59,
+      "pswpin_delta": 0,
+      "pswpout_delta": 0,
+      "pgmajfault_delta": 2,
+      "pgsteal_kswapd_delta": 0,
+      "cpu_util_pct": 7.19,
+      "cpu_freq_mhz_mean": 2825.7,
+      "load_1m": 1.3,
+      "gpu_util_pct": 0.0,
+      "gpu_vram_used_mib": 8.0,
+      "gpu_temp_c": 40.0,
+      "gpu_sm_clock_mhz": 210.0,
+      "nvme_read_mbs": 0.001,
+      "nvme_write_mbs": 0.0,
+      "browsers_present": [
+        {
+          "pid": 217996,
+          "user": "kali",
+          "rss_mib": 2.3,
+          "cpu_pct": 0.0,
+          "comm": "chrome_crashpad"
+        }
+      ],
+      "top_kali_rss": [
+        {
+          "pid": 957194,
+          "rss_mib": 392.3,
+          "cpu_pct": 6.2,
+          "comm": "python"
+        },
+        {
+          "pid": 218546,
+          "rss_mib": 387.1,
+          "cpu_pct": 0.5,
+          "comm": "agy"
+        },
+        {
+          "pid": 218565,
+          "rss_mib": 345.4,
+          "cpu_pct": 13.0,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218078,
+          "rss_mib": 338.7,
+          "cpu_pct": 2.0,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218223,
+          "rss_mib": 174.9,
+          "cpu_pct": 0.3,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 217967,
+          "rss_mib": 171.9,
+          "cpu_pct": 0.5,
+          "comm": "antigravity-ide"
+        }
+      ]
+    },
+    {
+      "sample_idx": 6,
+      "elapsed_s": 30.38,
+      "MemAvailable_MiB": 12412.11,
+      "Cached_MiB": 9475.25,
+      "AnonPages_MiB": 2204.32,
+      "SwapUsed_MiB": 3160.59,
+      "pswpin_delta": 0,
+      "pswpout_delta": 0,
+      "pgmajfault_delta": 1,
+      "pgsteal_kswapd_delta": 0,
+      "cpu_util_pct": 6.38,
+      "cpu_freq_mhz_mean": 2827.0,
+      "load_1m": 1.52,
+      "gpu_util_pct": 0.0,
+      "gpu_vram_used_mib": 8.0,
+      "gpu_temp_c": 40.0,
+      "gpu_sm_clock_mhz": 210.0,
+      "nvme_read_mbs": 0.0,
+      "nvme_write_mbs": 1.748,
+      "browsers_present": [
+        {
+          "pid": 217996,
+          "user": "kali",
+          "rss_mib": 2.3,
+          "cpu_pct": 0.0,
+          "comm": "chrome_crashpad"
+        }
+      ],
+      "top_kali_rss": [
+        {
+          "pid": 957194,
+          "rss_mib": 392.3,
+          "cpu_pct": 5.2,
+          "comm": "python"
+        },
+        {
+          "pid": 218546,
+          "rss_mib": 387.1,
+          "cpu_pct": 0.5,
+          "comm": "agy"
+        },
+        {
+          "pid": 218565,
+          "rss_mib": 345.4,
+          "cpu_pct": 13.0,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218078,
+          "rss_mib": 338.9,
+          "cpu_pct": 2.0,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218223,
+          "rss_mib": 174.9,
+          "cpu_pct": 0.3,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 217967,
+          "rss_mib": 172.0,
+          "cpu_pct": 0.5,
+          "comm": "antigravity-ide"
+        }
+      ]
+    },
+    {
+      "sample_idx": 7,
+      "elapsed_s": 35.44,
+      "MemAvailable_MiB": 12415.62,
+      "Cached_MiB": 9475.39,
+      "AnonPages_MiB": 2200.91,
+      "SwapUsed_MiB": 3160.59,
+      "pswpin_delta": 0,
+      "pswpout_delta": 0,
+      "pgmajfault_delta": 2,
+      "pgsteal_kswapd_delta": 0,
+      "cpu_util_pct": 6.58,
+      "cpu_freq_mhz_mean": 609.4,
+      "load_1m": 1.47,
+      "gpu_util_pct": 0.0,
+      "gpu_vram_used_mib": 8.0,
+      "gpu_temp_c": 39.0,
+      "gpu_sm_clock_mhz": 210.0,
+      "nvme_read_mbs": 0.001,
+      "nvme_write_mbs": 0.251,
+      "browsers_present": [
+        {
+          "pid": 217996,
+          "user": "kali",
+          "rss_mib": 2.3,
+          "cpu_pct": 0.0,
+          "comm": "chrome_crashpad"
+        }
+      ],
+      "top_kali_rss": [
+        {
+          "pid": 957194,
+          "rss_mib": 392.3,
+          "cpu_pct": 4.5,
+          "comm": "python"
+        },
+        {
+          "pid": 218546,
+          "rss_mib": 387.1,
+          "cpu_pct": 0.5,
+          "comm": "agy"
+        },
+        {
+          "pid": 218565,
+          "rss_mib": 345.4,
+          "cpu_pct": 13.0,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218078,
+          "rss_mib": 339.9,
+          "cpu_pct": 2.0,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218223,
+          "rss_mib": 174.9,
+          "cpu_pct": 0.3,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 217967,
+          "rss_mib": 171.5,
+          "cpu_pct": 0.5,
+          "comm": "antigravity-ide"
+        }
+      ]
+    },
+    {
+      "sample_idx": 8,
+      "elapsed_s": 40.5,
+      "MemAvailable_MiB": 12398.25,
+      "Cached_MiB": 9473.4,
+      "AnonPages_MiB": 2204.77,
+      "SwapUsed_MiB": 3160.59,
+      "pswpin_delta": 0,
+      "pswpout_delta": 0,
+      "pgmajfault_delta": 4,
+      "pgsteal_kswapd_delta": 0,
+      "cpu_util_pct": 7.5,
+      "cpu_freq_mhz_mean": 3607.4,
+      "load_1m": 1.44,
+      "gpu_util_pct": 0.0,
+      "gpu_vram_used_mib": 8.0,
+      "gpu_temp_c": 39.0,
+      "gpu_sm_clock_mhz": 210.0,
+      "nvme_read_mbs": 0.002,
+      "nvme_write_mbs": 0.005,
+      "browsers_present": [
+        {
+          "pid": 217996,
+          "user": "kali",
+          "rss_mib": 2.3,
+          "cpu_pct": 0.0,
+          "comm": "chrome_crashpad"
+        }
+      ],
+      "top_kali_rss": [
+        {
+          "pid": 957194,
+          "rss_mib": 392.3,
+          "cpu_pct": 3.9,
+          "comm": "python"
+        },
+        {
+          "pid": 218546,
+          "rss_mib": 387.1,
+          "cpu_pct": 0.5,
+          "comm": "agy"
+        },
+        {
+          "pid": 218565,
+          "rss_mib": 347.2,
+          "cpu_pct": 13.0,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218078,
+          "rss_mib": 339.9,
+          "cpu_pct": 2.0,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218223,
+          "rss_mib": 174.9,
+          "cpu_pct": 0.3,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 217967,
+          "rss_mib": 172.1,
+          "cpu_pct": 0.5,
+          "comm": "antigravity-ide"
+        }
+      ]
+    },
+    {
+      "sample_idx": 9,
+      "elapsed_s": 45.57,
+      "MemAvailable_MiB": 12437.68,
+      "Cached_MiB": 9465.5,
+      "AnonPages_MiB": 2197.83,
+      "SwapUsed_MiB": 3158.27,
+      "pswpin_delta": 0,
+      "pswpout_delta": 0,
+      "pgmajfault_delta": 2,
+      "pgsteal_kswapd_delta": 0,
+      "cpu_util_pct": 6.67,
+      "cpu_freq_mhz_mean": 3397.5,
+      "load_1m": 1.32,
+      "gpu_util_pct": 0.0,
+      "gpu_vram_used_mib": 8.0,
+      "gpu_temp_c": 40.0,
+      "gpu_sm_clock_mhz": 210.0,
+      "nvme_read_mbs": 0.001,
+      "nvme_write_mbs": 0.32,
+      "browsers_present": [
+        {
+          "pid": 217996,
+          "user": "kali",
+          "rss_mib": 2.3,
+          "cpu_pct": 0.0,
+          "comm": "chrome_crashpad"
+        }
+      ],
+      "top_kali_rss": [
+        {
+          "pid": 957194,
+          "rss_mib": 392.3,
+          "cpu_pct": 3.5,
+          "comm": "python"
+        },
+        {
+          "pid": 218546,
+          "rss_mib": 383.0,
+          "cpu_pct": 0.5,
+          "comm": "agy"
+        },
+        {
+          "pid": 218565,
+          "rss_mib": 344.1,
+          "cpu_pct": 13.0,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218078,
+          "rss_mib": 340.4,
+          "cpu_pct": 2.0,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218223,
+          "rss_mib": 174.7,
+          "cpu_pct": 0.3,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 217967,
+          "rss_mib": 172.1,
+          "cpu_pct": 0.5,
+          "comm": "antigravity-ide"
+        }
+      ]
+    },
+    {
+      "sample_idx": 10,
+      "elapsed_s": 50.63,
+      "MemAvailable_MiB": 12417.95,
+      "Cached_MiB": 9465.01,
+      "AnonPages_MiB": 2199.29,
+      "SwapUsed_MiB": 3158.27,
+      "pswpin_delta": 8,
+      "pswpout_delta": 0,
+      "pgmajfault_delta": 11,
+      "pgsteal_kswapd_delta": 0,
+      "cpu_util_pct": 6.2,
+      "cpu_freq_mhz_mean": 853.2,
+      "load_1m": 1.3,
+      "gpu_util_pct": 0.0,
+      "gpu_vram_used_mib": 8.0,
+      "gpu_temp_c": 40.0,
+      "gpu_sm_clock_mhz": 210.0,
+      "nvme_read_mbs": 0.008,
+      "nvme_write_mbs": 0.025,
+      "browsers_present": [
+        {
+          "pid": 217996,
+          "user": "kali",
+          "rss_mib": 2.3,
+          "cpu_pct": 0.0,
+          "comm": "chrome_crashpad"
+        }
+      ],
+      "top_kali_rss": [
+        {
+          "pid": 957194,
+          "rss_mib": 392.3,
+          "cpu_pct": 3.1,
+          "comm": "python"
+        },
+        {
+          "pid": 218546,
+          "rss_mib": 383.0,
+          "cpu_pct": 0.5,
+          "comm": "agy"
+        },
+        {
+          "pid": 218565,
+          "rss_mib": 344.1,
+          "cpu_pct": 13.0,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218078,
+          "rss_mib": 340.8,
+          "cpu_pct": 2.0,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218223,
+          "rss_mib": 174.7,
+          "cpu_pct": 0.3,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 217967,
+          "rss_mib": 171.6,
+          "cpu_pct": 0.5,
+          "comm": "antigravity-ide"
+        }
+      ]
+    },
+    {
+      "sample_idx": 11,
+      "elapsed_s": 55.68,
+      "MemAvailable_MiB": 12453.1,
+      "Cached_MiB": 9456.89,
+      "AnonPages_MiB": 2199.64,
+      "SwapUsed_MiB": 3158.23,
+      "pswpin_delta": 4,
+      "pswpout_delta": 0,
+      "pgmajfault_delta": 13,
+      "pgsteal_kswapd_delta": 0,
+      "cpu_util_pct": 6.79,
+      "cpu_freq_mhz_mean": 2811.4,
+      "load_1m": 1.43,
+      "gpu_util_pct": 0.0,
+      "gpu_vram_used_mib": 8.0,
+      "gpu_temp_c": 39.0,
+      "gpu_sm_clock_mhz": 210.0,
+      "nvme_read_mbs": 0.004,
+      "nvme_write_mbs": 0.005,
+      "browsers_present": [
+        {
+          "pid": 217996,
+          "user": "kali",
+          "rss_mib": 2.3,
+          "cpu_pct": 0.0,
+          "comm": "chrome_crashpad"
+        }
+      ],
+      "top_kali_rss": [
+        {
+          "pid": 957194,
+          "rss_mib": 392.3,
+          "cpu_pct": 2.9,
+          "comm": "python"
+        },
+        {
+          "pid": 218546,
+          "rss_mib": 383.1,
+          "cpu_pct": 0.5,
+          "comm": "agy"
+        },
+        {
+          "pid": 218565,
+          "rss_mib": 343.8,
+          "cpu_pct": 13.0,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218078,
+          "rss_mib": 341.3,
+          "cpu_pct": 2.0,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218223,
+          "rss_mib": 174.7,
+          "cpu_pct": 0.3,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 217967,
+          "rss_mib": 171.7,
+          "cpu_pct": 0.5,
+          "comm": "antigravity-ide"
+        }
+      ]
+    },
+    {
+      "sample_idx": 12,
+      "elapsed_s": 60.74,
+      "MemAvailable_MiB": 12428.37,
+      "Cached_MiB": 9456.93,
+      "AnonPages_MiB": 2200.74,
+      "SwapUsed_MiB": 3158.23,
+      "pswpin_delta": 0,
+      "pswpout_delta": 0,
+      "pgmajfault_delta": 6,
+      "pgsteal_kswapd_delta": 0,
+      "cpu_util_pct": 5.77,
+      "cpu_freq_mhz_mean": 2826.3,
+      "load_1m": 1.32,
+      "gpu_util_pct": 0.0,
+      "gpu_vram_used_mib": 8.0,
+      "gpu_temp_c": 39.0,
+      "gpu_sm_clock_mhz": 210.0,
+      "nvme_read_mbs": 0.002,
+      "nvme_write_mbs": 0.0,
+      "browsers_present": [
+        {
+          "pid": 217996,
+          "user": "kali",
+          "rss_mib": 2.3,
+          "cpu_pct": 0.0,
+          "comm": "chrome_crashpad"
+        }
+      ],
+      "top_kali_rss": [
+        {
+          "pid": 957194,
+          "rss_mib": 392.3,
+          "cpu_pct": 2.6,
+          "comm": "python"
+        },
+        {
+          "pid": 218546,
+          "rss_mib": 383.1,
+          "cpu_pct": 0.5,
+          "comm": "agy"
+        },
+        {
+          "pid": 218565,
+          "rss_mib": 343.8,
+          "cpu_pct": 13.0,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218078,
+          "rss_mib": 341.7,
+          "cpu_pct": 2.0,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218223,
+          "rss_mib": 174.7,
+          "cpu_pct": 0.3,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 217967,
+          "rss_mib": 172.2,
+          "cpu_pct": 0.5,
+          "comm": "antigravity-ide"
+        }
+      ]
+    }
+  ]
+}

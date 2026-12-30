@@ -1,0 +1,23 @@
+{
+  "prompt_rows": 38,
+  "generated_frames": 120,
+  "audio_seconds": 5.572789115646258,
+  "sample_rate": 44100,
+  "prefill_time_s": 29.83279889900001,
+  "mean_frame_time_s": 3.673589537141669,
+  "vocoder_time_s": 6.174691279999934,
+  "total_time_s": 480.406299951,
+  "total_ssd_bytes_read_gib": 702.8015556335449,
+  "peak_ar_vram_mib": 329.74560546875,
+  "peak_total_vram_mib": 2213.296875,
+  "output_wav": "/home/kali/Desktop/Drama3-AirLLM/experiments/inference_tests/drama3_real_out.wav",
+  "memory_summary": {
+    "peak_gpu_allocated_mib": 253.14404296875,
+    "peak_gpu_reserved_mib": 404.0,
+    "peak_gpu_max_allocated_mib": 329.74560546875,
+    "peak_proc_rss_mib": 13118.40234375,
+    "min_ram_available_mib": 10063.3046875,
+    "peak_swap_used_mib": 4285.5,
+    "avg_cpu_percent": 19.801652892561982
+  }
+}

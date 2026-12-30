@@ -1,0 +1,57 @@
+{
+  "gate_a_real_prefill_layers": 40,
+  "gate_a_real_experts_checked": 2731,
+  "gate_a_synthetic": {
+    "synthetic_cases_ok": true,
+    "cases": [
+      {
+        "case": "empty",
+        "seq_len": 0,
+        "hit_experts": 0,
+        "ok": true
+      },
+      {
+        "case": "seq2_rand",
+        "seq_len": 2,
+        "hit_experts": 16,
+        "ok": true
+      },
+      {
+        "case": "seq24_rand",
+        "seq_len": 24,
+        "hit_experts": 134,
+        "ok": true
+      },
+      {
+        "case": "seq24_dups",
+        "seq_len": 24,
+        "hit_experts": 12,
+        "ok": true
+      },
+      {
+        "case": "all_same",
+        "seq_len": 24,
+        "hit_experts": 1,
+        "ok": true
+      },
+      {
+        "case": "seq160_growth",
+        "seq_len": 160,
+        "hit_experts": 253,
+        "ok": true
+      }
+    ]
+  },
+  "gate_b_l0_expert_swiglu_and_index_add_bitwise_equal": 79,
+  "gate_b_all_40_prefill_layers_bitwise_equal": true,
+  "gate_b_max_layer_abs_diff": 0.0,
+  "gate_b_h_all_bitwise_equal": true,
+  "gate_b_prefill_cache_equal": true,
+  "gate_b_prefill_cache": {
+    "step_counter": 2731,
+    "hits": 0,
+    "misses": 2731,
+    "admissions": 2731,
+    "evictions": 2571
+  }
+}

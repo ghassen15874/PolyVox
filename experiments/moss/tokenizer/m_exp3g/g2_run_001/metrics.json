@@ -1,0 +1,337 @@
+{
+  "experiment": "M-Exp3G G2",
+  "run_id": "2a5a178a-9ea4-4478-a7b4-0e24b3ac22c0",
+  "final_decision": "SAFETY_ABORT",
+  "g2a": {
+    "completed_states": 5,
+    "expected_states": 20,
+    "interrupted_started_states": 1,
+    "last_successful_global_state_index": 4,
+    "all_20_completed": false,
+    "exact_vector_matches": 5,
+    "top1_matches": 5,
+    "top5_full_overlap_matches": 5,
+    "top10_full_overlap_matches": 5,
+    "maximum_absolute_error": 0.0,
+    "maximum_mean_absolute_error": 0.0,
+    "maximum_rms_error": 0.0,
+    "fp16_total_ms": 14708.013109993772,
+    "fp32_total_ms": 612.2171460010577,
+    "aggregate_speedup": 24.024177052317253,
+    "median_per_state_speedup": 23.094026791767217,
+    "median_fp16_ms": 2934.612532000756,
+    "median_fp32_ms": 131.40018199919723,
+    "per_state": [
+      {
+        "global_state_index": 0,
+        "fixture_id": "short_en",
+        "hidden_state_index": 0,
+        "fp16_ms": 3534.701178999967,
+        "fp32_ms": 140.75974300067173,
+        "speedup": 25.111591593223487,
+        "exact_vector_match": true,
+        "top1_match": true,
+        "top5_full_overlap": true,
+        "top10_full_overlap": true,
+        "max_abs_error": 0.0,
+        "mean_abs_error": 0.0,
+        "rms_error": 0.0
+      },
+      {
+        "global_state_index": 1,
+        "fixture_id": "short_en",
+        "hidden_state_index": 1,
+        "fp16_ms": 3160.18533299939,
+        "fp32_ms": 136.8399440034409,
+        "speedup": 23.094026791767217,
+        "exact_vector_match": true,
+        "top1_match": true,
+        "top5_full_overlap": true,
+        "top10_full_overlap": true,
+        "max_abs_error": 0.0,
+        "mean_abs_error": 0.0,
+        "rms_error": 0.0
+      },
+      {
+        "global_state_index": 2,
+        "fixture_id": "short_en",
+        "hidden_state_index": 2,
+        "fp16_ms": 2886.4928479961236,
+        "fp32_ms": 131.40018199919723,
+        "speedup": 21.96719063915572,
+        "exact_vector_match": true,
+        "top1_match": true,
+        "top5_full_overlap": true,
+        "top10_full_overlap": true,
+        "max_abs_error": 0.0,
+        "mean_abs_error": 0.0,
+        "rms_error": 0.0
+      },
+      {
+        "global_state_index": 3,
+        "fixture_id": "short_en",
+        "hidden_state_index": 3,
+        "fp16_ms": 2934.612532000756,
+        "fp32_ms": 102.14127600193024,
+        "speedup": 28.730917087283093,
+        "exact_vector_match": true,
+        "top1_match": true,
+        "top5_full_overlap": true,
+        "top10_full_overlap": true,
+        "max_abs_error": 0.0,
+        "mean_abs_error": 0.0,
+        "rms_error": 0.0
+      },
+      {
+        "global_state_index": 4,
+        "fixture_id": "long_en",
+        "hidden_state_index": 0,
+        "fp16_ms": 2192.021217997535,
+        "fp32_ms": 101.0760009958176,
+        "speedup": 21.686861336038003,
+        "exact_vector_match": true,
+        "top1_match": true,
+        "top5_full_overlap": true,
+        "top10_full_overlap": true,
+        "max_abs_error": 0.0,
+        "mean_abs_error": 0.0,
+        "rms_error": 0.0
+      }
+    ],
+    "coexistence_hold_s": 30.014575506000256,
+    "backbone_load_s": 4.963782973005436,
+    "fp32_conversion_ms": 3814.4037750025745,
+    "fp32_head_bytes": 2550136832,
+    "safety_abort": {
+      "schema_version": 1,
+      "run_id": "2a5a178a-9ea4-4478-a7b4-0e24b3ac22c0",
+      "exception_type": "MemoryError",
+      "exception_message": "PSI full avg10 >= 5.0% sustained 5.500s; observed 6.45%",
+      "exact_exception": "MemoryError: PSI full avg10 >= 5.0% sustained 5.500s; observed 6.45%",
+      "guard_name": "memory_psi_full_avg10",
+      "guard_reason": "PSI full avg10 >= 5.0% sustained 5.500s; observed 6.45%",
+      "guard_threshold": {
+        "minimum_percent": 5.0,
+        "sustained_seconds": 5.0
+      },
+      "observed_guard_measurements": {
+        "MemAvailable_MiB": 8206.5625,
+        "psi_full_avg10_percent": 6.45,
+        "swap_rolling_10s_MiB": {
+          "in": 11.09765625,
+          "out": 15.5546875
+        }
+      },
+      "wall_clock_timestamp": {
+        "unix": 1796932661.20928,
+        "utc": "2026-12-10T19:57:41.209282+00:00",
+        "local": "2026-12-10T14:57:41.209294-05:00"
+      },
+      "monotonic_timestamp": 38027.452975981,
+      "last_successful_global_state_index": 4,
+      "currently_executing": {
+        "fixture_id": "long_en",
+        "hidden_state_index": 1,
+        "global_state_index": 5
+      },
+      "latest_sampler_observation": {
+        "time": {
+          "unix": 1796932661.147451,
+          "utc": "2026-12-10T19:57:41.147453+00:00",
+          "local": "2026-12-10T14:57:41.147463-05:00"
+        },
+        "elapsed_s": 57.5,
+        "meminfo": {
+          "MemTotal_MiB": 15778.8438,
+          "MemFree_MiB": 1472.4531,
+          "MemAvailable_MiB": 8206.5625,
+          "Buffers_MiB": 52.7422,
+          "Cached_MiB": 7158.9531,
+          "SwapCached_MiB": 44.0586,
+          "Active_MiB": 10669.2617,
+          "Inactive_MiB": 2662.4727,
+          "Active(anon)_MiB": 5792.3633,
+          "Inactive(anon)_MiB": 721.5781,
+          "Active(file)_MiB": 4876.8984,
+          "Inactive(file)_MiB": 1940.8945,
+          "Unevictable_MiB": 175.9141,
+          "Mlocked_MiB": 0.2578,
+          "SwapTotal_MiB": 16165.9961,
+          "SwapFree_MiB": 15707.8281,
+          "Zswap_MiB": 0.0,
+          "Zswapped_MiB": 0.0,
+          "Dirty_MiB": 5.9531,
+          "Writeback_MiB": 0.0,
+          "AnonPages_MiB": 6268.6914,
+          "Mapped_MiB": 3186.4688,
+          "Shmem_MiB": 394.0156,
+          "KReclaimable_MiB": 253.168,
+          "Slab_MiB": 435.5117,
+          "SReclaimable_MiB": 253.168,
+          "SUnreclaim_MiB": 182.3438,
+          "KernelStack_MiB": 15.2812,
+          "PageTables_MiB": 62.582,
+          "SecPageTables_MiB": 3.4648,
+          "NFS_Unstable_MiB": 0.0,
+          "Bounce_MiB": 0.0,
+          "WritebackTmp_MiB": 0.0,
+          "CommitLimit_MiB": 24055.418,
+          "Committed_AS_MiB": 19350.9688,
+          "VmallocTotal_MiB": 33554431.999,
+          "VmallocUsed_MiB": 147.9922,
+          "VmallocChunk_MiB": 0.0,
+          "Percpu_MiB": 7.875,
+          "HardwareCorrupted_MiB": 0.0,
+          "AnonHugePages_MiB": 4216.0,
+          "ShmemHugePages_MiB": 220.0,
+          "ShmemPmdMapped_MiB": 0.0,
+          "FileHugePages_MiB": 218.0,
+          "FilePmdMapped_MiB": 166.0,
+          "CmaTotal_MiB": 0.0,
+          "CmaFree_MiB": 0.0,
+          "Unaccepted_MiB": 0.0,
+          "Balloon_MiB": 0.0,
+          "GPUActive_MiB": 0.0,
+          "GPUReclaim_MiB": 0.0,
+          "HugePages_Total_MiB": 0.0,
+          "HugePages_Free_MiB": 0.0,
+          "HugePages_Rsvd_MiB": 0.0,
+          "HugePages_Surp_MiB": 0.0,
+          "Hugepagesize_MiB": 2.0,
+          "Hugetlb_MiB": 0.0,
+          "DirectMap4k_MiB": 3243.6875,
+          "DirectMap2M_MiB": 12924.0,
+          "DirectMap1G_MiB": 0.0
+        },
+        "vmstat": {
+          "pgsteal_kswapd": 61290017,
+          "pgsteal_direct": 1793423,
+          "pgscan_kswapd": 69095223,
+          "pgscan_direct": 7255474,
+          "pswpin": 200736,
+          "pswpout": 469818,
+          "pgfault": 246857115,
+          "pgmajfault": 272844,
+          "compact_stall": 126104
+        },
+        "psi": {
+          "some": {
+            "avg10": 6.45,
+            "avg60": 2.14,
+            "avg300": 0.53,
+            "total": 81128917
+          },
+          "full": {
+            "avg10": 6.45,
+            "avg60": 2.14,
+            "avg300": 0.53,
+            "total": 79287171
+          }
+        },
+        "swap_delta_since_previous_sample_MiB": {
+          "in": 0.0391,
+          "out": 0.0
+        },
+        "swap_rolling_10s_MiB": {
+          "in": 11.0977,
+          "out": 15.5547
+        },
+        "process": {
+          "status": {
+            "VmSize": "17830392 kB",
+            "VmHWM": "8050920 kB",
+            "VmRSS": "7134304 kB",
+            "Threads": "12"
+          },
+          "smaps_rollup_MiB": {
+            "Rss": 6966.133,
+            "Pss": 6955.66,
+            "Pss_Anon": 4367.332,
+            "Pss_File": 2574.262,
+            "Private_Clean": 2570.051,
+            "Private_Dirty": 4384.703,
+            "Anonymous": 4367.332,
+            "Swap": 0.0
+          },
+          "proc_stat_minflt": 1498954,
+          "proc_stat_majflt": 609,
+          "proc_io": {
+            "rchar": 13990901603,
+            "wchar": 801688,
+            "syscr": 12695,
+            "syscw": 2961,
+            "read_bytes": 15647334400,
+            "write_bytes": 1130496,
+            "cancelled_write_bytes": 0
+          },
+          "getrusage": {
+            "utime_s": 30.786597,
+            "stime_s": 21.363437,
+            "maxrss_platform_units": 8050920,
+            "minor_faults": 1502092,
+            "major_faults": 609,
+            "inblock": 30556368,
+            "oublock": 2208
+          }
+        },
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+          "total_MiB": 4096,
+          "used_MiB": 2330,
+          "free_MiB": 1568,
+          "utilization_percent": 0
+        }
+      }
+    }
+  },
+  "resource_metrics": {
+    "sampler_samples": 116,
+    "min_MemAvailable_MiB": 7451.1797,
+    "max_PSI_full_avg10_percent": 6.45,
+    "max_rolling_10s_swap_in_plus_out_MiB": 108.3633,
+    "sum_sampled_swap_in_MiB": 11.3553,
+    "sum_sampled_swap_out_MiB": 107.2813,
+    "vmstat_swap_delta": {
+      "pswpin_delta_MiB": 11.35546875,
+      "pswpout_delta_MiB": 107.28125
+    },
+    "peak_process_RSS_MiB": 7690.719,
+    "peak_process_PSS_MiB": 7680.348,
+    "peak_process_VmHWM_MiB": 7862.2265625,
+    "peak_GPU_used_MiB": 2330,
+    "peak_GPU_free_MiB": 1568
+  },
+  "recovery": {
+    "samples": 121,
+    "observed_span_s": 60.00011706352234,
+    "MemAvailable_min_median_max_MiB": [
+      12208.168,
+      12273.4961,
+      12393.0586
+    ],
+    "PSI_full_avg10_min_max_percent": [
+      0.01,
+      6.55
+    ],
+    "last_MemAvailable_MiB": 12346.5586,
+    "last_PSI_full_avg10_percent": 0.01,
+    "swap_vmstat_delta": {
+      "pswpin_delta_MiB": 0.46484375,
+      "pswpout_delta_MiB": 0.0
+    }
+  },
+  "integrity": {
+    "g2a_protected_assets_and_fixtures_unchanged": true,
+    "moss_tts_model_files_unchanged": 22,
+    "moss_audio_tokenizer_v2_files_unchanged": 15,
+    "extracted_assets_unchanged": 79,
+    "g1_artifacts_unchanged": 172
+  },
+  "generation": {
+    "status": "NOT_RUN_BLOCKED_BY_G2A_SAFETY_ABORT",
+    "actual_fp32_autoregressive_generation": false,
+    "audio_heads_used": false,
+    "tokenizer_v2_loaded": false,
+    "wav_generated": false
+  }
+}

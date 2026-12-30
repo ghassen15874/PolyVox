@@ -1,0 +1,432 @@
+{
+  "decision": "CONDITIONAL GO",
+  "abort_reason": "Stage C FP32 conversion completed, then the conservative global memory PSI full avg10 threshold (1.0%) tripped at 1.22% for three sampler observations. RAM remained >11.7 GiB and swap activity was negligible; Stage D was not started, so backbone+FP32 coexistence remains unproven.",
+  "stage_results": {
+    "stage_b_backbone_only": {
+      "prefill_ms": 1230.909,
+      "decode_ms": [
+        220.306,
+        159.064,
+        140.9
+      ],
+      "positions": 3,
+      "prompt": "Hello there.",
+      "language": "English",
+      "load_ms": 1704.379,
+      "sampler": [
+        {
+          "timestamp_unix": 1796924288.6810215,
+          "elapsed_s": 0.5,
+          "mem_available_MiB": 12107.85,
+          "swap_free_MiB": 15441.38,
+          "swap_delta_MiB": 0.0,
+          "psi_some_avg10": 0.0,
+          "psi_full_avg10": 0.0,
+          "process": {
+            "VmSize": 10849.33,
+            "VmHWM": 2535.84,
+            "VmRSS": 2535.84,
+            "VmSwap": 0.0,
+            "Threads": 6
+          },
+          "smaps_rollup": {
+            "Rss_MiB": 4243.27,
+            "Pss_MiB": 4232.82,
+            "Shared_Clean_MiB": 11.27,
+            "Shared_Dirty_MiB": 0.0,
+            "Private_Clean_MiB": 4066.26,
+            "Private_Dirty_MiB": 165.75,
+            "Anonymous_MiB": 155.77
+          }
+        },
+        {
+          "timestamp_unix": 1796924289.234993,
+          "elapsed_s": 0.553,
+          "mem_available_MiB": 12105.04,
+          "swap_free_MiB": 15441.38,
+          "swap_delta_MiB": 0.0,
+          "psi_some_avg10": 0.0,
+          "psi_full_avg10": 0.0,
+          "process": {
+            "VmSize": 13025.33,
+            "VmHWM": 5119.5,
+            "VmRSS": 5119.5,
+            "VmSwap": 0.0,
+            "Threads": 6
+          },
+          "smaps_rollup": {
+            "Rss_MiB": 5119.5,
+            "Pss_MiB": 5109.05,
+            "Shared_Clean_MiB": 11.27,
+            "Shared_Dirty_MiB": 0.0,
+            "Private_Clean_MiB": 4941.56,
+            "Private_Dirty_MiB": 166.68,
+            "Anonymous_MiB": 155.77
+          }
+        },
+        {
+          "timestamp_unix": 1796924289.8396232,
+          "elapsed_s": 0.605,
+          "mem_available_MiB": 12074.2,
+          "swap_free_MiB": 15441.38,
+          "swap_delta_MiB": 0.0,
+          "psi_some_avg10": 0.0,
+          "psi_full_avg10": 0.0,
+          "process": {
+            "VmSize": 10889.18,
+            "VmHWM": 5118.98,
+            "VmRSS": 2968.75,
+            "VmSwap": 0.0,
+            "Threads": 6
+          },
+          "smaps_rollup": {
+            "Rss_MiB": 2985.75,
+            "Pss_MiB": 2975.29,
+            "Shared_Clean_MiB": 11.27,
+            "Shared_Dirty_MiB": 0.0,
+            "Private_Clean_MiB": 2763.4,
+            "Private_Dirty_MiB": 211.08,
+            "Anonymous_MiB": 197.77
+          }
+        },
+        {
+          "timestamp_unix": 1796924290.3833966,
+          "elapsed_s": 0.543,
+          "mem_available_MiB": 11934.2,
+          "swap_free_MiB": 15441.38,
+          "swap_delta_MiB": 0.0,
+          "psi_some_avg10": 0.0,
+          "psi_full_avg10": 0.0,
+          "process": {
+            "VmSize": 12369.65,
+            "VmHWM": 5118.98,
+            "VmRSS": 3089.54,
+            "VmSwap": 0.0,
+            "Threads": 6
+          },
+          "smaps_rollup": {
+            "Rss_MiB": 3089.54,
+            "Pss_MiB": 3079.08,
+            "Shared_Clean_MiB": 11.27,
+            "Shared_Dirty_MiB": 0.0,
+            "Private_Clean_MiB": 2768.21,
+            "Private_Dirty_MiB": 310.06,
+            "Anonymous_MiB": 292.69
+          }
+        },
+        {
+          "timestamp_unix": 1796924290.9352758,
+          "elapsed_s": 0.552,
+          "mem_available_MiB": 11614.13,
+          "swap_free_MiB": 15441.38,
+          "swap_delta_MiB": 0.0,
+          "psi_some_avg10": 0.36,
+          "psi_full_avg10": 0.36,
+          "process": {
+            "VmSize": 13034.52,
+            "VmHWM": 5118.98,
+            "VmRSS": 3465.93,
+            "VmSwap": 0.0,
+            "Threads": 6
+          },
+          "smaps_rollup": {
+            "Rss_MiB": 3471.93,
+            "Pss_MiB": 3461.47,
+            "Shared_Clean_MiB": 11.27,
+            "Shared_Dirty_MiB": 0.02,
+            "Private_Clean_MiB": 2752.87,
+            "Private_Dirty_MiB": 707.78,
+            "Anonymous_MiB": 690.43
+          }
+        },
+        {
+          "timestamp_unix": 1796924291.50847,
+          "elapsed_s": 0.573,
+          "mem_available_MiB": 11432.57,
+          "swap_free_MiB": 15441.38,
+          "swap_delta_MiB": 0.0,
+          "psi_some_avg10": 0.36,
+          "psi_full_avg10": 0.36,
+          "process": {
+            "VmSize": 46003.66,
+            "VmHWM": 5118.98,
+            "VmRSS": 3642.86,
+            "VmSwap": 0.0,
+            "Threads": 9
+          },
+          "smaps_rollup": {
+            "Rss_MiB": 3642.86,
+            "Pss_MiB": 3632.38,
+            "Shared_Clean_MiB": 11.29,
+            "Shared_Dirty_MiB": 0.0,
+            "Private_Clean_MiB": 2768.95,
+            "Private_Dirty_MiB": 862.62,
+            "Anonymous_MiB": 807.48
+          }
+        },
+        {
+          "timestamp_unix": 1796924292.064503,
+          "elapsed_s": 0.556,
+          "mem_available_MiB": 11443.32,
+          "swap_free_MiB": 15441.38,
+          "swap_delta_MiB": 0.0,
+          "psi_some_avg10": 0.36,
+          "psi_full_avg10": 0.36,
+          "process": {
+            "VmSize": 46003.92,
+            "VmHWM": 5118.98,
+            "VmRSS": 3659.24,
+            "VmSwap": 0.0,
+            "Threads": 9
+          },
+          "smaps_rollup": {
+            "Rss_MiB": 3659.24,
+            "Pss_MiB": 3648.77,
+            "Shared_Clean_MiB": 11.29,
+            "Shared_Dirty_MiB": 0.0,
+            "Private_Clean_MiB": 2784.42,
+            "Private_Dirty_MiB": 863.54,
+            "Anonymous_MiB": 807.73
+          }
+        },
+        {
+          "timestamp_unix": 1796924292.6329606,
+          "elapsed_s": 0.568,
+          "mem_available_MiB": 11432.47,
+          "swap_free_MiB": 15441.42,
+          "swap_delta_MiB": 0.0,
+          "psi_some_avg10": 0.36,
+          "psi_full_avg10": 0.36,
+          "process": {
+            "VmSize": 46238.97,
+            "VmHWM": 5118.98,
+            "VmRSS": 3667.56,
+            "VmSwap": 0.0,
+            "Threads": 9
+          },
+          "smaps_rollup": {
+            "Rss_MiB": 3672.11,
+            "Pss_MiB": 3661.64,
+            "Shared_Clean_MiB": 11.29,
+            "Shared_Dirty_MiB": 0.0,
+            "Private_Clean_MiB": 2790.61,
+            "Private_Dirty_MiB": 870.22,
+            "Anonymous_MiB": 813.2
+          }
+        }
+      ],
+      "sampler_guard_triggered": false,
+      "sampler_guard_reasons": []
+    },
+    "abort": {
+      "reason": "MemoryError: C_head_only: runtime memory guard triggered: ['memory PSI full avg10 >= 1.0%: 1.22', 'memory PSI full avg10 >= 1.0%: 1.22', 'memory PSI full avg10 >= 1.0%: 1.22']",
+      "timestamp_local": "2026-12-10 12:38:18 -0500"
+    },
+    "partial_C_head_only": {
+      "stage": "C_head_only",
+      "conversion_completed": true,
+      "fp32_shape": [
+        155648,
+        4096
+      ],
+      "fp32_dtype": "float32",
+      "fp32_nbytes": 2550136832,
+      "fp32_allocation_GiB": 2.375,
+      "c_contiguous": true,
+      "conversion_ms": null,
+      "conversion_duration_persisted": false,
+      "guard_triggered": true,
+      "guard_type": "global_memory_psi_full_avg10",
+      "guard_threshold_percent": 1.0,
+      "guard_observed_percent": 1.22,
+      "guard_sample_count": 3,
+      "guard_reasons": [
+        "memory PSI full avg10 >= 1.0%: 1.22",
+        "memory PSI full avg10 >= 1.0%: 1.22",
+        "memory PSI full avg10 >= 1.0%: 1.22"
+      ],
+      "matrix_released_before_outer_abort_snapshot": true,
+      "memavailable_after_cleanup_MiB": 11990.38,
+      "swapfree_after_cleanup_MiB": 15441.21,
+      "pswpin_delta_pages": 0,
+      "pswpout_delta_pages": 53,
+      "psi_full_avg10_at_abort_percent": 1.22,
+      "source_mapping_residency_during_conversion": "not persisted by first-run exception path",
+      "peak_rss_during_conversion": "not persisted by first-run exception path",
+      "note": "np.asarray conversion returned successfully; the safety guard was checked after conversion and the matrix was released before the outer abort snapshot. Exact conversion duration and in-allocation memory samples were not persisted.",
+      "pswpout_delta_MiB": 0.207
+    }
+  },
+  "final_memory": {
+    "MemTotal_MiB": 15778.84,
+    "MemAvailable_MiB": 12326.14,
+    "SwapTotal_MiB": 16166.0,
+    "SwapFree_MiB": 15442.34,
+    "pswpin_pages": 186195,
+    "pswpout_pages": 430438,
+    "pgfault_pages": 197315671,
+    "pgmajfault_pages": 241173
+  },
+  "final_psi": {
+    "some": {
+      "avg10": 0.0,
+      "avg60": 0.0,
+      "avg300": 0.0,
+      "total": 75354179
+    },
+    "full": {
+      "avg10": 0.0,
+      "avg60": 0.0,
+      "avg300": 0.0,
+      "total": 73595308
+    }
+  },
+  "final_gpu": {
+    "gpu": {
+      "ok": true,
+      "raw": "NVIDIA GeForce RTX 3050 Laptop GPU, 4096, 8, 3891, 0"
+    },
+    "processes": {
+      "ok": true,
+      "raw": ""
+    }
+  },
+  "integrity": {
+    "before": {
+      "source_lm_head": {
+        "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_text.npy",
+        "size_bytes": 1275068544,
+        "sha256": "8aa716de6349980b0a550933afe5539ad24c1e17767760757aec0f7e702b4166"
+      },
+      "backbone_gguf": {
+        "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp2/weights_v15/MOSS_TTS_v15_backbone_q4km.gguf",
+        "size_bytes": 5048889536,
+        "sha256": "4a80b1274ef2091046922c2f418de0adc9a032cff81dce2dcbd1534d8d1aabad"
+      },
+      "bridge": {
+        "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp2/bridge/libbackbone_bridge.so",
+        "size_bytes": 16800,
+        "sha256": "ef5daae495b109a4000b40784665b15bc7a0a65c379f6244ee01799a173407b2"
+      },
+      "protected_files": {
+        "src/drama3_optimized_engine.py": {
+          "expected": "50c9570ecd0a3cf6d28344353923fc47c09661fd5fd66f3709fbf010ee117642",
+          "actual": "50c9570ecd0a3cf6d28344353923fc47c09661fd5fd66f3709fbf010ee117642",
+          "match": true
+        },
+        "src/inference.py": {
+          "expected": "e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a",
+          "actual": "e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a",
+          "match": true
+        },
+        "src/dac_codec.py": {
+          "expected": "da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4",
+          "actual": "da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4",
+          "match": true
+        },
+        "experiments/exp23_1b4/promotion/drama3_optimized_engine.comb17_backup.py": {
+          "expected": "047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157",
+          "actual": "047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157",
+          "match": true
+        }
+      }
+    },
+    "after": {
+      "source_lm_head": {
+        "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_text.npy",
+        "size_bytes": 1275068544,
+        "sha256": "8aa716de6349980b0a550933afe5539ad24c1e17767760757aec0f7e702b4166"
+      },
+      "backbone_gguf": {
+        "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp2/weights_v15/MOSS_TTS_v15_backbone_q4km.gguf",
+        "size_bytes": 5048889536,
+        "sha256": "4a80b1274ef2091046922c2f418de0adc9a032cff81dce2dcbd1534d8d1aabad"
+      },
+      "bridge": {
+        "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp2/bridge/libbackbone_bridge.so",
+        "size_bytes": 16800,
+        "sha256": "ef5daae495b109a4000b40784665b15bc7a0a65c379f6244ee01799a173407b2"
+      },
+      "protected_files": {
+        "src/drama3_optimized_engine.py": {
+          "expected": "50c9570ecd0a3cf6d28344353923fc47c09661fd5fd66f3709fbf010ee117642",
+          "actual": "50c9570ecd0a3cf6d28344353923fc47c09661fd5fd66f3709fbf010ee117642",
+          "match": true
+        },
+        "src/inference.py": {
+          "expected": "e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a",
+          "actual": "e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a",
+          "match": true
+        },
+        "src/dac_codec.py": {
+          "expected": "da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4",
+          "actual": "da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4",
+          "match": true
+        },
+        "experiments/exp23_1b4/promotion/drama3_optimized_engine.comb17_backup.py": {
+          "expected": "047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157",
+          "actual": "047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157",
+          "match": true
+        }
+      }
+    },
+    "source_lm_head_unchanged": true,
+    "gguf_unchanged": true,
+    "bridge_unchanged": true,
+    "protected_unchanged": true
+  },
+  "interpretation": "CONDITIONAL GO: Stage B backbone inference and Stage C FP32 head-only materialization both completed. A global PSI guard interrupted the sequence after the allocation; MemAvailable and swap remained healthy. Stage D coexistence and Stage E stability were not executed. Do not integrate into runtime.",
+  "post_process_exit_system_check": {
+    "memory": {
+      "MemTotal_MiB": 15778.84,
+      "MemAvailable_MiB": 12326.14,
+      "SwapTotal_MiB": 16166.0,
+      "SwapFree_MiB": 15442.34,
+      "pswpin_pages": 186195,
+      "pswpout_pages": 430438,
+      "pgfault_pages": 197315671,
+      "pgmajfault_pages": 241173
+    },
+    "psi": {
+      "some": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 75354179
+      },
+      "full": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 73595308
+      }
+    },
+    "gpu": {
+      "gpu": {
+        "ok": true,
+        "raw": "NVIDIA GeForce RTX 3050 Laptop GPU, 4096, 8, 3891, 0"
+      },
+      "processes": {
+        "ok": true,
+        "raw": ""
+      }
+    },
+    "cpu": {
+      "lscpu": {
+        "CPU(s)": "8",
+        "Model name": "11th Gen Intel(R) Core(TM) i5-11320H @ 3.20GHz",
+        "Thread(s) per core": "2",
+        "Core(s) per socket": "4",
+        "Socket(s)": "1",
+        "NUMA node(s)": "1"
+      },
+      "allowed_cpu_list": "0-7",
+      "loadavg": [
+        3.00146484375,
+        3.1328125,
+        3.47705078125
+      ]
+    },
+    "note": "Read-only host check after the experiment Python process exited; no MOSS model process remained."
+  }
+}

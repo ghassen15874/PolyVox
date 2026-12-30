@@ -1,0 +1,2029 @@
+{
+  "layout_audit": {
+    "gqa_config": {
+      "n_head": 16,
+      "n_kv": 2,
+      "head_dim": 256,
+      "group_size": 8
+    },
+    "prefill_S23": {
+      "q_before_transpose": {
+        "shape": [
+          23,
+          16,
+          256
+        ],
+        "stride": [
+          4096,
+          256,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.bfloat16",
+        "bytes": 188416
+      },
+      "q_b_into_sdpa": {
+        "shape": [
+          1,
+          16,
+          23,
+          256
+        ],
+        "stride": [
+          4096,
+          256,
+          4096,
+          1
+        ],
+        "contiguous": false,
+        "dtype": "torch.bfloat16",
+        "bytes": 188416
+      },
+      "k_b_after_transpose": {
+        "shape": [
+          1,
+          2,
+          23,
+          256
+        ],
+        "stride": [
+          512,
+          256,
+          512,
+          1
+        ],
+        "contiguous": false,
+        "dtype": "torch.bfloat16",
+        "bytes": 23552
+      },
+      "k_b_after_kv_cat": {
+        "shape": [
+          1,
+          2,
+          23,
+          256
+        ],
+        "stride": [
+          512,
+          256,
+          512,
+          1
+        ],
+        "contiguous": false,
+        "dtype": "torch.bfloat16",
+        "bytes": 23552
+      },
+      "v_b_after_kv_cat": {
+        "shape": [
+          1,
+          2,
+          23,
+          256
+        ],
+        "stride": [
+          512,
+          256,
+          512,
+          1
+        ],
+        "contiguous": false,
+        "dtype": "torch.bfloat16",
+        "bytes": 23552
+      },
+      "k_rep_after_repeat_interleave": {
+        "shape": [
+          1,
+          16,
+          23,
+          256
+        ],
+        "stride": [
+          94208,
+          5888,
+          256,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.bfloat16",
+        "bytes": 188416
+      },
+      "v_rep_after_repeat_interleave": {
+        "shape": [
+          1,
+          16,
+          23,
+          256
+        ],
+        "stride": [
+          94208,
+          5888,
+          256,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.bfloat16",
+        "bytes": 188416
+      },
+      "attended_sdpa_out": {
+        "shape": [
+          1,
+          16,
+          23,
+          256
+        ],
+        "stride": [
+          4096,
+          256,
+          4096,
+          1
+        ],
+        "contiguous": false,
+        "dtype": "torch.bfloat16",
+        "bytes": 188416
+      },
+      "attended_after_transpose": {
+        "shape": [
+          23,
+          16,
+          256
+        ],
+        "stride": [
+          4096,
+          256,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.bfloat16",
+        "bytes": 188416
+      },
+      "attended_after_reshape": {
+        "shape": [
+          23,
+          4096
+        ],
+        "stride": [
+          4096,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.bfloat16",
+        "bytes": 188416
+      },
+      "reshape_triggered_copy_ptr_diff": false
+    },
+    "decode_S1_kv24": {
+      "a3_q_g": {
+        "shape": [
+          1,
+          2,
+          8,
+          256
+        ],
+        "stride": [
+          4096,
+          2048,
+          256,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.bfloat16",
+        "bytes": 8192
+      },
+      "a3_attended_fold_out": {
+        "shape": [
+          1,
+          2,
+          8,
+          256
+        ],
+        "stride": [
+          4096,
+          2048,
+          256,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.bfloat16",
+        "bytes": 8192
+      },
+      "a3_attended_fold_reshape": {
+        "shape": [
+          1,
+          4096
+        ],
+        "stride": [
+          4096,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.bfloat16",
+        "bytes": 8192
+      },
+      "a3_reshape_copy_ptr_diff": false,
+      "q_before_transpose": {
+        "shape": [
+          1,
+          16,
+          256
+        ],
+        "stride": [
+          4096,
+          256,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.bfloat16",
+        "bytes": 8192
+      },
+      "q_b_into_sdpa": {
+        "shape": [
+          1,
+          16,
+          1,
+          256
+        ],
+        "stride": [
+          4096,
+          256,
+          4096,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.bfloat16",
+        "bytes": 8192
+      },
+      "k_b_after_transpose": {
+        "shape": [
+          1,
+          2,
+          1,
+          256
+        ],
+        "stride": [
+          512,
+          256,
+          512,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.bfloat16",
+        "bytes": 1024
+      },
+      "k_b_after_kv_cat": {
+        "shape": [
+          1,
+          2,
+          24,
+          256
+        ],
+        "stride": [
+          12288,
+          6144,
+          256,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.bfloat16",
+        "bytes": 24576
+      },
+      "v_b_after_kv_cat": {
+        "shape": [
+          1,
+          2,
+          24,
+          256
+        ],
+        "stride": [
+          12288,
+          6144,
+          256,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.bfloat16",
+        "bytes": 24576
+      },
+      "k_rep_after_repeat_interleave": {
+        "shape": [
+          1,
+          16,
+          24,
+          256
+        ],
+        "stride": [
+          98304,
+          6144,
+          256,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.bfloat16",
+        "bytes": 196608
+      },
+      "v_rep_after_repeat_interleave": {
+        "shape": [
+          1,
+          16,
+          24,
+          256
+        ],
+        "stride": [
+          98304,
+          6144,
+          256,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.bfloat16",
+        "bytes": 196608
+      },
+      "attended_sdpa_out": {
+        "shape": [
+          1,
+          16,
+          1,
+          256
+        ],
+        "stride": [
+          4096,
+          256,
+          4096,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.bfloat16",
+        "bytes": 8192
+      },
+      "attended_after_transpose": {
+        "shape": [
+          1,
+          16,
+          256
+        ],
+        "stride": [
+          4096,
+          256,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.bfloat16",
+        "bytes": 8192
+      },
+      "attended_after_reshape": {
+        "shape": [
+          1,
+          4096
+        ],
+        "stride": [
+          4096,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.bfloat16",
+        "bytes": 8192
+      },
+      "reshape_triggered_copy_ptr_diff": false
+    },
+    "decode_S1_kv50": {
+      "a3_q_g": {
+        "shape": [
+          1,
+          2,
+          8,
+          256
+        ],
+        "stride": [
+          4096,
+          2048,
+          256,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.bfloat16",
+        "bytes": 8192
+      },
+      "a3_attended_fold_out": {
+        "shape": [
+          1,
+          2,
+          8,
+          256
+        ],
+        "stride": [
+          4096,
+          2048,
+          256,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.bfloat16",
+        "bytes": 8192
+      },
+      "a3_attended_fold_reshape": {
+        "shape": [
+          1,
+          4096
+        ],
+        "stride": [
+          4096,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.bfloat16",
+        "bytes": 8192
+      },
+      "a3_reshape_copy_ptr_diff": false,
+      "q_before_transpose": {
+        "shape": [
+          1,
+          16,
+          256
+        ],
+        "stride": [
+          4096,
+          256,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.bfloat16",
+        "bytes": 8192
+      },
+      "q_b_into_sdpa": {
+        "shape": [
+          1,
+          16,
+          1,
+          256
+        ],
+        "stride": [
+          4096,
+          256,
+          4096,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.bfloat16",
+        "bytes": 8192
+      },
+      "k_b_after_transpose": {
+        "shape": [
+          1,
+          2,
+          1,
+          256
+        ],
+        "stride": [
+          512,
+          256,
+          512,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.bfloat16",
+        "bytes": 1024
+      },
+      "k_b_after_kv_cat": {
+        "shape": [
+          1,
+          2,
+          50,
+          256
+        ],
+        "stride": [
+          25600,
+          12800,
+          256,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.bfloat16",
+        "bytes": 51200
+      },
+      "v_b_after_kv_cat": {
+        "shape": [
+          1,
+          2,
+          50,
+          256
+        ],
+        "stride": [
+          25600,
+          12800,
+          256,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.bfloat16",
+        "bytes": 51200
+      },
+      "k_rep_after_repeat_interleave": {
+        "shape": [
+          1,
+          16,
+          50,
+          256
+        ],
+        "stride": [
+          204800,
+          12800,
+          256,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.bfloat16",
+        "bytes": 409600
+      },
+      "v_rep_after_repeat_interleave": {
+        "shape": [
+          1,
+          16,
+          50,
+          256
+        ],
+        "stride": [
+          204800,
+          12800,
+          256,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.bfloat16",
+        "bytes": 409600
+      },
+      "attended_sdpa_out": {
+        "shape": [
+          1,
+          16,
+          1,
+          256
+        ],
+        "stride": [
+          4096,
+          256,
+          4096,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.bfloat16",
+        "bytes": 8192
+      },
+      "attended_after_transpose": {
+        "shape": [
+          1,
+          16,
+          256
+        ],
+        "stride": [
+          4096,
+          256,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.bfloat16",
+        "bytes": 8192
+      },
+      "attended_after_reshape": {
+        "shape": [
+          1,
+          4096
+        ],
+        "stride": [
+          4096,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.bfloat16",
+        "bytes": 8192
+      },
+      "reshape_triggered_copy_ptr_diff": false
+    }
+  },
+  "in_frame_measurement": {
+    "frames": 104,
+    "full_frame_ms": {
+      "count": 104,
+      "mean": 104.75003625964956,
+      "median": 103.96271749959851,
+      "p95": 158.43165724918435,
+      "min": 62.56690899863315,
+      "max": 192.8554649985017,
+      "std": 28.955461725184232
+    },
+    "repeat_interleave_13calls_ms": {
+      "count": 104,
+      "mean": 1.3584878363417374,
+      "median": 0.8858139990479685,
+      "p95": 1.6794351000498862,
+      "min": 0.4042549953737762,
+      "max": 16.747497998949257,
+      "std": 2.370642997273597
+    },
+    "sdpa_13calls_ms": {
+      "count": 104,
+      "mean": 1.7446746640836444,
+      "median": 1.4983575038058916,
+      "p95": 3.5609777022727886,
+      "min": 0.894702998266439,
+      "max": 5.685034000634914,
+      "std": 0.8869292467307289
+    },
+    "post_reshape_13calls_ms": {
+      "count": 104,
+      "mean": 0.21158660543873198,
+      "median": 0.19801949929387774,
+      "p95": 0.36407429925020535,
+      "min": 0.11244100460316986,
+      "max": 0.48521600183448754,
+      "std": 0.07769808036291688
+    },
+    "gqa_attn_total_13calls_ms": {
+      "count": 104,
+      "mean": 3.314749105864114,
+      "median": 2.5813485008256976,
+      "p95": 7.467057102167016,
+      "min": 1.4159990023472346,
+      "max": 21.35025799361756,
+      "std": 3.022363827829902
+    },
+    "repeat_interleave_share_pct_of_frame": 1.296885313695148,
+    "gqa_attn_share_pct_of_frame": 3.164437191837974
+  },
+  "isolated_prefill_S23": {
+    "A0_ref": {
+      "single_call_max_abs_diff": 0.0,
+      "single_call_mean_abs_diff": 0.0,
+      "single_call_bit_exact": true,
+      "latency_13layers_ms": {
+        "count": 120,
+        "mean": 1.8961370833949331,
+        "median": 1.8345179996686056,
+        "p95": 2.1880026987673773,
+        "min": 1.410573000612203,
+        "max": 9.816175001105876,
+        "std": 0.7709618445271795
+      },
+      "temp_alloc_kib_per_13": 8553.61015625,
+      "aten_calls_per_13": 703.6,
+      "top_aten_ops": [
+        {
+          "op": "aten::_scaled_dot_product_flash_attention_for_cpu",
+          "count_per_13": 13.0,
+          "self_cpu_ms_per_13": 1.5113,
+          "mem_kib_per_13": -1358.9
+        },
+        {
+          "op": "aten::copy_",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.3187,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::empty",
+          "count_per_13": 65.0,
+          "self_cpu_ms_per_13": 0.1201,
+          "mem_kib_per_13": 6161.6
+        },
+        {
+          "op": "aten::transpose",
+          "count_per_13": 104.0,
+          "self_cpu_ms_per_13": 0.0839,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::repeat_interleave",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.0791,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::as_strided",
+          "count_per_13": 182.0,
+          "self_cpu_ms_per_13": 0.0585,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::unsqueeze",
+          "count_per_13": 39.0,
+          "self_cpu_ms_per_13": 0.0482,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::clone",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.0448,
+          "mem_kib_per_13": 0.0
+        }
+      ]
+    },
+    "A1_enable_gqa": {
+      "single_call_max_abs_diff": 0.015625,
+      "single_call_mean_abs_diff": 0.0003123148635495454,
+      "single_call_bit_exact": false,
+      "latency_13layers_ms": {
+        "count": 120,
+        "mean": 3.6630851667572037,
+        "median": 3.594065499783028,
+        "p95": 4.887376099668472,
+        "min": 2.7839909998874646,
+        "max": 5.851811998581979,
+        "std": 0.6635584209574183
+      },
+      "temp_alloc_kib_per_13": 35911.070703125,
+      "aten_calls_per_13": 1522.5,
+      "top_aten_ops": [
+        {
+          "op": "aten::copy_",
+          "count_per_13": 130.0,
+          "self_cpu_ms_per_13": 1.7033,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::mul",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 1.3636,
+          "mem_kib_per_13": 9567.9
+        },
+        {
+          "op": "aten::bmm",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 1.0963,
+          "mem_kib_per_13": 5213.8
+        },
+        {
+          "op": "aten::all",
+          "count_per_13": 13.0,
+          "self_cpu_ms_per_13": 0.2424,
+          "mem_kib_per_13": 4.7
+        },
+        {
+          "op": "aten::_scaled_dot_product_attention_math",
+          "count_per_13": 13.0,
+          "self_cpu_ms_per_13": 0.223,
+          "mem_kib_per_13": -30140.1
+        },
+        {
+          "op": "aten::where",
+          "count_per_13": 39.0,
+          "self_cpu_ms_per_13": 0.2032,
+          "mem_kib_per_13": 26.8
+        },
+        {
+          "op": "aten::_to_copy",
+          "count_per_13": 91.0,
+          "self_cpu_ms_per_13": 0.1673,
+          "mem_kib_per_13": 95.3
+        },
+        {
+          "op": "aten::matmul",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.1157,
+          "mem_kib_per_13": 0.0
+        }
+      ]
+    },
+    "A2_expand_reshape": {
+      "single_call_max_abs_diff": 0.0,
+      "single_call_mean_abs_diff": 0.0,
+      "single_call_bit_exact": true,
+      "latency_13layers_ms": {
+        "count": 120,
+        "mean": 1.7486497666141076,
+        "median": 1.6249390000666608,
+        "p95": 2.3499634497966326,
+        "min": 1.254855000297539,
+        "max": 5.385761000070488,
+        "std": 0.5956446036289137
+      },
+      "temp_alloc_kib_per_13": 8557.3296875,
+      "aten_calls_per_13": 677.5,
+      "top_aten_ops": [
+        {
+          "op": "aten::_scaled_dot_product_flash_attention_for_cpu",
+          "count_per_13": 13.0,
+          "self_cpu_ms_per_13": 1.1952,
+          "mem_kib_per_13": -1362.6
+        },
+        {
+          "op": "aten::copy_",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.1854,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::transpose",
+          "count_per_13": 104.0,
+          "self_cpu_ms_per_13": 0.0842,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::reshape",
+          "count_per_13": 39.0,
+          "self_cpu_ms_per_13": 0.0711,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::empty",
+          "count_per_13": 65.0,
+          "self_cpu_ms_per_13": 0.0603,
+          "mem_kib_per_13": 6165.3
+        },
+        {
+          "op": "aten::as_strided",
+          "count_per_13": 182.0,
+          "self_cpu_ms_per_13": 0.0578,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::unsqueeze",
+          "count_per_13": 39.0,
+          "self_cpu_ms_per_13": 0.0488,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::clone",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.0456,
+          "mem_kib_per_13": 0.0
+        }
+      ]
+    }
+  },
+  "isolated_decode_S1_kv24": {
+    "A0_ref": {
+      "single_call_max_abs_diff": 0.0,
+      "single_call_mean_abs_diff": 0.0,
+      "single_call_bit_exact": true,
+      "latency_13layers_ms": {
+        "count": 150,
+        "mean": 1.813114873317924,
+        "median": 1.5763229994263384,
+        "p95": 4.751103500166209,
+        "min": 0.9271929993701633,
+        "max": 8.512723999956506,
+        "std": 1.066668344915978
+      },
+      "temp_alloc_kib_per_13": 5156.53125,
+      "aten_calls_per_13": 703.4,
+      "top_aten_ops": [
+        {
+          "op": "aten::_scaled_dot_product_flash_attention_for_cpu",
+          "count_per_13": 13.0,
+          "self_cpu_ms_per_13": 1.7279,
+          "mem_kib_per_13": -59.7
+        },
+        {
+          "op": "aten::copy_",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 1.033,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::repeat_interleave",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.4175,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::transpose",
+          "count_per_13": 104.0,
+          "self_cpu_ms_per_13": 0.1396,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::empty",
+          "count_per_13": 65.0,
+          "self_cpu_ms_per_13": 0.1248,
+          "mem_kib_per_13": 5052.5
+        },
+        {
+          "op": "aten::as_strided",
+          "count_per_13": 182.0,
+          "self_cpu_ms_per_13": 0.0885,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::clone",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.0759,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::unsqueeze",
+          "count_per_13": 39.0,
+          "self_cpu_ms_per_13": 0.0726,
+          "mem_kib_per_13": 0.0
+        }
+      ]
+    },
+    "A1_enable_gqa": {
+      "single_call_max_abs_diff": 0.00390625,
+      "single_call_mean_abs_diff": 0.0002596793056000024,
+      "single_call_bit_exact": false,
+      "latency_13layers_ms": {
+        "count": 150,
+        "mean": 1.5557241600860532,
+        "median": 1.15909800024383,
+        "p95": 1.8395713495010557,
+        "min": 1.1072180004703114,
+        "max": 27.856237000378314,
+        "std": 2.2852411837326994
+      },
+      "temp_alloc_kib_per_13": 17005.89375,
+      "aten_calls_per_13": 1315.7,
+      "top_aten_ops": [
+        {
+          "op": "aten::copy_",
+          "count_per_13": 117.0,
+          "self_cpu_ms_per_13": 0.3822,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::bmm",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.2608,
+          "mem_kib_per_13": 227.5
+        },
+        {
+          "op": "aten::mul",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.2426,
+          "mem_kib_per_13": 5199.9
+        },
+        {
+          "op": "aten::_scaled_dot_product_attention_math",
+          "count_per_13": 13.0,
+          "self_cpu_ms_per_13": 0.1698,
+          "mem_kib_per_13": -16859.9
+        },
+        {
+          "op": "aten::_to_copy",
+          "count_per_13": 91.0,
+          "self_cpu_ms_per_13": 0.1536,
+          "mem_kib_per_13": 71.3
+        },
+        {
+          "op": "aten::matmul",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.1239,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::expand",
+          "count_per_13": 78.0,
+          "self_cpu_ms_per_13": 0.1004,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::repeat_interleave",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.0809,
+          "mem_kib_per_13": 0.0
+        }
+      ]
+    },
+    "A2_expand_reshape": {
+      "single_call_max_abs_diff": 0.0,
+      "single_call_mean_abs_diff": 0.0,
+      "single_call_bit_exact": true,
+      "latency_13layers_ms": {
+        "count": 150,
+        "mean": 1.2171725532971323,
+        "median": 1.2334335006016772,
+        "p95": 1.5962791497258875,
+        "min": 0.8645729994896101,
+        "max": 1.942984999914188,
+        "std": 0.23851807949289267
+      },
+      "temp_alloc_kib_per_13": 5156.46875,
+      "aten_calls_per_13": 677.1,
+      "top_aten_ops": [
+        {
+          "op": "aten::_scaled_dot_product_flash_attention_for_cpu",
+          "count_per_13": 13.0,
+          "self_cpu_ms_per_13": 0.9847,
+          "mem_kib_per_13": -59.7
+        },
+        {
+          "op": "aten::copy_",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.2258,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::transpose",
+          "count_per_13": 104.0,
+          "self_cpu_ms_per_13": 0.1049,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::reshape",
+          "count_per_13": 39.0,
+          "self_cpu_ms_per_13": 0.0847,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::empty",
+          "count_per_13": 65.0,
+          "self_cpu_ms_per_13": 0.072,
+          "mem_kib_per_13": 5052.5
+        },
+        {
+          "op": "aten::as_strided",
+          "count_per_13": 182.0,
+          "self_cpu_ms_per_13": 0.0631,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::clone",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.0564,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::unsqueeze",
+          "count_per_13": 39.0,
+          "self_cpu_ms_per_13": 0.0551,
+          "mem_kib_per_13": 0.0
+        }
+      ]
+    },
+    "A3_decode_q_head_fold_sdpa": {
+      "single_call_max_abs_diff": 0.001953125,
+      "single_call_mean_abs_diff": 4.76837158203125e-07,
+      "single_call_bit_exact": false,
+      "latency_13layers_ms": {
+        "count": 150,
+        "mean": 0.20868840008915868,
+        "median": 0.204699999812874,
+        "p95": 0.2350439506699331,
+        "min": 0.1939570011018077,
+        "max": 0.24764599947957322,
+        "std": 0.012081000425325217
+      },
+      "temp_alloc_kib_per_13": 556.65625,
+      "aten_calls_per_13": 301.3,
+      "top_aten_ops": [
+        {
+          "op": "aten::_scaled_dot_product_flash_attention_for_cpu",
+          "count_per_13": 13.0,
+          "self_cpu_ms_per_13": 0.1734,
+          "mem_kib_per_13": -451.8
+        },
+        {
+          "op": "aten::transpose",
+          "count_per_13": 78.0,
+          "self_cpu_ms_per_13": 0.0379,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::empty",
+          "count_per_13": 39.0,
+          "self_cpu_ms_per_13": 0.0179,
+          "mem_kib_per_13": 452.7
+        },
+        {
+          "op": "aten::as_strided",
+          "count_per_13": 78.0,
+          "self_cpu_ms_per_13": 0.0167,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::scaled_dot_product_attention",
+          "count_per_13": 13.0,
+          "self_cpu_ms_per_13": 0.0156,
+          "mem_kib_per_13": -0.5
+        },
+        {
+          "op": "aten::view",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.0155,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::empty_strided",
+          "count_per_13": 13.0,
+          "self_cpu_ms_per_13": 0.0102,
+          "mem_kib_per_13": 97.6
+        },
+        {
+          "op": "aten::empty_like",
+          "count_per_13": 13.0,
+          "self_cpu_ms_per_13": 0.0084,
+          "mem_kib_per_13": 6.4
+        }
+      ]
+    },
+    "A4_decode_bmm_bf16": {
+      "single_call_max_abs_diff": 0.0078125,
+      "single_call_mean_abs_diff": 0.0007163728587329388,
+      "single_call_bit_exact": false,
+      "latency_13layers_ms": {
+        "count": 150,
+        "mean": 0.9551801132814338,
+        "median": 0.9093359994949424,
+        "p95": 1.3205053500314534,
+        "min": 0.7251500010170275,
+        "max": 1.570927999637206,
+        "std": 0.19566288907069465
+      },
+      "temp_alloc_kib_per_13": 182.0,
+      "aten_calls_per_13": 494.0,
+      "top_aten_ops": [
+        {
+          "op": "aten::bmm",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 1.36,
+          "mem_kib_per_13": 113.8
+        },
+        {
+          "op": "aten::_softmax",
+          "count_per_13": 13.0,
+          "self_cpu_ms_per_13": 0.608,
+          "mem_kib_per_13": 19.5
+        },
+        {
+          "op": "aten::_to_copy",
+          "count_per_13": 39.0,
+          "self_cpu_ms_per_13": 0.1131,
+          "mem_kib_per_13": 0.1
+        },
+        {
+          "op": "aten::copy_",
+          "count_per_13": 39.0,
+          "self_cpu_ms_per_13": 0.0968,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::mul",
+          "count_per_13": 13.0,
+          "self_cpu_ms_per_13": 0.0885,
+          "mem_kib_per_13": 19.4
+        },
+        {
+          "op": "aten::squeeze",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.0624,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::empty_strided",
+          "count_per_13": 39.0,
+          "self_cpu_ms_per_13": 0.0547,
+          "mem_kib_per_13": 29.2
+        },
+        {
+          "op": "aten::view",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.0434,
+          "mem_kib_per_13": 0.0
+        }
+      ]
+    },
+    "A5_decode_bmm_fp32": {
+      "single_call_max_abs_diff": 0.00390625,
+      "single_call_mean_abs_diff": 0.0002596793056000024,
+      "single_call_bit_exact": false,
+      "latency_13layers_ms": {
+        "count": 150,
+        "mean": 0.8596214533948418,
+        "median": 0.7932285006972961,
+        "p95": 1.1412296003072695,
+        "min": 0.5037829996581422,
+        "max": 3.6397579988260986,
+        "std": 0.3401177256865499
+      },
+      "temp_alloc_kib_per_13": 1826.5,
+      "aten_calls_per_13": 624.0,
+      "top_aten_ops": [
+        {
+          "op": "aten::bmm",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 1.0106,
+          "mem_kib_per_13": 227.5
+        },
+        {
+          "op": "aten::_softmax",
+          "count_per_13": 13.0,
+          "self_cpu_ms_per_13": 0.5088,
+          "mem_kib_per_13": 19.5
+        },
+        {
+          "op": "aten::copy_",
+          "count_per_13": 65.0,
+          "self_cpu_ms_per_13": 0.2133,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::_to_copy",
+          "count_per_13": 65.0,
+          "self_cpu_ms_per_13": 0.1843,
+          "mem_kib_per_13": 6.4
+        },
+        {
+          "op": "aten::empty_strided",
+          "count_per_13": 65.0,
+          "self_cpu_ms_per_13": 0.0992,
+          "mem_kib_per_13": 1553.7
+        },
+        {
+          "op": "aten::mul",
+          "count_per_13": 13.0,
+          "self_cpu_ms_per_13": 0.0761,
+          "mem_kib_per_13": 19.4
+        },
+        {
+          "op": "aten::to",
+          "count_per_13": 65.0,
+          "self_cpu_ms_per_13": 0.0589,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::squeeze",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.0581,
+          "mem_kib_per_13": 0.0
+        }
+      ]
+    }
+  },
+  "isolated_decode_S1_kv48": {
+    "A0_ref": {
+      "single_call_max_abs_diff": 0.0,
+      "single_call_mean_abs_diff": 0.0,
+      "single_call_bit_exact": true,
+      "latency_13layers_ms": {
+        "count": 150,
+        "mean": 1.773232720127756,
+        "median": 1.843578000261914,
+        "p95": 2.2696145999361748,
+        "min": 1.1713139992934885,
+        "max": 3.4725130008155247,
+        "std": 0.3803705490114508
+      },
+      "temp_alloc_kib_per_13": 10155.4125,
+      "aten_calls_per_13": 703.5,
+      "top_aten_ops": [
+        {
+          "op": "aten::_scaled_dot_product_flash_attention_for_cpu",
+          "count_per_13": 13.0,
+          "self_cpu_ms_per_13": 1.2304,
+          "mem_kib_per_13": -66.6
+        },
+        {
+          "op": "aten::copy_",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.2228,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::transpose",
+          "count_per_13": 104.0,
+          "self_cpu_ms_per_13": 0.0892,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::repeat_interleave",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.0848,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::as_strided",
+          "count_per_13": 182.0,
+          "self_cpu_ms_per_13": 0.0586,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::empty",
+          "count_per_13": 65.0,
+          "self_cpu_ms_per_13": 0.0585,
+          "mem_kib_per_13": 10051.4
+        },
+        {
+          "op": "aten::unsqueeze",
+          "count_per_13": 39.0,
+          "self_cpu_ms_per_13": 0.0492,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::clone",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.0461,
+          "mem_kib_per_13": 0.0
+        }
+      ]
+    },
+    "A1_enable_gqa": {
+      "single_call_max_abs_diff": 0.00390625,
+      "single_call_mean_abs_diff": 0.00022173262550495565,
+      "single_call_bit_exact": false,
+      "latency_13layers_ms": {
+        "count": 150,
+        "mean": 1.4717112532647054,
+        "median": 1.3397259999692324,
+        "p95": 1.9772985493545998,
+        "min": 1.2457100001483923,
+        "max": 2.2105249991000164,
+        "std": 0.2517346495664537
+      },
+      "temp_alloc_kib_per_13": 33283.51640625,
+      "aten_calls_per_13": 1314.6,
+      "top_aten_ops": [
+        {
+          "op": "aten::copy_",
+          "count_per_13": 117.0,
+          "self_cpu_ms_per_13": 0.4731,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::mul",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.2852,
+          "mem_kib_per_13": 10191.9
+        },
+        {
+          "op": "aten::bmm",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.2225,
+          "mem_kib_per_13": 247.0
+        },
+        {
+          "op": "aten::_scaled_dot_product_attention_math",
+          "count_per_13": 13.0,
+          "self_cpu_ms_per_13": 0.143,
+          "mem_kib_per_13": -33131.0
+        },
+        {
+          "op": "aten::_to_copy",
+          "count_per_13": 91.0,
+          "self_cpu_ms_per_13": 0.1382,
+          "mem_kib_per_13": 156.3
+        },
+        {
+          "op": "aten::matmul",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.1032,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::expand",
+          "count_per_13": 78.0,
+          "self_cpu_ms_per_13": 0.0906,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::repeat_interleave",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.0705,
+          "mem_kib_per_13": 0.0
+        }
+      ]
+    },
+    "A2_expand_reshape": {
+      "single_call_max_abs_diff": 0.0,
+      "single_call_mean_abs_diff": 0.0,
+      "single_call_bit_exact": true,
+      "latency_13layers_ms": {
+        "count": 150,
+        "mean": 1.8038165399533075,
+        "median": 1.7483444999015774,
+        "p95": 2.4697580495740112,
+        "min": 1.2112360000173794,
+        "max": 6.19993100008287,
+        "std": 0.5566365501625502
+      },
+      "temp_alloc_kib_per_13": 10155.14375,
+      "aten_calls_per_13": 678.3,
+      "top_aten_ops": [
+        {
+          "op": "aten::_scaled_dot_product_flash_attention_for_cpu",
+          "count_per_13": 13.0,
+          "self_cpu_ms_per_13": 1.0916,
+          "mem_kib_per_13": -66.3
+        },
+        {
+          "op": "aten::copy_",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.1479,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::transpose",
+          "count_per_13": 104.0,
+          "self_cpu_ms_per_13": 0.0839,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::reshape",
+          "count_per_13": 39.0,
+          "self_cpu_ms_per_13": 0.066,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::empty",
+          "count_per_13": 65.0,
+          "self_cpu_ms_per_13": 0.0631,
+          "mem_kib_per_13": 9974.3
+        },
+        {
+          "op": "aten::as_strided",
+          "count_per_13": 182.0,
+          "self_cpu_ms_per_13": 0.0518,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::unsqueeze",
+          "count_per_13": 39.0,
+          "self_cpu_ms_per_13": 0.0456,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::clone",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.0439,
+          "mem_kib_per_13": 0.0
+        }
+      ]
+    },
+    "A3_decode_q_head_fold_sdpa": {
+      "single_call_max_abs_diff": 0.0,
+      "single_call_mean_abs_diff": 0.0,
+      "single_call_bit_exact": true,
+      "latency_13layers_ms": {
+        "count": 150,
+        "mean": 0.22840319338380746,
+        "median": 0.2258200001961086,
+        "p95": 0.24270815019917766,
+        "min": 0.2215589993284084,
+        "max": 0.2806290012813406,
+        "std": 0.008470158610865338
+      },
+      "temp_alloc_kib_per_13": 591.23125,
+      "aten_calls_per_13": 302.1,
+      "top_aten_ops": [
+        {
+          "op": "aten::_scaled_dot_product_flash_attention_for_cpu",
+          "count_per_13": 13.0,
+          "self_cpu_ms_per_13": 0.1966,
+          "mem_kib_per_13": -486.4
+        },
+        {
+          "op": "aten::transpose",
+          "count_per_13": 78.0,
+          "self_cpu_ms_per_13": 0.0366,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::empty",
+          "count_per_13": 39.0,
+          "self_cpu_ms_per_13": 0.0179,
+          "mem_kib_per_13": 487.2
+        },
+        {
+          "op": "aten::as_strided",
+          "count_per_13": 78.0,
+          "self_cpu_ms_per_13": 0.0176,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::scaled_dot_product_attention",
+          "count_per_13": 13.0,
+          "self_cpu_ms_per_13": 0.0158,
+          "mem_kib_per_13": -0.4
+        },
+        {
+          "op": "aten::view",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.0156,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::empty_strided",
+          "count_per_13": 13.0,
+          "self_cpu_ms_per_13": 0.0103,
+          "mem_kib_per_13": 103.2
+        },
+        {
+          "op": "aten::empty_like",
+          "count_per_13": 13.0,
+          "self_cpu_ms_per_13": 0.0085,
+          "mem_kib_per_13": 0.8
+        }
+      ]
+    },
+    "A4_decode_bmm_bf16": {
+      "single_call_max_abs_diff": 0.00390625,
+      "single_call_mean_abs_diff": 0.000509588629938662,
+      "single_call_bit_exact": false,
+      "latency_13layers_ms": {
+        "count": 150,
+        "mean": 1.0532541133337265,
+        "median": 0.9699809988887864,
+        "p95": 1.448316800178872,
+        "min": 0.7610989996464923,
+        "max": 4.626305000783759,
+        "std": 0.36654761918273226
+      },
+      "temp_alloc_kib_per_13": 260.0,
+      "aten_calls_per_13": 494.0,
+      "top_aten_ops": [
+        {
+          "op": "aten::bmm",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.7873,
+          "mem_kib_per_13": 123.5
+        },
+        {
+          "op": "aten::_to_copy",
+          "count_per_13": 39.0,
+          "self_cpu_ms_per_13": 0.0882,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::copy_",
+          "count_per_13": 39.0,
+          "self_cpu_ms_per_13": 0.073,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::mul",
+          "count_per_13": 13.0,
+          "self_cpu_ms_per_13": 0.0657,
+          "mem_kib_per_13": 38.9
+        },
+        {
+          "op": "aten::_softmax",
+          "count_per_13": 13.0,
+          "self_cpu_ms_per_13": 0.0551,
+          "mem_kib_per_13": 39.0
+        },
+        {
+          "op": "aten::squeeze",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.0522,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::empty_strided",
+          "count_per_13": 39.0,
+          "self_cpu_ms_per_13": 0.0383,
+          "mem_kib_per_13": 58.6
+        },
+        {
+          "op": "aten::view",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.0361,
+          "mem_kib_per_13": 0.0
+        }
+      ]
+    },
+    "A5_decode_bmm_fp32": {
+      "single_call_max_abs_diff": 0.00390625,
+      "single_call_mean_abs_diff": 0.00022173262550495565,
+      "single_call_bit_exact": false,
+      "latency_13layers_ms": {
+        "count": 150,
+        "mean": 0.7520371000039935,
+        "median": 0.7156004994612886,
+        "p95": 1.048825750422111,
+        "min": 0.5692419999832055,
+        "max": 1.2544940000225324,
+        "std": 0.15100650842289462
+      },
+      "temp_alloc_kib_per_13": 3133.0,
+      "aten_calls_per_13": 624.0,
+      "top_aten_ops": [
+        {
+          "op": "aten::bmm",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.2432,
+          "mem_kib_per_13": 247.0
+        },
+        {
+          "op": "aten::copy_",
+          "count_per_13": 65.0,
+          "self_cpu_ms_per_13": 0.1933,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::_to_copy",
+          "count_per_13": 65.0,
+          "self_cpu_ms_per_13": 0.147,
+          "mem_kib_per_13": 121.6
+        },
+        {
+          "op": "aten::empty_strided",
+          "count_per_13": 65.0,
+          "self_cpu_ms_per_13": 0.1021,
+          "mem_kib_per_13": 2686.4
+        },
+        {
+          "op": "aten::mul",
+          "count_per_13": 13.0,
+          "self_cpu_ms_per_13": 0.0577,
+          "mem_kib_per_13": 38.9
+        },
+        {
+          "op": "aten::to",
+          "count_per_13": 65.0,
+          "self_cpu_ms_per_13": 0.0499,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::squeeze",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.0492,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::_softmax",
+          "count_per_13": 13.0,
+          "self_cpu_ms_per_13": 0.0435,
+          "mem_kib_per_13": 39.0
+        }
+      ]
+    }
+  },
+  "isolated_decode_S1_kv128": {
+    "A0_ref": {
+      "single_call_max_abs_diff": 0.0,
+      "single_call_mean_abs_diff": 0.0,
+      "single_call_bit_exact": true,
+      "latency_13layers_ms": {
+        "count": 120,
+        "mean": 4.6298196750437155,
+        "median": 4.613897999661276,
+        "p95": 5.678267700568538,
+        "min": 2.639979999003117,
+        "max": 8.79106899992621,
+        "std": 0.9033182742695328
+      },
+      "temp_alloc_kib_per_13": 26818.81875,
+      "aten_calls_per_13": 704.1,
+      "top_aten_ops": [
+        {
+          "op": "aten::_scaled_dot_product_flash_attention_for_cpu",
+          "count_per_13": 13.0,
+          "self_cpu_ms_per_13": 2.4256,
+          "mem_kib_per_13": -90.0
+        },
+        {
+          "op": "aten::copy_",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.2202,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::transpose",
+          "count_per_13": 104.0,
+          "self_cpu_ms_per_13": 0.0685,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::repeat_interleave",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.0655,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::empty",
+          "count_per_13": 65.0,
+          "self_cpu_ms_per_13": 0.0488,
+          "mem_kib_per_13": 26714.8
+        },
+        {
+          "op": "aten::as_strided",
+          "count_per_13": 182.0,
+          "self_cpu_ms_per_13": 0.0451,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::unsqueeze",
+          "count_per_13": 39.0,
+          "self_cpu_ms_per_13": 0.0396,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::clone",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.039,
+          "mem_kib_per_13": 0.0
+        }
+      ]
+    },
+    "A1_enable_gqa": {
+      "single_call_max_abs_diff": 0.001953125,
+      "single_call_mean_abs_diff": 0.00015953519323375076,
+      "single_call_bit_exact": false,
+      "latency_13layers_ms": {
+        "count": 120,
+        "mean": 5.484272283244233,
+        "median": 5.12071899993316,
+        "p95": 9.219054648838208,
+        "min": 2.41975300014019,
+        "max": 14.209029000994633,
+        "std": 2.2644436379362265
+      },
+      "temp_alloc_kib_per_13": 87542.2546875,
+      "aten_calls_per_13": 1313.4,
+      "top_aten_ops": [
+        {
+          "op": "aten::copy_",
+          "count_per_13": 117.0,
+          "self_cpu_ms_per_13": 3.4131,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::mul",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 2.1652,
+          "mem_kib_per_13": 26831.9
+        },
+        {
+          "op": "aten::bmm",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 2.0214,
+          "mem_kib_per_13": 312.0
+        },
+        {
+          "op": "aten::_scaled_dot_product_attention_math",
+          "count_per_13": 13.0,
+          "self_cpu_ms_per_13": 0.4404,
+          "mem_kib_per_13": -87358.4
+        },
+        {
+          "op": "aten::_to_copy",
+          "count_per_13": 91.0,
+          "self_cpu_ms_per_13": 0.3155,
+          "mem_kib_per_13": 25.6
+        },
+        {
+          "op": "aten::matmul",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.2644,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::all",
+          "count_per_13": 13.0,
+          "self_cpu_ms_per_13": 0.2239,
+          "mem_kib_per_13": 0.2
+        },
+        {
+          "op": "aten::expand",
+          "count_per_13": 78.0,
+          "self_cpu_ms_per_13": 0.199,
+          "mem_kib_per_13": 0.0
+        }
+      ]
+    },
+    "A3_decode_q_head_fold_sdpa": {
+      "single_call_max_abs_diff": 0.0,
+      "single_call_mean_abs_diff": 0.0,
+      "single_call_bit_exact": true,
+      "latency_13layers_ms": {
+        "count": 120,
+        "mean": 0.4625071417194704,
+        "median": 0.4618604998540832,
+        "p95": 0.48879745045269374,
+        "min": 0.36528599957819097,
+        "max": 0.5473569999594474,
+        "std": 0.0192254350656161
+      },
+      "temp_alloc_kib_per_13": 819.9875,
+      "aten_calls_per_13": 300.7,
+      "top_aten_ops": [
+        {
+          "op": "aten::_scaled_dot_product_flash_attention_for_cpu",
+          "count_per_13": 13.0,
+          "self_cpu_ms_per_13": 0.4063,
+          "mem_kib_per_13": -715.2
+        },
+        {
+          "op": "aten::transpose",
+          "count_per_13": 78.0,
+          "self_cpu_ms_per_13": 0.0713,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::empty",
+          "count_per_13": 39.0,
+          "self_cpu_ms_per_13": 0.0319,
+          "mem_kib_per_13": 716.0
+        },
+        {
+          "op": "aten::as_strided",
+          "count_per_13": 78.0,
+          "self_cpu_ms_per_13": 0.0301,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::scaled_dot_product_attention",
+          "count_per_13": 13.0,
+          "self_cpu_ms_per_13": 0.0265,
+          "mem_kib_per_13": -0.6
+        },
+        {
+          "op": "aten::view",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.0247,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::empty_strided",
+          "count_per_13": 13.0,
+          "self_cpu_ms_per_13": 0.015,
+          "mem_kib_per_13": 102.4
+        },
+        {
+          "op": "aten::empty_like",
+          "count_per_13": 13.0,
+          "self_cpu_ms_per_13": 0.0147,
+          "mem_kib_per_13": 1.6
+        }
+      ]
+    },
+    "A4_decode_bmm_bf16": {
+      "single_call_max_abs_diff": 0.00390625,
+      "single_call_mean_abs_diff": 0.0004388215602375567,
+      "single_call_bit_exact": false,
+      "latency_13layers_ms": {
+        "count": 120,
+        "mean": 1.4265218334154877,
+        "median": 1.355577000140329,
+        "p95": 1.98553914860895,
+        "min": 0.9596109994163271,
+        "max": 4.192447000605171,
+        "std": 0.45563594630554505
+      },
+      "temp_alloc_kib_per_13": 520.0015625,
+      "aten_calls_per_13": 494.2,
+      "top_aten_ops": [
+        {
+          "op": "aten::bmm",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 1.5777,
+          "mem_kib_per_13": 156.0
+        },
+        {
+          "op": "aten::_softmax",
+          "count_per_13": 13.0,
+          "self_cpu_ms_per_13": 0.2072,
+          "mem_kib_per_13": 104.0
+        },
+        {
+          "op": "aten::_to_copy",
+          "count_per_13": 39.0,
+          "self_cpu_ms_per_13": 0.0889,
+          "mem_kib_per_13": 0.4
+        },
+        {
+          "op": "aten::copy_",
+          "count_per_13": 39.0,
+          "self_cpu_ms_per_13": 0.0835,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::mul",
+          "count_per_13": 13.0,
+          "self_cpu_ms_per_13": 0.0723,
+          "mem_kib_per_13": 104.0
+        },
+        {
+          "op": "aten::squeeze",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.0527,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::empty_strided",
+          "count_per_13": 39.0,
+          "self_cpu_ms_per_13": 0.0408,
+          "mem_kib_per_13": 155.6
+        },
+        {
+          "op": "aten::view",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.0396,
+          "mem_kib_per_13": 0.0
+        }
+      ]
+    },
+    "A5_decode_bmm_fp32": {
+      "single_call_max_abs_diff": 0.001953125,
+      "single_call_mean_abs_diff": 0.00015953519323375076,
+      "single_call_bit_exact": false,
+      "latency_13layers_ms": {
+        "count": 120,
+        "mean": 1.1073577332505617,
+        "median": 1.0180244998991839,
+        "p95": 1.4118286501798138,
+        "min": 0.7220959996629972,
+        "max": 7.033784999293857,
+        "std": 0.6274895791293847
+      },
+      "temp_alloc_kib_per_13": 7488.0,
+      "aten_calls_per_13": 624.0,
+      "top_aten_ops": [
+        {
+          "op": "aten::bmm",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.3527,
+          "mem_kib_per_13": 312.0
+        },
+        {
+          "op": "aten::copy_",
+          "count_per_13": 65.0,
+          "self_cpu_ms_per_13": 0.3387,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::_to_copy",
+          "count_per_13": 65.0,
+          "self_cpu_ms_per_13": 0.1428,
+          "mem_kib_per_13": 272.8
+        },
+        {
+          "op": "aten::mul",
+          "count_per_13": 13.0,
+          "self_cpu_ms_per_13": 0.0694,
+          "mem_kib_per_13": 103.9
+        },
+        {
+          "op": "aten::empty_strided",
+          "count_per_13": 65.0,
+          "self_cpu_ms_per_13": 0.0644,
+          "mem_kib_per_13": 6695.2
+        },
+        {
+          "op": "aten::_softmax",
+          "count_per_13": 13.0,
+          "self_cpu_ms_per_13": 0.0507,
+          "mem_kib_per_13": 104.0
+        },
+        {
+          "op": "aten::squeeze",
+          "count_per_13": 26.0,
+          "self_cpu_ms_per_13": 0.0482,
+          "mem_kib_per_13": 0.0
+        },
+        {
+          "op": "aten::to",
+          "count_per_13": 65.0,
+          "self_cpu_ms_per_13": 0.0461,
+          "mem_kib_per_13": 0.0
+        }
+      ]
+    }
+  },
+  "standalone_27step_parity": {
+    "A1_enable_gqa_both": {
+      "prefill_variant": "A1_enable_gqa",
+      "decode_variant": "A1_enable_gqa",
+      "exact_tokens": "271/297",
+      "max_abs_shared_hs": 0.0390625,
+      "max_abs_mtp_hs": 0.34375,
+      "max_abs_mtp_logits": 1.4375
+    },
+    "A2_expand_reshape_both": {
+      "prefill_variant": "A2_expand_reshape",
+      "decode_variant": "A2_expand_reshape",
+      "exact_tokens": "297/297",
+      "max_abs_shared_hs": 0.0,
+      "max_abs_mtp_hs": 0.0,
+      "max_abs_mtp_logits": 0.0
+    },
+    "A3_prefill_ref_decode_qfold": {
+      "prefill_variant": "A0_ref",
+      "decode_variant": "A3_decode_q_head_fold_sdpa",
+      "exact_tokens": "285/297",
+      "max_abs_shared_hs": 0.03125,
+      "max_abs_mtp_hs": 0.2109375,
+      "max_abs_mtp_logits": 1.265625
+    },
+    "A3_prefill_A1_decode_qfold": {
+      "prefill_variant": "A1_enable_gqa",
+      "decode_variant": "A3_decode_q_head_fold_sdpa",
+      "exact_tokens": "275/297",
+      "max_abs_shared_hs": 0.03125,
+      "max_abs_mtp_hs": 0.216796875,
+      "max_abs_mtp_logits": 1.25
+    },
+    "A4_prefill_ref_decode_bmm_bf16": {
+      "prefill_variant": "A0_ref",
+      "decode_variant": "A4_decode_bmm_bf16",
+      "exact_tokens": "268/297",
+      "max_abs_shared_hs": 0.046875,
+      "max_abs_mtp_hs": 0.34375,
+      "max_abs_mtp_logits": 1.35546875
+    },
+    "A5_prefill_ref_decode_bmm_fp32": {
+      "prefill_variant": "A0_ref",
+      "decode_variant": "A5_decode_bmm_fp32",
+      "exact_tokens": "280/297",
+      "max_abs_shared_hs": 0.0390625,
+      "max_abs_mtp_hs": 0.3125,
+      "max_abs_mtp_logits": 1.390625
+    }
+  }
+}

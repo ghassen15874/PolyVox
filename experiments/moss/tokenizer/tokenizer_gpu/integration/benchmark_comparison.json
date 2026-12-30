@@ -1,0 +1,51 @@
+{
+  "phase_a_existing_tokens": {
+    "status": "PASS",
+    "codes_shape": [14, 32],
+    "duration_s": 1.12,
+    "cpu_ref_decode_s_t1": 33.933,
+    "cpu_ref_decode_s_recovery": 44.078,
+    "gpu_fp16_load_s": 0.8094,
+    "gpu_fp16_setup_s": 0.9911,
+    "gpu_fp16_warmup_decode_s": 0.4856,
+    "gpu_fp16_steady_decode_s": 0.0439,
+    "gpu_fp16_total_elapsed_s": 2.346,
+    "peak_vram_alloc_mib": 1726.19,
+    "peak_vram_reserved_mib": 1846.0,
+    "peak_rss_mib": 2735.2,
+    "pearson_corr": 0.999997,
+    "rel_l2_err": 0.00242,
+    "gpu_wav_path": "experiments/moss_tokenizer_gpu/integration/recovered_hello_world_gpu_fp16.wav",
+    "gpu_wav_sha256": "cf3f4d2cf668c9b694aaab5c3994810538f217864ffaa3ccb62594002feed8b7"
+  },
+  "phase_b_gpu_lifecycle": {
+    "status": "PASS",
+    "vram_idle_start_mib": 11,
+    "vram_ar_active_mib": 2331,
+    "vram_after_ar_free_mib": 81,
+    "vram_tok_active_mib": 1955,
+    "vram_after_tok_unload_mib": 129,
+    "torch_allocated_before_unload_mib": 1723.24,
+    "torch_allocated_after_unload_mib": 8.12
+  },
+  "phase_c_one_end_to_end": {
+    "status": "PASS",
+    "stop_reason": "max_steps",
+    "ar_steps": 120,
+    "audio_frames": 87,
+    "ar_load_s": 1.286,
+    "ar_prefill_s": 1.128,
+    "ar_gen_s": 78.758,
+    "tok_load_s": 1.0236,
+    "tok_setup_s": 17.1945,
+    "tok_decode_s": 0.5405,
+    "total_e2e_s": 99.931,
+    "vram_ar_peak_mib": 2331,
+    "vram_after_ar_mib": 93,
+    "tok_max_vram_alloc_mib": 1747.78,
+    "peak_rss_mib": 6732.3,
+    "duration_s": 6.96,
+    "wav_path": "experiments/moss_tokenizer_gpu/integration/e2e_hello_world_gpu_fp16.wav",
+    "wav_sha256": "51d5c826cfb9495b67f9e415223324fc69df05ed6afa55471271e1f789372fdd"
+  }
+}

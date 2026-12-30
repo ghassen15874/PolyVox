@@ -1,0 +1,5 @@
+{"fixture_id":"short_en","fp16_duration_ms":3534.701178999967,"fp32_duration_ms":140.75974300067173,"global_state_index":0,"hidden_state_index":0,"speedup_fp16_over_fp32":25.111591593223487}
+{"fixture_id":"short_en","fp16_duration_ms":3160.18533299939,"fp32_duration_ms":136.8399440034409,"global_state_index":1,"hidden_state_index":1,"speedup_fp16_over_fp32":23.094026791767217}
+{"fixture_id":"short_en","fp16_duration_ms":2886.4928479961236,"fp32_duration_ms":131.40018199919723,"global_state_index":2,"hidden_state_index":2,"speedup_fp16_over_fp32":21.96719063915572}
+{"fixture_id":"short_en","fp16_duration_ms":2934.612532000756,"fp32_duration_ms":102.14127600193024,"global_state_index":3,"hidden_state_index":3,"speedup_fp16_over_fp32":28.730917087283093}
+{"fixture_id":"long_en","fp16_duration_ms":2192.021217997535,"fp32_duration_ms":101.0760009958176,"global_state_index":4,"hidden_state_index":0,"speedup_fp16_over_fp32":21.686861336038003}

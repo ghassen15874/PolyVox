@@ -1,0 +1,275 @@
+--- src/drama3_optimized_engine.py	2026-12-08 11:35:49.881747906 -0500
++++ experiments/exp22/phase6/promotion/drama3_optimized_engine.comb17_candidate.py	2026-12-08 14:42:11.606610871 -0500
+@@ -19,7 +19,7 @@
+ import os
+ import sys
+ import time
+-from collections import deque
++from collections import Counter, OrderedDict, deque
+ from concurrent.futures import FIRST_COMPLETED, Future, wait
+ from pathlib import Path
+ 
+@@ -69,6 +69,245 @@
+     os.sched_setaffinity(0, {0, 1, 2, 3})
+ 
+ 
++
++
++COMB17_LAYER_QUOTAS: tuple[int, ...] = tuple([0] * 8 + [2] * 8 + [4] * 8 + [6] * 8 + [8] * 8)
++COMB17_FREQ_CAP: int = 4
++COMB17_DECAY_EVERY_FRAMES: int = 20
++
++
++class _LayerAdaptiveLFU:
++    """Per-layer Adaptive LFU (`q < 8`, freq_cap=4, reset on Prefill -> AR)."""
++
++    def __init__(self, lid: int, slot_ids: list[int], freq_cap: int = COMB17_FREQ_CAP) -> None:
++        self.lid = lid
++        self.cap = len(slot_ids)
++        self.freq_cap = freq_cap
++        self.all_slots = list(slot_ids)
++        self.free_slots = list(reversed(slot_ids))
++        self.lfu_map: dict[tuple[int, int], int] = {}
++        self.freq: Counter[tuple[int, int]] = Counter()
++        self.last_used: dict[tuple[int, int], int] = {}
++        self._min_victim: tuple[tuple[int, int], int] | None = None
++
++    def clear_state(self) -> None:
++        self.lfu_map.clear()
++        self.freq.clear()
++        self.last_used.clear()
++        self.free_slots = list(reversed(self.all_slots))
++        self._min_victim = None
++
++    def decay(self) -> None:
++        for k in list(self.freq.keys()):
++            nv = self.freq[k] // 2
++            if nv == 0:
++                del self.freq[k]
++            else:
++                self.freq[k] = nv
++        self._min_victim = None
++
++    def lookup(self, key: tuple[int, int], step_counter: int) -> int | None:
++        nf = self.freq[key] + 1
++        self.freq[key] = self.freq_cap if nf > self.freq_cap else nf
++        sid = self.lfu_map.get(key)
++        if sid is not None:
++            self.last_used[key] = step_counter
++            if self._min_victim is not None and key == self._min_victim[0]:
++                self._min_victim = None
++            return sid
++        return None
++
++    def plan_admit(self, key: tuple[int, int]) -> tuple[str, int | None, tuple[int, int] | None]:
++        if key in self.lfu_map:
++            return ("already", self.lfu_map[key], None)
++        if self.free_slots:
++            sid = self.free_slots.pop()
++            self._min_victim = None
++            return ("free", sid, None)
++        if self._min_victim is None:
++            v_key = min(self.lfu_map.keys(), key=lambda k: (self.freq.get(k, 0), self.last_used.get(k, 0)))
++            self._min_victim = (v_key, self.freq.get(v_key, 0))
++        v_key, v_freq = self._min_victim
++        if self.freq.get(key, 0) < v_freq:
++            return ("reject", None, None)
++        sid = self.lfu_map.pop(v_key)
++        self._min_victim = None
++        return ("evict", sid, v_key)
++
++    def commit_admit(self, key: tuple[int, int], sid: int, step_counter: int) -> None:
++        self.lfu_map[key] = sid
++        self.last_used[key] = step_counter
++
++
++class _LayerLRU:
++    """Per-layer LRU cache (`q >= 8`, L32-L39, preserved warm across Prefill -> AR)."""
++
++    def __init__(self, lid: int, slot_ids: list[int]) -> None:
++        self.lid = lid
++        self.cap = len(slot_ids)
++        self.all_slots = list(slot_ids)
++        self.free_slots = list(reversed(slot_ids))
++        self.lru: OrderedDict[tuple[int, int], int] = OrderedDict()
++
++    def clear_state(self) -> None:
++        self.lru.clear()
++        self.free_slots = list(reversed(self.all_slots))
++
++    def lookup(self, key: tuple[int, int]) -> int | None:
++        sid = self.lru.get(key)
++        if sid is not None:
++            self.lru.move_to_end(key)
++            return sid
++        return None
++
++    def plan_admit(self, key: tuple[int, int]) -> tuple[str, int | None, tuple[int, int] | None]:
++        if key in self.lru:
++            return ("already", self.lru[key], None)
++        if self.free_slots:
++            sid = self.free_slots.pop()
++            return ("free", sid, None)
++        ev_key, sid = self.lru.popitem(last=False)
++        return ("evict", sid, ev_key)
++
++    def commit_admit(self, key: tuple[int, int], sid: int) -> None:
++        self.lru[key] = sid
++
++
++class HybridComb17VramCache:
++    """Exp 22 Comb17 per-layer hybrid VRAM cache (`cap = 160`, reuses existing VRAM pool)."""
++
++    def __init__(
++        self,
++        pool: torch.Tensor,
++        views: list[ContiguousVramExpertView],
++        device: torch.device,
++        quotas: tuple[int, ...] = COMB17_LAYER_QUOTAS,
++        freq_cap: int = COMB17_FREQ_CAP,
++        decay_every_frames: int = COMB17_DECAY_EVERY_FRAMES,
++    ) -> None:
++        assert len(quotas) == 40 and sum(quotas) == 160
++        assert pool.shape == (160, EXPERT_TOTAL_BYTES) and len(views) == 160
++        self.cap = 160
++        self.policy = "hybrid_comb17"
++        self.device = device
++        self.quotas = quotas
++        self.freq_cap = freq_cap
++        self.decay_every_frames = decay_every_frames
++
++        self.pool: torch.Tensor | None = pool
++        self.views: list[ContiguousVramExpertView] = views
++        self._released = False
++        self._ar_entered = False
++        self.step_counter = 0
++
++        self.lfu_map: dict[tuple[int, int], int] = {}
++        self.layers: list[_LayerAdaptiveLFU | _LayerLRU | None] = []
++        offset = 0
++        for lid, q in enumerate(quotas):
++            if q <= 0:
++                self.layers.append(None)
++            elif q < 8:
++                sids = list(range(offset, offset + q))
++                self.layers.append(_LayerAdaptiveLFU(lid, sids, freq_cap=freq_cap))
++                offset += q
++            else:
++                sids = list(range(offset, offset + q))
++                self.layers.append(_LayerLRU(lid, sids))
++                offset += q
++        assert offset == 160
++        self.reset_stats()
++
++    @classmethod
++    def from_existing(cls, orig_cache) -> "HybridComb17VramCache":
++        pool = orig_cache.pool
++        views = list(orig_cache.views)
++        device = orig_cache.device
++        orig_cache.lru_map.clear()
++        orig_cache.lfu_map.clear()
++        orig_cache.freq.clear()
++        orig_cache.last_used.clear()
++        orig_cache.views.clear()
++        orig_cache.free_slots.clear()
++        orig_cache.pool = None
++        return cls(pool=pool, views=views, device=device)
++
++    def reset_stats(self) -> None:
++        if self.step_counter > 0 and not self._ar_entered:
++            self._ar_entered = True
++            for lc in self.layers:
++                if isinstance(lc, _LayerAdaptiveLFU):
++                    for k in list(lc.lfu_map.keys()):
++                        self.lfu_map.pop(k, None)
++                    lc.clear_state()
++        self.hits = 0
++        self.misses = 0
++        self.evictions = 0
++        self.admission_rejections = 0
++        self.admissions = 0
++
++    def maybe_decay_frame(self, frame_idx: int) -> None:
++        if self._released or self.decay_every_frames <= 0:
++            return
++        if frame_idx > 0 and frame_idx % self.decay_every_frames == 0:
++            for lc in self.layers:
++                if isinstance(lc, _LayerAdaptiveLFU):
++                    lc.decay()
++
++    def lookup(self, key: tuple[int, int]) -> ContiguousVramExpertView | None:
++        if self._released:
++            raise RuntimeError("HybridComb17VramCache.lookup() called after release()!")
++        self.step_counter += 1
++        lc = self.layers[key[0]]
++        if lc is None:
++            self.misses += 1
++            return None
++        sid = lc.lookup(key, self.step_counter) if isinstance(lc, _LayerAdaptiveLFU) else lc.lookup(key)
++        if sid is not None:
++            self.hits += 1
++            return self.views[sid]
++        self.misses += 1
++        return None
++
++    def maybe_admit(self, key: tuple[int, int], src_gpu_buf: torch.Tensor) -> None:
++        if self._released:
++            raise RuntimeError("HybridComb17VramCache.maybe_admit() called after release()!")
++        lc = self.layers[key[0]]
++        if lc is None:
++            self.admission_rejections += 1
++            return
++        action, sid, ev_key = lc.plan_admit(key)
++        if action == "already":
++            return
++        if action == "reject":
++            self.admission_rejections += 1
++            return
++        assert sid is not None
++        if action == "evict":
++            assert ev_key is not None
++            self.lfu_map.pop(ev_key, None)
++            self.evictions += 1
++
++        self.views[sid].buf.copy_(src_gpu_buf, non_blocking=True)
++        if isinstance(lc, _LayerAdaptiveLFU):
++            lc.commit_admit(key, sid, self.step_counter)
++        else:
++            lc.commit_admit(key, sid)
++        self.lfu_map[key] = sid
++        self.admissions += 1
++
++    def resident_count(self) -> int:
++        return len(self.lfu_map)
++
++    def release(self) -> None:
++        self._released = True
++        self.lfu_map.clear()
++        for lc in self.layers:
++            if lc is not None:
++                lc.clear_state()
++        self.views.clear()
++        self.pool = None
++
++
+ class PromotedDrama3Engine(VramCachedAsyncDrama3Engine):
+     """Promoted production DRAMA 3 engine (`OOO_W4`)."""
+ 
+@@ -112,6 +351,8 @@
+         }
+         install_lockless_worker_telemetry(self)
+         self.reset_promoted_stats(clear_prefill=True)
++        if cache_cap == 160:
++            self.vram_cache = HybridComb17VramCache.from_existing(self.vram_cache)
+ 
+     def reset_promoted_stats(self, clear_prefill: bool = True) -> None:
+         self.pinned_slot_acquires = 0
+@@ -134,7 +375,7 @@
+ 
+     def _resident_cache_keys(self):
+         policy = self.vram_cache.policy
+-        if policy == "adaptive_lfu":
++        if policy in ("adaptive_lfu", "hybrid_comb17"):
+             return self.vram_cache.lfu_map
+         if policy == "lru":
+             return self.vram_cache.lru_map

@@ -1,0 +1,261 @@
+{
+  "timestamp": "2026-12-09T07:44:05-0500",
+  "worker_inspect_results": {
+    "arabic": {
+      "original_text": "مرحباً بكم في استوديو دراما ثري، هذه تجربة صوتية باللغة العربية.",
+      "prompt_user_text": "<|speaker:0|> مرحباً بكم في استوديو دراما ثري، هذه تجربة صوتية باللغة العربية.",
+      "token_count": 22,
+      "decoded_roundtrip": "<|speaker:0|> مرحباً بكم في استوديو دراما ثري، هذه تجربة صوتية باللغة العربية.",
+      "exact_unicode_preserved": true
+    },
+    "french": {
+      "original_text": "Bonjour à tous, bienvenue dans Drama trois Studio pour une synthèse vocale multilingue.",
+      "prompt_user_text": "<|speaker:0|> Bonjour à tous, bienvenue dans Drama trois Studio pour une synthèse vocale multilingue.",
+      "token_count": 20,
+      "decoded_roundtrip": "<|speaker:0|> Bonjour à tous, bienvenue dans Drama trois Studio pour une synthèse vocale multilingue.",
+      "exact_unicode_preserved": true
+    },
+    "english": {
+      "original_text": "Hello world! Local Drama3 multilingual speech generation test.",
+      "prompt_user_text": "<|speaker:0|> Hello world! Local Drama3 multilingual speech generation test.",
+      "token_count": 13,
+      "decoded_roundtrip": "<|speaker:0|> Hello world! Local Drama3 multilingual speech generation test.",
+      "exact_unicode_preserved": true
+    },
+    "chinese": {
+      "original_text": "你好世界，欢迎使用本地多语言语音合成引擎。",
+      "prompt_user_text": "<|speaker:0|> 你好世界，欢迎使用本地多语言语音合成引擎。",
+      "token_count": 14,
+      "decoded_roundtrip": "<|speaker:0|> 你好世界，欢迎使用本地多语言语音合成引擎。",
+      "exact_unicode_preserved": true
+    },
+    "japanese": {
+      "original_text": "こんにちは世界、ローカル音声合成スタジオのテストです。",
+      "prompt_user_text": "<|speaker:0|> こんにちは世界、ローカル音声合成スタジオのテストです。",
+      "token_count": 13,
+      "decoded_roundtrip": "<|speaker:0|> こんにちは世界、ローカル音声合成スタジオのテストです。",
+      "exact_unicode_preserved": true
+    },
+    "mixed_ar_en": {
+      "original_text": "مرحباً بكم! Welcome to Drama3 Studio مع دعم العربية و English معاً.",
+      "prompt_user_text": "<|speaker:0|> مرحباً بكم! Welcome to Drama3 Studio مع دعم العربية و English معاً.",
+      "token_count": 20,
+      "decoded_roundtrip": "<|speaker:0|> مرحباً بكم! Welcome to Drama3 Studio مع دعم العربية و English معاً.",
+      "exact_unicode_preserved": true
+    },
+    "arabic_inline_cues": {
+      "original_text": "[هادئ] أهلاً يا صديقي، [sigh] هذه الجملة تحتوي على توجيهات أداء باللغة العربية.",
+      "prompt_user_text": "<|speaker:0|> [هادئ] أهلاً يا صديقي، [sigh] هذه الجملة تحتوي على توجيهات أداء باللغة العربية.",
+      "token_count": 27,
+      "decoded_roundtrip": "<|speaker:0|> [هادئ] أهلاً يا صديقي، [sigh] هذه الجملة تحتوي على توجيهات أداء باللغة العربية.",
+      "exact_unicode_preserved": true
+    },
+    "long_multilingual": {
+      "original_text": "مرحباً بكم في الاختبار الطويل متعدد اللغات. Ceci est une phrase en français avec accents café et résumé. This English clause preserves mixed cadence cleanly. 这是一段用于验证本地语音分词完整性的中文测试文本。これは日本語のマルチリンガルテスト文です。한국어 문장도 함께 포함됩니다. ¡Y terminamos con una frase en español!",
+      "prompt_user_text": "<|speaker:0|> مرحباً بكم في الاختبار الطويل متعدد اللغات. Ceci est une phrase en français avec accents café et résumé. This English clause preserves mixed cadence cleanly. 这是一段用于验证本地语音分词完整性的中文测试文本。これは日本語のマルチリンガルテスト文です。한국어 문장도 함께 포함됩니다. ¡Y terminamos con una frase en español!",
+      "token_count": 80,
+      "decoded_roundtrip": "<|speaker:0|> مرحباً بكم في الاختبار الطويل متعدد اللغات. Ceci est une phrase en français avec accents café et résumé. This English clause preserves mixed cadence cleanly. 这是一段用于验证本地语音分词完整性的中文测试文本。これは日本語のマルチリンガルテスト文です。한국어 문장도 함께 포함됩니다. ¡Y terminamos con una frase en español!",
+      "exact_unicode_preserved": true
+    }
+  },
+  "api_unicode_acceptance": [
+    {
+      "case_id": "english",
+      "language_hint": "en",
+      "http_status": 202,
+      "job_id": "job-deab6ad7-3653-45ff-8c23-7b2773dca0c0",
+      "api_text_preserved": true,
+      "sqlite_text_preserved": true,
+      "sqlite_language": "en",
+      "real_gpu_synthesized": false
+    },
+    {
+      "case_id": "chinese",
+      "language_hint": "zh",
+      "http_status": 202,
+      "job_id": "job-691453a7-c009-4ace-a502-f6e5d5117f24",
+      "api_text_preserved": true,
+      "sqlite_text_preserved": true,
+      "sqlite_language": "zh",
+      "real_gpu_synthesized": false
+    },
+    {
+      "case_id": "long_multilingual",
+      "language_hint": "auto",
+      "http_status": 202,
+      "job_id": "job-b2783b2e-4a8b-44a4-a28f-b550e55c3246",
+      "api_text_preserved": true,
+      "sqlite_text_preserved": true,
+      "sqlite_language": "auto",
+      "real_gpu_synthesized": false
+    },
+    {
+      "case_id": "arabic",
+      "language_hint": "ar",
+      "http_status": 202,
+      "job_id": "job-4efdb295-eed9-44bd-9ce7-47f88691a563",
+      "api_text_preserved": true,
+      "sqlite_text_preserved": true,
+      "sqlite_language": "ar",
+      "real_gpu_synthesized": true
+    },
+    {
+      "case_id": "french",
+      "language_hint": "fr",
+      "http_status": 202,
+      "job_id": "job-ec08832d-6e8f-4ea2-9da1-7f1f0a94ac36",
+      "api_text_preserved": true,
+      "sqlite_text_preserved": true,
+      "sqlite_language": "fr",
+      "real_gpu_synthesized": true
+    },
+    {
+      "case_id": "japanese",
+      "language_hint": "ja",
+      "http_status": 202,
+      "job_id": "job-33be3c65-2f90-4a7f-a880-156210a3a196",
+      "api_text_preserved": true,
+      "sqlite_text_preserved": true,
+      "sqlite_language": "ja",
+      "real_gpu_synthesized": true
+    },
+    {
+      "case_id": "mixed_ar_en",
+      "language_hint": "auto",
+      "http_status": 202,
+      "job_id": "job-f0e51c4f-bfdd-4f16-91c5-bccba3e19e42",
+      "api_text_preserved": true,
+      "sqlite_text_preserved": true,
+      "sqlite_language": "auto",
+      "real_gpu_synthesized": true
+    },
+    {
+      "case_id": "arabic_inline_cues",
+      "language_hint": "ar",
+      "http_status": 202,
+      "job_id": "job-08bff7d9-94d6-4f43-b0f4-1dcf356e15a8",
+      "api_text_preserved": true,
+      "sqlite_text_preserved": true,
+      "sqlite_language": "ar",
+      "real_gpu_synthesized": true
+    }
+  ],
+  "character_unicode_test": {
+    "status": 201,
+    "name_preserved": true,
+    "instructions_preserved": true,
+    "deleted_status": 200
+  },
+  "real_gpu_audio_results": [
+    {
+      "case_id": "arabic",
+      "language_hint": "ar",
+      "job_id": "job-4efdb295-eed9-44bd-9ce7-47f88691a563",
+      "status": "completed",
+      "text_preserved_exact": true,
+      "generated_frames": 24,
+      "total_e2e_s": 36.452,
+      "wav_sha256": "d03191ed6230a3b1ac7259d1d90db79ec6ad844ef8a7a0ba58ee256f72f5643a",
+      "wav": {
+        "wav_path": "/home/kali/Desktop/Drama3-AirLLM/server/tests/multilingual_outputs/arabic.wav",
+        "bytes": 98348,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "sample_rate": 44100,
+        "pcm_frames": 49152,
+        "duration_s": 1.115,
+        "rms": 0.13896,
+        "peak": 0.61368,
+        "valid_non_silent": true
+      }
+    },
+    {
+      "case_id": "french",
+      "language_hint": "fr",
+      "job_id": "job-ec08832d-6e8f-4ea2-9da1-7f1f0a94ac36",
+      "status": "completed",
+      "text_preserved_exact": true,
+      "generated_frames": 24,
+      "total_e2e_s": 35.796,
+      "wav_sha256": "98fb7ac1bd68cabcb48253396795ee1de112e79907a5033120825d4297e97071",
+      "wav": {
+        "wav_path": "/home/kali/Desktop/Drama3-AirLLM/server/tests/multilingual_outputs/french.wav",
+        "bytes": 98348,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "sample_rate": 44100,
+        "pcm_frames": 49152,
+        "duration_s": 1.115,
+        "rms": 0.13186,
+        "peak": 0.89929,
+        "valid_non_silent": true
+      }
+    },
+    {
+      "case_id": "japanese",
+      "language_hint": "ja",
+      "job_id": "job-33be3c65-2f90-4a7f-a880-156210a3a196",
+      "status": "completed",
+      "text_preserved_exact": true,
+      "generated_frames": 24,
+      "total_e2e_s": 35.103,
+      "wav_sha256": "6af08c9c652c817c0b2cd0bd95d0025f107a7dab35fe4a2ad4ecba7c5102dc6a",
+      "wav": {
+        "wav_path": "/home/kali/Desktop/Drama3-AirLLM/server/tests/multilingual_outputs/japanese.wav",
+        "bytes": 98348,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "sample_rate": 44100,
+        "pcm_frames": 49152,
+        "duration_s": 1.115,
+        "rms": 0.14546,
+        "peak": 0.71835,
+        "valid_non_silent": true
+      }
+    },
+    {
+      "case_id": "mixed_ar_en",
+      "language_hint": "auto",
+      "job_id": "job-f0e51c4f-bfdd-4f16-91c5-bccba3e19e42",
+      "status": "completed",
+      "text_preserved_exact": true,
+      "generated_frames": 24,
+      "total_e2e_s": 35.647,
+      "wav_sha256": "8a84b6ca346ca31894ee3c90a3d418d6cd411ddd0b453728bf682c53a55cadfc",
+      "wav": {
+        "wav_path": "/home/kali/Desktop/Drama3-AirLLM/server/tests/multilingual_outputs/mixed_ar_en.wav",
+        "bytes": 98348,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "sample_rate": 44100,
+        "pcm_frames": 49152,
+        "duration_s": 1.115,
+        "rms": 0.13344,
+        "peak": 0.5307,
+        "valid_non_silent": true
+      }
+    },
+    {
+      "case_id": "arabic_inline_cues",
+      "language_hint": "ar",
+      "job_id": "job-08bff7d9-94d6-4f43-b0f4-1dcf356e15a8",
+      "status": "completed",
+      "text_preserved_exact": true,
+      "generated_frames": 24,
+      "total_e2e_s": 37.046,
+      "wav_sha256": "e6899752c1e1a1e41098ed8dd2340a0fa8c3c68b859d33e13b6a10fb696c6963",
+      "wav": {
+        "wav_path": "/home/kali/Desktop/Drama3-AirLLM/server/tests/multilingual_outputs/arabic_inline_cues.wav",
+        "bytes": 98348,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "sample_rate": 44100,
+        "pcm_frames": 49152,
+        "duration_s": 1.115,
+        "rms": 0.16084,
+        "peak": 0.95416,
+        "valid_non_silent": true
+      }
+    }
+  ]
+}

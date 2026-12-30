@@ -1,0 +1,20 @@
+{
+  "init_time_s": 0.9758946370002377,
+  "prompt_rows": 38,
+  "prefill_4layers_13tower_s": 8.808352064001156,
+  "mean_decode_step_4layers_13tower_s": 2.7762323622500844,
+  "frames_generated": 5,
+  "sample_frame_shape": [
+    11
+  ],
+  "ssd_bytes_read_gib": 15.941583514213562,
+  "memory_summary": {
+    "peak_gpu_allocated_mib": 199.5009765625,
+    "peak_gpu_reserved_mib": 342.0,
+    "peak_gpu_max_allocated_mib": 273.39013671875,
+    "peak_proc_rss_mib": 4644.22265625,
+    "min_ram_available_mib": 7146.45703125,
+    "peak_swap_used_mib": 5333.6171875,
+    "avg_cpu_percent": 19.283333333333335
+  }
+}

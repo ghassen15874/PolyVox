@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "run_id": "2a5a178a-9ea4-4478-a7b4-0e24b3ac22c0",
+  "fixture_id": "long_en",
+  "hidden_state_index": 1,
+  "global_state_index": 5,
+  "status": "STARTED",
+  "started_at": {
+    "unix": 1796932660.241249,
+    "utc": "2026-12-10T19:57:40.241250+00:00",
+    "local": "2026-12-10T14:57:40.241262-05:00"
+  }
+}

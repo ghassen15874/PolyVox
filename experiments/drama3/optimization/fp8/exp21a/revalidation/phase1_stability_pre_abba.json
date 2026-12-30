@@ -1,0 +1,80 @@
+{
+  "prod_s4a_sha256": "48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402",
+  "loadavg": "2.10 2.04 2.23 1/1389 397523",
+  "power": {
+    "ac_online": "unknown",
+    "governor": "powersave",
+    "epp": "balance_performance"
+  },
+  "gpu": {
+    "gpu_util_pct": 0.0,
+    "mem_util_pct": 0.0,
+    "vram_used_mib": 8.0,
+    "vram_total_mib": 4096.0,
+    "temp_c": 40.0
+  },
+  "mem_t0": {
+    "MemTotal": 15778.85,
+    "MemFree": 2139.26,
+    "MemAvailable": 12588.49,
+    "Cached": 10726.09,
+    "SwapCached": 614.92,
+    "Active(anon)": 1548.4,
+    "Inactive(anon)": 631.64,
+    "Active(file)": 8311.81,
+    "Inactive(file)": 2246.45,
+    "SwapTotal": 16166.0,
+    "SwapFree": 13170.03,
+    "AnonPages": 2045.05,
+    "SwapUsed": 2995.97
+  },
+  "mem_t1": {
+    "MemTotal": 15778.85,
+    "MemFree": 2116.14,
+    "MemAvailable": 12565.52,
+    "Cached": 10726.24,
+    "SwapCached": 615.21,
+    "Active(anon)": 1545.84,
+    "Inactive(anon)": 631.9,
+    "Active(file)": 8311.81,
+    "Inactive(file)": 2246.6,
+    "SwapTotal": 16166.0,
+    "SwapFree": 13170.03,
+    "AnonPages": 2042.62,
+    "SwapUsed": 2995.97
+  },
+  "stability_5s_vmstat_delta": {
+    "pgsteal_kswapd": 0,
+    "pgsteal_direct": 0,
+    "pgscan_kswapd": 0,
+    "pgscan_direct": 0,
+    "pswpin": 58,
+    "pswpout": 0,
+    "pgmajfault": 14
+  },
+  "codec_fincore": {
+    "res_mib": 1201.66,
+    "size_mib": 1784.42,
+    "pages": 307626,
+    "res_pct": 67.34
+  },
+  "top_rss": [
+    "    PID   RSS %MEM %CPU COMMAND",
+    " 397289 441980  2.7 28.2 python",
+    " 218565 370424  2.2 13.4 antigravity-ide",
+    " 218546 319384  1.9 0.6 agy",
+    " 218078 319272  1.9 3.2 antigravity-ide",
+    " 217967 170400  1.0 0.6 antigravity-ide",
+    " 218223 165628  1.0 0.5 antigravity-ide",
+    "   2491 110316  0.6 0.6 mysqld",
+    "   2476 102780  0.6 0.6 mysqld",
+    "   1056 94788  0.5  9.8 Xorg",
+    "   2543 91712  0.5  0.6 mysqld",
+    " 233476 78008  0.4  0.0 pyrefly",
+    " 218025 77432  0.4 20.0 antigravity-ide",
+    " 218199 76616  0.4  0.2 antigravity-ide",
+    "    985 59972  0.3  0.4 containerd",
+    " 218205 58304  0.3  0.3 antigravity-ide"
+  ],
+  "stable_idle": true
+}

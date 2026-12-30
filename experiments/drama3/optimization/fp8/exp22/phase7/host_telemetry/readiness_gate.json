@@ -1,0 +1,67 @@
+{
+  "hashes": {
+    "src_drama3_optimized_engine.py": "48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402",
+    "src_inference.py": "e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a",
+    "src_dac_codec.py": "da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4",
+    "comb17_candidate": "047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157"
+  },
+  "mem_t0": {
+    "MemTotal": 15778.85,
+    "MemFree": 3599.43,
+    "MemAvailable": 12492.2,
+    "Cached": 9322.36,
+    "SwapCached": 705.92,
+    "SwapTotal": 16166.0,
+    "SwapFree": 12906.14,
+    "SwapUsed": 3259.86
+  },
+  "mem_t1": {
+    "MemTotal": 15778.85,
+    "MemFree": 3640.6,
+    "MemAvailable": 12533.45,
+    "Cached": 9306.27,
+    "SwapCached": 705.93,
+    "SwapTotal": 16166.0,
+    "SwapFree": 12906.14,
+    "SwapUsed": 3259.86
+  },
+  "delta_4s_vmstat": {
+    "pgsteal_kswapd": 0,
+    "pgsteal_direct": 0,
+    "pswpin": 2,
+    "pswpout": 0,
+    "pgmajfault": 3
+  },
+  "gpu": {
+    "util_gpu_pct": 0.0,
+    "util_mem_pct": 0.0,
+    "vram_used_mib": 8.0,
+    "vram_total_mib": 4096.0,
+    "temp_c": 40.0,
+    "power_w": 7.62,
+    "sm_clock_mhz": 210.0
+  },
+  "cpu": {
+    "loadavg": "1.46 1.41 2.16 1/1397 865367",
+    "load_1m": 1.46,
+    "cpu_freq_mhz_mean": 3314.0,
+    "governor": "powersave",
+    "epp": "balance_performance",
+    "ac_online": "1"
+  },
+  "top_rss": [
+    "    PID   RSS %MEM %CPU COMMAND",
+    " 865161 401304  2.4 31.8 python",
+    " 218546 354964  2.1 0.5 agy",
+    " 218078 324092  2.0 2.1 antigravity-ide",
+    " 218565 284612  1.7 12.9 antigravity-ide",
+    " 217967 183688  1.1 0.5 antigravity-ide",
+    " 218223 172596  1.0 0.3 antigravity-ide",
+    "   2491 114788  0.7 0.6 mysqld",
+    "   2476 106472  0.6 0.6 mysqld",
+    "   1056 102260  0.6 9.2 Xorg",
+    "   2543 96604  0.5  0.6 mysqld",
+    " 218025 78952  0.4 17.9 antigravity-ide"
+  ],
+  "host_ready": true
+}

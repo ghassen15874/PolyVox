@@ -1,0 +1,6 @@
+{
+  "valid": false,
+  "wav_exists": false,
+  "classification": "GENERATION_ABORTED",
+  "error": "Traceback (most recent call last):\n  File \"/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp3g/generation_run_005/run_generation.py\", line 605, in main\n    SAMPLER.check()\n    ~~~~~~~~~~~~~^^\n  File \"/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp3g/generation_run_005/run_generation.py\", line 278, in check\n    raise RuntimeError('; '.join(self.errors + self.reasons) or 'guard triggered')\nRuntimeError: memory_psi_full_avg10: PSI full avg10 9.97% sustained 5.000s\n"
+}

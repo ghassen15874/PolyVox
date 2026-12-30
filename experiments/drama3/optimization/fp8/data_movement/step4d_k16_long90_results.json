@@ -1,0 +1,66 @@
+{
+  "config": {
+    "name": "step4d_k16_c520_long90",
+    "cpu_dense_layers": 16,
+    "cache_cap": 520,
+    "cache_policy": "adaptive_lfu",
+    "decay_every": 20,
+    "seed": 42
+  },
+  "prompt_rows": 62,
+  "generated_frames": 90,
+  "prefill_time_s": 24.199874849999105,
+  "nvme_prefill_read_mib": 17563.78515625,
+  "decode_wall_s": 70.36851752099938,
+  "mean_frame_time_s": 0.7808489279888817,
+  "steady_mean_frame_time_s": 0.7784368857190794,
+  "vocoder_time_s": 0.0,
+  "total_time_s": 94.83297547599977,
+  "init_reserved_mib": 1762.0,
+  "post_prefill_reserved_mib": 3504.0,
+  "peak_ar_vram_allocated_mib": 3466.37548828125,
+  "peak_ar_vram_reserved_mib": 3504.0,
+  "prefill_cache_stats": {
+    "prefill_cache_hits": 0,
+    "prefill_cache_misses": 4545,
+    "prefill_cache_evictions": 4025,
+    "prefill_end_resident_count": 520
+  },
+  "decode_telemetry": {
+    "decode_cache_hits": 9941,
+    "decode_cache_misses": 18859,
+    "decode_cache_hit_rate": 0.3451736111111111,
+    "decode_cache_evictions": 6915,
+    "decode_admission_rejections": 11944,
+    "decode_pcie_h2d_mib": 56591.164306640625,
+    "decode_pcie_h2d_per_frame_mib": 628.7907145182292,
+    "decode_nvme_actual_mib": 34561.28515625,
+    "decode_nvme_per_frame_mib": 384.0142795138889,
+    "cpu_dense_compute_per_frame_ms": 55.20328726652224,
+    "preadv_worker_sum_per_frame_ms": 549.5162092225858,
+    "expert_io_wait_per_frame_ms": 388.6343703113299,
+    "expert_compute_enqueue_per_frame_ms": 116.60805380817894,
+    "vram_dense_resident_mib": 1638.805908203125,
+    "vram_cache_pool_mib": 1560.380859375,
+    "ram_dense_resident_mib": 3423.4541015625,
+    "end_os_cached_mib": 8223.08984375,
+    "end_rss_mib": 5140.64453125
+  },
+  "audio_validation": {},
+  "parity": {
+    "frames_compared": 90,
+    "exact_col0_token_matches": 1,
+    "exact_all_codebook_matches": 13,
+    "total_codebook_entries": 990
+  },
+  "memory_summary": {
+    "peak_gpu_allocated_mib": 3454.26953125,
+    "peak_gpu_reserved_mib": 3492.0,
+    "peak_gpu_max_allocated_mib": 3466.37548828125,
+    "peak_proc_rss_mib": 5140.64453125,
+    "min_ram_available_mib": 7948.99609375,
+    "peak_swap_used_mib": 3465.98828125,
+    "avg_cpu_percent": 35.07333333333333
+  },
+  "output_wav": "experiments/optimization/data_movement/step4d_k16_long90.wav"
+}

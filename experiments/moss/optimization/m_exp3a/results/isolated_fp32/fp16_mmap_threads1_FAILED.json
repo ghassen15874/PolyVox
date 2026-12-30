@@ -1,0 +1,8 @@
+{
+  "candidate": "fp16_mmap",
+  "threads": 1,
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/home/kali/Desktop/Drama3-AirLLM/experiments/M-Exp3A-PyShare-and-Experiments/exp3a_isolated_fp32.py\", line 364, in <module>\n    main()\n    ~~~~^^\n  File \"/home/kali/Desktop/Drama3-AirLLM/experiments/M-Exp3A-PyShare-and-Experiments/exp3a_isolated_fp32.py\", line 358, in main\n    print(json.dumps(child(args), indent=2))\n                     ~~~~~^^^^^^\n  File \"/home/kali/Desktop/Drama3-AirLLM/experiments/M-Exp3A-PyShare-and-Experiments/exp3a_isolated_fp32.py\", line 187, in child\n    map_rss = source_mapping_rss(weights_path)\n  File \"/home/kali/Desktop/Drama3-AirLLM/experiments/M-Exp3A-PyShare-and-Experiments/exp3a_isolated_fp32.py\", line 86, in source_mapping_rss\n    out[k.lower() + \"_mib\"] = round(out.get(k.lower() + \"_mib\", 0) + int(v.strip().split()[0]) / 1024, 2)\n                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nTypeError: unsupported operand type(s) for +: 'NoneType' and 'float'\n",
+  "subprocess_elapsed_ms": 142.504
+}

@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "stop_reason": "official_im_end_token",
+  "ar_steps": 49,
+  "audio_frames": 16,
+  "exact_token_parity_vs_hello_world_test": false,
+  "text_proj_cases": {
+    "skip_flush": 32,
+    "two_row": 16,
+    "full_vocab": 1
+  },
+  "timings_s": {
+    "ar_load_s": 1.373,
+    "heads_embed_load_s": 0.403,
+    "prefill_s": 0.626,
+    "ar_gen_s": 8.272,
+    "ar_breakdown": {
+      "text_proj_s": 1.4167,
+      "audio_proj_s": 0.3029,
+      "sample_s": 0.1038,
+      "backbone_embed_step_s": 5.5107
+    },
+    "ar_release_s": 0.287,
+    "tok_load_setup_s": 1.3347,
+    "tok_decode_s": 0.2654,
+    "total_e2e_s": 12.806
+  },
+  "vram_mib": {
+    "ar_loaded": 3255,
+    "ar_peak": 3269,
+    "after_ar_release": 93,
+    "tok_active": 1929,
+    "tok_torch_max_alloc": 1724.23,
+    "after_tok_unload": 133
+  },
+  "peak_rss_mib": 5501.7,
+  "swap_delta_mib": 0.0,
+  "audio": {
+    "sample_rate": 24000,
+    "duration_s": 1.28,
+    "rms": 0.07512,
+    "peak": 0.44458,
+    "wav_sha256": "c8c81605afa37b2fce70d339ce0a8b9396e0d2da0b166b5c4f1f4c4862c9a328"
+  }
+}

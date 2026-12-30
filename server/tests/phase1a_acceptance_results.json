@@ -1,0 +1,69 @@
+{
+  "checks": {
+    "localhost_security_enforced": true,
+    "memory_pressure_guard": {
+      "status_code": 503,
+      "error": {
+        "code": "no_memory",
+        "job_id": null,
+        "message": "MemAvailable 11816.0 MiB is below required minimum 999999.0 MiB",
+        "retryable": true
+      }
+    },
+    "endpoints_ready": {
+      "worker_pid": 435490,
+      "voice_count": 1,
+      "model_id": "drama-3"
+    },
+    "error_propagation": true,
+    "hello_baseline_parity": {
+      "wav_sha256": "4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092",
+      "bytes": 118828,
+      "headers": {
+        "x-job-id": "job-99b1cbee-5ede-4fab-a117-2364db27d11b",
+        "x-generated-frames": "29",
+        "x-natural-eos": "true"
+      },
+      "wall_s": 33.843,
+      "post_cuda_allocated_mib": 8.12,
+      "post_cuda_reserved_mib": 20.0
+    },
+    "sequential_and_reference": {
+      "ar_s": 20.5201,
+      "dac_s": 1.1351,
+      "duration_s": 1.161,
+      "generated_frames": 25,
+      "job_id": "job-40af89d3-23e2-415e-8929-ccf19942b2f1",
+      "natural_eos": false,
+      "peak_ar_alloc_mib": 3497.62,
+      "peak_ar_reserved_mib": 3518.0,
+      "prefill_s": 19.3901,
+      "prompt_rows": 79,
+      "sample_rate": 44100,
+      "total_e2e_s": 41.6628,
+      "wav_path": "/home/kali/Desktop/Drama3-AirLLM/data/phase1a_verify/outputs/job-40af89d3-23e2-415e-8929-ccf19942b2f1.wav",
+      "wav_sha256": "285fc5031601dc79e82fdc7bb0407f2e633e4e7a24d3a35ac217035fb06bd830",
+      "post_cuda_allocated_mib": 8.12,
+      "post_cuda_reserved_mib": 20.0
+    },
+    "fifo_and_cooperative_cancel": {
+      "observed_fifo_serialization": true,
+      "cancel_ack": {
+        "cancelled": true,
+        "job_id": "job-be29237c-61ff-4494-8630-1f435cdb01dd",
+        "mode": "cooperative_layer_frame_boundary",
+        "status": "running"
+      },
+      "cancel_settle_s": 1.815,
+      "job_a_status": "cancelled",
+      "job_b_status": "completed",
+      "job_b_wav_bytes": 81964
+    },
+    "worker_crash_recovery": {
+      "killed_pid": 435490,
+      "respawned_pid": 438797
+    },
+    "clean_shutdown_returncode": 0,
+    "zero_orphan_workers": true
+  }
+}

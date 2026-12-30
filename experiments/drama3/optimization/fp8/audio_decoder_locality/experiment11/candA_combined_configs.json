@@ -1,0 +1,102 @@
+[
+  {
+    "name": "comb_r1_base_t4_interop4",
+    "sweep": "4_combined",
+    "num_threads": 4,
+    "interop_threads": 4,
+    "affinity_cpus": null,
+    "env": {"OMP_NUM_THREADS": "4", "MKL_NUM_THREADS": "4"},
+    "traj_runs": 4,
+    "const_runs": 20
+  },
+  {
+    "name": "comb_r1_t4_phys_interop1",
+    "sweep": "4_combined",
+    "num_threads": 4,
+    "interop_threads": 1,
+    "affinity_cpus": [0, 1, 2, 3],
+    "env": {"OMP_NUM_THREADS": "4", "MKL_NUM_THREADS": "4"},
+    "traj_runs": 4,
+    "const_runs": 20
+  },
+  {
+    "name": "comb_r1_t4_phys_interop4",
+    "sweep": "4_combined",
+    "num_threads": 4,
+    "interop_threads": 4,
+    "affinity_cpus": [0, 1, 2, 3],
+    "env": {"OMP_NUM_THREADS": "4", "MKL_NUM_THREADS": "4"},
+    "traj_runs": 4,
+    "const_runs": 20
+  },
+  {
+    "name": "comb_r1_t4_phys_interop1_active_spread",
+    "sweep": "4_combined",
+    "num_threads": 4,
+    "interop_threads": 1,
+    "affinity_cpus": [0, 1, 2, 3],
+    "env": {"OMP_NUM_THREADS": "4", "MKL_NUM_THREADS": "4", "OMP_WAIT_POLICY": "ACTIVE", "OMP_PROC_BIND": "spread", "OMP_PLACES": "cores"},
+    "traj_runs": 4,
+    "const_runs": 20
+  },
+  {
+    "name": "comb_r1_t4_phys_interop4_active",
+    "sweep": "4_combined",
+    "num_threads": 4,
+    "interop_threads": 4,
+    "affinity_cpus": [0, 1, 2, 3],
+    "env": {"OMP_NUM_THREADS": "4", "MKL_NUM_THREADS": "4", "OMP_WAIT_POLICY": "ACTIVE"},
+    "traj_runs": 4,
+    "const_runs": 20
+  },
+  {
+    "name": "comb_r2_t4_phys_interop4_active",
+    "sweep": "4_combined",
+    "num_threads": 4,
+    "interop_threads": 4,
+    "affinity_cpus": [0, 1, 2, 3],
+    "env": {"OMP_NUM_THREADS": "4", "MKL_NUM_THREADS": "4", "OMP_WAIT_POLICY": "ACTIVE"},
+    "traj_runs": 4,
+    "const_runs": 20
+  },
+  {
+    "name": "comb_r2_t4_phys_interop1_active_spread",
+    "sweep": "4_combined",
+    "num_threads": 4,
+    "interop_threads": 1,
+    "affinity_cpus": [0, 1, 2, 3],
+    "env": {"OMP_NUM_THREADS": "4", "MKL_NUM_THREADS": "4", "OMP_WAIT_POLICY": "ACTIVE", "OMP_PROC_BIND": "spread", "OMP_PLACES": "cores"},
+    "traj_runs": 4,
+    "const_runs": 20
+  },
+  {
+    "name": "comb_r2_t4_phys_interop4",
+    "sweep": "4_combined",
+    "num_threads": 4,
+    "interop_threads": 4,
+    "affinity_cpus": [0, 1, 2, 3],
+    "env": {"OMP_NUM_THREADS": "4", "MKL_NUM_THREADS": "4"},
+    "traj_runs": 4,
+    "const_runs": 20
+  },
+  {
+    "name": "comb_r2_t4_phys_interop1",
+    "sweep": "4_combined",
+    "num_threads": 4,
+    "interop_threads": 1,
+    "affinity_cpus": [0, 1, 2, 3],
+    "env": {"OMP_NUM_THREADS": "4", "MKL_NUM_THREADS": "4"},
+    "traj_runs": 4,
+    "const_runs": 20
+  },
+  {
+    "name": "comb_r2_base_t4_interop4",
+    "sweep": "4_combined",
+    "num_threads": 4,
+    "interop_threads": 4,
+    "affinity_cpus": null,
+    "env": {"OMP_NUM_THREADS": "4", "MKL_NUM_THREADS": "4"},
+    "traj_runs": 4,
+    "const_runs": 20
+  }
+]

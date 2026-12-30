@@ -1,0 +1,59 @@
+{
+  "checks": {
+    "openapi_updated": true,
+    "upload_and_consent_validation": true,
+    "cloned_voice": {
+      "id": "voice_1fbc8c4053864aaa9445bb473c20cf89",
+      "name": "Narrator Clone",
+      "description": "Verification cloned voice",
+      "origin": "cloned",
+      "model_id": "drama-3",
+      "language": "en",
+      "gender": "neutral",
+      "age_group": "adult",
+      "style_tags": [
+        "warm",
+        "narration"
+      ],
+      "speaker_tag": "<|speaker:0|>",
+      "is_favorite": false,
+      "last_used_at": null,
+      "use_count": 0,
+      "has_reference": true,
+      "preview_url": "/v1/voices/voice_1fbc8c4053864aaa9445bb473c20cf89/preview",
+      "primary_recording": {
+        "id": "rec_2a17f97e03e94d769b7c83ebd21eeadf",
+        "transcript": "Hello world!",
+        "audio_sha256": "99079aa7655e5db3d6055f6c5b198d913f92693546c2076e1f38a83b2d6798db",
+        "duration_s": 1.0,
+        "sample_rate": 44100,
+        "codes_cached": true,
+        "is_primary": true,
+        "created_at": 1796817809
+      },
+      "consent": {
+        "id": "con_4c314c969abf47f2a0232c697c2c4b77",
+        "voice_id": "voice_1fbc8c4053864aaa9445bb473c20cf89",
+        "owner_type": "public_domain",
+        "rights_holder": "Synthetic Verification Tone",
+        "attestation_ok": true,
+        "notes": "Phase 1B API test audio",
+        "attested_at": 1796817809
+      },
+      "created_at": 1796817809,
+      "updated_at": 1796817809
+    },
+    "voice_crud": true,
+    "character_crud_and_linking": true,
+    "path_containment_enforced": true,
+    "speech_via_character_and_cloned_voice": {
+      "job_id": "job-8e588d3c-755f-4987-8cac-71499062095e",
+      "character_id": "char_cf4fdfb2399349fca7dfc1857398b38c",
+      "voice_id": "voice_1fbc8c4053864aaa9445bb473c20cf89",
+      "generated_frames": 12,
+      "composed_input": "[calm] [whisper] System check.",
+      "voice_use_count": 1
+    },
+    "clean_shutdown_returncode": 0
+  }
+}

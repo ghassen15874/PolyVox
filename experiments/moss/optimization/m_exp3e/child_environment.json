@@ -1,0 +1,145 @@
+{
+  "timestamp": {
+    "unix": 1796929736.7798948,
+    "utc": "2026-12-10T19:08:56.779897+00:00",
+    "local": "2026-12-10T14:08:56.779916-05:00"
+  },
+  "python": "3.13.15 (main, Aug 11 2026, 08:30:27) [GCC 16.2.0]",
+  "python_executable": "/home/kali/.pyshare/environments/drama3-airllm/bin/python",
+  "numpy": "2.5.5",
+  "thread_env": {
+    "OMP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "BLIS_NUM_THREADS": "2"
+  },
+  "safety": {
+    "sample_interval_s": 0.5,
+    "minimum_start_MemAvailable_MiB": 5120.0,
+    "minimum_abort_MemAvailable_MiB": 3072.0,
+    "PSI_full_avg10_percent": 5.0,
+    "PSI_sustained_seconds": 5.0,
+    "rolling_10s_swap_in_plus_out_MiB": 128.0,
+    "coexistence_hold_s": 30.0
+  },
+  "initial": {
+    "label": "child_start",
+    "time": {
+      "unix": 1796929736.7799437,
+      "utc": "2026-12-10T19:08:56.779944+00:00",
+      "local": "2026-12-10T14:08:56.779946-05:00"
+    },
+    "meminfo": {
+      "MemTotal_MiB": 15778.8438,
+      "MemFree_MiB": 2615.4062,
+      "MemAvailable_MiB": 11994.6797,
+      "Buffers_MiB": 854.2773,
+      "Cached_MiB": 9165.1289,
+      "SwapCached_MiB": 50.1914,
+      "Active_MiB": 5784.2539,
+      "Inactive_MiB": 6146.4688,
+      "Active(anon)_MiB": 2181.4258,
+      "Inactive(anon)_MiB": 213.6484,
+      "Active(file)_MiB": 3602.8281,
+      "Inactive(file)_MiB": 5932.8203,
+      "Unevictable_MiB": 370.0703,
+      "Mlocked_MiB": 0.2578,
+      "SwapTotal_MiB": 16165.9961,
+      "SwapFree_MiB": 15821.6836,
+      "Zswap_MiB": 0.0,
+      "Zswapped_MiB": 0.0,
+      "Dirty_MiB": 8.1094,
+      "Writeback_MiB": 0.0,
+      "AnonPages_MiB": 2239.0508,
+      "Mapped_MiB": 880.375,
+      "Shmem_MiB": 483.9453,
+      "KReclaimable_MiB": 352.4219,
+      "Slab_MiB": 536.5664,
+      "SReclaimable_MiB": 352.4219,
+      "SUnreclaim_MiB": 184.1445,
+      "KernelStack_MiB": 15.4844,
+      "PageTables_MiB": 49.8359,
+      "SecPageTables_MiB": 3.2773,
+      "NFS_Unstable_MiB": 0.0,
+      "Bounce_MiB": 0.0,
+      "WritebackTmp_MiB": 0.0,
+      "CommitLimit_MiB": 24055.418,
+      "Committed_AS_MiB": 15997.7148,
+      "VmallocTotal_MiB": 33554431.999,
+      "VmallocUsed_MiB": 141.6953,
+      "VmallocChunk_MiB": 0.0,
+      "Percpu_MiB": 7.875,
+      "HardwareCorrupted_MiB": 0.0,
+      "AnonHugePages_MiB": 286.0,
+      "ShmemHugePages_MiB": 376.0,
+      "ShmemPmdMapped_MiB": 0.0,
+      "FileHugePages_MiB": 294.0,
+      "FilePmdMapped_MiB": 176.0,
+      "CmaTotal_MiB": 0.0,
+      "CmaFree_MiB": 0.0,
+      "Unaccepted_MiB": 0.0,
+      "Balloon_MiB": 0.0,
+      "GPUActive_MiB": 0.0,
+      "GPUReclaim_MiB": 0.0,
+      "HugePages_Total_MiB": 0,
+      "HugePages_Free_MiB": 0,
+      "HugePages_Rsvd_MiB": 0,
+      "HugePages_Surp_MiB": 0,
+      "Hugepagesize_MiB": 2.0,
+      "Hugetlb_MiB": 0.0,
+      "DirectMap4k_MiB": 2933.6875,
+      "DirectMap2M_MiB": 13234.0,
+      "DirectMap1G_MiB": 0.0
+    },
+    "vmstat": {
+      "pgsteal_kswapd": 45217125,
+      "pgsteal_direct": 1448779,
+      "pgscan_kswapd": 52586319,
+      "pgscan_direct": 6613266,
+      "pswpin": 196694,
+      "pswpout": 439949,
+      "pgfault": 226039206,
+      "pgmajfault": 251593,
+      "compact_stall": 115950
+    },
+    "psi": {
+      "some": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 76898559
+      },
+      "full": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 75097859
+      }
+    },
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "total_MiB": 4096,
+      "used_MiB": 8,
+      "free_MiB": 3891,
+      "utilization_percent": 0
+    },
+    "process": {
+      "status": {
+        "VmSize": "148780 kB",
+        "VmHWM": "37536 kB",
+        "VmRSS": "37536 kB",
+        "Threads": "2"
+      },
+      "smaps_rollup_MiB": {
+        "Rss": 36.656,
+        "Pss": 21.987,
+        "Pss_Anon": 16.527,
+        "Pss_File": 5.46,
+        "Private_Clean": 0.059,
+        "Private_Dirty": 16.527,
+        "Anonymous": 16.527,
+        "Swap": 0.0
+      }
+    }
+  }
+}

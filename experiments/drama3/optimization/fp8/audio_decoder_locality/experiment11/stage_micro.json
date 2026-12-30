@@ -1,0 +1,340 @@
+{
+  "hardware_runtime": {
+    "cpu_model": "11th Gen Intel(R) Core(TM) i5-11320H @ 3.20GHz",
+    "logical_cpus": 8,
+    "caches": [
+      {
+        "index": "index0",
+        "level": 1,
+        "type": "Data",
+        "size": "48K",
+        "ways": 12,
+        "line_size": 64,
+        "shared_cpu_list": "0,4"
+      },
+      {
+        "index": "index1",
+        "level": 1,
+        "type": "Instruction",
+        "size": "32K",
+        "ways": 8,
+        "line_size": 64,
+        "shared_cpu_list": "0,4"
+      },
+      {
+        "index": "index2",
+        "level": 2,
+        "type": "Unified",
+        "size": "1280K",
+        "ways": 20,
+        "line_size": 64,
+        "shared_cpu_list": "0,4"
+      },
+      {
+        "index": "index3",
+        "level": 3,
+        "type": "Unified",
+        "size": "8192K",
+        "ways": 8,
+        "line_size": 64,
+        "shared_cpu_list": "0-7"
+      }
+    ],
+    "simd_flags": [
+      "fma",
+      "avx",
+      "f16c",
+      "avx2",
+      "avx512f",
+      "avx512dq",
+      "avx512bw",
+      "avx512vl",
+      "avx512_vbmi2",
+      "avx512_vnni"
+    ],
+    "has_avx512_bf16": false,
+    "torch_version": "2.6.0+cu124",
+    "num_threads": 4,
+    "num_interop_threads": 4,
+    "mkldnn_enabled": true,
+    "page_size_bytes": 4096
+  },
+  "parity_exact_entries": 297,
+  "parity_total_entries": 297,
+  "ar_steps_per_trajectory": 26,
+  "trajectory_benchmark": {
+    "runs": 10,
+    "frames_per_run": 26,
+    "per_frame_ms": {
+      "count": 260,
+      "mean": 87.6430973923194,
+      "median": 99.20674199997848,
+      "p95": 110.12456704977467,
+      "min": 61.77914199997758,
+      "max": 136.03169999987585,
+      "std": 18.79704577582716
+    },
+    "per_run_mean_ms": {
+      "count": 10,
+      "mean": 87.6430973923194,
+      "median": 88.02085832697824,
+      "p95": 90.95982611347695,
+      "min": 83.45510096154823,
+      "max": 91.316049384624,
+      "std": 2.751588939616825
+    },
+    "thread_cpu_ms_per_frame": 87.57613777692308,
+    "effective_linear_bw_gbps_mean": 23.497609341457117,
+    "effective_linear_bw_gbps_median": 20.758702709947343,
+    "voluntary_ctxt_switches": 0,
+    "nonvoluntary_ctxt_switches": 453,
+    "minor_page_faults": 3,
+    "major_page_faults": 0
+  },
+  "constant_kv_s16_benchmark": {
+    "runs": 40,
+    "per_frame_ms": {
+      "count": 40,
+      "mean": 88.28357032494978,
+      "median": 98.90774500013322,
+      "p95": 113.30005605007041,
+      "min": 61.974323999947956,
+      "max": 127.78228699971805,
+      "std": 20.763364378051396
+    },
+    "thread_cpu_ms_per_frame": 88.169171525,
+    "effective_linear_bw_gbps_median": 20.821456034582795
+  },
+  "operator_breakdown": {
+    "instrumented_frames": 78,
+    "op_ms_per_frame": {
+      "shared_input": 0.125559512840622,
+      "lm_head_prep_cast": 0.0734316794279995,
+      "embedding": 0.7907098719127903,
+      "eh_prep_norm_cat": 1.5053404615336592,
+      "eh_proj_linear": 8.216392243557728,
+      "attn_norm": 1.1009239615013473,
+      "wqkv_linear": 18.7840856409506,
+      "qk_norm": 2.0155158718656216,
+      "rope": 2.4745167436263635,
+      "kv_cache_cat": 0.42857824359415625,
+      "sdpa_repeat_attn": 2.3135539102277574,
+      "wo_gate_linear": 9.270592717904528,
+      "ffn_norm": 1.1677620384489273,
+      "ffn_w1_linear": 11.93848048719468,
+      "ffn_w3_linear": 11.712004025633714,
+      "ffn_silu_mul": 0.5534621794443714,
+      "ffn_w2_linear": 11.635634871866456,
+      "final_norm": 1.226938628271968,
+      "mtp_head_linear": 5.672669256356153,
+      "sampling": 0.3552690386349684,
+      "stack_output": 0.049708346167766974
+    },
+    "op_pct": {
+      "shared_input": 0.13735692055241422,
+      "lm_head_prep_cast": 0.08033122404691953,
+      "embedding": 0.8650039379668297,
+      "eh_prep_norm_cat": 1.6467802837183187,
+      "eh_proj_linear": 8.988393719386147,
+      "attn_norm": 1.2043653379424866,
+      "wqkv_linear": 20.54901377571333,
+      "qk_norm": 2.2048911087715606,
+      "rope": 2.707019102497988,
+      "kv_cache_cat": 0.4688468951817265,
+      "sdpa_repeat_attn": 2.530932411662478,
+      "wo_gate_linear": 10.14164549239178,
+      "ffn_norm": 1.2774834332382075,
+      "ffn_w1_linear": 13.060204509376012,
+      "ffn_w3_linear": 12.81244861550672,
+      "ffn_silu_mul": 0.6054647624127397,
+      "ffn_w2_linear": 12.728903915871099,
+      "final_norm": 1.3422201780932455,
+      "mtp_head_linear": 6.2056658451238285,
+      "sampling": 0.3886496531446258,
+      "stack_output": 0.05437887740154478
+    },
+    "linear_total_ms": 77.22985924346386,
+    "non_linear_total_ms": 14.18127048749831,
+    "linear_pct": 84.48627587336892,
+    "non_linear_pct": 15.513724126631073,
+    "inst_total_ms": 91.41112973096217,
+    "shared_layers_ms": [
+      6.594419730798761,
+      6.637617076940399,
+      6.509856833318759,
+      6.679696641016656
+    ],
+    "mtp_layers_ms": [
+      6.561011653875773,
+      6.519724256431567,
+      6.578077666675268,
+      6.601502884601966,
+      6.438739756422598,
+      6.43698855133852,
+      6.496318923038229,
+      6.484407294873306,
+      6.596851038478071
+    ],
+    "mtp_heads_ms": [
+      0.599447961524045,
+      0.5981879871563787,
+      0.6376908974324089,
+      0.5940869487123843,
+      0.620297820514446,
+      0.6775241923162704,
+      0.6931249743630383,
+      0.6284192179172794,
+      0.6238892564199024
+    ]
+  },
+  "profiler_cpu_summary": {
+    "total_self_cpu_ms_per_frame": 67.85664466666677,
+    "total_self_cpu_alloc_mib_per_frame": 11.723871231079102,
+    "top_aten_ops": [
+      {
+        "name": "aten::mm",
+        "count": 261,
+        "count_per_frame": 87.0,
+        "self_cpu_ms_per_frame": 54.613998666666745,
+        "self_cpu_pct": 80.48437840531008,
+        "self_cpu_mem_kib_per_frame": 774.0
+      },
+      {
+        "name": "aten::_to_copy",
+        "count": 2211,
+        "count_per_frame": 737.0,
+        "self_cpu_ms_per_frame": 1.6023400000000032,
+        "self_cpu_pct": 2.3613604944235047,
+        "self_cpu_mem_kib_per_frame": 14.690104166666666
+      },
+      {
+        "name": "aten::copy_",
+        "count": 2370,
+        "count_per_frame": 790.0,
+        "self_cpu_ms_per_frame": 1.4203756666663934,
+        "self_cpu_pct": 2.093200560746448,
+        "self_cpu_mem_kib_per_frame": 0.0
+      },
+      {
+        "name": "aten::add",
+        "count": 708,
+        "count_per_frame": 236.0,
+        "self_cpu_ms_per_frame": 0.7801483333333115,
+        "self_cpu_pct": 1.1497007215220352,
+        "self_cpu_mem_kib_per_frame": 683.84765625
+      },
+      {
+        "name": "aten::mul",
+        "count": 975,
+        "count_per_frame": 325.0,
+        "self_cpu_ms_per_frame": 0.763161666666856,
+        "self_cpu_pct": 1.124667555278848,
+        "self_cpu_mem_kib_per_frame": 1886.625
+      },
+      {
+        "name": "aten::_scaled_dot_product_flash_attention_for_cpu",
+        "count": 39,
+        "count_per_frame": 13.0,
+        "self_cpu_ms_per_frame": 0.738745666666593,
+        "self_cpu_pct": 1.0886858174251683,
+        "self_cpu_mem_kib_per_frame": -57.5859375
+      },
+      {
+        "name": "aten::empty_strided",
+        "count": 2328,
+        "count_per_frame": 776.0,
+        "self_cpu_ms_per_frame": 0.6289520000001788,
+        "self_cpu_pct": 0.9268834365297449,
+        "self_cpu_mem_kib_per_frame": 3169.1770833333335
+      },
+      {
+        "name": "aten::to",
+        "count": 2577,
+        "count_per_frame": 859.0,
+        "self_cpu_ms_per_frame": 0.548641000000124,
+        "self_cpu_pct": 0.8085295149726626,
+        "self_cpu_mem_kib_per_frame": 0.0
+      },
+      {
+        "name": "aten::cat",
+        "count": 276,
+        "count_per_frame": 92.0,
+        "self_cpu_ms_per_frame": 0.46331366666670387,
+        "self_cpu_pct": 0.6827830479132098,
+        "self_cpu_mem_kib_per_frame": 721.5859375
+      },
+      {
+        "name": "aten::div_",
+        "count": 273,
+        "count_per_frame": 91.0,
+        "self_cpu_ms_per_frame": 0.4202973333332338,
+        "self_cpu_pct": 0.6193900912694208,
+        "self_cpu_mem_kib_per_frame": -0.13932291666666666
+      },
+      {
+        "name": "aten::pow",
+        "count": 273,
+        "count_per_frame": 91.0,
+        "self_cpu_ms_per_frame": 0.38767533333313925,
+        "self_cpu_pct": 0.5713152119995363,
+        "self_cpu_mem_kib_per_frame": 754.0
+      },
+      {
+        "name": "aten::clone",
+        "count": 156,
+        "count_per_frame": 52.0,
+        "self_cpu_ms_per_frame": 0.3676883333333208,
+        "self_cpu_pct": 0.5418604694345289,
+        "self_cpu_mem_kib_per_frame": 0.0
+      },
+      {
+        "name": "aten::mean",
+        "count": 273,
+        "count_per_frame": 91.0,
+        "self_cpu_ms_per_frame": 0.3316106666667802,
+        "self_cpu_pct": 0.48869299137285127,
+        "self_cpu_mem_kib_per_frame": 0.9518229166666666
+      },
+      {
+        "name": "aten::slice",
+        "count": 513,
+        "count_per_frame": 171.0,
+        "self_cpu_ms_per_frame": 0.31014899999983997,
+        "self_cpu_pct": 0.45706503986955094,
+        "self_cpu_mem_kib_per_frame": 0.0
+      },
+      {
+        "name": "aten::transpose",
+        "count": 651,
+        "count_per_frame": 217.0,
+        "self_cpu_ms_per_frame": 0.3072370000001617,
+        "self_cpu_pct": 0.45277363994256814,
+        "self_cpu_mem_kib_per_frame": 0.0
+      },
+      {
+        "name": "aten::unsqueeze",
+        "count": 582,
+        "count_per_frame": 194.0,
+        "self_cpu_ms_per_frame": 0.30460733333337703,
+        "self_cpu_pct": 0.4488983132450835,
+        "self_cpu_mem_kib_per_frame": 0.0
+      },
+      {
+        "name": "aten::as_strided",
+        "count": 2127,
+        "count_per_frame": 709.0,
+        "self_cpu_ms_per_frame": 0.29443533333328437,
+        "self_cpu_pct": 0.4339078873994486,
+        "self_cpu_mem_kib_per_frame": 0.0
+      },
+      {
+        "name": "aten::sum",
+        "count": 273,
+        "count_per_frame": 91.0,
+        "self_cpu_ms_per_frame": 0.27827966666649506,
+        "self_cpu_pct": 0.4100993617257271,
+        "self_cpu_mem_kib_per_frame": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "architecture": [
+    "FishOmniModel"
+  ],
+  "model_type": "fish_omni",
+  "quantization_config": {
+    "quant_method": "bsgemm-moe",
+    "weight_block_size": [
+      128,
+      128
+    ],
+    "activation_scheme": "dynamic"
+  },
+  "total_tensors": 62245,
+  "total_params": 35901609088,
+  "total_bytes": 39594895616,
+  "by_dtype": {
+    "BF16": {
+      "params": 3687388288,
+      "bytes": 7374776576
+    },
+    "F32": {
+      "params": 1966080,
+      "bytes": 7864320
+    },
+    "F8_E4M3": {
+      "params": 32212254720,
+      "bytes": 32212254720
+    }
+  },
+  "by_component": {
+    "audio_decoder_tower": {
+      "params": 1222752768,
+      "bytes": 2445505536
+    },
+    "backbone.embed_tokens": {
+      "params": 516685824,
+      "bytes": 1033371648
+    },
+    "backbone.layernorms": {
+      "params": 190464,
+      "bytes": 380928
+    },
+    "backbone.linear_attn": {
+      "params": 1011553920,
+      "bytes": 2023107840
+    },
+    "backbone.moe_experts": {
+      "params": 32214220800,
+      "bytes": 32220119040
+    },
+    "backbone.moe_router_and_shared": {
+      "params": 146882560,
+      "bytes": 293765120
+    },
+    "backbone.norm": {
+      "params": 2048,
+      "bytes": 4096
+    },
+    "backbone.self_attn": {
+      "params": 272634880,
+      "bytes": 545269760
+    },
+    "lm_head": {
+      "params": 516685824,
+      "bytes": 1033371648
+    }
+  },
+  "layer_0_non_expert_mib": 71.3245849609375,
+  "layer_0_experts_mib": 768.1875,
+  "layer_3_non_expert_mib": 59.0126953125,
+  "layer_3_experts_mib": 768.1875
+}

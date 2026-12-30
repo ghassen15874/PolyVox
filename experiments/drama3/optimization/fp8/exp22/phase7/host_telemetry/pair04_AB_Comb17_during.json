@@ -1,0 +1,87 @@
+{
+  "n_samples": 6,
+  "min_MemAvailable_MiB": 8933.5,
+  "max_SwapUsed_MiB": 3223.19,
+  "max_proc_VmSwap_MiB": 0.0,
+  "max_gpu_temp_c": 58.0,
+  "samples": [
+    {
+      "elapsed_s": 5.02,
+      "MemAvailable_MiB": 11217.51,
+      "SwapUsed_MiB": 3223.18,
+      "proc_VmSwap_MiB": 0.0,
+      "pswpout_delta": 0,
+      "pswpin_delta": 4,
+      "pgmajfault_delta": 36,
+      "load_1m": 4.14,
+      "cpu_freq_mhz_mean": 3260.0,
+      "gpu_util_pct": 54.0,
+      "gpu_temp_c": 56.0
+    },
+    {
+      "elapsed_s": 10.03,
+      "MemAvailable_MiB": 11222.02,
+      "SwapUsed_MiB": 3223.14,
+      "proc_VmSwap_MiB": 0.0,
+      "pswpout_delta": 0,
+      "pswpin_delta": 5,
+      "pgmajfault_delta": 77,
+      "load_1m": 3.97,
+      "cpu_freq_mhz_mean": 3801.9,
+      "gpu_util_pct": 46.0,
+      "gpu_temp_c": 56.0
+    },
+    {
+      "elapsed_s": 15.05,
+      "MemAvailable_MiB": 8933.5,
+      "SwapUsed_MiB": 3215.14,
+      "proc_VmSwap_MiB": 0.0,
+      "pswpout_delta": 0,
+      "pswpin_delta": 7,
+      "pgmajfault_delta": 115,
+      "load_1m": 4.05,
+      "cpu_freq_mhz_mean": 3018.5,
+      "gpu_util_pct": 68.0,
+      "gpu_temp_c": 58.0
+    },
+    {
+      "elapsed_s": 20.07,
+      "MemAvailable_MiB": 8942.39,
+      "SwapUsed_MiB": 3215.14,
+      "proc_VmSwap_MiB": 0.0,
+      "pswpout_delta": 0,
+      "pswpin_delta": 8,
+      "pgmajfault_delta": 160,
+      "load_1m": 3.81,
+      "cpu_freq_mhz_mean": 3784.1,
+      "gpu_util_pct": 31.0,
+      "gpu_temp_c": 57.0
+    },
+    {
+      "elapsed_s": 25.09,
+      "MemAvailable_MiB": 8957.99,
+      "SwapUsed_MiB": 3215.13,
+      "proc_VmSwap_MiB": 0.0,
+      "pswpout_delta": 0,
+      "pswpin_delta": 10,
+      "pgmajfault_delta": 213,
+      "load_1m": 3.58,
+      "cpu_freq_mhz_mean": 3419.5,
+      "gpu_util_pct": 76.0,
+      "gpu_temp_c": 58.0
+    },
+    {
+      "elapsed_s": 30.1,
+      "MemAvailable_MiB": 8940.79,
+      "SwapUsed_MiB": 3215.12,
+      "proc_VmSwap_MiB": 0.0,
+      "pswpout_delta": 0,
+      "pswpin_delta": 12,
+      "pgmajfault_delta": 253,
+      "load_1m": 3.62,
+      "cpu_freq_mhz_mean": 3733.7,
+      "gpu_util_pct": 42.0,
+      "gpu_temp_c": 58.0
+    }
+  ]
+}

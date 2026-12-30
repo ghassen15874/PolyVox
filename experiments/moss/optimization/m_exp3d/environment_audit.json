@@ -1,0 +1,149 @@
+{
+  "timestamp": {
+    "unix": 1796926482.754403,
+    "utc": "2026-12-10T18:14:42.754405+00:00",
+    "local": "2026-12-10T13:14:42.754418-05:00"
+  },
+  "python_executable": "/home/kali/.pyshare/environments/drama3-airllm/bin/python",
+  "python_version": "3.13.15 (main, Aug 11 2026, 08:30:27) [GCC 16.2.0]",
+  "numpy_version": "2.5.5",
+  "platform": "Linux-7.2.15+kali-amd64-x86_64-with-glibc2.43",
+  "kernel": "7.2.15+kali-amd64",
+  "cpu_model": "11th Gen Intel(R) Core(TM) i5-11320H @ 3.20GHz",
+  "logical_cpus": 8,
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "gpu": {
+    "returncode": 0,
+    "raw": "NVIDIA GeForce RTX 3050 Laptop GPU, 4096, 8, 3891, 0",
+    "error": ""
+  },
+  "source_matrix": {
+    "shape": [
+      155648,
+      4096
+    ],
+    "dtype": "float16",
+    "nbytes": 1275068416,
+    "sha256": "8aa716de6349980b0a550933afe5539ad24c1e17767760757aec0f7e702b4166"
+  },
+  "expected_fp32_bytes": 2550136832,
+  "expected_fp32_MiB": 2432.0,
+  "safety": {
+    "sample_interval_s": 0.5,
+    "psi_full_avg10_limit_percent": 5.0,
+    "psi_sustained_s": 5.0,
+    "minimum_start_MemAvailable_MiB": 5120.0,
+    "minimum_abort_MemAvailable_MiB": 3072.0,
+    "rolling_10s_swap_in_plus_out_limit_MiB": 128.0,
+    "max_allocation_hold_s": 30
+  },
+  "initial_meminfo": {
+    "MemTotal_MiB": 15778.8438,
+    "MemFree_MiB": 3901.582,
+    "MemAvailable_MiB": 12313.2266,
+    "Buffers_MiB": 162.25,
+    "Cached_MiB": 8964.7969,
+    "SwapCached_MiB": 94.7773,
+    "Active_MiB": 4206.4805,
+    "Inactive_MiB": 6593.9609,
+    "Active(anon)_MiB": 1846.1836,
+    "Inactive(anon)_MiB": 319.5,
+    "Active(file)_MiB": 2360.2969,
+    "Inactive(file)_MiB": 6274.4609,
+    "Unevictable_MiB": 357.5469,
+    "Mlocked_MiB": 0.2578,
+    "SwapTotal_MiB": 16165.9961,
+    "SwapFree_MiB": 15585.3438,
+    "Zswap_MiB": 0.0,
+    "Zswapped_MiB": 0.0,
+    "Dirty_MiB": 7.7188,
+    "Writeback_MiB": 0.0,
+    "AnonPages_MiB": 1992.5625,
+    "Mapped_MiB": 806.0156,
+    "Shmem_MiB": 492.4688,
+    "KReclaimable_MiB": 210.1836,
+    "Slab_MiB": 388.2656,
+    "SReclaimable_MiB": 210.1836,
+    "SUnreclaim_MiB": 178.082,
+    "KernelStack_MiB": 16.4375,
+    "PageTables_MiB": 55.9688,
+    "SecPageTables_MiB": 3.2773,
+    "NFS_Unstable_MiB": 0.0,
+    "Bounce_MiB": 0.0,
+    "WritebackTmp_MiB": 0.0,
+    "CommitLimit_MiB": 24055.418,
+    "Committed_AS_MiB": 18199.4414,
+    "VmallocTotal_MiB": 33554431.999,
+    "VmallocUsed_MiB": 142.6367,
+    "VmallocChunk_MiB": 0.0,
+    "Percpu_MiB": 7.875,
+    "HardwareCorrupted_MiB": 0.0,
+    "AnonHugePages_MiB": 278.0,
+    "ShmemHugePages_MiB": 372.0,
+    "ShmemPmdMapped_MiB": 0.0,
+    "FileHugePages_MiB": 242.0,
+    "FilePmdMapped_MiB": 168.0,
+    "CmaTotal_MiB": 0.0,
+    "CmaFree_MiB": 0.0,
+    "Unaccepted_MiB": 0.0,
+    "Balloon_MiB": 0.0,
+    "GPUActive_MiB": 0.0,
+    "GPUReclaim_MiB": 0.0,
+    "HugePages_Total_MiB": 0,
+    "HugePages_Free_MiB": 0,
+    "HugePages_Rsvd_MiB": 0,
+    "HugePages_Surp_MiB": 0,
+    "Hugepagesize_MiB": 2.0,
+    "Hugetlb_MiB": 0.0,
+    "DirectMap4k_MiB": 2893.6875,
+    "DirectMap2M_MiB": 13274.0,
+    "DirectMap1G_MiB": 0.0
+  },
+  "initial_psi": {
+    "some": {
+      "avg10": 0.0,
+      "avg60": 0.0,
+      "avg300": 0.0,
+      "total": 76760970
+    },
+    "full": {
+      "avg10": 0.0,
+      "avg60": 0.0,
+      "avg300": 0.0,
+      "total": 74963873
+    }
+  },
+  "initial_vmstat": {
+    "pgsteal_kswapd": 45217125,
+    "pgsteal_direct": 1448412,
+    "pgscan_kswapd": 52586319,
+    "pgscan_direct": 6612897,
+    "pswpin": 194204,
+    "pswpout": 439949,
+    "pgfault": 208986087,
+    "pgmajfault": 247585,
+    "compact_stall": 115634
+  },
+  "cpu_frequency_MHz": {
+    "per_cpu": [
+      3962.248,
+      3674.927,
+      3815.276,
+      3589.277,
+      3738.751,
+      3542.978,
+      3725.706,
+      3528.802
+    ],
+    "mean": 3697.2
+  }
+}

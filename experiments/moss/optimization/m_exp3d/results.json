@@ -1,0 +1,559 @@
+{
+  "experiment": "M-Exp3D",
+  "decision": "NO_SIGNIFICANT_PRESSURE",
+  "scope": {
+    "backbone_loaded": false,
+    "runtime_modified": false,
+    "prior_results_modified": false,
+    "normal_apps_stopped": false,
+    "fp32_head_only": true
+  },
+  "allocation": {
+    "attempted": true,
+    "completed": true,
+    "triggered": false,
+    "trigger_time": null,
+    "reasons": [],
+    "conversion_ms": 2159.681,
+    "shape": [
+      155648,
+      4096
+    ],
+    "dtype": "float32",
+    "c_contiguous": true,
+    "nbytes": 2550136832,
+    "allocated_event": {
+      "unix": 1796926607.3750577,
+      "utc": "2026-12-10T18:16:47.375064+00:00",
+      "local": "2026-12-10T13:16:47.375085-05:00"
+    },
+    "process_after_conversion": {
+      "status": {
+        "VmSize": "2971164 kB",
+        "VmHWM": "3767348 kB",
+        "VmRSS": "2533336 kB",
+        "Threads": "9",
+        "minor_faults": 29006,
+        "major_faults": 1
+      },
+      "smaps_rollup_MiB": {
+        "Rss": 2473.961,
+        "Pss": 2464.056,
+        "Pss_Anon": 2453.668,
+        "Pss_File": 10.388,
+        "Private_Clean": 9.672,
+        "Private_Dirty": 2453.668,
+        "Anonymous": 2453.668,
+        "Swap": 0.0
+      }
+    },
+    "hold_completed_s": 30.031,
+    "process_before_release": {
+      "status": {
+        "VmSize": "2971164 kB",
+        "VmHWM": "3767348 kB",
+        "VmRSS": "2533488 kB",
+        "Threads": "9",
+        "minor_faults": 29044,
+        "major_faults": 1
+      },
+      "smaps_rollup_MiB": {
+        "Rss": 2474.109,
+        "Pss": 2464.204,
+        "Pss_Anon": 2453.816,
+        "Pss_File": 10.388,
+        "Private_Clean": 9.672,
+        "Private_Dirty": 2453.816,
+        "Anonymous": 2453.816,
+        "Swap": 0.0
+      }
+    },
+    "release_event": {
+      "unix": 1796926637.4082994,
+      "utc": "2026-12-10T18:17:17.408306+00:00",
+      "local": "2026-12-10T13:17:17.408333-05:00"
+    },
+    "released": true,
+    "process_after_release": {
+      "status": {
+        "VmSize": "480792 kB",
+        "VmHWM": "3767348 kB",
+        "VmRSS": "43116 kB",
+        "Threads": "9",
+        "minor_faults": 29044,
+        "major_faults": 1
+      },
+      "smaps_rollup_MiB": {
+        "Rss": 42.105,
+        "Pss": 32.2,
+        "Pss_Anon": 21.812,
+        "Pss_File": 10.388,
+        "Private_Clean": 9.672,
+        "Private_Dirty": 21.812,
+        "Anonymous": 21.812,
+        "Swap": 0.0
+      }
+    },
+    "sampler_errors": [],
+    "sampler_trigger_reasons": [],
+    "sample_count": 65
+  },
+  "phase_summaries": {
+    "baseline": {
+      "sample_count": 242,
+      "duration_s": 119.932,
+      "MemAvailable_MiB": {
+        "n": 242,
+        "median": 12431.6797,
+        "p90": 12488.6668,
+        "min": 12303.7969,
+        "max": 12547.5312
+      },
+      "PSI_some_avg10_percent": {
+        "n": 242,
+        "median": 0.0,
+        "p90": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "PSI_full_avg10_percent": {
+        "n": 242,
+        "median": 0.0,
+        "p90": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "time_above_PSI_full_avg10": {
+        "1_percent_seconds_est": 0.0,
+        "3_percent_seconds_est": 0.0,
+        "5_percent_seconds_est": 0.0
+      },
+      "requested_monitoring_duration_s": 120.0
+    },
+    "fp32_allocation": {
+      "sample_count": 65,
+      "duration_s": 31.836,
+      "MemAvailable_MiB": {
+        "n": 65,
+        "median": 9996.4062,
+        "p90": 10049.4984,
+        "min": 9948.4219,
+        "max": 12467.0312
+      },
+      "PSI_some_avg10_percent": {
+        "n": 65,
+        "median": 0.21,
+        "p90": 0.88,
+        "min": 0.0,
+        "max": 1.08
+      },
+      "PSI_full_avg10_percent": {
+        "n": 65,
+        "median": 0.21,
+        "p90": 0.88,
+        "min": 0.0,
+        "max": 1.08
+      },
+      "time_above_PSI_full_avg10": {
+        "1_percent_seconds_est": 2.0,
+        "3_percent_seconds_est": 0.0,
+        "5_percent_seconds_est": 0.0
+      }
+    },
+    "recovery": {
+      "sample_count": 241,
+      "duration_s": 120.004,
+      "MemAvailable_MiB": {
+        "n": 241,
+        "median": 12383.375,
+        "p90": 12421.1445,
+        "min": 12302.9727,
+        "max": 12493.168
+      },
+      "PSI_some_avg10_percent": {
+        "n": 241,
+        "median": 0.0,
+        "p90": 0.01,
+        "min": 0.0,
+        "max": 0.05
+      },
+      "PSI_full_avg10_percent": {
+        "n": 241,
+        "median": 0.0,
+        "p90": 0.01,
+        "min": 0.0,
+        "max": 0.05
+      },
+      "time_above_PSI_full_avg10": {
+        "1_percent_seconds_est": 0.0,
+        "3_percent_seconds_est": 0.0,
+        "5_percent_seconds_est": 0.0
+      }
+    }
+  },
+  "system_wide_counter_deltas": {
+    "baseline": {
+      "pgscan_kswapd_delta": 0,
+      "pswpin_delta": 8,
+      "pgfault_delta": 376055,
+      "compact_stall_delta": 0,
+      "pgmajfault_delta": 45,
+      "pgsteal_kswapd_delta": 0,
+      "pswpout_delta": 0,
+      "pgsteal_direct_delta": 0,
+      "pgscan_direct_delta": 0,
+      "swap_in_MiB": 0.0312,
+      "swap_out_MiB": 0.0
+    },
+    "fp32_allocation_period": {
+      "pgscan_kswapd_delta": 0,
+      "pswpin_delta": 2,
+      "pgfault_delta": 126956,
+      "compact_stall_delta": 316,
+      "pgmajfault_delta": 14,
+      "pgsteal_kswapd_delta": 0,
+      "pswpout_delta": 0,
+      "pgsteal_direct_delta": 367,
+      "pgscan_direct_delta": 369,
+      "swap_in_MiB": 0.0078,
+      "swap_out_MiB": 0.0
+    },
+    "recovery": {
+      "pgscan_kswapd_delta": 0,
+      "pswpin_delta": 325,
+      "pgfault_delta": 434334,
+      "compact_stall_delta": 0,
+      "pgmajfault_delta": 304,
+      "pgsteal_kswapd_delta": 0,
+      "pswpout_delta": 0,
+      "pgsteal_direct_delta": 0,
+      "pgscan_direct_delta": 0,
+      "swap_in_MiB": 1.2695,
+      "swap_out_MiB": 0.0
+    }
+  },
+  "process_memory_deltas": {
+    "baseline_to_allocation_live": [
+      {
+        "pid": 438060,
+        "comm": "chat-on-steroid",
+        "rss_delta_MiB": 16.33,
+        "pss_delta_MiB": 16.35
+      },
+      {
+        "pid": 358531,
+        "comm": "chrome",
+        "rss_delta_MiB": -5.78,
+        "pss_delta_MiB": -5.79
+      },
+      {
+        "pid": 358435,
+        "comm": "chrome",
+        "rss_delta_MiB": 1.72,
+        "pss_delta_MiB": 1.72
+      },
+      {
+        "pid": 437960,
+        "comm": "chat-on-steroid",
+        "rss_delta_MiB": -1.45,
+        "pss_delta_MiB": 0.41
+      },
+      {
+        "pid": 438023,
+        "comm": "chat-on-steroid",
+        "rss_delta_MiB": -0.05,
+        "pss_delta_MiB": -0.1
+      },
+      {
+        "pid": 355099,
+        "comm": "chrome",
+        "rss_delta_MiB": 0.07,
+        "pss_delta_MiB": 0.07
+      },
+      {
+        "pid": 355041,
+        "comm": "chrome",
+        "rss_delta_MiB": -0.06,
+        "pss_delta_MiB": -0.06
+      },
+      {
+        "pid": 361,
+        "comm": "systemd-journal",
+        "rss_delta_MiB": 0.04,
+        "pss_delta_MiB": null
+      },
+      {
+        "pid": 21572,
+        "comm": "xfwm4",
+        "rss_delta_MiB": 0.0,
+        "pss_delta_MiB": 0.0
+      },
+      {
+        "pid": 439897,
+        "comm": "python",
+        "status": "appeared",
+        "rss_after_MiB": 2474.08,
+        "pss_after_MiB": 2464.2
+      },
+      {
+        "pid": 355226,
+        "comm": "chrome",
+        "rss_delta_MiB": 0.0,
+        "pss_delta_MiB": 0.0
+      },
+      {
+        "pid": 355101,
+        "comm": "chrome",
+        "status": "disappeared",
+        "rss_before_MiB": 85.34,
+        "pss_before_MiB": 28.8
+      },
+      {
+        "pid": 393571,
+        "comm": "chrome",
+        "rss_delta_MiB": 0.0,
+        "pss_delta_MiB": 0.0
+      },
+      {
+        "pid": 372267,
+        "comm": "chrome",
+        "rss_delta_MiB": 0.0,
+        "pss_delta_MiB": 0.0
+      },
+      {
+        "pid": 1069,
+        "comm": "Xorg",
+        "rss_delta_MiB": 0.0,
+        "pss_delta_MiB": null
+      },
+      {
+        "pid": 355127,
+        "comm": "chrome",
+        "rss_delta_MiB": 0.0,
+        "pss_delta_MiB": 0.0
+      }
+    ],
+    "baseline_to_recovery_end": [
+      {
+        "pid": 438060,
+        "comm": "chat-on-steroid",
+        "rss_delta_MiB": 32.91,
+        "pss_delta_MiB": 32.71
+      },
+      {
+        "pid": 358531,
+        "comm": "chrome",
+        "rss_delta_MiB": 9.56,
+        "pss_delta_MiB": 9.4
+      },
+      {
+        "pid": 358435,
+        "comm": "chrome",
+        "rss_delta_MiB": -3.84,
+        "pss_delta_MiB": -4.16
+      },
+      {
+        "pid": 437960,
+        "comm": "chat-on-steroid",
+        "rss_delta_MiB": -0.28,
+        "pss_delta_MiB": 1.35
+      },
+      {
+        "pid": 361,
+        "comm": "systemd-journal",
+        "rss_delta_MiB": 1.18,
+        "pss_delta_MiB": null
+      },
+      {
+        "pid": 355226,
+        "comm": "chrome",
+        "rss_delta_MiB": 1.93,
+        "pss_delta_MiB": 0.87
+      },
+      {
+        "pid": 372267,
+        "comm": "chrome",
+        "rss_delta_MiB": 1.03,
+        "pss_delta_MiB": 0.62
+      },
+      {
+        "pid": 355099,
+        "comm": "chrome",
+        "rss_delta_MiB": 0.6,
+        "pss_delta_MiB": 0.12
+      },
+      {
+        "pid": 355041,
+        "comm": "chrome",
+        "rss_delta_MiB": 0.09,
+        "pss_delta_MiB": -0.11
+      },
+      {
+        "pid": 355127,
+        "comm": "chrome",
+        "rss_delta_MiB": 0.15,
+        "pss_delta_MiB": -0.08
+      },
+      {
+        "pid": 393571,
+        "comm": "chrome",
+        "rss_delta_MiB": 0.25,
+        "pss_delta_MiB": 0.06
+      },
+      {
+        "pid": 355101,
+        "comm": "chrome",
+        "rss_delta_MiB": 0.32,
+        "pss_delta_MiB": -0.05
+      },
+      {
+        "pid": 438023,
+        "comm": "chat-on-steroid",
+        "rss_delta_MiB": 0.03,
+        "pss_delta_MiB": -0.03
+      },
+      {
+        "pid": 21572,
+        "comm": "xfwm4",
+        "rss_delta_MiB": 0.0,
+        "pss_delta_MiB": 0.0
+      },
+      {
+        "pid": 1069,
+        "comm": "Xorg",
+        "rss_delta_MiB": 0.0,
+        "pss_delta_MiB": null
+      }
+    ]
+  },
+  "baseline_pressure_detected": false,
+  "material_FP32_associated_increase_detected": false,
+  "recovered_to_baseline_ranges": true,
+  "interpretation_rule": "Baseline pressure: median full PSI avg10 >=1%, or max >=5%, or estimated >1% duration >=10s. Material increase: allocation median exceeds baseline by >=1 percentage point, or allocation max exceeds baseline max by >=3 points. Descriptive classification, not proof of exclusive causation.",
+  "integrity": {
+    "before": {
+      "source_lm_head": {
+        "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_text.npy",
+        "size_bytes": 1275068544,
+        "sha256": "8aa716de6349980b0a550933afe5539ad24c1e17767760757aec0f7e702b4166",
+        "expected_sha256": "8aa716de6349980b0a550933afe5539ad24c1e17767760757aec0f7e702b4166",
+        "matches_expected": true
+      },
+      "src/drama3_optimized_engine.py": {
+        "path": "/home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py",
+        "size_bytes": 51071,
+        "sha256": "50c9570ecd0a3cf6d28344353923fc47c09661fd5fd66f3709fbf010ee117642",
+        "expected_sha256": "50c9570ecd0a3cf6d28344353923fc47c09661fd5fd66f3709fbf010ee117642",
+        "matches_expected": true
+      },
+      "src/inference.py": {
+        "path": "/home/kali/Desktop/Drama3-AirLLM/src/inference.py",
+        "size_bytes": 44387,
+        "sha256": "e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a",
+        "expected_sha256": "e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a",
+        "matches_expected": true
+      },
+      "src/dac_codec.py": {
+        "path": "/home/kali/Desktop/Drama3-AirLLM/src/dac_codec.py",
+        "size_bytes": 9503,
+        "sha256": "da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4",
+        "expected_sha256": "da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4",
+        "matches_expected": true
+      },
+      "backup_engine": {
+        "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/exp23_1b4/promotion/drama3_optimized_engine.comb17_backup.py",
+        "size_bytes": 45004,
+        "sha256": "047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157",
+        "expected_sha256": "047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157",
+        "matches_expected": true
+      },
+      "backbone_gguf": {
+        "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp2/weights_v15/MOSS_TTS_v15_backbone_q4km.gguf",
+        "size_bytes": 5048889536,
+        "sha256": "4a80b1274ef2091046922c2f418de0adc9a032cff81dce2dcbd1534d8d1aabad",
+        "expected_sha256": "4a80b1274ef2091046922c2f418de0adc9a032cff81dce2dcbd1534d8d1aabad",
+        "matches_expected": true
+      },
+      "backbone_bridge": {
+        "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp2/bridge/libbackbone_bridge.so",
+        "size_bytes": 16800,
+        "sha256": "ef5daae495b109a4000b40784665b15bc7a0a65c379f6244ee01799a173407b2",
+        "expected_sha256": "ef5daae495b109a4000b40784665b15bc7a0a65c379f6244ee01799a173407b2",
+        "matches_expected": true
+      }
+    },
+    "after": {
+      "source_lm_head": {
+        "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp2/weights_v15/extracted/lm_heads/lm_head_text.npy",
+        "size_bytes": 1275068544,
+        "sha256": "8aa716de6349980b0a550933afe5539ad24c1e17767760757aec0f7e702b4166",
+        "expected_sha256": "8aa716de6349980b0a550933afe5539ad24c1e17767760757aec0f7e702b4166",
+        "matches_expected": true,
+        "unchanged_from_before": true
+      },
+      "src/drama3_optimized_engine.py": {
+        "path": "/home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py",
+        "size_bytes": 51071,
+        "sha256": "50c9570ecd0a3cf6d28344353923fc47c09661fd5fd66f3709fbf010ee117642",
+        "expected_sha256": "50c9570ecd0a3cf6d28344353923fc47c09661fd5fd66f3709fbf010ee117642",
+        "matches_expected": true,
+        "unchanged_from_before": true
+      },
+      "src/inference.py": {
+        "path": "/home/kali/Desktop/Drama3-AirLLM/src/inference.py",
+        "size_bytes": 44387,
+        "sha256": "e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a",
+        "expected_sha256": "e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a",
+        "matches_expected": true,
+        "unchanged_from_before": true
+      },
+      "src/dac_codec.py": {
+        "path": "/home/kali/Desktop/Drama3-AirLLM/src/dac_codec.py",
+        "size_bytes": 9503,
+        "sha256": "da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4",
+        "expected_sha256": "da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4",
+        "matches_expected": true,
+        "unchanged_from_before": true
+      },
+      "backup_engine": {
+        "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/exp23_1b4/promotion/drama3_optimized_engine.comb17_backup.py",
+        "size_bytes": 45004,
+        "sha256": "047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157",
+        "expected_sha256": "047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157",
+        "matches_expected": true,
+        "unchanged_from_before": true
+      },
+      "backbone_gguf": {
+        "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp2/weights_v15/MOSS_TTS_v15_backbone_q4km.gguf",
+        "size_bytes": 5048889536,
+        "sha256": "4a80b1274ef2091046922c2f418de0adc9a032cff81dce2dcbd1534d8d1aabad",
+        "expected_sha256": "4a80b1274ef2091046922c2f418de0adc9a032cff81dce2dcbd1534d8d1aabad",
+        "matches_expected": true,
+        "unchanged_from_before": true
+      },
+      "backbone_bridge": {
+        "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp2/bridge/libbackbone_bridge.so",
+        "size_bytes": 16800,
+        "sha256": "ef5daae495b109a4000b40784665b15bc7a0a65c379f6244ee01799a173407b2",
+        "expected_sha256": "ef5daae495b109a4000b40784665b15bc7a0a65c379f6244ee01799a173407b2",
+        "matches_expected": true,
+        "unchanged_from_before": true
+      }
+    },
+    "all_unchanged": true
+  },
+  "durations_s": {
+    "baseline": 119.932,
+    "allocation": 31.836,
+    "recovery": 120.004
+  },
+  "source_matrix": {
+    "shape": [
+      155648,
+      4096
+    ],
+    "dtype": "float16",
+    "nbytes": 1275068416,
+    "sha256": "8aa716de6349980b0a550933afe5539ad24c1e17767760757aec0f7e702b4166"
+  }
+}

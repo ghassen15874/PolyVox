@@ -1,0 +1,297 @@
+{
+  "workload_id": "long90",
+  "variant": "Comb17",
+  "prompt": "Hello! Today we are profiling Fish Audio Drama 3 streaming across forty mixture of experts layers on a four gigabyte graphics card, measuring expert reuse and NVMe page cache behavior across a long speech clip.",
+  "prompt_chars": 210,
+  "prompt_rows": 62,
+  "generation_cfg": {
+    "seed": 42,
+    "max_new_frames": 90,
+    "temperature": 0.85,
+    "top_k": 0,
+    "top_p": 0.9
+  },
+  "correctness": {
+    "tokens_exact": true,
+    "tokens": 990,
+    "frames": 90,
+    "natural_eos": false,
+    "sample_rate": 44100,
+    "audio_samples": 184320,
+    "duration_s": 4.1796,
+    "audio_finite": true,
+    "wav_sha256": "e47a0df3e341facf9013e70838b7aa9eb2308ce2ceb222bd00269539e842036c",
+    "wav_exact": true,
+    "resident_after_close": 0,
+    "post_cleanup_alloc_mib": 8.189,
+    "post_cleanup_reserved_mib": 26.0,
+    "peak_ar_alloc_mib": 3495.18,
+    "peak_ar_reserved_mib": 3534.0,
+    "guard_headroom_mib": 254.8
+  },
+  "pf_stats": {
+    "hits": 0,
+    "misses": 4545,
+    "admissions": 3423,
+    "evictions": 3263,
+    "rejections": 1122,
+    "expert_io_wait_s": 2.8207,
+    "bytes_h2d": 17163552768,
+    "h2d_calls": 5157
+  },
+  "ar_stats": {
+    "hits": 6530,
+    "misses": 22270,
+    "admissions": 6925,
+    "evictions": 6829,
+    "rejections": 15345,
+    "expert_io_wait_s": 27.706,
+    "bytes_h2d": 70072834560,
+    "h2d_calls": 22360,
+    "resident_end": 160
+  },
+  "trace_file": "experiments/exp22/phase5/traces/long90_comb17_trace.jsonl",
+  "trace_event_count": 60160,
+  "per_layer_ar": [
+    {
+      "lid": 0,
+      "hits": 0,
+      "misses": 720,
+      "hit_rate_pct": 0.0
+    },
+    {
+      "lid": 1,
+      "hits": 0,
+      "misses": 720,
+      "hit_rate_pct": 0.0
+    },
+    {
+      "lid": 2,
+      "hits": 0,
+      "misses": 720,
+      "hit_rate_pct": 0.0
+    },
+    {
+      "lid": 3,
+      "hits": 0,
+      "misses": 720,
+      "hit_rate_pct": 0.0
+    },
+    {
+      "lid": 4,
+      "hits": 0,
+      "misses": 720,
+      "hit_rate_pct": 0.0
+    },
+    {
+      "lid": 5,
+      "hits": 0,
+      "misses": 720,
+      "hit_rate_pct": 0.0
+    },
+    {
+      "lid": 6,
+      "hits": 0,
+      "misses": 720,
+      "hit_rate_pct": 0.0
+    },
+    {
+      "lid": 7,
+      "hits": 0,
+      "misses": 720,
+      "hit_rate_pct": 0.0
+    },
+    {
+      "lid": 8,
+      "hits": 54,
+      "misses": 666,
+      "hit_rate_pct": 7.5
+    },
+    {
+      "lid": 9,
+      "hits": 17,
+      "misses": 703,
+      "hit_rate_pct": 2.36
+    },
+    {
+      "lid": 10,
+      "hits": 33,
+      "misses": 687,
+      "hit_rate_pct": 4.58
+    },
+    {
+      "lid": 11,
+      "hits": 38,
+      "misses": 682,
+      "hit_rate_pct": 5.28
+    },
+    {
+      "lid": 12,
+      "hits": 48,
+      "misses": 672,
+      "hit_rate_pct": 6.67
+    },
+    {
+      "lid": 13,
+      "hits": 41,
+      "misses": 679,
+      "hit_rate_pct": 5.69
+    },
+    {
+      "lid": 14,
+      "hits": 45,
+      "misses": 675,
+      "hit_rate_pct": 6.25
+    },
+    {
+      "lid": 15,
+      "hits": 47,
+      "misses": 673,
+      "hit_rate_pct": 6.53
+    },
+    {
+      "lid": 16,
+      "hits": 140,
+      "misses": 580,
+      "hit_rate_pct": 19.44
+    },
+    {
+      "lid": 17,
+      "hits": 118,
+      "misses": 602,
+      "hit_rate_pct": 16.39
+    },
+    {
+      "lid": 18,
+      "hits": 144,
+      "misses": 576,
+      "hit_rate_pct": 20.0
+    },
+    {
+      "lid": 19,
+      "hits": 124,
+      "misses": 596,
+      "hit_rate_pct": 17.22
+    },
+    {
+      "lid": 20,
+      "hits": 185,
+      "misses": 535,
+      "hit_rate_pct": 25.69
+    },
+    {
+      "lid": 21,
+      "hits": 106,
+      "misses": 614,
+      "hit_rate_pct": 14.72
+    },
+    {
+      "lid": 22,
+      "hits": 98,
+      "misses": 622,
+      "hit_rate_pct": 13.61
+    },
+    {
+      "lid": 23,
+      "hits": 86,
+      "misses": 634,
+      "hit_rate_pct": 11.94
+    },
+    {
+      "lid": 24,
+      "hits": 179,
+      "misses": 541,
+      "hit_rate_pct": 24.86
+    },
+    {
+      "lid": 25,
+      "hits": 158,
+      "misses": 562,
+      "hit_rate_pct": 21.94
+    },
+    {
+      "lid": 26,
+      "hits": 317,
+      "misses": 403,
+      "hit_rate_pct": 44.03
+    },
+    {
+      "lid": 27,
+      "hits": 276,
+      "misses": 444,
+      "hit_rate_pct": 38.33
+    },
+    {
+      "lid": 28,
+      "hits": 218,
+      "misses": 502,
+      "hit_rate_pct": 30.28
+    },
+    {
+      "lid": 29,
+      "hits": 217,
+      "misses": 503,
+      "hit_rate_pct": 30.14
+    },
+    {
+      "lid": 30,
+      "hits": 386,
+      "misses": 334,
+      "hit_rate_pct": 53.61
+    },
+    {
+      "lid": 31,
+      "hits": 272,
+      "misses": 448,
+      "hit_rate_pct": 37.78
+    },
+    {
+      "lid": 32,
+      "hits": 446,
+      "misses": 274,
+      "hit_rate_pct": 61.94
+    },
+    {
+      "lid": 33,
+      "hits": 426,
+      "misses": 294,
+      "hit_rate_pct": 59.17
+    },
+    {
+      "lid": 34,
+      "hits": 426,
+      "misses": 294,
+      "hit_rate_pct": 59.17
+    },
+    {
+      "lid": 35,
+      "hits": 409,
+      "misses": 311,
+      "hit_rate_pct": 56.81
+    },
+    {
+      "lid": 36,
+      "hits": 436,
+      "misses": 284,
+      "hit_rate_pct": 60.56
+    },
+    {
+      "lid": 37,
+      "hits": 336,
+      "misses": 384,
+      "hit_rate_pct": 46.67
+    },
+    {
+      "lid": 38,
+      "hits": 370,
+      "misses": 350,
+      "hit_rate_pct": 51.39
+    },
+    {
+      "lid": 39,
+      "hits": 334,
+      "misses": 386,
+      "hit_rate_pct": 46.39
+    }
+  ]
+}

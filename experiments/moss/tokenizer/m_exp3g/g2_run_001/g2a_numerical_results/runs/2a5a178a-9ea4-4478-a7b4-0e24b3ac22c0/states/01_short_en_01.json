@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "run_id": "2a5a178a-9ea4-4478-a7b4-0e24b3ac22c0",
+  "fixture_id": "short_en",
+  "hidden_state_index": 1,
+  "global_state_index": 1,
+  "input_array_sha256": "766c6c6c11f2098ecd6b6ba75fc778002fce55b3b967714d5da34558343a84dd",
+  "source_head_sha256": "8aa716de6349980b0a550933afe5539ad24c1e17767760757aec0f7e702b4166",
+  "started_at": {
+    "unix": 1796932648.4064345,
+    "utc": "2026-12-10T19:57:28.406436+00:00",
+    "local": "2026-12-10T14:57:28.406449-05:00"
+  },
+  "completed_at": {
+    "unix": 1796932651.7146432,
+    "utc": "2026-12-10T19:57:31.714646+00:00",
+    "local": "2026-12-10T14:57:31.714671-05:00"
+  },
+  "execution_duration_ms": 3299.594279000303,
+  "fp16_duration_ms": 3160.18533299939,
+  "fp32_duration_ms": 136.8399440034409,
+  "numerics": {
+    "exact_vector_match": true,
+    "max_abs_error": 0.0,
+    "mean_abs_error": 0.0,
+    "rms_error": 0.0,
+    "top1_match": true,
+    "top5_full_overlap": true,
+    "top10_full_overlap": true,
+    "fp16_top5": [
+      151656,
+      151662,
+      151645,
+      198,
+      151652
+    ],
+    "fp32_top5": [
+      151656,
+      151662,
+      151645,
+      198,
+      151652
+    ],
+    "fp16_top10": [
+      151656,
+      151662,
+      151645,
+      198,
+      151652,
+      151653,
+      69244,
+      148697,
+      108559,
+      51372
+    ],
+    "fp32_top10": [
+      151656,
+      151662,
+      151645,
+      198,
+      151652,
+      151653,
+      69244,
+      148697,
+      108559,
+      51372
+    ]
+  },
+  "status": "COMPLETED",
+  "record_sha256": "d9cbd44890d2c2a6dc02a67f9e44056958c6516533663ea1fa120c0473cfd399"
+}

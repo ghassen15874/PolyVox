@@ -1,0 +1,18 @@
+{
+  "which": "ref",
+  "wav_sha256": "4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092",
+  "tokens": 319,
+  "frames": 29,
+  "natural_eos": true,
+  "ar_cache": {
+    "step_counter": 12011,
+    "hits": 1742,
+    "misses": 7538,
+    "admissions": 1578,
+    "evictions": 1578,
+    "admission_rejections": 5960,
+    "keys": []
+  },
+  "prefill_index_prep_s": 0.0,
+  "prefill_index_sync_calls": 0
+}

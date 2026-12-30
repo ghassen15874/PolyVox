@@ -1,0 +1,302 @@
+{
+  "experiment": "M-Exp3G G2-A read-only forensic reconstruction",
+  "run_id": "2a5a178a-9ea4-4478-a7b4-0e24b3ac22c0",
+  "timezone": "All timestamps carry explicit -05:00 offset",
+  "scope": {
+    "read_only": true,
+    "model_loaded_during_review": false,
+    "cuda_initialized_during_review": false,
+    "fp32_allocated_during_review": false,
+    "benchmark_or_stress_test_run": false,
+    "retry_run": false,
+    "thresholds_changed": false,
+    "g2b_or_g2c_executed": false
+  },
+  "baseline": {
+    "local": "2026-12-10T14:56:42.535781-05:00",
+    "utc": "2026-12-10T19:56:42.535768+00:00",
+    "memavailable_mib": 11037.3828,
+    "psi_full_avg10_percent": 0.0,
+    "gpu_used_mib": 8,
+    "gpu_free_mib": 3891
+  },
+  "milestones": [
+    {
+      "event": "run_created",
+      "local": "2026-12-10T14:56:42.517524-05:00",
+      "details": "Fresh G2 run directory and durable run manifest."
+    },
+    {
+      "event": "backbone_loaded",
+      "duration_seconds": 4.963782973,
+      "details": "Actual MOSS Q4_K_M backbone loaded through existing bridge at ngl=16; dimensions 4096 hidden and 155648 vocabulary."
+    },
+    {
+      "event": "fp32_text_head_allocated",
+      "duration_ms": 3814.403775,
+      "bytes": 2550136832,
+      "mib": 2432,
+      "shape": [155648, 4096],
+      "dtype": "float32",
+      "c_contiguous": true,
+      "details": "Independent FP32 copy of the existing FP16 source head."
+    },
+    {
+      "event": "simultaneous_residency_snapshot",
+      "local": "2026-12-10T14:56:54.604032-05:00",
+      "memavailable_mib": 9814.043,
+      "process_rss_mib": 5495.129,
+      "process_pss_mib": 5484.757,
+      "process_anonymous_mib": 2628.77,
+      "gpu_used_mib": 2330,
+      "psi_full_avg10_percent": 2.73
+    },
+    {
+      "event": "simultaneous_residency_hold_completed",
+      "duration_seconds": 30.014575506,
+      "details": "Both Q4_K_M backbone and full FP32 head remained resident for the required hold."
+    },
+    {
+      "event": "first_projection_state_started",
+      "local": "2026-12-10T14:57:24.691500-05:00",
+      "global_state_index": 0,
+      "fixture_id": "short_en",
+      "hidden_state_index": 0
+    }
+  ],
+  "first_psi_crossing": {
+    "local": "2026-12-10T14:57:35.649044-05:00",
+    "utc": "2026-12-10T19:57:35.648987+00:00",
+    "sampler_elapsed_seconds": 52.001,
+    "psi_file": "/proc/pressure/memory",
+    "metric": "full.avg10",
+    "value_percent": 5.02,
+    "threshold_percent": 5.0,
+    "memavailable_mib": 8465.0391,
+    "process_rss_mib": 6631.387,
+    "process_pss_mib": 6620.913,
+    "process_anonymous_mib": 3962.797,
+    "rolling_swap_10s_in_mib": 0.3594,
+    "rolling_swap_10s_out_mib": 88.5,
+    "phase": "numerical projection",
+    "state": {
+      "global_state_index": 3,
+      "fixture_id": "short_en",
+      "hidden_state_index": 3,
+      "started_local": "2026-12-10T14:57:34.831321-05:00",
+      "completed_local": "2026-12-10T14:57:37.875970-05:00",
+      "fp16_projection_ms": 2934.612532,
+      "fp32_projection_ms": 102.141276,
+      "phase_at_crossing": "FP16 reference projection",
+      "seconds_after_state_start": 0.817723
+    },
+    "interpretation": "The crossing occurred after backbone loading, FP32 conversion, and the 30-second residency hold, during the fourth state's FP16 reference matrix-vector product."
+  },
+  "psi_sustained_window": {
+    "first_sample_elapsed_seconds": 52.001,
+    "last_sample_elapsed_seconds": 57.5,
+    "sample_count": 12,
+    "observed_span_seconds": 5.499,
+    "sample_cadence_seconds": 0.5,
+    "values": [
+      {"elapsed_seconds": 52.001, "psi_full_avg10_percent": 5.02},
+      {"elapsed_seconds": 52.5, "psi_full_avg10_percent": 5.02},
+      {"elapsed_seconds": 53.0, "psi_full_avg10_percent": 5.02},
+      {"elapsed_seconds": 53.5, "psi_full_avg10_percent": 5.02},
+      {"elapsed_seconds": 54.0, "psi_full_avg10_percent": 6.1},
+      {"elapsed_seconds": 54.5, "psi_full_avg10_percent": 6.1},
+      {"elapsed_seconds": 55.0, "psi_full_avg10_percent": 6.1},
+      {"elapsed_seconds": 55.5, "psi_full_avg10_percent": 6.1},
+      {"elapsed_seconds": 56.0, "psi_full_avg10_percent": 6.45},
+      {"elapsed_seconds": 56.502, "psi_full_avg10_percent": 6.45},
+      {"elapsed_seconds": 57.0, "psi_full_avg10_percent": 6.45},
+      {"elapsed_seconds": 57.5, "psi_full_avg10_percent": 6.45}
+    ]
+  },
+  "per_state": [
+    {
+      "global_state_index": 0,
+      "fixture_id": "short_en",
+      "hidden_state_index": 0,
+      "status": "COMPLETED",
+      "started_local": "2026-12-10T14:57:24.691500-05:00",
+      "completed_local": "2026-12-10T14:57:28.395020-05:00",
+      "fp16_projection_ms": 3534.701179,
+      "fp32_projection_ms": 140.759743,
+      "exact_vector_match": true,
+      "max_abs_error": 0.0,
+      "top1_match": true,
+      "top5_full_overlap": true,
+      "top10_full_overlap": true
+    },
+    {
+      "global_state_index": 1,
+      "fixture_id": "short_en",
+      "hidden_state_index": 1,
+      "status": "COMPLETED",
+      "started_local": "2026-12-10T14:57:28.406449-05:00",
+      "completed_local": "2026-12-10T14:57:31.714671-05:00",
+      "fp16_projection_ms": 3160.185332,
+      "fp32_projection_ms": 136.839944,
+      "exact_vector_match": true,
+      "max_abs_error": 0.0,
+      "top1_match": true,
+      "top5_full_overlap": true,
+      "top10_full_overlap": true
+    },
+    {
+      "global_state_index": 2,
+      "fixture_id": "short_en",
+      "hidden_state_index": 2,
+      "status": "COMPLETED",
+      "started_local": "2026-12-10T14:57:31.762073-05:00",
+      "completed_local": "2026-12-10T14:57:34.789325-05:00",
+      "fp16_projection_ms": 2886.492848,
+      "fp32_projection_ms": 131.400182,
+      "exact_vector_match": true,
+      "max_abs_error": 0.0,
+      "top1_match": true,
+      "top5_full_overlap": true,
+      "top10_full_overlap": true
+    },
+    {
+      "global_state_index": 3,
+      "fixture_id": "short_en",
+      "hidden_state_index": 3,
+      "status": "COMPLETED",
+      "started_local": "2026-12-10T14:57:34.831321-05:00",
+      "completed_local": "2026-12-10T14:57:37.875970-05:00",
+      "fp16_projection_ms": 2934.612532,
+      "fp32_projection_ms": 102.141276,
+      "exact_vector_match": true,
+      "max_abs_error": 0.0,
+      "top1_match": true,
+      "top5_full_overlap": true,
+      "top10_full_overlap": true
+    },
+    {
+      "global_state_index": 4,
+      "fixture_id": "long_en",
+      "hidden_state_index": 0,
+      "status": "COMPLETED",
+      "started_local": "2026-12-10T14:57:37.907654-05:00",
+      "completed_local": "2026-12-10T14:57:40.218251-05:00",
+      "fp16_projection_ms": 2192.021218,
+      "fp32_projection_ms": 101.076001,
+      "exact_vector_match": true,
+      "max_abs_error": 0.0,
+      "top1_match": true,
+      "top5_full_overlap": true,
+      "top10_full_overlap": true
+    },
+    {
+      "global_state_index": 5,
+      "fixture_id": "long_en",
+      "hidden_state_index": 1,
+      "status": "STARTED_NOT_COMMITTED",
+      "started_local": "2026-12-10T14:57:40.241262-05:00",
+      "completed_local": null,
+      "exact_vector_match": null,
+      "details": "Abort occurred about 0.968 seconds after this state began. The durable STARTED marker is not a completed result."
+    }
+  ],
+  "abort": {
+    "local": "2026-12-10T14:57:41.209294-05:00",
+    "utc": "2026-12-10T19:57:41.209282+00:00",
+    "exception": "MemoryError: PSI full avg10 >= 5.0% sustained 5.500s; observed 6.45%",
+    "triggered_guard": "memory_psi_full_avg10",
+    "memavailable_mib_at_trigger": 8206.5625,
+    "rolling_swap_10s_in_mib_at_trigger": 11.0977,
+    "rolling_swap_10s_out_mib_at_trigger": 15.5547,
+    "rolling_swap_10s_total_mib_at_trigger": 26.6524,
+    "max_rolling_swap_10s_total_mib": 108.3633,
+    "minimum_memavailable_mib_during_run": 7451.1797,
+    "maximum_process_rss_mib_during_run": 7690.719,
+    "ordered_teardown": {
+      "fp32_head_released_local": "2026-12-10T14:57:42.700480-05:00",
+      "backbone_released_local": "2026-12-10T14:57:42.803520-05:00"
+    }
+  },
+  "memory_and_fault_deltas_elapsed_40_5_to_57_5": {
+    "process": {
+      "minor_faults_delta": 1328322,
+      "major_faults_delta": 33
+    },
+    "system_global_vmstat": {
+      "pgfault_delta": 1510376,
+      "pgmajfault_delta": 733,
+      "pgscan_direct_delta": 343846,
+      "pgscan_kswapd_delta": 431860,
+      "pgsteal_direct_delta": 159843,
+      "pgsteal_kswapd_delta": 244092,
+      "compact_stall_delta": 4252
+    }
+  },
+  "psi_scope": {
+    "source": "/proc/pressure/memory",
+    "scope": "system-wide host memory PSI",
+    "metric_used": "full.avg10",
+    "cgroup_scoped_psi_collected": false,
+    "other_processes_can_contribute": true,
+    "per_process_causation_proven": false
+  },
+  "recovery": {
+    "duration_seconds": 60.0,
+    "samples": 121,
+    "completed": true,
+    "psi_full_avg10_fell_below_5_percent_within_seconds": 5.0,
+    "memavailable_returned_above_preflight_baseline": true,
+    "gpu_memory_returned_to_low_use": true,
+    "persistent_pressure_observed": false
+  },
+  "comparison": {
+    "mexp3e_mexp3f": {
+      "first_psi_crossing_elapsed_seconds": 41.0,
+      "first_psi_value_percent": 5.34,
+      "peak_psi_percent": 7.53,
+      "above_threshold_span_seconds": 6.5,
+      "minimum_memavailable_mib": 7149.3,
+      "max_rolling_swap_10s_mib": 7.46,
+      "rss_pss_increase_mib_from_35_to_47_5": 2967.8,
+      "anonymous_increase_mib_from_35_to_47_5": 2092.8
+    },
+    "mexp3b": {
+      "real_hidden_states": 20,
+      "exact_fp16_fp32_vectors": 20,
+      "top1_top5_top10_agreement": "20/20",
+      "max_abs_error": 0.0,
+      "relative_l2_error": 0.0,
+      "cosine_similarity": 1.0,
+      "median_per_state_speedup": 14.606
+    },
+    "g2a": {
+      "co_resident_committed_states": 5,
+      "exact_vectors": 5,
+      "top1_top5_top10_agreement": "5/5",
+      "max_abs_error": 0.0,
+      "median_per_state_speedup": 23.09,
+      "mean_speedup_reported": 24.02
+    }
+  },
+  "evidence_paths": [
+    "report_g2.md",
+    "metrics.json",
+    "g2a_execution.log",
+    "g2a_numerical_results/runs/2a5a178a-9ea4-4478-a7b4-0e24b3ac22c0/abort.json",
+    "g2a_numerical_results/runs/2a5a178a-9ea4-4478-a7b4-0e24b3ac22c0/sampler.jsonl",
+    "g2a_numerical_results/runs/2a5a178a-9ea4-4478-a7b4-0e24b3ac22c0/recovery_timeline.jsonl",
+    "g2a_numerical_results/runs/2a5a178a-9ea4-4478-a7b4-0e24b3ac22c0/states/",
+    "g2a_numerical_results/runs/2a5a178a-9ea4-4478-a7b4-0e24b3ac22c0/started/05_long_en_01.started.json",
+    "g2a_numerical_results/exp3g_durable_validation_g2.py",
+    "../moss_m_exp3b/results/real_hidden_validation_report.md",
+    "../moss_m_exp3e/report_exp3e.md",
+    "../moss_m_exp3f/report_exp3f.md",
+    "../moss_m_exp3f/forensic_timeline.json"
+  ],
+  "caveats": [
+    "The extra approximately 2432-MiB anonymous allocation is strongly consistent with an FP16-to-FP32 temporary for source @ hidden, but the NumPy/OpenBLAS internal allocator was not instrumented.",
+    "The PSI and vmstat counters are system-wide; unrelated processes may contribute.",
+    "No autoregressive speech generation, audio-token generation, tokenizer-v2 decode, WAV, intelligibility, or naturalness test occurred."
+  ],
+  "recommendation": "Do not repeat all 20 FP16/FP32 reference projections. Proceed, after separate approval, to a fresh guarded actual MOSS-TTS v1.5 autoregressive generation experiment that uses the validated FP32 text head at every text projection and does not execute the FP16 reference projection."
+}

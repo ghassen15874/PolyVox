@@ -1,0 +1,46 @@
+{
+  "mode": "diag_d2d",
+  "variant": "comb17",
+  "microbench_standalone_d2d": {
+    "iters": 100,
+    "bytes_per_copy": 3146496,
+    "gpu_per_copy_mean_us": 42.77,
+    "gpu_per_copy_median_us": 43.01,
+    "gpu_per_copy_p95_us": 44.03,
+    "effective_d2d_gbps": 73.16,
+    "cpu_dispatch_per_copy_us": 16.07,
+    "synced_total_ms": 4.581
+  },
+  "prefill": {
+    "admissions_d2d_copies": 2104,
+    "evictions": 1944,
+    "rejections": 627,
+    "d2d_copied_mib": 6313.54,
+    "d2d_gpu_total_ms": 96.979,
+    "d2d_gpu_per_copy_mean_us": 46.09
+  },
+  "ar": {
+    "hits": 2371,
+    "misses": 6909,
+    "admissions_d2d_copies": 2075,
+    "evictions": 1979,
+    "rejections": 4834,
+    "d2d_copied_mib": 6226.52,
+    "d2d_gpu_total_ms": 83.797,
+    "d2d_gpu_per_copy_mean_us": 40.38,
+    "d2d_gpu_per_copy_median_us": 40.96,
+    "d2d_gpu_per_copy_p95_us": 43.01
+  },
+  "total_pf_plus_ar": {
+    "d2d_copies": 4179,
+    "d2d_copied_mib": 12540.06,
+    "d2d_gpu_total_ms": 180.776,
+    "cpu_lookup_total_ms": 19.137,
+    "cpu_admit_policy_total_ms": 25.906,
+    "cpu_d2d_dispatch_total_ms": 133.566,
+    "cpu_cache_mgmt_total_ms": 178.61
+  },
+  "stream_context_note": "In PromotedDrama3Engine, vram_cache.maybe_admit runs on default_stream (NOT copy_stream), pipelined after Miss Dequant/SwiGLU and before slot_compute_done.record(default_stream).",
+  "peak_ar_alloc_mib": 3493.24,
+  "peak_ar_reserved_mib": 3532.0
+}

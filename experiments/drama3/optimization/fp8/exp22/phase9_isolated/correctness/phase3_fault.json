@@ -1,0 +1,23 @@
+{
+  "mode": "phase3_fault_injection",
+  "fault_caught": true,
+  "ar_step_at_fault": 4,
+  "pinned_restored_before_close": 24,
+  "cache_resident_after_close": 0,
+  "post_release_lookup_blocked": true,
+  "post_release_admit_blocked": true,
+  "post_cleanup_alloc_mib": 246.697,
+  "post_cleanup_reserved_mib": 270.0,
+  "proc_vm": {
+    "VmHWM_MiB": 4040.46,
+    "VmRSS_MiB": 2636.89,
+    "VmSwap_MiB": 0.0
+  },
+  "vmstat_deltas": {
+    "pgsteal_kswapd": 3487568,
+    "pgsteal_direct": 5082,
+    "pswpin": 1,
+    "pswpout": 0,
+    "pgmajfault": 54
+  }
+}

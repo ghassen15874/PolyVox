@@ -1,0 +1,668 @@
+{
+  "init_wall_ms": 1273.27,
+  "result_summary": {
+    "e2e_s": 37.1778,
+    "prefill_s": 14.9238,
+    "ar_s": 20.3146,
+    "dac_plus_tail_s": 1.9394,
+    "tokens": 319,
+    "frames": 29,
+    "natural_eos": true,
+    "wav_sha256": "4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092"
+  },
+  "tensor_to_cuda_by_site": {
+    "pf_bb:_get_dense_gpu": {
+      "calls": 611,
+      "pinned_calls": 0,
+      "pageable_calls": 611,
+      "bytes": 2862474496,
+      "max_bytes": 33554432,
+      "mib": 2729.87,
+      "wall_ms": 1174.241,
+      "cuda_ms": 1177.817
+    },
+    "dac:codec.to_cuda": {
+      "calls": 331,
+      "pinned_calls": 0,
+      "pageable_calls": 331,
+      "bytes": 1342109380,
+      "max_bytes": 75497472,
+      "mib": 1279.94,
+      "wall_ms": 479.695,
+      "cuda_ms": 480.72
+    },
+    "init:engine_init": {
+      "calls": 4,
+      "pinned_calls": 0,
+      "pageable_calls": 4,
+      "bytes": 184586376,
+      "max_bytes": 167772160,
+      "mib": 176.04,
+      "wall_ms": 70.639,
+      "cuda_ms": 70.711
+    },
+    "pf_bb:_embed_backbone": {
+      "calls": 30,
+      "pinned_calls": 0,
+      "pageable_calls": 30,
+      "bytes": 217088,
+      "max_bytes": 98304,
+      "mib": 0.21,
+      "wall_ms": 1.378,
+      "cuda_ms": 1.527
+    },
+    "ar_decode:decode_frame": {
+      "calls": 31,
+      "pinned_calls": 0,
+      "pageable_calls": 31,
+      "bytes": 4960,
+      "max_bytes": 2320,
+      "mib": 0.0,
+      "wall_ms": 1.957,
+      "cuda_ms": 1.789
+    },
+    "generate_setup:generate_prompt": {
+      "calls": 1,
+      "pinned_calls": 0,
+      "pageable_calls": 1,
+      "bytes": 2112,
+      "max_bytes": 2112,
+      "mib": 0.0,
+      "wall_ms": 0.049,
+      "cuda_ms": 0.047
+    }
+  },
+  "dense_and_dac_site_stats": {
+    "pf_bb:_get_dense_gpu": {
+      "calls": 611,
+      "mib": 2729.87,
+      "read_ms": 2547.851,
+      "h2d_wall_ms": 1236.242
+    },
+    "dac:codec_loader": {
+      "calls": 1,
+      "mib": 1279.94,
+      "read_ms": 0.0,
+      "h2d_wall_ms": 516.668
+    }
+  },
+  "pf_bb_dense_histogram": {
+    "total_tensors": 611,
+    "total_bytes": 2862474496,
+    "total_mib": 2729.87,
+    "min_bytes": 64,
+    "max_bytes": 33554432,
+    "max_mib": 32.0,
+    "gt_32mib_count": 0,
+    "gt_16mib_count": 40,
+    "ge_1mib_count": 290,
+    "ge_1mib_mib": 2720.0,
+    "lt_1mib_count": 321,
+    "lt_1mib_mib": 9.87,
+    "size_counts": [
+      [
+        33554432,
+        32.0,
+        40
+      ],
+      [
+        16777216,
+        16.0,
+        70
+      ],
+      [
+        2097152,
+        2.0,
+        140
+      ],
+      [
+        1048576,
+        1.0,
+        40
+      ],
+      [
+        131072,
+        0.125,
+        60
+      ],
+      [
+        65536,
+        0.0625,
+        30
+      ],
+      [
+        4096,
+        0.0039,
+        121
+      ],
+      [
+        512,
+        0.0005,
+        20
+      ],
+      [
+        256,
+        0.0002,
+        30
+      ],
+      [
+        64,
+        0.0001,
+        60
+      ]
+    ]
+  },
+  "sample_large_non_bb": [
+    {
+      "tag": "init:engine_init",
+      "bytes": 32776,
+      "shape": [
+        4097
+      ],
+      "dtype": "torch.int64",
+      "wall_ms": 0.37,
+      "cuda_ms": 0.37
+    },
+    {
+      "tag": "init:engine_init",
+      "bytes": 16781312,
+      "shape": [
+        4097,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "wall_ms": 6.875,
+      "cuda_ms": 6.895
+    },
+    {
+      "tag": "init:engine_init",
+      "bytes": 167772160,
+      "shape": [
+        40960,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "wall_ms": 63.349,
+      "cuda_ms": 63.412
+    },
+    {
+      "tag": "generate_setup:generate_prompt",
+      "bytes": 2112,
+      "shape": [
+        24,
+        11
+      ],
+      "dtype": "torch.int64",
+      "wall_ms": 0.049,
+      "cuda_ms": 0.047
+    },
+    {
+      "tag": "pf_bb:_embed_backbone",
+      "bytes": 98304,
+      "shape": [
+        24,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "wall_ms": 0.557,
+      "cuda_ms": 0.571
+    },
+    {
+      "tag": "pf_bb:_embed_backbone",
+      "bytes": 4096,
+      "shape": [
+        1,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "wall_ms": 0.02,
+      "cuda_ms": 0.023
+    },
+    {
+      "tag": "pf_bb:_embed_backbone",
+      "bytes": 4096,
+      "shape": [
+        1,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "wall_ms": 0.032,
+      "cuda_ms": 0.038
+    },
+    {
+      "tag": "pf_bb:_embed_backbone",
+      "bytes": 4096,
+      "shape": [
+        1,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "wall_ms": 0.02,
+      "cuda_ms": 0.024
+    },
+    {
+      "tag": "pf_bb:_embed_backbone",
+      "bytes": 4096,
+      "shape": [
+        1,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "wall_ms": 0.029,
+      "cuda_ms": 0.034
+    },
+    {
+      "tag": "pf_bb:_embed_backbone",
+      "bytes": 4096,
+      "shape": [
+        1,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "wall_ms": 0.02,
+      "cuda_ms": 0.024
+    },
+    {
+      "tag": "pf_bb:_embed_backbone",
+      "bytes": 4096,
+      "shape": [
+        1,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "wall_ms": 0.018,
+      "cuda_ms": 0.021
+    },
+    {
+      "tag": "pf_bb:_embed_backbone",
+      "bytes": 4096,
+      "shape": [
+        1,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "wall_ms": 0.03,
+      "cuda_ms": 0.034
+    },
+    {
+      "tag": "pf_bb:_embed_backbone",
+      "bytes": 4096,
+      "shape": [
+        1,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "wall_ms": 0.031,
+      "cuda_ms": 0.038
+    },
+    {
+      "tag": "pf_bb:_embed_backbone",
+      "bytes": 4096,
+      "shape": [
+        1,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "wall_ms": 0.018,
+      "cuda_ms": 0.021
+    },
+    {
+      "tag": "pf_bb:_embed_backbone",
+      "bytes": 4096,
+      "shape": [
+        1,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "wall_ms": 0.02,
+      "cuda_ms": 0.023
+    },
+    {
+      "tag": "pf_bb:_embed_backbone",
+      "bytes": 4096,
+      "shape": [
+        1,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "wall_ms": 0.019,
+      "cuda_ms": 0.022
+    },
+    {
+      "tag": "pf_bb:_embed_backbone",
+      "bytes": 4096,
+      "shape": [
+        1,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "wall_ms": 0.02,
+      "cuda_ms": 0.023
+    },
+    {
+      "tag": "pf_bb:_embed_backbone",
+      "bytes": 4096,
+      "shape": [
+        1,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "wall_ms": 0.032,
+      "cuda_ms": 0.047
+    },
+    {
+      "tag": "pf_bb:_embed_backbone",
+      "bytes": 4096,
+      "shape": [
+        1,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "wall_ms": 0.019,
+      "cuda_ms": 0.022
+    },
+    {
+      "tag": "pf_bb:_embed_backbone",
+      "bytes": 4096,
+      "shape": [
+        1,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "wall_ms": 0.019,
+      "cuda_ms": 0.022
+    },
+    {
+      "tag": "pf_bb:_embed_backbone",
+      "bytes": 4096,
+      "shape": [
+        1,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "wall_ms": 0.03,
+      "cuda_ms": 0.035
+    },
+    {
+      "tag": "pf_bb:_embed_backbone",
+      "bytes": 4096,
+      "shape": [
+        1,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "wall_ms": 0.019,
+      "cuda_ms": 0.023
+    },
+    {
+      "tag": "pf_bb:_embed_backbone",
+      "bytes": 4096,
+      "shape": [
+        1,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "wall_ms": 0.018,
+      "cuda_ms": 0.021
+    },
+    {
+      "tag": "pf_bb:_embed_backbone",
+      "bytes": 4096,
+      "shape": [
+        1,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "wall_ms": 0.029,
+      "cuda_ms": 0.035
+    },
+    {
+      "tag": "pf_bb:_embed_backbone",
+      "bytes": 4096,
+      "shape": [
+        1,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "wall_ms": 0.02,
+      "cuda_ms": 0.023
+    }
+  ],
+  "sample_dense_tensors": [
+    {
+      "name": "model.language_model.layers.0.input_layernorm.weight",
+      "bytes": 4096,
+      "mib": 0.004,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        2048
+      ],
+      "read_ms": 0.075,
+      "h2d_wall_ms": 0.123
+    },
+    {
+      "name": "model.language_model.layers.0.linear_attn.in_proj_qkv.weight",
+      "bytes": 33554432,
+      "mib": 32.0,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        8192,
+        2048
+      ],
+      "read_ms": 36.068,
+      "h2d_wall_ms": 13.098
+    },
+    {
+      "name": "model.language_model.layers.0.linear_attn.in_proj_z.weight",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        4096,
+        2048
+      ],
+      "read_ms": 18.524,
+      "h2d_wall_ms": 6.918
+    },
+    {
+      "name": "model.language_model.layers.0.linear_attn.in_proj_b.weight",
+      "bytes": 131072,
+      "mib": 0.125,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        32,
+        2048
+      ],
+      "read_ms": 0.269,
+      "h2d_wall_ms": 0.19
+    },
+    {
+      "name": "model.language_model.layers.0.linear_attn.in_proj_a.weight",
+      "bytes": 131072,
+      "mib": 0.125,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        32,
+        2048
+      ],
+      "read_ms": 0.264,
+      "h2d_wall_ms": 0.241
+    },
+    {
+      "name": "model.language_model.layers.0.linear_attn.conv1d.weight",
+      "bytes": 65536,
+      "mib": 0.062,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        8192,
+        1,
+        4
+      ],
+      "read_ms": 0.174,
+      "h2d_wall_ms": 0.143
+    },
+    {
+      "name": "model.language_model.layers.0.linear_attn.dt_bias",
+      "bytes": 64,
+      "mib": 0.0,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        32
+      ],
+      "read_ms": 0.024,
+      "h2d_wall_ms": 0.056
+    },
+    {
+      "name": "model.language_model.layers.0.linear_attn.A_log",
+      "bytes": 64,
+      "mib": 0.0,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        32
+      ],
+      "read_ms": 0.014,
+      "h2d_wall_ms": 0.056
+    },
+    {
+      "name": "model.language_model.layers.0.linear_attn.norm.weight",
+      "bytes": 256,
+      "mib": 0.0,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        128
+      ],
+      "read_ms": 0.021,
+      "h2d_wall_ms": 0.058
+    },
+    {
+      "name": "model.language_model.layers.0.linear_attn.out_proj.weight",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        2048,
+        4096
+      ],
+      "read_ms": 17.521,
+      "h2d_wall_ms": 6.819
+    },
+    {
+      "name": "model.language_model.layers.0.post_attention_layernorm.weight",
+      "bytes": 4096,
+      "mib": 0.004,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        2048
+      ],
+      "read_ms": 0.061,
+      "h2d_wall_ms": 0.099
+    },
+    {
+      "name": "model.language_model.layers.0.mlp.gate.weight",
+      "bytes": 1048576,
+      "mib": 1.0,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        256,
+        2048
+      ],
+      "read_ms": 6.517,
+      "h2d_wall_ms": 0.592
+    },
+    {
+      "name": "model.language_model.layers.0.mlp.shared_expert_gate.weight",
+      "bytes": 4096,
+      "mib": 0.004,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        1,
+        2048
+      ],
+      "read_ms": 0.086,
+      "h2d_wall_ms": 0.109
+    },
+    {
+      "name": "model.language_model.layers.0.mlp.shared_expert.gate_proj.weight",
+      "bytes": 2097152,
+      "mib": 2.0,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        512,
+        2048
+      ],
+      "read_ms": 3.632,
+      "h2d_wall_ms": 1.546
+    },
+    {
+      "name": "model.language_model.layers.0.mlp.shared_expert.up_proj.weight",
+      "bytes": 2097152,
+      "mib": 2.0,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        512,
+        2048
+      ],
+      "read_ms": 2.824,
+      "h2d_wall_ms": 1.276
+    },
+    {
+      "name": "model.language_model.layers.0.mlp.shared_expert.down_proj.weight",
+      "bytes": 2097152,
+      "mib": 2.0,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        2048,
+        512
+      ],
+      "read_ms": 2.819,
+      "h2d_wall_ms": 0.935
+    },
+    {
+      "name": "model.language_model.layers.1.input_layernorm.weight",
+      "bytes": 4096,
+      "mib": 0.004,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        2048
+      ],
+      "read_ms": 0.159,
+      "h2d_wall_ms": 0.214
+    },
+    {
+      "name": "model.language_model.layers.1.linear_attn.in_proj_qkv.weight",
+      "bytes": 33554432,
+      "mib": 32.0,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        8192,
+        2048
+      ],
+      "read_ms": 36.955,
+      "h2d_wall_ms": 13.338
+    },
+    {
+      "name": "model.language_model.layers.1.linear_attn.in_proj_z.weight",
+      "bytes": 16777216,
+      "mib": 16.0,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        4096,
+        2048
+      ],
+      "read_ms": 18.654,
+      "h2d_wall_ms": 6.86
+    },
+    {
+      "name": "model.language_model.layers.1.linear_attn.in_proj_b.weight",
+      "bytes": 131072,
+      "mib": 0.125,
+      "dtype": "torch.bfloat16",
+      "shape": [
+        32,
+        2048
+      ],
+      "read_ms": 0.358,
+      "h2d_wall_ms": 0.176
+    }
+  ]
+}

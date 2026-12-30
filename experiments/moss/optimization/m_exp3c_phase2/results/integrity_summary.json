@@ -1,0 +1,8 @@
+{
+  "source_lm_head_unchanged": true,
+  "backbone_gguf_unchanged": true,
+  "bridge_unchanged": true,
+  "protected_unchanged": true,
+  "all_previous_audit_hashes_match_before": true,
+  "unexpected_after_mismatches": []
+}

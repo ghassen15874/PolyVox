@@ -1,0 +1,23 @@
+{
+  "valid": true,
+  "path": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp3g/hello_world_test/hello_world.wav",
+  "sample_rate_hz": 48000,
+  "channels": 2,
+  "samples": 53760,
+  "duration_seconds": 1.12,
+  "rms": 0.10994077233382366,
+  "peak": 0.765625,
+  "clipped_fraction": 0.0,
+  "finite_samples": true,
+  "non_silent": true,
+  "wav_bytes": 322604,
+  "wav_sha256": "79622a6b6a3a3fea272e2dfec3253210b6c475f1fbbe0bbb67fc46248f06e89e",
+  "soundfile_readback": {
+    "sample_rate_hz": 48000,
+    "shape": [
+      53760,
+      2
+    ],
+    "finite": true
+  }
+}

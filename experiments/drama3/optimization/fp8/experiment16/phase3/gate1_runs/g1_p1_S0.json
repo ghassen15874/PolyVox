@@ -1,0 +1,63 @@
+{
+  "engine": "S0",
+  "pre_run_host": {
+    "meminfo_mib": {
+      "MemAvailable": 12322.36,
+      "Cached": 9350.6,
+      "SwapTotal": 16166.0,
+      "SwapFree": 13264.76,
+      "SwapUsed": 2901.23
+    },
+    "cpu_util_pct": 11.7,
+    "gpu": {
+      "gpu_util_pct": 0.0,
+      "mem_util_pct": 0.0,
+      "vram_used_mib": 8.0,
+      "vram_total_mib": 4096.0,
+      "temp_c": 49.0
+    }
+  },
+  "parity": {
+    "tokens_exact": true,
+    "tokens_match": 319,
+    "frames": 29,
+    "natural_eos": true,
+    "eos_token_id": 248046,
+    "wav_sha256": "4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092",
+    "wav_sha256_exact": true,
+    "audio_finite": true,
+    "rvq_valid": true
+  },
+  "timings_s": {
+    "init_s": 1.2919,
+    "prefill_bb_s": 12.9262,
+    "prefill_tower_s": 2.5331,
+    "prefill_total_s": 15.4593,
+    "frame0_s": 0.278,
+    "ar_s": 16.9796,
+    "cleanup_s": 0.2752,
+    "dac_total_s": 1.2734,
+    "total_generate_e2e_s": 34.2767,
+    "total_with_init_s": 35.5691
+  },
+  "resources": {
+    "peak_rss_mib": 4043.64,
+    "peak_vram_alloc_mib": 3493.24,
+    "peak_vram_reserved_mib": 3532.0,
+    "mem_end_mib": {
+      "MemAvailable": 10397.47,
+      "Cached": 9113.22,
+      "SwapTotal": 16166.0,
+      "SwapFree": 13276.25,
+      "SwapUsed": 2889.75
+    },
+    "pswpin_delta": 8163,
+    "pswpout_delta": 0,
+    "pgmajfault_delta": 3563
+  },
+  "ar_stats": {
+    "ar_cache_hits": 1742,
+    "ar_cache_misses": 7538,
+    "ar_experts_loaded": 7538
+  }
+}

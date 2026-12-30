@@ -1,0 +1,56 @@
+{
+  "workload_id": "ref_hello29",
+  "variant": "Comb17",
+  "prompt": "Hello world!",
+  "prompt_chars": 12,
+  "prompt_rows": 24,
+  "generation_cfg": {
+    "seed": 42,
+    "max_new_frames": 200,
+    "temperature": 0.85,
+    "top_k": 0,
+    "top_p": 0.9
+  },
+  "correctness": {
+    "tokens_exact": true,
+    "tokens": 319,
+    "frames": 29,
+    "natural_eos": true,
+    "sample_rate": 44100,
+    "audio_samples": 59392,
+    "duration_s": 1.3468,
+    "audio_finite": true,
+    "wav_sha256": "4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092",
+    "wav_exact": true,
+    "resident_after_close": 0,
+    "post_cleanup_alloc_mib": 8.189,
+    "post_cleanup_reserved_mib": 26.0,
+    "peak_ar_alloc_mib": 3493.24,
+    "peak_ar_reserved_mib": 3532.0,
+    "guard_headroom_mib": 256.8
+  },
+  "pf_stats": {
+    "hits": 0,
+    "misses": 2731,
+    "admissions": 2104,
+    "evictions": 1944,
+    "rejections": 627,
+    "expert_io_wait_s": 1.4342,
+    "bytes_h2d": 11455653376,
+    "h2d_calls": 3343
+  },
+  "ar_stats": {
+    "hits": 2371,
+    "misses": 6909,
+    "admissions": 2075,
+    "evictions": 1979,
+    "rejections": 4834,
+    "expert_io_wait_s": 4.1398,
+    "bytes_h2d": 21739259648,
+    "h2d_calls": 6938,
+    "resident_end": 160
+  },
+  "trace_file": null,
+  "trace_event_count": 0,
+  "per_layer_ar": null
+}

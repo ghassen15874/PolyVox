@@ -1,0 +1,43 @@
+{
+  "run_id": "generation_run_004",
+  "created_at": {
+    "unix": 1796936261.1344194,
+    "utc": "2026-12-10T20:57:41.134422+00:00",
+    "local": "2026-12-10T15:57:41.134434-05:00"
+  },
+  "model": "OpenMOSS-Team/MOSS-TTS-v1.5",
+  "model_revision": "e67c3af90c539c7cd018ea9d11563b93126a5423",
+  "audio_tokenizer": "OpenMOSS-Team/MOSS-Audio-Tokenizer-v2",
+  "audio_tokenizer_revision": "f6e20e543b33d2c252a7ef71bdf8aa71e5ff9166",
+  "prompt_text": "عسلامة، اليوم باش نجربوا نظام تحويل النص إلى صوت باللهجة التونسية.",
+  "language": "Tunisian Arabic",
+  "prompt_builder": "official build_generation_prompt",
+  "seed": 20261210,
+  "sampling": {
+    "text_temperature": 0.0,
+    "text_top_p": 1.0,
+    "text_top_k": 50,
+    "audio_temperature": 0.0,
+    "audio_top_p": 0.8,
+    "audio_top_k": 25,
+    "audio_repetition_penalty": 1.0,
+    "mode": "greedy_deterministic"
+  },
+  "generation": {
+    "max_new_tokens": 1000,
+    "ngl": 16,
+    "n_ctx": 2048,
+    "n_batch": 64,
+    "n_threads": 4,
+    "all_audio_heads": 32,
+    "text_head_dtype": "float32",
+    "text_head_layout": "C-contiguous [vocab, hidden]"
+  },
+  "resource_monitoring": {
+    "interval_seconds": 0.5,
+    "swap_activity_abort": false,
+    "memavailable_abort": false,
+    "psi_abort": false,
+    "gpu_memory_abort": false
+  }
+}

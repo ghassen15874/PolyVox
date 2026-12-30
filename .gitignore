@@ -1,0 +1,26 @@
+# Large model weights & user local data (never push to GitHub)
+models/*
+!models/README.md
+!models/*/README.md
+data/
+*.safetensors
+*.gguf
+*.pth
+*.bin
+*.npy
+*.codes.pt
+*.s2voice
+*.part
+*.npytmp
+.download_incomplete
+
+# Build & runtime caches
+server/target/
+ui/node_modules/
+ui/dist/
+engines/native/*.so*
+.triton_cache/
+__pycache__/
+*.py[cod]
+*.log
+.DS_Store

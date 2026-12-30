@@ -1,0 +1,219 @@
+{
+  "mode": "thread_sweep",
+  "results": [
+    {
+      "candidate": "numpy_mmap_fp16_weights_fp32_input",
+      "weights_shape": [
+        155648,
+        4096
+      ],
+      "weights_dtype": "float16",
+      "weights_nbytes": 1275068416,
+      "input_dtype": "float32",
+      "output_dtype": "float32",
+      "matvec": {
+        "n": 30,
+        "median_ms": 1063.582,
+        "mean_ms": 1067.824,
+        "p90_ms": 1072.85,
+        "std_ms": 13.213,
+        "min_ms": 1059.492,
+        "max_ms": 1127.188
+      },
+      "argmax": {
+        "n": 30,
+        "median_ms": 0.07,
+        "mean_ms": 0.071,
+        "p90_ms": 0.072,
+        "std_ms": 0.001,
+        "min_ms": 0.068,
+        "max_ms": 0.074
+      },
+      "peak_rss_mib": 1258.47,
+      "memory_before": {
+        "MemAvailable_MiB": 11996.0,
+        "SwapFree_MiB": 15876.69,
+        "SwapTotal_MiB": 16166.0,
+        "pswpin": 124001,
+        "pswpout": 267547
+      },
+      "memory_after": {
+        "MemAvailable_MiB": 12141.96,
+        "SwapFree_MiB": 15876.69,
+        "SwapTotal_MiB": 16166.0,
+        "pswpin": 124001,
+        "pswpout": 267547
+      },
+      "thread_env": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "BLIS_NUM_THREADS": "1"
+      },
+      "child_thread_count": 1,
+      "python": "3.13.15 (main, Aug 11 2026, 08:30:27) [GCC 16.2.0]",
+      "platform": "Linux-7.2.15+kali-amd64-x86_64-with-glibc2.43"
+    },
+    {
+      "candidate": "numpy_mmap_fp16_weights_fp32_input",
+      "weights_shape": [
+        155648,
+        4096
+      ],
+      "weights_dtype": "float16",
+      "weights_nbytes": 1275068416,
+      "input_dtype": "float32",
+      "output_dtype": "float32",
+      "matvec": {
+        "n": 30,
+        "median_ms": 1038.249,
+        "mean_ms": 1040.905,
+        "p90_ms": 1043.565,
+        "std_ms": 9.012,
+        "min_ms": 1034.562,
+        "max_ms": 1081.432
+      },
+      "argmax": {
+        "n": 30,
+        "median_ms": 0.07,
+        "mean_ms": 0.072,
+        "p90_ms": 0.073,
+        "std_ms": 0.007,
+        "min_ms": 0.068,
+        "max_ms": 0.107
+      },
+      "peak_rss_mib": 1260.59,
+      "memory_before": {
+        "MemAvailable_MiB": 12159.7,
+        "SwapFree_MiB": 15876.69,
+        "SwapTotal_MiB": 16166.0,
+        "pswpin": 124001,
+        "pswpout": 267547
+      },
+      "memory_after": {
+        "MemAvailable_MiB": 12018.57,
+        "SwapFree_MiB": 15876.69,
+        "SwapTotal_MiB": 16166.0,
+        "pswpin": 124002,
+        "pswpout": 267547
+      },
+      "thread_env": {
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2",
+        "MKL_NUM_THREADS": "2",
+        "BLIS_NUM_THREADS": "2"
+      },
+      "child_thread_count": 2,
+      "python": "3.13.15 (main, Aug 11 2026, 08:30:27) [GCC 16.2.0]",
+      "platform": "Linux-7.2.15+kali-amd64-x86_64-with-glibc2.43"
+    },
+    {
+      "candidate": "numpy_mmap_fp16_weights_fp32_input",
+      "weights_shape": [
+        155648,
+        4096
+      ],
+      "weights_dtype": "float16",
+      "weights_nbytes": 1275068416,
+      "input_dtype": "float32",
+      "output_dtype": "float32",
+      "matvec": {
+        "n": 30,
+        "median_ms": 1043.478,
+        "mean_ms": 1043.632,
+        "p90_ms": 1046.308,
+        "std_ms": 1.978,
+        "min_ms": 1040.927,
+        "max_ms": 1046.783
+      },
+      "argmax": {
+        "n": 30,
+        "median_ms": 0.069,
+        "mean_ms": 0.071,
+        "p90_ms": 0.072,
+        "std_ms": 0.005,
+        "min_ms": 0.067,
+        "max_ms": 0.093
+      },
+      "peak_rss_mib": 1264.79,
+      "memory_before": {
+        "MemAvailable_MiB": 12018.82,
+        "SwapFree_MiB": 15876.69,
+        "SwapTotal_MiB": 16166.0,
+        "pswpin": 124002,
+        "pswpout": 267547
+      },
+      "memory_after": {
+        "MemAvailable_MiB": 12185.88,
+        "SwapFree_MiB": 15876.69,
+        "SwapTotal_MiB": 16166.0,
+        "pswpin": 124003,
+        "pswpout": 267547
+      },
+      "thread_env": {
+        "OMP_NUM_THREADS": "4",
+        "OPENBLAS_NUM_THREADS": "4",
+        "MKL_NUM_THREADS": "4",
+        "BLIS_NUM_THREADS": "4"
+      },
+      "child_thread_count": 4,
+      "python": "3.13.15 (main, Aug 11 2026, 08:30:27) [GCC 16.2.0]",
+      "platform": "Linux-7.2.15+kali-amd64-x86_64-with-glibc2.43"
+    },
+    {
+      "candidate": "numpy_mmap_fp16_weights_fp32_input",
+      "weights_shape": [
+        155648,
+        4096
+      ],
+      "weights_dtype": "float16",
+      "weights_nbytes": 1275068416,
+      "input_dtype": "float32",
+      "output_dtype": "float32",
+      "matvec": {
+        "n": 30,
+        "median_ms": 1084.382,
+        "mean_ms": 1107.449,
+        "p90_ms": 1148.507,
+        "std_ms": 43.207,
+        "min_ms": 1080.667,
+        "max_ms": 1256.719
+      },
+      "argmax": {
+        "n": 30,
+        "median_ms": 0.076,
+        "mean_ms": 0.078,
+        "p90_ms": 0.092,
+        "std_ms": 0.008,
+        "min_ms": 0.068,
+        "max_ms": 0.106
+      },
+      "peak_rss_mib": 1272.69,
+      "memory_before": {
+        "MemAvailable_MiB": 12203.03,
+        "SwapFree_MiB": 15876.69,
+        "SwapTotal_MiB": 16166.0,
+        "pswpin": 124003,
+        "pswpout": 267547
+      },
+      "memory_after": {
+        "MemAvailable_MiB": 12018.9,
+        "SwapFree_MiB": 15876.69,
+        "SwapTotal_MiB": 16166.0,
+        "pswpin": 124004,
+        "pswpout": 267547
+      },
+      "thread_env": {
+        "OMP_NUM_THREADS": "8",
+        "OPENBLAS_NUM_THREADS": "8",
+        "MKL_NUM_THREADS": "8",
+        "BLIS_NUM_THREADS": "8"
+      },
+      "child_thread_count": 8,
+      "python": "3.13.15 (main, Aug 11 2026, 08:30:27) [GCC 16.2.0]",
+      "platform": "Linux-7.2.15+kali-amd64-x86_64-with-glibc2.43"
+    }
+  ],
+  "python": "3.13.15 (main, Aug 11 2026, 08:30:27) [GCC 16.2.0]",
+  "platform": "Linux-7.2.15+kali-amd64-x86_64-with-glibc2.43"
+}

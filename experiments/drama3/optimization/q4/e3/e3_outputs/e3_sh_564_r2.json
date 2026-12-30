@@ -1,0 +1,28 @@
+{
+  "cfg": "e3_sh_564",
+  "rep": 2,
+  "vram_extra_mib": 640.09,
+  "e2e_s": 14.731034661999729,
+  "prefill_s": 6.369498374002433,
+  "ar_s": 6.846238485999493,
+  "dac_s": 1.1469282990001375,
+  "audio_dec_s": 1.4736683330047526,
+  "io_wait_s": 1.1403958631235582,
+  "compute_s": 1.8260577330183878,
+  "per_frame_ms": 263.3168648461343,
+  "frames": 26,
+  "natural_eos": true,
+  "peak_ar_reserved_mib": 2762.0,
+  "pswpout_delta": 0,
+  "wav_sha256": "67a1d28bf32c03e9452cd3d6e1e5b7af0e4bab64db6539aa1440292227e25a9f",
+  "audio_stats": {
+    "finite": true,
+    "duration_s": 1.207437641723356,
+    "num_samples": 53248,
+    "sample_rate": 44100,
+    "rms": 0.11506891250610352,
+    "peak": 0.5895559787750244,
+    "zcr": 0.041561026126146317,
+    "non_silent": true
+  }
+}

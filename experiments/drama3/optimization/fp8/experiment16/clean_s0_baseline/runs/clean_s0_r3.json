@@ -1,0 +1,102 @@
+{
+  "run_idx": 3,
+  "config": {
+    "engine": "PromotedDrama3Engine (S0)",
+    "io_workers": 4,
+    "pinned_pool_size": 24,
+    "cache_cap": 160,
+    "cache_policy": "adaptive_lfu",
+    "vm_swappiness": 60,
+    "cpu_runtime": "num_threads=4, num_interop_threads=1, affinity={0,1,2,3}"
+  },
+  "pre_run_environment": {
+    "meminfo_mib": {
+      "MemAvailable": 11686.23,
+      "Cached": 7953.07,
+      "SwapTotal": 16166.0,
+      "SwapFree": 14280.17,
+      "SwapUsed": 1885.82
+    },
+    "cpu_util_pct": 4.7,
+    "loadavg_1m": 2.4,
+    "gpu": {
+      "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "gpu_util_pct": 0.0,
+      "mem_util_pct": 0.0,
+      "vram_used_mib": 8.0,
+      "vram_total_mib": 4096.0,
+      "temp_c": 48.0,
+      "power_w": 9.74,
+      "compute_apps": [],
+      "pmon_raw": "# gpu         pid   type     sm    mem    enc    dec    jpg    ofa    command \n# Idx           #    C/G      %      %      %      %      %      %    name \n    0       1056     G      -      -      -      -      -      -    Xorg"
+    },
+    "nvme_idle_probe": {
+      "nvme0n1": {
+        "read_mib_s": 0.0,
+        "write_mib_s": 0.0,
+        "io_busy_ms_in_window": 0
+      }
+    }
+  },
+  "parity": {
+    "tokens_exact": true,
+    "tokens_match": 319,
+    "frames": 29,
+    "natural_eos": true,
+    "eos_token_id": 248046,
+    "wav_sha256": "4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092",
+    "wav_sha256_exact": true,
+    "audio_finite": true,
+    "rvq_valid": true,
+    "sample_rate": 44100,
+    "audio_duration_s": 1.3468
+  },
+  "timings_s": {
+    "init_s": 1.2352,
+    "prefill_bb_s": 12.4104,
+    "prefill_tower_s": 2.5672,
+    "prefill_total_s": 14.9776,
+    "frame0_s": 0.2701,
+    "ar_s": 17.9915,
+    "cleanup_s": 0.2579,
+    "dac_load_s": 1.1841,
+    "dac_vocode_s": 0.1606,
+    "dac_total_s": 1.3447,
+    "total_generate_e2e_s": 34.8528,
+    "total_with_init_s": 36.0899
+  },
+  "memory_and_pressure_during_run": {
+    "peak_rss_mib": 4051.36,
+    "peak_vram_alloc_mib": 3493.24,
+    "peak_vram_reserved_mib": 3532.0,
+    "mem_end_mib": {
+      "MemAvailable": 9535.99,
+      "Cached": 7980.55,
+      "SwapTotal": 16166.0,
+      "SwapFree": 14280.18,
+      "SwapUsed": 1885.82
+    },
+    "vmstat_deltas": {
+      "pgscan_kswapd": 4854938,
+      "pgscan_direct": 1865,
+      "pswpin": 2,
+      "pswpout": 0,
+      "pgfault": 957800,
+      "pgmajfault": 43
+    },
+    "nvme_deltas": {
+      "nvme0n1": {
+        "reads": 176359,
+        "read_mib": 18891.91,
+        "writes": 234,
+        "write_mib": 2.52,
+        "io_busy_ms": 19404
+      }
+    }
+  },
+  "ar_stats": {
+    "ar_cache_hits": 1742,
+    "ar_cache_misses": 7538,
+    "ar_experts_loaded": 7538
+  }
+}

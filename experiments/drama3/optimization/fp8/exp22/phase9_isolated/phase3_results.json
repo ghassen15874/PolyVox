@@ -1,0 +1,238 @@
+{
+  "protected_hashes": {
+    "src_drama3_optimized_engine.py": "047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157",
+    "src_inference.py": "e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a",
+    "src_dac_codec.py": "da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4",
+    "comb17_candidate": "047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157"
+  },
+  "correctness": {
+    "mode": "phase3_correctness",
+    "protected_hashes": {
+      "src_drama3_optimized_engine.py": "047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157",
+      "src_inference.py": "e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a",
+      "src_dac_codec.py": "da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4",
+      "comb17_candidate": "047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157"
+    },
+    "policy": "hybrid_comb17",
+    "cache_cap": 160,
+    "parity": {
+      "tokens_exact": true,
+      "tokens": 319,
+      "frames": 29,
+      "natural_eos": true,
+      "eos_token_id": 248046,
+      "wav_sha256": "4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092",
+      "wav_exact": true,
+      "audio_finite": true
+    },
+    "invariants": {
+      "max_global_occupancy": 160,
+      "quota_violations": 0,
+      "end_resident_count": 160,
+      "end_scales_finite": true,
+      "end_band_counts": {
+        "L00_07": 0,
+        "L08_15": 16,
+        "L16_23": 32,
+        "L24_31": 48,
+        "L32_39": 64
+      },
+      "pinned_restored_before_close": 24,
+      "resident_after_close": 0,
+      "post_release_lookup_blocked": true,
+      "post_release_admit_blocked": true
+    },
+    "ar_stats": {
+      "hits": 2371,
+      "misses": 6909,
+      "admissions": 2075,
+      "evictions": 1979,
+      "rejections": 4834
+    },
+    "vram": {
+      "peak_ar_alloc_mib": 3493.24,
+      "peak_ar_reserved_mib": 3532.0,
+      "guard_headroom_mib": 256.8,
+      "post_cleanup_alloc_mib": 8.189,
+      "post_cleanup_reserved_mib": 28.0
+    },
+    "host": {
+      "mem_pre": {
+        "MemTotal": 15778.85,
+        "MemFree": 2160.98,
+        "MemAvailable": 12203.29,
+        "Cached": 10395.69,
+        "SwapTotal": 16166.0,
+        "SwapFree": 12969.41,
+        "SwapUsed": 3196.59
+      },
+      "mem_post": {
+        "MemTotal": 15778.85,
+        "MemFree": 1149.83,
+        "MemAvailable": 10104.89,
+        "Cached": 9411.79,
+        "SwapTotal": 16166.0,
+        "SwapFree": 12969.61,
+        "SwapUsed": 3196.39
+      },
+      "proc_vm": {
+        "VmHWM_MiB": 4044.19,
+        "VmRSS_MiB": 2577.71,
+        "VmSwap_MiB": 0.0
+      },
+      "vmstat_deltas": {
+        "pgsteal_kswapd": 5880315,
+        "pgsteal_direct": 9855,
+        "pswpin": 154,
+        "pswpout": 0,
+        "pgmajfault": 1882
+      },
+      "nvme_read_mib": 21925.3,
+      "gpu_pre": {
+        "util_gpu_pct": 0.0,
+        "util_mem_pct": 0.0,
+        "vram_used_mib": 8.0,
+        "vram_total_mib": 4096.0,
+        "temp_c": 40.0,
+        "power_w": 7.67,
+        "sm_clock_mhz": 210.0,
+        "throttle_reasons": "0x0000000000000001"
+      },
+      "cpu_pre": {
+        "loadavg": "2.71 1.43 1.80 3/1406 922991",
+        "load_1m": 2.71,
+        "cpu_freq_mhz_mean": 3624.4,
+        "governor": "powersave",
+        "epp": "balance_performance"
+      },
+      "during_samples": [
+        {
+          "elapsed_s": 5.02,
+          "MemAvailable_MiB": 11037.7,
+          "SwapUsed_MiB": 3196.59,
+          "proc_VmSwap_MiB": 0.0,
+          "pswpout_delta": 0,
+          "pgsteal_kswapd_delta": 788354,
+          "cpu_util_pct": 27.61,
+          "cpu_freq_mhz": 3903.3,
+          "nvme_read_mbs": 728.36,
+          "gpu_temp_c": 44.0,
+          "gpu_sm_clock_mhz": 1987.0,
+          "gpu_throttle": "0x0000000000000000"
+        },
+        {
+          "elapsed_s": 10.04,
+          "MemAvailable_MiB": 11036.66,
+          "SwapUsed_MiB": 3196.58,
+          "proc_VmSwap_MiB": 0.0,
+          "pswpout_delta": 0,
+          "pgsteal_kswapd_delta": 1982415,
+          "cpu_util_pct": 30.14,
+          "cpu_freq_mhz": 3830.7,
+          "nvme_read_mbs": 868.78,
+          "gpu_temp_c": 46.0,
+          "gpu_sm_clock_mhz": 1980.0,
+          "gpu_throttle": "0x0000000000000000"
+        },
+        {
+          "elapsed_s": 15.05,
+          "MemAvailable_MiB": 8733.58,
+          "SwapUsed_MiB": 3196.45,
+          "proc_VmSwap_MiB": 0.0,
+          "pswpout_delta": 0,
+          "pgsteal_kswapd_delta": 3519703,
+          "cpu_util_pct": 46.6,
+          "cpu_freq_mhz": 3609.7,
+          "nvme_read_mbs": 740.94,
+          "gpu_temp_c": 46.0,
+          "gpu_sm_clock_mhz": 1980.0,
+          "gpu_throttle": "0x0000000000000000"
+        },
+        {
+          "elapsed_s": 20.07,
+          "MemAvailable_MiB": 8734.49,
+          "SwapUsed_MiB": 3196.45,
+          "proc_VmSwap_MiB": 0.0,
+          "pswpout_delta": 0,
+          "pgsteal_kswapd_delta": 4078137,
+          "cpu_util_pct": 30.82,
+          "cpu_freq_mhz": 3480.0,
+          "nvme_read_mbs": 515.11,
+          "gpu_temp_c": 50.0,
+          "gpu_sm_clock_mhz": 1980.0,
+          "gpu_throttle": "0x0000000000000000"
+        },
+        {
+          "elapsed_s": 25.08,
+          "MemAvailable_MiB": 8753.34,
+          "SwapUsed_MiB": 3196.45,
+          "proc_VmSwap_MiB": 0.0,
+          "pswpout_delta": 0,
+          "pgsteal_kswapd_delta": 4712680,
+          "cpu_util_pct": 28.04,
+          "cpu_freq_mhz": 3306.1,
+          "nvme_read_mbs": 497.75,
+          "gpu_temp_c": 51.0,
+          "gpu_sm_clock_mhz": 1995.0,
+          "gpu_throttle": "0x0000000000000000"
+        },
+        {
+          "elapsed_s": 30.09,
+          "MemAvailable_MiB": 8743.57,
+          "SwapUsed_MiB": 3196.43,
+          "proc_VmSwap_MiB": 0.0,
+          "pswpout_delta": 0,
+          "pgsteal_kswapd_delta": 5321916,
+          "cpu_util_pct": 29.26,
+          "cpu_freq_mhz": 3085.2,
+          "nvme_read_mbs": 475.79,
+          "gpu_temp_c": 52.0,
+          "gpu_sm_clock_mhz": 1995.0,
+          "gpu_throttle": "0x0000000000000000"
+        },
+        {
+          "elapsed_s": 35.11,
+          "MemAvailable_MiB": 10123.96,
+          "SwapUsed_MiB": 3196.39,
+          "proc_VmSwap_MiB": 0.0,
+          "pswpout_delta": 0,
+          "pgsteal_kswapd_delta": 5880315,
+          "cpu_util_pct": 24.95,
+          "cpu_freq_mhz": 2817.2,
+          "nvme_read_mbs": 453.01,
+          "gpu_temp_c": 51.0,
+          "gpu_sm_clock_mhz": 1995.0,
+          "gpu_throttle": "0x0000000000000000"
+        }
+      ]
+    },
+    "timings_s": {
+      "prefill_s": 14.2123,
+      "ar_s": 19.4949,
+      "e2e_s": 36.3569
+    }
+  },
+  "fault_injection": {
+    "mode": "phase3_fault_injection",
+    "fault_caught": true,
+    "ar_step_at_fault": 4,
+    "pinned_restored_before_close": 24,
+    "cache_resident_after_close": 0,
+    "post_release_lookup_blocked": true,
+    "post_release_admit_blocked": true,
+    "post_cleanup_alloc_mib": 246.697,
+    "post_cleanup_reserved_mib": 270.0,
+    "proc_vm": {
+      "VmHWM_MiB": 4040.46,
+      "VmRSS_MiB": 2636.89,
+      "VmSwap_MiB": 0.0
+    },
+    "vmstat_deltas": {
+      "pgsteal_kswapd": 3487568,
+      "pgsteal_direct": 5082,
+      "pswpin": 1,
+      "pswpout": 0,
+      "pgmajfault": 54
+    }
+  }
+}

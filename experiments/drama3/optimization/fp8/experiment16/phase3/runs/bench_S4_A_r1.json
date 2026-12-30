@@ -1,0 +1,59 @@
+{
+  "engine": "S4_A",
+  "audit_mode": false,
+  "parity": {
+    "tokens_exact": true,
+    "tokens_match": 319,
+    "frames": 29,
+    "natural_eos": true,
+    "eos_token_id": 248046,
+    "wav_sha256": "4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092",
+    "wav_sha256_exact": true,
+    "audio_finite": true,
+    "rvq_valid": true,
+    "sample_rate": 44100,
+    "audio_duration_s": 1.3468
+  },
+  "timings_s": {
+    "init_s": 1.2631,
+    "prefill_bb_s": 12.0214,
+    "prefill_tower_s": 2.7973,
+    "prefill_total_s": 14.8186,
+    "frame0_s": 0.2813,
+    "ar_s": 19.6741,
+    "cleanup_s": 0.2322,
+    "dac_load_s": 1.2475,
+    "dac_vocode_s": 0.1872,
+    "dac_total_s": 1.4346,
+    "total_generate_e2e_s": 36.455,
+    "total_with_init_s": 37.7245
+  },
+  "resources": {
+    "peak_rss_mib": 4043.36,
+    "peak_vram_alloc_mib": 3493.24,
+    "peak_vram_reserved_mib": 3532.0,
+    "pswpin_delta": 9551,
+    "pswpout_delta": 0,
+    "pgmajfault_delta": 5156,
+    "mem_start": {
+      "MemAvailable": 9710.95,
+      "Cached": 6337.33,
+      "SwapTotal": 16166.0,
+      "SwapFree": 13894.13,
+      "SwapUsed": 2271.87
+    },
+    "mem_end": {
+      "MemAvailable": 9649.71,
+      "Cached": 8042.84,
+      "SwapTotal": 16166.0,
+      "SwapFree": 14262.07,
+      "SwapUsed": 1903.93
+    }
+  },
+  "ar_stats": {
+    "ar_cache_hits": 1742,
+    "ar_cache_misses": 7538,
+    "ar_experts_loaded": 7538,
+    "free_pinned_after_ar": 24
+  }
+}

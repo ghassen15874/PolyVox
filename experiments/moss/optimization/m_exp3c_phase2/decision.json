@@ -1,0 +1,18 @@
+{
+  "decision": "NO-GO",
+  "reason": "Stage C FP32 allocation completed, but its 10-second stability hold was aborted after global PSI full avg10 remained >=5% for 5.464 seconds. MemAvailable remained above 8.4 GiB and rolling swap stayed below 128 MiB/10s; the global PSI event cannot be attributed exclusively to the experiment. Per the requested hard safety policy, do not proceed to Stage D.",
+  "stage_c_completed": false,
+  "stage_d_simultaneous_residency": false,
+  "stage_e_completed": false,
+  "integrity": {
+    "source_lm_head_unchanged": true,
+    "backbone_gguf_unchanged": true,
+    "bridge_unchanged": true,
+    "protected_unchanged": true,
+    "all_previous_audit_hashes_match_before": true,
+    "unexpected_after_mismatches": []
+  },
+  "stage_c_allocation_completed": true,
+  "stage_c_stability_passed": false,
+  "stage_c_observed_psi_above_threshold_seconds": 5.464
+}

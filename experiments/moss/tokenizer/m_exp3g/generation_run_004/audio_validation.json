@@ -1,0 +1,17 @@
+{
+  "valid": true,
+  "partial_audio": true,
+  "generation_completed": false,
+  "classification": "GENERATION_ABORTED",
+  "wav_path": "/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp3g/generation_run_004/generated_audio.wav",
+  "sample_rate_hz": 48000,
+  "channels": 2,
+  "samples": 3720960,
+  "duration_seconds": 77.52,
+  "rms": 0.05071197107304433,
+  "peak": 0.470703125,
+  "clipped_fraction": 0.0,
+  "wav_bytes": 29767768,
+  "wav_sha256": "c3c164c8685025971d63f0b38195330b92666e63ef21106cebe674029caf98da",
+  "error": null
+}

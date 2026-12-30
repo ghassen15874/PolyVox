@@ -1,0 +1,383 @@
+    PID    PPID USER           RSS %CPU STAT COMMAND         COMMAND
+ 901635  901162 kali         809376 18.3 Sl  Isolated Web Co /usr/lib/firefox-esr/firefox-esr -contentproc -isForBrowser -prefsHandle 0:40884 -prefMapHandle 1:274703 -jsInitHandle 2:242716 -parentBuildID 20260609153453 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {b9acad97-51c1-44ce-b257-2d0c94c22f40} -parentPid 901162 -crashReporter 6 -crashHelper 7 -greomni /usr/lib/firefox-esr/omni.ja -appomni /usr/lib/firefox-esr/browser/omni.ja -appDir /usr/lib/firefox-esr/browser 7 tab
+ 901162    4300 kali         534340 8.6 Sl   firefox-esr     /usr/lib/firefox-esr/firefox-esr
+ 218546  218223 kali         374460 0.5 Sl+  agy             /home/kali/.gemini/bin/agy --hub --hub-port=39191 --app_data_dir=antigravity --csrf_token=f6960d7a-ff33-469f-84e1-790684aed6c1 --add-dir=/home/kali/Desktop/Drama3
+ 218078  217973 kali         322212 2.1 Sl+  antigravity-ide /opt/antigravity-ide/antigravity-ide --type=zygote
+ 218565  217973 kali         307792 12.9 Rl+ antigravity-ide /opt/antigravity-ide/antigravity-ide --type=zygote
+ 901543  901162 kali         276476 0.4 Sl   WebExtensions   /usr/lib/firefox-esr/firefox-esr -contentproc -isForBrowser -prefsHandle 0:45593 -prefMapHandle 1:274703 -jsInitHandle 2:242716 -parentBuildID 20260609153453 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {4364ae42-54e9-4e23-a58d-9d81770040d6} -parentPid 901162 -crashReporter 6 -crashHelper 7 -greomni /usr/lib/firefox-esr/omni.ja -appomni /usr/lib/firefox-esr/browser/omni.ja -appDir /usr/lib/firefox-esr/browser 5 tab
+ 217967  216656 kali         186296 0.5 SLl+ antigravity-ide antigravity-ide
+ 218223  217967 kali         175852 0.3 Sl+  antigravity-ide /proc/self/exe --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US --service-sandbox-type=none --dns-result-order=ipv4first --experimental-network-inspection --inspect-port=0 --crashpad-handler-pid=217996 --enable-crash-reporter=101fc5bc-77a1-4dd8-9da6-b9879f0d9501,no_channel --user-data-dir=/home/kali/.config/Antigravity IDE --standard-schemes=vscode-webview,vscode-file --enable-sandbox --secure-schemes=vscode-webview,vscode-file --cors-schemes=vscode-webview,vscode-file --fetch-schemes=vscode-webview,vscode-file --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,7280372414206488066,6098900338520380332,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync,PdfUseShowSaveFilePicker --disable-features=CalculateNativeWinOcclusion,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --trace-process-track-uuid=3190708992871164437
+ 901349  901162 kali         171140 0.1 Sl   Privileged Cont /usr/lib/firefox-esr/firefox-esr -contentproc -isForBrowser -prefsHandle 0:37070 -prefMapHandle 1:274703 -jsInitHandle 2:242716 -parentBuildID 20260609153453 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {97d95042-7acf-4024-a84f-41c1043a3f9e} -parentPid 901162 -crashReporter 6 -crashHelper 7 -greomni /usr/lib/firefox-esr/omni.ja -appomni /usr/lib/firefox-esr/browser/omni.ja -appDir /usr/lib/firefox-esr/browser 2 tab
+ 901501  901162 kali         145480 0.1 Sl   file:// Content /usr/lib/firefox-esr/firefox-esr -contentproc -isForBrowser -prefsHandle 0:45593 -prefMapHandle 1:274703 -jsInitHandle 2:242716 -parentBuildID 20260609153453 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {27a01b41-477a-4e99-a3db-88334a7780a2} -parentPid 901162 -crashReporter 6 -crashHelper 7 -greomni /usr/lib/firefox-esr/omni.ja -appomni /usr/lib/firefox-esr/browser/omni.ja -appDir /usr/lib/firefox-esr/browser 4 tab
+ 901639  901162 kali         139004 0.3 Sl   Isolated Web Co /usr/lib/firefox-esr/firefox-esr -contentproc -isForBrowser -prefsHandle 0:40884 -prefMapHandle 1:274703 -jsInitHandle 2:242716 -parentBuildID 20260609153453 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {32e3166d-067d-429f-9b4f-94d6e26e5ca5} -parentPid 901162 -crashReporter 6 -crashHelper 7 -greomni /usr/lib/firefox-esr/omni.ja -appomni /usr/lib/firefox-esr/browser/omni.ja -appDir /usr/lib/firefox-esr/browser 8 tab
+   2491    2206 dnsmasq      114788 0.6 Ssl  mysqld          mysqld
+   2476    2209 dnsmasq      106516 0.6 Ssl  mysqld          mysqld
+ 901905  901162 kali         96460  0.0 Sl   Web Content     /usr/lib/firefox-esr/firefox-esr -contentproc -isForBrowser -prefsHandle 0:40884 -prefMapHandle 1:274703 -jsInitHandle 2:242716 -parentBuildID 20260609153453 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {4c0251f5-a50c-4392-98b8-4863cc8e177e} -parentPid 901162 -crashReporter 6 -crashHelper 7 -greomni /usr/lib/firefox-esr/omni.ja -appomni /usr/lib/firefox-esr/browser/omni.ja -appDir /usr/lib/firefox-esr/browser 10 tab
+   2543    2201 dnsmasq      96336  0.6 Ssl  mysqld          mysqld
+ 901642  901162 kali         95948  0.0 Sl   Web Content     /usr/lib/firefox-esr/firefox-esr -contentproc -isForBrowser -prefsHandle 0:40884 -prefMapHandle 1:274703 -jsInitHandle 2:242716 -parentBuildID 20260609153453 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {2d9c8c76-3abb-47ba-98ec-d889ee3916f9} -parentPid 901162 -crashReporter 6 -crashHelper 7 -greomni /usr/lib/firefox-esr/omni.ja -appomni /usr/lib/firefox-esr/browser/omni.ja -appDir /usr/lib/firefox-esr/browser 9 tab
+ 902150  901162 kali         95516  0.0 Sl   Web Content     /usr/lib/firefox-esr/firefox-esr -contentproc -isForBrowser -prefsHandle 0:40938 -prefMapHandle 1:274703 -jsInitHandle 2:242716 -parentBuildID 20260609153453 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {45d425ae-0cc8-4141-b417-3cf1438b56d2} -parentPid 901162 -crashReporter 6 -crashHelper 7 -greomni /usr/lib/firefox-esr/omni.ja -appomni /usr/lib/firefox-esr/browser/omni.ja -appDir /usr/lib/firefox-esr/browser 11 tab
+   1056     982 root         88656  9.2 Rsl+ Xorg            /usr/lib/xorg/Xorg :0 -seat seat0 -auth /var/run/lightdm/root/:0 -nolisten tcp vt7 -novtswitch
+ 218025  217970 kali         78720 17.8 Sl+  antigravity-ide /opt/antigravity-ide/antigravity-ide --type=zygote --no-zygote-sandbox
+ 218199  217973 kali         70524  0.1 Sl+  antigravity-ide /opt/antigravity-ide/antigravity-ide --type=zygote
+ 233476  218223 kali         64072  0.0 Sl+  pyrefly         /home/kali/.antigravity-ide/extensions/meta.pyrefly-1.5.2-linux-x64/bin/pyrefly lsp
+    985       1 root         62224  0.3 Ssl  containerd      /usr/bin/containerd
+   1495       1 root         56336  0.3 Ssl  dockerd         /usr/sbin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+ 218205  217967 kali         55564  0.4 Sl+  antigravity-ide /proc/self/exe --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US --service-sandbox-type=none --crashpad-handler-pid=217996 --enable-crash-reporter=101fc5bc-77a1-4dd8-9da6-b9879f0d9501,no_channel --user-data-dir=/home/kali/.config/Antigravity IDE --standard-schemes=vscode-webview,vscode-file --enable-sandbox --secure-schemes=vscode-webview,vscode-file --cors-schemes=vscode-webview,vscode-file --fetch-schemes=vscode-webview,vscode-file --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,7280372414206488066,6098900338520380332,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync,PdfUseShowSaveFilePicker --disable-features=CalculateNativeWinOcclusion,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --trace-process-track-uuid=3190708991934122588
+ 901354  901162 kali         54392  0.0 Sl   RDD Process     /usr/lib/firefox-esr/firefox-esr -contentproc -parentBuildID 20260609153453 -prefsHandle 0:37070 -prefMapHandle 1:274703 -sandboxReporter 2 -chrootClient 3 -ipcHandle 4 -initialChannelId {0ba93dfd-99fc-40fc-9866-822b20df3b8d} -parentPid 901162 -crashReporter 5 -crashHelper 6 -appDir /usr/lib/firefox-esr/browser 3 rdd
+ 901332  901162 kali         49976  0.0 Sl   Socket Process  /usr/lib/firefox-esr/firefox-esr -contentproc -parentBuildID 20260609153453 -prefsHandle 0:36994 -prefMapHandle 1:274703 -sandboxReporter 2 -chrootClient 3 -ipcHandle 4 -initialChannelId {7c04b117-d4d1-4605-ba57-d14c5aeb3c48} -parentPid 901162 -crashReporter 5 -crashHelper 6 -appDir /usr/lib/firefox-esr/browser 1 socket
+ 901598  901162 kali         44584  0.0 Sl   Utility Process /usr/lib/firefox-esr/firefox-esr -contentproc -parentBuildID 20260609153453 -sandboxingKind 0 -prefsHandle 0:45735 -prefMapHandle 1:274703 -sandboxReporter 2 -chrootClient 3 -ipcHandle 4 -initialChannelId {8deec175-c949-4130-a743-186b2515d527} -parentPid 901162 -crashReporter 5 -crashHelper 6 -appDir /usr/lib/firefox-esr/browser 6 utility
+    405       1 root         39328  0.0 Ss   systemd-journal /usr/lib/systemd/systemd-journald
+ 216648       1 kali         38696  0.0 Sl   qterminal       /usr/bin/qterminal
+ 218238  217967 kali         37500  0.0 Sl+  antigravity-ide /proc/self/exe --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US --service-sandbox-type=none --crashpad-handler-pid=217996 --enable-crash-reporter=101fc5bc-77a1-4dd8-9da6-b9879f0d9501,no_channel --user-data-dir=/home/kali/.config/Antigravity IDE --standard-schemes=vscode-webview,vscode-file --enable-sandbox --secure-schemes=vscode-webview,vscode-file --cors-schemes=vscode-webview,vscode-file --fetch-schemes=vscode-webview,vscode-file --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,7280372414206488066,6098900338520380332,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync,PdfUseShowSaveFilePicker --disable-features=CalculateNativeWinOcclusion,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --trace-process-track-uuid=3190708993808206286
+ 218239  217967 kali         34964  0.0 Sl+  antigravity-ide /proc/self/exe --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US --service-sandbox-type=none --crashpad-handler-pid=217996 --enable-crash-reporter=101fc5bc-77a1-4dd8-9da6-b9879f0d9501,no_channel --user-data-dir=/home/kali/.config/Antigravity IDE --standard-schemes=vscode-webview,vscode-file --enable-sandbox --secure-schemes=vscode-webview,vscode-file --cors-schemes=vscode-webview,vscode-file --fetch-schemes=vscode-webview,vscode-file --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,7280372414206488066,6098900338520380332,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync,PdfUseShowSaveFilePicker --disable-features=CalculateNativeWinOcclusion,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --trace-process-track-uuid=3190708994745248135
+   4309    4056 kali         33296  0.0 Sl   Thunar          Thunar --daemon
+   4300    4056 kali         31372  0.1 Sl   xfce4-panel     xfce4-panel
+   5096    4002 kali         30808  0.0 Ssl  xdg-desktop-por /usr/libexec/xdg-desktop-portal-gtk
+   4178    4056 kali         30336  2.1 Sl   xfwm4           xfwm4
+   4317    4056 kali         28920  0.0 Sl   xfdesktop       xfdesktop
+   1498       1 root         27784  0.0 Ssl  tuxcut-server   tuxcut-server
+ 233474  218223 kali         26932  0.0 Sl+  antigravity-ide /opt/antigravity-ide/antigravity-ide /opt/antigravity-ide/resources/app/extensions/json-language-features/server/dist/node/jsonServerMain --node-ipc --clientProcessId=218223
+ 218031  217967 kali         26836  0.0 Sl+  antigravity-ide /proc/self/exe --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --crashpad-handler-pid=217996 --enable-crash-reporter=101fc5bc-77a1-4dd8-9da6-b9879f0d9501,no_channel --user-data-dir=/home/kali/.config/Antigravity IDE --standard-schemes=vscode-webview,vscode-file --enable-sandbox --secure-schemes=vscode-webview,vscode-file --cors-schemes=vscode-webview,vscode-file --fetch-schemes=vscode-webview,vscode-file --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,7280372414206488066,6098900338520380332,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync,PdfUseShowSaveFilePicker --disable-features=CalculateNativeWinOcclusion,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --trace-process-track-uuid=3190708989122997041
+ 218394  218223 kali         26636  0.0 Sl+  antigravity-ide /opt/antigravity-ide/antigravity-ide /opt/antigravity-ide/resources/app/extensions/markdown-language-features/dist/serverWorkerMain --node-ipc --clientProcessId=218223
+   4407    4300 kali         25272  0.0 Sl   wrapper-2.0     /usr/lib/x86_64-linux-gnu/xfce4/panel/wrapper-2.0 /usr/lib/x86_64-linux-gnu/xfce4/panel/plugins/libxfce4powermanager.so 18 16777233 power-manager-plugin Power Manager Plugin Display the battery levels of your devices and control the brightness of your display
+   7018       1 kali         25116  0.0 Sl   qterminal       /usr/bin/qterminal
+   2542    2389 root         24756  0.0 Ss   php             php artisan serve --host=0.0.0.0 --port=8080
+   2504    2356 root         24748  0.0 Ss   php             php artisan serve --host=0.0.0.0 --port=8080
+   4340    4300 kali         23376  0.0 Sl   wrapper-2.0     /usr/lib/x86_64-linux-gnu/xfce4/panel/wrapper-2.0 /usr/lib/x86_64-linux-gnu/xfce4/panel/plugins/libwhiskermenu.so 1 16777223 whiskermenu Whisker Menu Show a menu to easily access installed applications
+   4750    4056 kali         22948  0.0 Sl   blueman-applet  /usr/bin/python3 /usr/bin/blueman-applet
+   4751    4056 kali         22912  0.0 Sl   nm-applet       nm-applet
+   2477    2399 root         22732  0.0 Ss   php             php artisan serve --host=0.0.0.0 --port=8080
+   4056    3966 kali         22176  0.0 Ssl  xfce4-session   xfce4-session
+   4749    4056 kali         21708  0.0 Sl   xfce4-screensav xfce4-screensaver
+   2206       1 root         21128  0.0 Sl   containerd-shim /usr/bin/containerd-shim-runc-v2 -namespace moby -id 6012a7980a1cc85af93f5820a02b31e40898e1a554855d8846cb5d956e1192f1 -address /run/containerd/containerd.sock
+   4399    4300 kali         20876  0.2 Sl   wrapper-2.0     /usr/lib/x86_64-linux-gnu/xfce4/panel/wrapper-2.0 /usr/lib/x86_64-linux-gnu/xfce4/panel/plugins/libgenmon.so 15 16777230 genmon Generic Monitor Show output of a command.
+   4397    4300 kali         20680  0.3 Sl   wrapper-2.0     /usr/lib/x86_64-linux-gnu/xfce4/panel/wrapper-2.0 /usr/lib/x86_64-linux-gnu/xfce4/panel/plugins/libcpugraph.so 13 16777228 cpugraph CPU Graph Graphical representation of the CPU load
+   4400    4300 kali         20648  0.0 Sl   wrapper-2.0     /usr/lib/x86_64-linux-gnu/xfce4/panel/wrapper-2.0 /usr/lib/x86_64-linux-gnu/xfce4/panel/plugins/libpulseaudio-plugin.so 16 16777231 pulseaudio PulseAudio Plugin Adjust the audio volume of the PulseAudio sound system
+   4405    4300 kali         20396  0.0 Sl   wrapper-2.0     /usr/lib/x86_64-linux-gnu/xfce4/panel/wrapper-2.0 /usr/lib/x86_64-linux-gnu/xfce4/panel/plugins/libnotification-plugin.so 17 16777232 notification-plugin Notification Plugin Notification plugin for the Xfce panel
+   4415    4300 kali         20236  0.0 Sl   wrapper-2.0     /usr/lib/x86_64-linux-gnu/xfce4/panel/wrapper-2.0 /usr/lib/x86_64-linux-gnu/xfce4/panel/plugins/libactions.so 22 16777234 actions Action Buttons Log out, lock or other system actions
+   4398    4300 kali         19536  0.0 Sl   wrapper-2.0     /usr/lib/x86_64-linux-gnu/xfce4/panel/wrapper-2.0 /usr/lib/x86_64-linux-gnu/xfce4/panel/plugins/libsystray.so 14 16777229 systray Status Tray Plugin Provides status notifier items (application indicators) and legacy systray items
+   2209       1 root         19420  0.0 Sl   containerd-shim /usr/bin/containerd-shim-runc-v2 -namespace moby -id 263ca81f3bbaf32932c408335e4a745eb2594024209f7bdfa5c01a5fd79ef64c -address /run/containerd/containerd.sock
+   2207       1 root         18832  0.0 Sl   containerd-shim /usr/bin/containerd-shim-runc-v2 -namespace moby -id 7f36984600d4e1fb62cb77e012c732343739e7f226459f25dc936714878cd4f3 -address /run/containerd/containerd.sock
+ 218721  217967 kali         17832  0.0 Sl+  antigravity-ide /proc/self/exe --type=utility --utility-sub-type=audio.mojom.AudioService --lang=en-US --service-sandbox-type=none --crashpad-handler-pid=217996 --enable-crash-reporter=101fc5bc-77a1-4dd8-9da6-b9879f0d9501,no_channel --user-data-dir=/home/kali/.config/Antigravity IDE --standard-schemes=vscode-webview,vscode-file --enable-sandbox --secure-schemes=vscode-webview,vscode-file --cors-schemes=vscode-webview,vscode-file --fetch-schemes=vscode-webview,vscode-file --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,7280372414206488066,6098900338520380332,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync,PdfUseShowSaveFilePicker --disable-features=CalculateNativeWinOcclusion,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --trace-process-track-uuid=3190708996619331833
+   2201       1 root         17680  0.0 Sl   containerd-shim /usr/bin/containerd-shim-runc-v2 -namespace moby -id d4f35114d5a6ffe271bfe7c5056b8b4a581d92881976fa964dc947e8ef78524f -address /run/containerd/containerd.sock
+   2205       1 root         17620  0.0 Sl   containerd-shim /usr/bin/containerd-shim-runc-v2 -namespace moby -id 881b4f05c79df0394bf4b307ce9e1a6f3c2ec2925ca676c7299bdc58c3246793 -address /run/containerd/containerd.sock
+   2200       1 root         17528  0.0 Sl   containerd-shim /usr/bin/containerd-shim-runc-v2 -namespace moby -id 38d9e69a6463c8a20fad1406fe54819183201301692aaba96e417e0a3c24adb2 -address /run/containerd/containerd.sock
+   4252    4056 kali         17204  0.0 Sl   xfsettingsd     xfsettingsd
+   4755    4056 kali         17168  0.0 S    applet.py       /usr/bin/python3 /usr/share/system-config-printer/applet.py
+   2202       1 root         16312  0.0 Sl   containerd-shim /usr/bin/containerd-shim-runc-v2 -namespace moby -id aaa807fcbf7ccea0691f087f34baa5d7ed8432d61d460eaceb3fe246dde662d0 -address /run/containerd/containerd.sock
+   2211       1 root         15988  0.0 Sl   containerd-shim /usr/bin/containerd-shim-runc-v2 -namespace moby -id b90b0f7a803283102ac52625efb4abc2fa3a77ddb6d4504522fce7589434fd84 -address /run/containerd/containerd.sock
+   4739    4056 kali         15876  0.0 Sl   xfce4-power-man xfce4-power-manager
+   4032    4002 kali         15480  0.0 S<sl pipewire-pulse  /usr/bin/pipewire-pulse
+   4534    4002 kali         15112  0.0 Ssl  xfce4-notifyd   /usr/lib/x86_64-linux-gnu/xfce4/notifyd/xfce4-notifyd
+   5042    4002 kali         14868  0.0 Ssl  xdg-desktop-por /usr/libexec/xdg-desktop-portal
+   4759    4056 kali         14332  0.0 Sl   polkit-mate-aut /usr/libexec/polkit-mate-authentication-agent-1
+   2399       1 root         14308  0.0 Sl   containerd-shim /usr/bin/containerd-shim-runc-v2 -namespace moby -id 031ba55a15b3d60928fd2f309eb9274ed50549d05f8f7b85195e1af750150ff8 -address /run/containerd/containerd.sock
+   2356       1 root         14204  0.0 Sl   containerd-shim /usr/bin/containerd-shim-runc-v2 -namespace moby -id 7e88df7331360deedd7d49deada3e0536ebf09ada50d59db140adc301f94303e -address /run/containerd/containerd.sock
+   4030    4002 kali         14196  0.0 S<sl wireplumber     /usr/bin/wireplumber
+   2389       1 root         14132  0.0 Sl   containerd-shim /usr/bin/containerd-shim-runc-v2 -namespace moby -id edf62dbc5c90d869c251c54cfc154b792cd32125996bd136d918c920ea573b45 -address /run/containerd/containerd.sock
+ 217971  217967 kali         14064  0.0 S+   antigravity-ide /opt/antigravity-ide/antigravity-ide --type=zygote
+   4511       1 root         13976  0.0 Ssl  upowerd         /usr/libexec/upowerd
+      1       0 root         13840  0.0 Ss   systemd         /sbin/init splash
+ 217970  217967 kali         13368  0.0 S+   antigravity-ide /opt/antigravity-ide/antigravity-ide --type=zygote --no-zygote-sandbox
+   1496       1 ollama       13204  0.0 Ssl  ollama          /usr/local/bin/ollama serve
+    893       1 root         11924  0.0 Ssl  NetworkManager  /usr/sbin/NetworkManager --no-daemon
+   1055       1 mysql        11608  0.0 Ssl  mariadbd        /usr/sbin/mariadbd
+   4002       1 kali         11304  0.0 Ss   systemd         /usr/lib/systemd/systemd --user
+    773       1 polkitd      11292  0.0 Ssl  polkitd         /usr/lib/polkit-1/polkitd --no-debug --log-level=notice
+   2513    2205 70           11108  0.0 Ss   postgres        postgres
+   5183    4002 kali         10788  0.0 Ssl  gvfs-afc-volume /usr/libexec/gvfs-afc-volume-monitor
+   2505    2207 70           10740  0.0 Ss   postgres        postgres
+   4029    4002 kali         10716  0.0 S<sl pipewire        /usr/bin/pipewire
+    972       1 root         10592  0.0 Ssl  libvirtd        /usr/sbin/libvirtd --timeout 120
+   5101       1 root          9984  0.0 Ssl  udisksd         /usr/libexec/udisks2/udisksd
+   4033    4002 kali          9392  0.0 SLsl gnome-keyring-d /usr/bin/gnome-keyring-daemon --foreground --components=pkcs11,secrets --control-directory=/run/user/1000/keyring
+   5095    4002 kali          9336  0.0 Ssl  gvfs-udisks2-vo /usr/libexec/gvfs-udisks2-volume-monitor
+   5352    4184 kali          8596  0.0 Sl   gvfsd-trash     /usr/libexec/gvfsd-trash --spawner :1.24 /org/gtk/gvfs/exec_spaw/0
+   4821       1 colord        8384  0.0 Ssl  colord          /usr/libexec/colord
+   4369    4002 kali          8288  0.0 Ssl  gvfsd-metadata  /usr/libexec/gvfsd-metadata
+   5131    4002 kali          8132  0.0 Ssl  gvfs-gphoto2-vo /usr/libexec/gvfs-gphoto2-volume-monitor
+   5231    4002 kali          8036  0.0 Ssl  gvfs-mtp-volume /usr/libexec/gvfs-mtp-volume-monitor
+    447       1 root          8032  0.0 Ss   systemd-udevd   /usr/lib/systemd/systemd-udevd
+  11701    4184 kali          8032  0.0 Sl   gvfsd-network   /usr/libexec/gvfsd-network --spawner :1.24 /org/gtk/gvfs/exec_spaw/1
+   2484    2200 dnsmasq       8012  0.5 Ssl  redis-server    redis-server *:6379
+   2526    2202 70            7984  0.0 Ss   postgres        postgres
+   4753    4056 kali          7944  0.0 Sl   agent           /usr/libexec/geoclue-2.0/demos/agent
+   4184    4002 kali          7860  0.0 Ssl  gvfsd           /usr/libexec/gvfsd
+  11710    4184 kali          7772  0.0 Sl   gvfsd-dnssd     /usr/libexec/gvfsd-dnssd --spawner :1.24 /org/gtk/gvfs/exec_spaw/2
+   5073    4002 kali          7700  0.0 Ssl  xdg-permission- /usr/libexec/xdg-permission-store
+   5125    4002 kali          7608  0.0 Ssl  gvfs-goa-volume /usr/libexec/gvfs-goa-volume-monitor
+   5083    4002 kali          7584  0.0 Ssl  xdg-document-po /usr/libexec/xdg-document-portal
+    762       1 root          7576  0.0 Ssl  accounts-daemon /usr/libexec/accounts-daemon
+    779       1 root          7516  0.0 Ss   systemd-logind  /usr/lib/systemd/systemd-logind
+    963       1 root          7492  0.0 Ss   wpa_supplicant  /usr/sbin/wpa_supplicant -u -s -O DIR=/run/wpa_supplicant GROUP=netdev
+   4208    4002 kali          7268  0.0 Sl   gvfsd-fuse      /usr/libexec/gvfsd-fuse /run/user/1000/gvfs -f
+    788       1 root          6988  0.0 Ss   virtlockd       /usr/sbin/virtlockd
+ 917677  917675 kali          6968  0.0 R+   ps              ps -eo pid,ppid,user:12,rss,pcpu,stat,comm,args --sort=-rss
+   5132    4002 kali          6948  0.0 Ssl  obexd           /usr/libexec/bluetooth/obexd
+    793       1 root          6908  0.0 Ss   virtlogd        /usr/sbin/virtlogd
+   4782       1 pcscd         6676  0.0 Ssl  pcscd           /usr/sbin/pcscd --foreground --auto-exit
+ 911485     448 root          6668  0.0 S    systemd-userwor systemd-userwork: waiting...
+ 912282     448 root          6328  0.0 S    systemd-userwor systemd-userwork: waiting...
+ 910566     448 root          6324  0.0 S    systemd-userwor systemd-userwork: waiting...
+    765       1 messagebus    6272  0.0 Ss   dbus-daemon     /usr/bin/dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+    445       1 systemd-tim+  6248  0.0 Ssl  systemd-timesyn /usr/lib/systemd/systemd-timesyncd
+    780       1 root          6216  0.0 Ss   systemd-machine /usr/lib/systemd/systemd-machined
+   2527    2211 70            6172  0.0 Ss   postgres        postgres
+   4769    4056 kali          5928  0.0 Sl   xiccd           xiccd
+   4159    4002 kali          5892  0.0 Ssl  at-spi2-registr /usr/libexec/at-spi2-registryd --use-gnome-session
+   4142    4002 kali          5880  0.0 Ssl  at-spi-bus-laun /usr/libexec/at-spi-bus-launcher
+    907       1 root          5808  0.0 Ssl  ModemManager    /usr/sbin/ModemManager
+   2840    1495 root          5804  0.0 Sl   docker-proxy    /usr/sbin/docker-proxy -proto tcp -host-ip :: -host-port 5440 -container-ip 172.24.0.2 -container-port 5432 -use-listen-fd
+   2968    1495 root          5792  0.0 Sl   docker-proxy    /usr/sbin/docker-proxy -proto tcp -host-ip :: -host-port 9038 -container-ip 172.20.0.3 -container-port 8080 -use-listen-fd
+   3966     982 root          5584  0.0 Sl   lightdm         lightdm --session-child 13 24
+    448       1 root          5548  0.0 Ss   systemd-userdbd /usr/lib/systemd/systemd-userdbd
+ 917675  218546 kali          5348  0.0 Ss+  bash            bash -c cd /home/kali/Desktop/Drama3-AirLLM && mkdir -p experiments/exp22/phase9_isolated/{audit,telemetry,promotion,correctness,smoke,logs} && ps -eo pid,ppid,user:12,rss,pcpu,stat,comm,args --sort=-rss > experiments/exp22/phase9_isolated/audit/processes_before.txt && head -n 45 experiments/exp22/phase9_isolated/audit/processes_before.txt && echo "=== OUR_SHELL_PID=$$ PPID=$PPID ===" && free -m && cat /proc/loadavg && nvidia-smi --query-gpu=utilization.gpu,memory.used,temperature.gpu,clocks.sm --format=csv,noheader
+   4299    4002 kali          5312  0.0 Ssl  dconf-service   /usr/libexec/dconf-service
+   3234    2505 70            5296  0.0 Ss   postgres        postgres: autovacuum launcher 
+    982       1 root          5268  0.0 SLsl lightdm         /usr/sbin/lightdm
+   4031    4002 kali          5244  0.0 Ssl  pipewire        /usr/bin/pipewire -c filter-chain.conf
+   3235    2513 70            5116  0.0 Ss   postgres        postgres: autovacuum launcher 
+ 218313  218205 kali          4624  0.0 Ss   zsh             /usr/bin/zsh -i
+   3236    2505 70            4620  0.0 Ss   postgres        postgres: logical replication launcher 
+   3227    2526 70            4612  0.0 Ss   postgres        postgres: autovacuum launcher 
+ 233376  218205 kali          4608  0.0 Ss+  zsh             /usr/bin/zsh -i
+   3237    2513 70            4596  0.0 Ss   postgres        postgres: logical replication launcher 
+ 216656  216648 kali          4548  0.0 Ss   zsh             /usr/bin/zsh
+   7026    7018 kali          4476  0.0 Ss+  zsh             /usr/bin/zsh
+ 316487  218313 kali          4340  0.0 S+   watch           watch -n 1 nvidia-smi
+ 218734  218546 kali          4332  0.0 Sl+  AppRun          /home/kali/.local/bin/concat --mcp headless
+   4175    4002 kali          4328  0.0 SLsl gpg-agent       /usr/bin/gpg-agent --supervised
+   3507    2477 root          4216  0.0 S    php             /usr/local/bin/php -S 0.0.0.0:8080 /var/www/vendor/laravel/framework/src/Illuminate/Foundation/Console/../resources/server.php
+   3508    2542 root          4216  0.0 S    php             /usr/local/bin/php -S 0.0.0.0:8080 /var/www/vendor/laravel/framework/src/Illuminate/Foundation/Console/../resources/server.php
+   3509    2504 root          4212  0.0 S    php             /usr/local/bin/php -S 0.0.0.0:8080 /var/www/vendor/laravel/framework/src/Illuminate/Foundation/Console/../resources/server.php
+   3230    2526 70            4204  0.0 Ss   postgres        postgres: logical replication launcher 
+   3221    2505 70            4024  0.0 Ss   postgres        postgres: checkpointer 
+    776       1 root          3916  0.0 Ss   smartd          /usr/sbin/smartd -n
+   3220    2513 70            3912  0.0 Ss   postgres        postgres: checkpointer 
+    729       1 root          3892  0.0 Ss   haveged         /usr/sbin/haveged --Foreground --verbose=1
+   3055    1495 root          3820  0.0 Sl   docker-proxy    /usr/sbin/docker-proxy -proto tcp -host-ip 0.0.0.0 -host-port 8312 -container-ip 172.21.0.3 -container-port 8080 -use-listen-fd
+   3111    1495 root          3820  0.0 Sl   docker-proxy    /usr/sbin/docker-proxy -proto tcp -host-ip :: -host-port 8840 -container-ip 172.22.0.3 -container-port 8080 -use-listen-fd
+   4019    4016 kali          3764  0.0 S    dbus-broker     dbus-broker --log 11 --controller 10 --machine-id 79b95ff398f7488093f7dfcd4a46b9ee --max-bytes 100000000000000 --max-fds 25000000000000 --max-matches 5000000000
+   2709    1495 root          3756  0.0 Sl   docker-proxy    /usr/sbin/docker-proxy -proto tcp -host-ip 0.0.0.0 -host-port 6380 -container-ip 172.25.0.2 -container-port 6379 -use-listen-fd
+   2715    1495 root          3756  0.0 Sl   docker-proxy    /usr/sbin/docker-proxy -proto tcp -host-ip :: -host-port 6380 -container-ip 172.25.0.2 -container-port 6379 -use-listen-fd
+   3031    1495 root          3756  0.0 Sl   docker-proxy    /usr/sbin/docker-proxy -proto tcp -host-ip :: -host-port 14046 -container-ip 172.22.0.2 -container-port 3306 -use-listen-fd
+   2856    1495 root          3748  0.0 Sl   docker-proxy    /usr/sbin/docker-proxy -proto tcp -host-ip 0.0.0.0 -host-port 13518 -container-ip 172.21.0.2 -container-port 3306 -use-listen-fd
+   3009    1495 root          3748  0.0 Sl   docker-proxy    /usr/sbin/docker-proxy -proto tcp -host-ip :: -host-port 5435 -container-ip 172.27.0.2 -container-port 5432 -use-listen-fd
+   3101    1495 root          3744  0.0 Sl   docker-proxy    /usr/sbin/docker-proxy -proto tcp -host-ip 0.0.0.0 -host-port 8840 -container-ip 172.22.0.3 -container-port 8080 -use-listen-fd
+   2904    1495 root          3740  0.0 Sl   docker-proxy    /usr/sbin/docker-proxy -proto tcp -host-ip 0.0.0.0 -host-port 5433 -container-ip 172.23.0.2 -container-port 5432 -use-listen-fd
+   2998    1495 root          3740  0.0 Sl   docker-proxy    /usr/sbin/docker-proxy -proto tcp -host-ip 0.0.0.0 -host-port 5435 -container-ip 172.27.0.2 -container-port 5432 -use-listen-fd
+   2931    1495 root          3736  0.0 Sl   docker-proxy    /usr/sbin/docker-proxy -proto tcp -host-ip 0.0.0.0 -host-port 5434 -container-ip 172.25.0.3 -container-port 5432 -use-listen-fd
+   2832    1495 root          3732  0.0 Sl   docker-proxy    /usr/sbin/docker-proxy -proto tcp -host-ip 0.0.0.0 -host-port 5440 -container-ip 172.24.0.2 -container-port 5432 -use-listen-fd
+   2910    1495 root          3700  0.0 Sl   docker-proxy    /usr/sbin/docker-proxy -proto tcp -host-ip :: -host-port 5433 -container-ip 172.23.0.2 -container-port 5432 -use-listen-fd
+   2685    1495 root          3696  0.0 Sl   docker-proxy    /usr/sbin/docker-proxy -proto tcp -host-ip :: -host-port 14244 -container-ip 172.20.0.2 -container-port 3306 -use-listen-fd
+   3023    1495 root          3696  0.0 Sl   docker-proxy    /usr/sbin/docker-proxy -proto tcp -host-ip 0.0.0.0 -host-port 14046 -container-ip 172.22.0.2 -container-port 3306 -use-listen-fd
+   4016    4002 kali          3672  0.0 Ss   dbus-broker-lau /usr/bin/dbus-broker-launch --scope user
+   3229    2527 70            3628  0.0 Ss   postgres        postgres: autovacuum launcher 
+   4004    4002 kali          3568  0.0 S    (sd-pam)        (sd-pam)
+   3231    2527 70            3456  0.0 Ss   postgres        postgres: logical replication launcher 
+   3217    2526 70            3400  0.0 Ss   postgres        postgres: checkpointer 
+ 217973  217971 kali          3380  0.0 S+   antigravity-ide /opt/antigravity-ide/antigravity-ide --type=zygote
+   4027    4002 kali          3376  0.0 Ss   mpris-proxy     /usr/bin/mpris-proxy
+   3222    2505 70            3312  0.0 Ss   postgres        postgres: background writer 
+   3223    2513 70            3232  0.0 Ss   postgres        postgres: background writer 
+   3232    2505 70            3204  0.0 Ss   postgres        postgres: walwriter 
+   3233    2513 70            3184  0.0 Ss   postgres        postgres: walwriter 
+ 901170       1 kali          3160  0.0 Sl   crashhelper     /usr/lib/firefox-esr/crashhelper 901162 9 /tmp/ 11
+   1308       1 rtkit         3136  0.0 SNsl rtkit-daemon    /usr/libexec/rtkit-daemon
+   4148    4142 kali          3000  0.0 S    dbus-broker-lau /usr/bin/dbus-broker-launch --config-file=/usr/share/defaults/at-spi2/accessibility.conf --scope user
+   3214    2527 70            2932  0.0 Ss   postgres        postgres: checkpointer 
+   3218    2526 70            2932  0.0 Ss   postgres        postgres: background writer 
+   3226    2526 70            2784  0.0 Ss   postgres        postgres: walwriter 
+   4149    4148 kali          2744  0.0 S    dbus-broker     dbus-broker --log 10 --controller 9 --machine-id 79b95ff398f7488093f7dfcd4a46b9ee --max-bytes 100000000000000 --max-fds 6400000 --max-matches 5000000000
+   3228    2527 70            2512  0.0 Ss   postgres        postgres: walwriter 
+   3215    2527 70            2456  0.0 Ss   postgres        postgres: background writer 
+   1058       1 root          2396  0.0 Ss+  agetty          /usr/sbin/agetty --noreset --noclear - linux
+    763       1 root          2384  0.0 Ss   cron            /usr/sbin/cron -f
+ 217996       1 kali          2312  0.0 Sl   chrome_crashpad /opt/antigravity-ide/chrome_crashpad_handler --monitor-self-annotation=ptype=crashpad-handler --no-rate-limit --database=/home/kali/.config/Antigravity IDE/Crashpad --annotation=_companyName=Google --annotation=_productName=Antigravity IDE --annotation=_version=1.107.0 --annotation=lsb-release=Kali GNU/Linux Rolling --annotation=plat=Linux --annotation=prod=Electron --annotation=ver=39.2.3 --initial-client-fd=48 --shared-client-connection
+   2864    1495 root          1848  0.0 Sl   docker-proxy    /usr/sbin/docker-proxy -proto tcp -host-ip :: -host-port 13518 -container-ip 172.21.0.2 -container-port 3306 -use-listen-fd
+   2961    1495 root          1844  0.0 Sl   docker-proxy    /usr/sbin/docker-proxy -proto tcp -host-ip 0.0.0.0 -host-port 9038 -container-ip 172.20.0.3 -container-port 8080 -use-listen-fd
+   2938    1495 root          1824  0.0 Sl   docker-proxy    /usr/sbin/docker-proxy -proto tcp -host-ip :: -host-port 5434 -container-ip 172.25.0.3 -container-port 5432 -use-listen-fd
+   5089    5083 root          1812  0.0 Ss   fusermount3     fusermount3 -o rw,nosuid,nodev,fsname=portal,auto_unmount,subtype=portal -- /run/user/1000/doc
+   2677    1495 root          1784  0.0 Sl   docker-proxy    /usr/sbin/docker-proxy -proto tcp -host-ip 0.0.0.0 -host-port 14244 -container-ip 172.20.0.2 -container-port 3306 -use-listen-fd
+   3064    1495 root          1784  0.0 Sl   docker-proxy    /usr/sbin/docker-proxy -proto tcp -host-ip :: -host-port 8312 -container-ip 172.21.0.3 -container-port 8080 -use-listen-fd
+   4784       1 kali          1640  0.0 Ssl  xcape           xcape -e Super_L Control_L Escape
+   1187       1 nobody        1084  0.0 S    dnsmasq         /usr/sbin/dnsmasq --conf-file=/var/lib/libvirt/dnsmasq/default.conf --leasefile-ro --dhcp-script=/usr/lib/libvirt/libvirt_leaseshelper
+   1188    1187 root           568  0.0 S    dnsmasq         /usr/sbin/dnsmasq --conf-file=/var/lib/libvirt/dnsmasq/default.conf --leasefile-ro --dhcp-script=/usr/lib/libvirt/libvirt_leaseshelper
+   4166       1 kali           528  0.0 Ss   ssh-agent       /usr/bin/ssh-agent -s
+ 233349  218223 kali            92  0.1 Sl+  pet             /home/kali/.antigravity-ide/extensions/ms-python.python-2026.10.0-linux-x64/python-env-tools/bin/pet server
+ 218738       1 kali            16  0.0 Ssl  concat          /home/kali/.local/bin/concat --mcp headless
+      2       0 root             0  0.0 S    kthreadd        [kthreadd]
+      3       2 root             0  0.0 S    pool_workqueue_ [pool_workqueue_release]
+      4       2 root             0  0.0 I<   kworker/R-rcu_g [kworker/R-rcu_gp]
+      5       2 root             0  0.0 I<   kworker/R-sync_ [kworker/R-sync_wq]
+      6       2 root             0  0.0 I<   kworker/R-kvfre [kworker/R-kvfree_rcu_reclaim]
+      7       2 root             0  0.0 I<   kworker/R-slub_ [kworker/R-slub_flushwq]
+      8       2 root             0  0.0 I<   kworker/R-netns [kworker/R-netns]
+     10       2 root             0  0.0 I<   kworker/0:0H-kb [kworker/0:0H-kblockd]
+     13       2 root             0  0.0 I<   kworker/R-mm_pe [kworker/R-mm_percpu_wq]
+     14       2 root             0  0.0 S    ksoftirqd/0     [ksoftirqd/0]
+     15       2 root             0  0.1 I    rcu_preempt     [rcu_preempt]
+     16       2 root             0  0.0 S    rcu_exp_par_gp_ [rcu_exp_par_gp_kthread_worker/0]
+     17       2 root             0  0.0 S    rcu_exp_gp_kthr [rcu_exp_gp_kthread_worker]
+     18       2 root             0  0.0 S    migration/0     [migration/0]
+     19       2 root             0  0.0 S    kprobe-optimize [kprobe-optimizer]
+     20       2 root             0  0.0 S    idle_inject/0   [idle_inject/0]
+     21       2 root             0  0.0 S    cpuhp/0         [cpuhp/0]
+     22       2 root             0  0.0 S    cpuhp/1         [cpuhp/1]
+     23       2 root             0  0.0 S    idle_inject/1   [idle_inject/1]
+     24       2 root             0  0.0 S    migration/1     [migration/1]
+     25       2 root             0  0.0 S    ksoftirqd/1     [ksoftirqd/1]
+     27       2 root             0  0.0 I<   kworker/1:0H-kb [kworker/1:0H-kblockd]
+     28       2 root             0  0.0 S    cpuhp/2         [cpuhp/2]
+     29       2 root             0  0.0 S    idle_inject/2   [idle_inject/2]
+     30       2 root             0  0.0 S    migration/2     [migration/2]
+     31       2 root             0  0.0 S    ksoftirqd/2     [ksoftirqd/2]
+     33       2 root             0  0.0 I<   kworker/2:0H-i9 [kworker/2:0H-i915_cleanup]
+     34       2 root             0  0.0 S    cpuhp/3         [cpuhp/3]
+     35       2 root             0  0.0 S    idle_inject/3   [idle_inject/3]
+     36       2 root             0  0.0 S    migration/3     [migration/3]
+     37       2 root             0  0.0 S    ksoftirqd/3     [ksoftirqd/3]
+     39       2 root             0  0.0 I<   kworker/3:0H-kb [kworker/3:0H-kblockd]
+     40       2 root             0  0.0 S    cpuhp/4         [cpuhp/4]
+     41       2 root             0  0.0 S    idle_inject/4   [idle_inject/4]
+     42       2 root             0  0.0 S    migration/4     [migration/4]
+     43       2 root             0  0.0 S    ksoftirqd/4     [ksoftirqd/4]
+     45       2 root             0  0.0 I<   kworker/4:0H-i9 [kworker/4:0H-i915_cleanup]
+     46       2 root             0  0.0 S    cpuhp/5         [cpuhp/5]
+     47       2 root             0  0.0 S    idle_inject/5   [idle_inject/5]
+     48       2 root             0  0.0 S    migration/5     [migration/5]
+     49       2 root             0  0.0 S    ksoftirqd/5     [ksoftirqd/5]
+     51       2 root             0  0.0 I<   kworker/5:0H-kb [kworker/5:0H-kblockd]
+     52       2 root             0  0.0 S    cpuhp/6         [cpuhp/6]
+     53       2 root             0  0.0 S    idle_inject/6   [idle_inject/6]
+     54       2 root             0  0.0 S    migration/6     [migration/6]
+     55       2 root             0  0.0 S    ksoftirqd/6     [ksoftirqd/6]
+     57       2 root             0  0.0 I<   kworker/6:0H-kb [kworker/6:0H-kblockd]
+     58       2 root             0  0.0 S    cpuhp/7         [cpuhp/7]
+     59       2 root             0  0.0 S    idle_inject/7   [idle_inject/7]
+     60       2 root             0  0.0 S    migration/7     [migration/7]
+     61       2 root             0  0.0 S    ksoftirqd/7     [ksoftirqd/7]
+     63       2 root             0  0.0 I<   kworker/7:0H-i9 [kworker/7:0H-i915_cleanup]
+     72       2 root             0  0.0 S    kdevtmpfs       [kdevtmpfs]
+     73       2 root             0  0.0 I<   kworker/R-inet_ [kworker/R-inet_frag_wq]
+     74       2 root             0  0.0 I    rcu_tasks_kthre [rcu_tasks_kthread]
+     75       2 root             0  0.0 I    rcu_tasks_rude_ [rcu_tasks_rude_kthread]
+     76       2 root             0  0.0 S    kauditd         [kauditd]
+     77       2 root             0  0.0 S    khungtaskd      [khungtaskd]
+     78       2 root             0  0.0 S    oom_reaper      [oom_reaper]
+     79       2 root             0  0.0 I<   kworker/R-write [kworker/R-writeback]
+     80       2 root             0  0.2 S    kcompactd0      [kcompactd0]
+     81       2 root             0  0.0 SN   ksmd            [ksmd]
+     82       2 root             0  0.0 SN   khugepaged      [khugepaged]
+     83       2 root             0  0.0 I<   kworker/R-kbloc [kworker/R-kblockd]
+     84       2 root             0  0.0 I<   kworker/R-blkcg [kworker/R-blkcg_punt_bio]
+     85       2 root             0  0.0 I<   kworker/R-kinte [kworker/R-kintegrityd]
+     86       2 root             0  0.0 S    irq/9-acpi      [irq/9-acpi]
+     92       2 root             0  0.0 I<   kworker/R-tpm_d [kworker/R-tpm_dev_wq]
+     93       2 root             0  0.0 I<   kworker/R-edac- [kworker/R-edac-poller]
+     94       2 root             0  0.0 I<   kworker/R-devfr [kworker/R-devfreq_wq]
+     95       2 root             0  0.0 I<   kworker/R-quota [kworker/R-quota_events_unbound]
+     96       2 root             0  1.0 S    kswapd0         [kswapd0]
+     97       2 root             0  0.0 I    kdamond.0       [kdamond.0]
+    100       2 root             0  0.0 I<   kworker/R-kthro [kworker/R-kthrotld]
+    102       2 root             0  0.0 S    irq/122-aerdrv  [irq/122-aerdrv]
+    103       2 root             0  0.0 S    irq/122-pcie-dp [irq/122-pcie-dpc]
+    104       2 root             0  0.0 S    irq/123-aerdrv  [irq/123-aerdrv]
+    105       2 root             0  0.0 S    irq/123-pcie-dp [irq/123-pcie-dpc]
+    106       2 root             0  0.0 I<   kworker/R-acpi_ [kworker/R-acpi_thermal_pm]
+    107       2 root             0  0.0 S    hwrng           [hwrng]
+    108       2 root             0  0.0 I<   kworker/R-mld   [kworker/R-mld]
+    109       2 root             0  0.0 I<   kworker/R-ipv6_ [kworker/R-ipv6_addrconf]
+    110       2 root             0  0.0 I<   kworker/R-kstrp [kworker/R-kstrp]
+    224       2 root             0  0.0 S    watchdogd       [watchdogd]
+    248       2 root             0  0.0 S    irq/143-MSFT000 [irq/143-MSFT0001:01]
+    250       2 root             0  0.0 S    irq/153-aerdrv  [irq/153-aerdrv]
+    251       2 root             0  0.0 S    irq/153-pcie-dp [irq/153-pcie-dpc]
+    254       2 root             0  0.0 I<   kworker/R-nvme- [kworker/R-nvme-wq]
+    255       2 root             0  0.0 I<   kworker/R-nvme- [kworker/R-nvme-reset-wq]
+    256       2 root             0  0.0 I<   kworker/R-nvme- [kworker/R-nvme-delete-wq]
+    257       2 root             0  0.0 I<   kworker/R-nvme- [kworker/R-nvme-auth-wq]
+    258       2 root             0  0.0 I<   kworker/R-ata_s [kworker/R-ata_sff]
+    259       2 root             0  0.0 S    scsi_eh_0       [scsi_eh_0]
+    260       2 root             0  0.0 I<   kworker/R-scsi_ [kworker/R-scsi_tmf_0]
+    263       2 root             0  0.0 I<   kworker/R-ttm   [kworker/R-ttm]
+    264       2 root             0  0.0 S    card0-crtc0     [card0-crtc0]
+    265       2 root             0  0.0 S    card0-crtc1     [card0-crtc1]
+    266       2 root             0  0.0 S    card0-crtc2     [card0-crtc2]
+    267       2 root             0  0.0 S    card0-crtc3     [card0-crtc3]
+    268       2 root             0  0.0 I<   kworker/7:1H-i9 [kworker/7:1H-i915_cleanup]
+    271       2 root             0  0.0 I<   kworker/2:1H-i9 [kworker/2:1H-i915_cleanup]
+    273       2 root             0  0.0 I<   kworker/4:1H-i9 [kworker/4:1H-i915_cleanup]
+    280       2 root             0  0.0 I<   kworker/R-md_bi [kworker/R-md_bitmap]
+    285       2 root             0  0.0 I<   kworker/R-raid5 [kworker/R-raid5wq]
+    337       2 root             0  0.0 I<   kworker/6:1H-i9 [kworker/6:1H-i915_cleanup]
+    341       2 root             0  0.0 S    jbd2/nvme0n1p2- [jbd2/nvme0n1p2-8]
+    342       2 root             0  0.0 I<   kworker/R-ext4- [kworker/R-ext4-rsv-conversion]
+    391       2 root             0  0.0 I<   kworker/5:1H-i9 [kworker/5:1H-i915_cleanup]
+    392       2 root             0  0.0 I<   kworker/3:1H-i9 [kworker/3:1H-i915_cleanup]
+    395       2 root             0  0.0 S    psimon          [psimon]
+    428       2 root             0  0.0 I<   kworker/0:1H-i9 [kworker/0:1H-i915_cleanup]
+    429       2 root             0  0.0 I<   kworker/1:1H-i9 [kworker/1:1H-i915_cleanup]
+    452       2 root             0  0.0 S    psimon          [psimon]
+    459       2 root             0  0.0 S    psimon          [psimon]
+    530       2 root             0  0.0 S    irq/165-mei_me  [irq/165-mei_me]
+    534       2 root             0  0.0 I<   kworker/R-cfg80 [kworker/R-cfg80211]
+    538       2 root             0  0.0 S    irq/166-iwlwifi [irq/166-iwlwifi:default_queue]
+    540       2 root             0  0.0 S    irq/167-iwlwifi [irq/167-iwlwifi:queue_1]
+    541       2 root             0  0.0 S    irq/168-iwlwifi [irq/168-iwlwifi:queue_2]
+    542       2 root             0  0.0 S    irq/169-iwlwifi [irq/169-iwlwifi:queue_3]
+    543       2 root             0  0.0 S    irq/170-iwlwifi [irq/170-iwlwifi:queue_4]
+    544       2 root             0  0.0 S    irq/171-iwlwifi [irq/171-iwlwifi:queue_5]
+    545       2 root             0  0.0 S    irq/172-iwlwifi [irq/172-iwlwifi:queue_6]
+    546       2 root             0  0.0 S    irq/173-iwlwifi [irq/173-iwlwifi:queue_7]
+    547       2 root             0  0.0 S    irq/174-iwlwifi [irq/174-iwlwifi:queue_8]
+    548       2 root             0  0.0 S    irq/175-iwlwifi [irq/175-iwlwifi:exception]
+    577       2 root             0  0.0 S    irq/176-AudioDS [irq/176-AudioDSP]
+    744       2 root             0  0.0 S    nv_queue        [nv_queue]
+    745       2 root             0  0.0 S    nv_queue        [nv_queue]
+    746       2 root             0  0.0 S    nv_open_q       [nv_open_q]
+    750       2 root             0  0.0 I<   kworker/R-rpcio [kworker/R-rpciod]
+    751       2 root             0  0.0 I<   kworker/R-xprti [kworker/R-xprtiod]
+    753       2 root             0  0.0 S    nvidia-modeset/ [nvidia-modeset/kthread_q]
+    754       2 root             0  0.0 S    nvidia-modeset/ [nvidia-modeset/deferred_close_kthread_q]
+   1163       2 root             0  0.0 I<   kworker/R-dio/n [kworker/R-dio/nvme0n1p2]
+   1260       2 root             0  0.0 S    irq/177-nvidia  [irq/177-nvidia]
+   1261       2 root             0  0.0 S    nvidia          [nvidia]
+   1262       2 root             0  0.0 S    nv_queue        [nv_queue]
+   2816       2 root             0  0.0 S    UVM global queu [UVM global queue]
+   2817       2 root             0  0.0 S    UVM deferred re [UVM deferred release queue]
+   2818       2 root             0  0.0 S    UVM Tools Event [UVM Tools Event Queue]
+   3455       2 root             0  0.0 I<   kworker/R-dio/o [kworker/R-dio/overlay]
+   3457       2 root             0  0.0 I<   kworker/R-dio/o [kworker/R-dio/overlay]
+   3458       2 root             0  0.0 I<   kworker/R-dio/o [kworker/R-dio/overlay]
+ 846944       2 root             0  0.7 I<   kworker/u33:0-r [kworker/u33:0-rb_allocator]
+ 850166       2 root             0  0.0 I    kworker/6:2-eve [kworker/6:2-events]
+ 854709       2 root             0  0.0 I    kworker/5:1-eve [kworker/5:1-events]
+ 857693       2 root             0  0.0 I    kworker/3:0-eve [kworker/3:0-events]
+ 863400       2 root             0  0.0 I    kworker/0:0-eve [kworker/0:0-events]
+ 863460       2 root             0  0.3 I    kworker/u32:3-e [kworker/u32:3-events_unbound]
+ 869784       2 root             0  0.0 I    kworker/4:1-eve [kworker/4:1-events]
+ 878158       2 root             0  0.0 I    kworker/2:0-eve [kworker/2:0-events]
+ 878441       2 root             0  0.0 I    kworker/7:0-eve [kworker/7:0-events]
+ 884840       2 root             0  0.1 I    kworker/u32:2-i [kworker/u32:2-i915]
+ 887667       2 root             0  0.0 I    kworker/6:1-eve [kworker/6:1-events]
+ 889632       2 root             0  0.0 I    kworker/7:1-i91 [kworker/7:1-i915-unordered]
+ 890031       2 root             0  0.2 I<   kworker/u33:3-i [kworker/u33:3-i915_flip]
+ 892841       2 root             0  0.0 I    kworker/1:2-eve [kworker/1:2-events]
+ 897640       2 root             0  0.1 I    kworker/u32:5-e [kworker/u32:5-events_unbound]
+ 897945       2 root             0  0.2 I    kworker/5:0-eve [kworker/5:0-events]
+ 899653       2 root             0  0.0 I    kworker/0:1-eve [kworker/0:1-events]
+ 902459       2 root             0  0.0 I    kworker/4:0-eve [kworker/4:0-events]
+ 902807       2 root             0  0.0 I    kworker/2:1-eve [kworker/2:1-events]
+ 904747       2 root             0  0.0 I    kworker/1:0-eve [kworker/1:0-events]
+ 907002       2 root             0  0.0 I    kworker/3:2-eve [kworker/3:2-events]
+ 910938       2 root             0  0.0 I    kworker/7:2-eve [kworker/7:2-events]
+ 911003       2 root             0  0.0 I    kworker/0:2-i91 [kworker/0:2-i915-unordered]
+ 911817       2 root             0  0.0 I    kworker/6:0-i91 [kworker/6:0-i915-unordered]
+ 912817       2 root             0  0.0 I    kworker/u32:0   [kworker/u32:0]
+ 913045       2 root             0  0.0 I<   kworker/u33:1   [kworker/u33:1]
+ 914015       2 root             0  0.0 I    kworker/4:2-mm_ [kworker/4:2-mm_percpu_wq]
+ 914397       2 root             0  0.3 I    kworker/5:2-i91 [kworker/5:2-i915-unordered]
+ 915067       2 root             0  0.0 I    kworker/1:1-i91 [kworker/1:1-i915-unordered]
+ 915398       2 root             0  0.0 I    kworker/2:2-i91 [kworker/2:2-i915-unordered]
+ 917411       2 root             0  0.0 I    kworker/3:1-i91 [kworker/3:1-i915-unordered]

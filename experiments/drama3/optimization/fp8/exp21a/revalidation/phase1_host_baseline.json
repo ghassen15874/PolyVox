@@ -1,0 +1,66 @@
+{
+  "hashes": {
+    "src_drama3_optimized_engine.py": "a21f4ad0d222701279bce458d387d5cacc1ebef939a78531791c284fe037b461",
+    "s4a_backup.py": "48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402",
+    "src_inference.py": "e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a",
+    "src_dac_codec.py": "da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4"
+  },
+  "loadavg": "1.06 1.71 2.22 3/1380 388624",
+  "power": {
+    "ac_online": "unknown",
+    "governor": "powersave",
+    "epp": "balance_performance"
+  },
+  "gpu": "0, 0, 8, 4096, 40",
+  "gpu_compute_apps": "",
+  "meminfo_mib": {
+    "MemTotal_MiB": 15778.85,
+    "MemFree_MiB": 2584.71,
+    "MemAvailable_MiB": 12962.49,
+    "Cached_MiB": 10633.11,
+    "SwapCached_MiB": 600.99,
+    "Active(anon)_MiB": 1194.75,
+    "Inactive(anon)_MiB": 653.05,
+    "Active(file)_MiB": 8310.23,
+    "Inactive(file)_MiB": 2180.01,
+    "SwapTotal_MiB": 16166.0,
+    "SwapFree_MiB": 13146.25,
+    "AnonPages_MiB": 1709.26,
+    "SwapUsed_MiB": 3019.75
+  },
+  "vmstat": {
+    "pgsteal_kswapd": 442546573,
+    "pgscan_kswapd": 449711824,
+    "pswpin": 1047083,
+    "pswpout": 2136186,
+    "pgmajfault": 706978
+  },
+  "codec_pth_fincore": {
+    "fincore": [
+      {
+        "res": "1.2G",
+        "pages": 307626,
+        "size": "1.7G",
+        "file": "models/drama-3/codec.pth"
+      }
+    ]
+  },
+  "top_rss_processes": [
+    "    PID   RSS %MEM %CPU COMMAND",
+    " 218078 327984  2.0 3.1 antigravity-ide",
+    " 218565 290620  1.7 13.2 antigravity-ide",
+    " 218546 288088  1.7 0.6 agy",
+    " 217967 176192  1.0 0.6 antigravity-ide",
+    " 218223 166884  1.0 0.6 antigravity-ide",
+    "   2491 104976  0.6 0.6 mysqld",
+    "   2476 99784  0.6  0.6 mysqld",
+    "   1056 94708  0.5  9.9 Xorg",
+    "   2543 87124  0.5  0.6 mysqld",
+    " 218199 72868  0.4  0.2 antigravity-ide",
+    " 233476 71480  0.4  0.0 pyrefly",
+    " 218025 70868  0.4 20.3 antigravity-ide",
+    "    985 60456  0.3  0.4 containerd",
+    " 218205 57952  0.3  0.3 antigravity-ide",
+    "   1495 52468  0.3  0.4 dockerd"
+  ]
+}

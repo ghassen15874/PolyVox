@@ -1,0 +1,412 @@
+{
+  "experiment": "Experiment 11 — CPU BF16 AudioDecoder Architecture, Runtime & Locality Consolidation",
+  "scope_and_isolation": {
+    "working_directory": "experiments/optimization/audio_decoder_locality/experiment11",
+    "production_files_modified": false,
+    "accepted_engines_modified": false,
+    "baseline_snapshots_modified": false,
+    "accepted_production_baseline": [
+      "src/inference.py",
+      "src/dac_codec.py",
+      "experiments/optimization/data_movement/vram_expert_cache_engine.py (Exp 4B)",
+      "experiments/optimization/data_movement/experiment6/exp6_sync_free_engines.py (Exp 6 CandidateCEngine)",
+      "experiments/optimization/dac_loading/experiment9_dac_loader.py (Exp 9 DAC loader)"
+    ],
+    "experiment11_accepted_runtime_regime": {
+      "status": "ACCEPTED",
+      "production_promoted": false,
+      "notes": "Validated as clean Experiment 11 runtime configuration; all candidate code changes remain isolated in Experiment 11.",
+      "torch_num_threads": 4,
+      "torch_num_interop_threads": 1,
+      "process_affinity": [0, 1, 2, 3],
+      "openmp_env": "default libgomp (libgomp-a34b3233.so.1)"
+    }
+  },
+  "hardware_and_model_audit": {
+    "cpu_model": "11th Gen Intel(R) Core(TM) i5-11320H @ 3.20GHz",
+    "topology": {
+      "sockets": 1,
+      "numa_nodes": 1,
+      "physical_cores": 4,
+      "logical_cpus": 8,
+      "smt_pairs": [[0, 4], [1, 5], [2, 6], [3, 7]],
+      "l1d_kib_per_core": 48,
+      "l1i_kib_per_core": 32,
+      "l2_kib_per_core": 1280,
+      "l3_llc_kib_shared": 8192,
+      "avx512_bf16": false,
+      "rapl_pl1_pl2_watts": [60, 64]
+    },
+    "software_stack": {
+      "torch": "2.6.0+cu124",
+      "oneMKL": "2024.2",
+      "oneDNN": "v3.5.3",
+      "openmp": "4.5"
+    },
+    "audio_decoder_parameters": {
+      "total_tensors": 192,
+      "dtype": "torch.bfloat16",
+      "total_mib": 2332.2666,
+      "dense_linear_tensors": 87,
+      "dense_linear_mib_streamed_per_decode_frame": 1964.0,
+      "global_codebook_embedding_mib": 160.0,
+      "per_layer_embeddings_count": 13,
+      "per_layer_embeddings_mib": 208.0,
+      "rmsnorm_tensors_count": 91,
+      "rmsnorm_mib": 0.2666,
+      "layers": {
+        "shared_enrichment_layers": 4,
+        "mtp_layers": 9,
+        "mtp_heads": 9,
+        "dense_linear_mib_per_transformer_layer": 140.0
+      }
+    }
+  },
+  "baseline": {
+    "status": "BASELINE_REFERENCE",
+    "artifacts": [
+      "exp11_baseline_bench.py",
+      "experiment11_baseline.json",
+      "experiment11_architecture_audit.md",
+      "exp11_greedy_trace.pt",
+      "exp11_standalone_golden.pt"
+    ],
+    "standalone_micro": {
+      "greedy_token_parity": "297/297",
+      "trajectory_10x26_260_frames_ms": {
+        "mean": 87.64,
+        "median": 99.21,
+        "p95": 110.12,
+        "min": 61.78,
+        "max": 136.03,
+        "std": 18.80,
+        "linear_bw_gbps_mean": 23.50,
+        "linear_bw_gbps_median": 20.76
+      },
+      "fixed_kv_s16_40_calls_ms": {
+        "mean": 88.28,
+        "median": 98.91,
+        "p95": 113.30,
+        "min": 61.97,
+        "max": 127.78,
+        "std": 20.76
+      },
+      "operator_breakdown_78_frames": {
+        "total_instrumented_ms_per_frame": 91.41,
+        "dense_linears_87x_ms": 77.23,
+        "dense_linears_pct": 84.49,
+        "non_linear_and_overhead_ms": 14.18,
+        "non_linear_pct": 15.51,
+        "rmsnorm_91x_ms": 7.02,
+        "rope_13x_ms": 2.47,
+        "sdpa_repeat_attn_13x_ms": 2.31,
+        "embedding_13x_ms": 0.79,
+        "ffn_silu_mul_13x_ms": 0.55,
+        "kv_cache_cat_13x_ms": 0.43,
+        "sampling_9x_ms": 0.36
+      },
+      "profiler_temp_alloc_mib_per_frame": 11.72
+    },
+    "e2e_3_runs": {
+      "token_parity": "319/319 (3/3)",
+      "wav_sha256": "4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092",
+      "prefill_wall_s_mean": 16.24,
+      "prefill_wall_s_std": 0.31,
+      "decode_frame_ms_mean": 731.78,
+      "decode_frame_ms_std": 55.71,
+      "audio_decoder_ms_per_frame_mean": 103.11,
+      "audio_decoder_ms_per_frame_std": 4.04,
+      "audio_decoder_share_pct": 14.12,
+      "total_runtime_s_mean": 40.86,
+      "end_rss_mib_range": [4039.0, 4046.7]
+    }
+  },
+  "candidates": {
+    "Candidate_A": {
+      "name": "CPU Threading, Core Pinning & OpenMP Execution Regime",
+      "status": "ACCEPTED",
+      "classification": "accepted_experimental_runtime",
+      "artifacts": [
+        "exp11_candidate_a.py",
+        "exp11_candidate_a_sweeps123.json",
+        "exp11_candidate_a_combined.json",
+        "exp11_candidate_a_e2e.json",
+        "experiment11_candidate_a_report.md"
+      ],
+      "accepted_config": {
+        "num_threads": 4,
+        "num_interop_threads": 1,
+        "affinity": [0, 1, 2, 3],
+        "openmp": "default libgomp"
+      },
+      "baseline_distribution_finding": "Bimodal square-wave regime alternating between fast (~61.8-65.0 ms, ~32-33 GB/s) and host-contended (~98-118 ms, ~17-21 GB/s) modes caused by background processes (+0.7 to +3.7 cores) contending for SMT/DDR4 across 87 OpenMP barriers; >50% frames fell in slow mode, pulling median (99.21 ms) above mean (87.64 ms).",
+      "standalone_measurements": {
+        "sweep1_threads_bit_exact_only": 4,
+        "sweep1_t4_interop1_ms": {"mean": 85.91, "median": 98.44, "p95": 110.67, "min": 61.96, "std": 19.42, "nonvol_csw": 144, "parity": "297/297", "bit_exact": true},
+        "sweep1_t1_t2_t3_t6_t8_summary": "All non-4 thread counts broke bit-exact parity (275-289/297, max_abs_logit 0.15625-1.39844); t=6,8 degraded latency with 1,099-4,953 nonvol CSWs.",
+        "sweep2_t4_phys_0123_ms": {"mean": 85.81, "median": 98.28, "min": 61.85, "nonvol_csw": 39, "parity": "297/297"},
+        "sweep2_t4_smt2c_0415_ms": {"mean": 99.29, "median": 113.57, "min": 75.26, "nonvol_csw": 60, "parity": "297/297"},
+        "sweep3_openmp": "Default libgomp (85.91 ms) fastest; PASSIVE (97.39), GOMP_SPINCOUNT=0 (108.16), OMP_PROC_BIND=close (116.39), GOMP_SPINCOUNT=INFINITE (119.25) regressed.",
+        "sweep4_mirrored_combined_208f": {
+          "base_t4_interop4": {"mean": 141.73, "median": 140.70, "min": 76.15, "nonvol_csw": 4347, "other_cores": 2.51, "parity": "297/297", "bit_exact": true},
+          "t4_phys_interop1": {"mean": 129.78, "median": 117.71, "min": 62.53, "nonvol_csw": 1565, "other_cores": 2.14, "parity": "297/297", "bit_exact": true}
+        }
+      },
+      "e2e_9_runs_interleaved": {
+        "e2e_baseline_ref": {"runs": 3, "decode_mean_ms": 884.54, "decode_std_ms": 244.58, "ad_mean_ms": 91.40, "ad_std_ms": 11.86, "ad_best_run_ms": 84.32, "nonvol_csw_mean": 205.0, "total_s_mean": 45.87, "parity": "319/319", "wav_exact": true},
+        "e2e_candA_phys_interop1": {"runs": 3, "decode_mean_ms": 815.90, "decode_std_ms": 45.15, "ad_mean_ms": 93.06, "ad_std_ms": 12.72, "ad_best_run_ms": 79.75, "nonvol_csw_mean": 109.7, "total_s_mean": 44.06, "parity": "319/319", "wav_exact": true},
+        "e2e_candA_phys_scoped_interop1": {"runs": 3, "decode_mean_ms": 811.08, "decode_std_ms": 35.83, "ad_mean_ms": 99.66, "ad_std_ms": 12.56, "ad_best_run_ms": 85.39, "nonvol_csw_mean": 304.0, "total_s_mean": 44.50, "parity": "319/319", "wav_exact": true}
+      },
+      "conclusion": "Accepted solely as a clean, deterministic, low-context-switch execution regime (-46.5% E2E / -64.0% standalone nonvol CSWs, 100% bit-exact parity); average E2E AudioDecoder latency (93.06 ms) is statistically tied with interleaved control (91.40 ms)."
+    },
+    "Candidate_B": {
+      "name": "Weight Layout & Memory Access",
+      "status": "REJECTED",
+      "classification": "read_only_investigation_rejected",
+      "artifacts": [
+        "exp11_cand_b_investigate.py",
+        "exp11_cand_b_investigation.json",
+        "experiment11_cand_b_investigation.md"
+      ],
+      "inventory": {
+        "linear_weights": 87,
+        "total_mib": 1964.0,
+        "contiguous": "87/87",
+        "aligned_64B": "87/87",
+        "aligned_4096B": "0/87",
+        "non_zero_vaddr_gaps": "86/86",
+        "linux_thp_backing_note": "AnonHugePages ~1.2-2.0 GiB already active on L0_ref via khugepaged."
+      },
+      "variants_13_subprocesses_2_mirrored_rounds": {
+        "L0_ref": {"prep_s": 0.00, "rss_mib": 2822, "mean_ms": 83.59, "std_ms": 23.43, "med_ms": 73.27, "min_ms": 61.79, "other_cores": 0.96, "parity": "297/297", "max_abs_logit": 0.0, "bit_exact": true},
+        "L1_arena_4k": {"prep_s": 0.78, "rss_mib": 2813, "mean_ms": 83.11, "std_ms": 15.52, "med_ms": 80.58, "min_ms": 62.12, "other_cores": 1.05, "parity": "297/297", "max_abs_logit": 0.0, "bit_exact": true},
+        "L1b_arena_thp": {"prep_s": 1.09, "rss_mib": 2810, "mean_ms": 83.40, "std_ms": 20.47, "med_ms": 82.03, "min_ms": 61.06, "other_cores": 1.10, "parity": "297/297", "max_abs_logit": 0.0, "bit_exact": true},
+        "L2_transposed_kn": {"prep_s": 5.36, "rss_mib": 2810, "mean_ms": 93.14, "std_ms": 24.54, "med_ms": 82.82, "min_ms": 78.25, "other_cores": 0.88, "parity": "269/297", "max_abs_logit": 1.594, "bit_exact": false},
+        "L3_mkldnn_bs1": {"prep_s": 0.36, "rss_mib": 2808, "mean_ms": 75.86, "std_ms": 8.88, "med_ms": 74.06, "min_ms": 70.54, "other_cores": 0.33, "parity": "286/297", "max_abs_logit": 1.314, "bit_exact": false},
+        "L3b_mkldnn_bsNone_r1_only": {"prep_s": 0.56, "rss_mib": 2807, "mean_ms": 70.02, "std_ms": 2.35, "med_ms": 69.24, "min_ms": 67.56, "other_cores": 0.21, "parity": "286/297", "max_abs_logit": 1.426, "bit_exact": false},
+        "L4_paired_w1_w3_views": {"prep_s": 0.14, "rss_mib": 2807, "mean_ms": 64.06, "std_ms": 3.25, "med_ms": 62.74, "min_ms": 61.47, "other_cores": 0.20, "parity": "297/297", "max_abs_logit": 0.0, "bit_exact": true}
+      },
+      "e2e_tested": false,
+      "rejection_reason": "Arena/THP packing (L1/L1b) matches L0_ref within noise (~61-62 ms min ceiling) because Linux khugepaged already provides THP backing; L2 and L3/L3b regress M=1 decode floor and break bit-exactness (269/297 and 286/297); L4 only provides storage readiness for D/E with identical separate F.linear floor (61.47 ms)."
+    },
+    "Candidate_C1": {
+      "name": "Isolated RMSNorm Optimization (C1-a & C1-b)",
+      "status": "REJECTED",
+      "classification": "isolated_implementation_rejected_for_e2e",
+      "artifacts": [
+        "exp11_cand_c1.py",
+        "exp11_cand_c1_micro.json",
+        "exp11_cand_c1_e2e.json",
+        "experiment11_cand_c1_report.md"
+      ],
+      "variants": {
+        "ref": {"traj_312f_mean_ms": 89.08, "traj_med_ms": 99.43, "rmsnorm_ms": 6.04, "alloc_mib": 11.72, "aten_calls": 9095.2, "parity": "297/297", "bit_exact": true},
+        "C1-a_prew_fp32_inplace": {"traj_312f_mean_ms": 86.67, "traj_med_ms": 98.87, "rmsnorm_ms": 4.81, "alloc_mib": 8.45, "aten_calls": 7086.9, "parity": "297/297", "max_abs_diff": 0.0, "bit_exact": true},
+        "C1-b_f_rmsnorm_fp32_in": {"traj_312f_mean_ms": 87.48, "traj_med_ms": 99.50, "rmsnorm_ms": 5.10, "alloc_mib": 9.92, "aten_calls": 7183.1, "parity": "297/297", "max_abs_diff": 0.0, "bit_exact": true}
+      },
+      "e2e_3x3_latin_square_87f": {
+        "ref": {"per_run_ad_mean_ms": 94.53, "per_run_ad_std_ms": 15.93, "pooled_87f_ad_med_ms": 79.21, "decode_mean_ms": 752.89, "total_s": 42.08, "parity": "319/319 (3/3)", "wav_exact": true},
+        "C1-a": {"per_run_ad_mean_ms": 90.61, "per_run_ad_std_ms": 18.73, "pooled_87f_ad_med_ms": 79.30, "decode_mean_ms": 720.18, "total_s": 41.21, "parity": "319/319 (3/3)", "wav_exact": true},
+        "C1-b": {"per_run_ad_mean_ms": 94.23, "per_run_ad_std_ms": 29.33, "pooled_87f_ad_med_ms": 79.14, "decode_mean_ms": 795.08, "total_s": 42.83, "parity": "319/319 (3/3)", "wav_exact": true}
+      },
+      "rejection_reason": "Bit-exact (0.0 diff, 297/297, 319/319) and cut isolated RMSNorm by -1.23 ms/f (-20.3%) and temp allocs by -3.27 MiB/f (-27.9%), but failed the E2E decision gate: pooled 87-frame E2E AD medians were identical (79.30 vs 79.21 ms) and AD means overlapped inside host noise (±16-19 ms)."
+    },
+    "Candidate_C2": {
+      "name": "CPU AudioDecoder RoPE Reuse",
+      "status": "NOT_PROMOTED",
+      "classification": "read_only_investigation_c2a_validated_c2b_deferred",
+      "artifacts": [
+        "exp11_c2_rope_investigate.py",
+        "exp11_c2_investigation.json",
+        "experiment11_cand_c2_investigation.md"
+      ],
+      "in_frame_measurement_104f": {
+        "full_frame_mean_ms": 117.248,
+        "rope_trig_13calls_mean_ms": 0.581,
+        "rope_apply_13calls_mean_ms": 2.512,
+        "rope_total_mean_ms": 3.093,
+        "rope_share_pct": 2.638,
+        "trig_share_of_frame_pct": 0.495,
+        "theoretical_upper_bound_trig_reuse_ms": 0.536
+      },
+      "subcandidates": {
+        "C2-a_S1_per_frame_cos_sin_reuse": {
+          "status": "VALIDATED_BIT_EXACT_NOT_PROMOTED",
+          "description": "Compute (cos, sin) = _tower_rope(positions) once per prefill/decode call and pass across all 13 layers (0 KiB extra RAM).",
+          "isolated_13x_mean_ms": 1.036,
+          "isolated_ref_mean_ms": 1.215,
+          "isolated_delta_ms": -0.178,
+          "isolated_pct_change": -14.7,
+          "aten_calls_per_frame": 1371.0,
+          "ref_aten_calls_per_frame": 1599.0,
+          "temp_alloc_kib_per_frame": 439.129,
+          "extra_static_ram_kib": 0.0,
+          "parity": "297/297",
+          "max_abs_diff": 0.0,
+          "bit_exact": true
+        },
+        "C2-b_deferred_table_and_apply_variants": {
+          "status": "DEFERRED",
+          "description": "Precomputed 4096-pos cos/sin table (S2, 1,024 KiB RAM) and apply_partial_rope_interleaved rewrites (S3 view/unbind, S4 clone/slice write).",
+          "isolated_13x_mean_ms": {"S2": 1.140, "S3": 1.048, "S4": 0.976},
+          "extra_static_ram_kib": 1024.0,
+          "parity": "297/297",
+          "max_abs_diff": 0.0,
+          "risks": "S2 table approaches 1.25 MiB L2 cache (p95=1.53 ms vs S1 1.10 ms) + position bound logic; S4 requires defensive clone() and adds only ~0.06-0.24 ms isolated gain."
+        }
+      },
+      "e2e_tested": false,
+      "non_promotion_reason": "C2-a (S1) is bit-exact and saves ~0.18 ms isolated / ~0.54 ms/frame theoretical in-frame upper bound (0.50% of AudioDecoder, <0.08% of E2E decode), too small to register above ±16-30 ms E2E variance; C2-b deferred for cache footprint and complexity."
+    },
+    "Candidate_C3": {
+      "name": "GQA & repeat_interleave(8) Elimination",
+      "status": "DEFERRED",
+      "classification": "read_only_investigation_not_promoted",
+      "artifacts": [
+        "exp11_c3_gqa_investigate.py",
+        "exp11_c3_investigation.json",
+        "experiment11_cand_c3_investigation.md"
+      ],
+      "in_frame_measurement_104f": {
+        "full_frame_mean_ms": 104.75,
+        "repeat_interleave_ms": 1.358,
+        "sdpa_ms": 1.745,
+        "reshape_ms": 0.212,
+        "total_gqa_path_ms": 3.315,
+        "share_pct": 3.16
+      },
+      "alternatives": {
+        "A1_enable_gqa": {"prefill_ms": 3.663, "prefill_alloc_kib": 35911.1, "decode_kv24_ms": 1.556, "decode_kv24_alloc_kib": 17005.9, "parity": "271/297", "bit_exact": false},
+        "A2_expand_reshape": {"prefill_ms": 1.749, "prefill_alloc_kib": 8557.3, "decode_kv24_ms": 1.217, "decode_kv24_alloc_kib": 5156.5, "parity": "297/297", "bit_exact": true},
+        "A3_decode_q_head_fold_sdpa": {"prefill_valid": false, "decode_kv24_ms": 0.209, "decode_kv24_alloc_kib": 556.7, "decode_kv48_ms": 0.228, "decode_kv128_ms": 0.463, "parity": "285/297", "max_abs_shared_hs": 0.03125, "max_abs_mtp_hs": 0.210938, "max_abs_logits": 1.265625, "bit_exact": false},
+        "A4_decode_bmm_bf16": {"decode_kv24_ms": 0.955, "parity": "268/297", "bit_exact": false},
+        "A5_decode_bmm_fp32": {"decode_kv24_ms": 0.860, "parity": "280/297", "bit_exact": false}
+      },
+      "e2e_tested": false,
+      "non_promotion_reason": "No bit-exact zero-copy GQA path exists in PyTorch 2.6 CPU: A2 still copies 8x bytes (0 savings), A1 triggers _math fallback (3.3-4.2x more allocs), and A3 (invalid for causal prefill) cuts KV=24..48 attention ~8x (~1.5-3.1 ms/f) and allocs by 89-97% but introduces a 1-ULP (1.91e-6) Flash-Attention tiling divergence at layer 2 causing 12/297 token flips (285/297)."
+    },
+    "Candidate_C4": {
+      "name": "KV Cache Allocation Reduction",
+      "status": "REJECTED",
+      "classification": "read_only_investigation_rejected",
+      "artifacts": [
+        "exp11_c4_kvcache_investigate.py",
+        "exp11_c4_investigation.json",
+        "experiment11_cand_c4_investigation.md"
+      ],
+      "trajectory_104f": {
+        "K0_ref": {"parity": "297/297", "bit_exact": true, "full_frame_mean_ms": 87.11, "kv_update_ms": 0.401, "alloc_mib": 15.78, "prefill_kv_update_ms": 0.066, "prefill_combined_ms": 1.564},
+        "K1_prealloc_bhkd_512": {"parity": "297/297", "bit_exact": true, "full_frame_mean_ms": 87.21, "kv_update_ms": 0.674, "alloc_mib": 14.85, "prefill_kv_update_ms": 0.418, "prefill_combined_ms": 1.951},
+        "K2_prealloc_seqfirst_512": {"parity": "297/297", "bit_exact": true, "full_frame_mean_ms": 86.44, "kv_update_ms": 0.389, "alloc_mib": 14.85, "prefill_kv_update_ms": 0.192, "prefill_combined_ms": 3.260},
+        "K3_prealloc_bhkd_128": {"parity": "297/297", "bit_exact": true, "full_frame_mean_ms": 94.65, "kv_update_ms": 0.736, "alloc_mib": 14.85, "prefill_kv_update_ms": 0.418, "prefill_combined_ms": 2.878}
+      },
+      "e2e_tested": false,
+      "rejection_reason": "Reference torch.cat costs only 0.401 ms/f (0.46% of AD) and is absent from prefill. K2 saves only 0.012 ms/f decode and 0.93 MiB/f (-5.9%) while slowing prefill (S=23) 2.1x (1.564 -> 3.260 ms) and adding 13.0 MiB static buffers + MAX_LEN bounds; K1/K3 regress decode KV update via slice indexing (0.67-0.74 ms/f)."
+    },
+    "Candidate_D": {
+      "name": "Operator-Level Execution Optimization",
+      "status": "REJECTED",
+      "classification": "read_only_investigation_closed_rejected",
+      "artifacts": [
+        "exp11_cand_d_investigate.py",
+        "exp11_cand_d_investigation.json",
+        "experiment11_cand_d_investigation.md"
+      ],
+      "kernel_dispatch": {
+        "decode_s1_F_linear": "PyTorch ATen internal C++ AVX-512 BF16 GEMV (bypasses oneDNN/oneMKL).",
+        "prefill_s23_F_linear": "oneDNN matmul gemm:jit:bf16 (wei_bf16::blocked:ba::f0).",
+        "mkldnn_linear_pointwise_s23": "oneDNN inner_product x64:gemm:jit (wei_bf16::blocked:ab::f0; 2.36x faster wqkv_S23: 8.592 vs 20.314 ms).",
+        "torch_compile_inductor": "TorchDynamo -> aten::mm wrapper (1.25-2.27 s compile; swiglu 3.17 s).",
+        "custom_avx512f_gemv_cpp": "4-row unrolled AVX-512F + FMA + OpenMP BF16 GEMV (0.538 s cold compile / 93 us warm load)."
+      },
+      "trajectory_11_subprocesses": {
+        "D0_ref": {"prep_s": 0.00, "prefill_s": 0.902, "rss_mib": 2826, "mean_ms": 89.31, "std_ms": 27.92, "med_ms": 88.46, "p95_ms": 124.32, "min_ms": 62.29, "parity": "297/297", "max_abs_logit": 0.0, "bit_exact": true},
+        "D1_fused_w13": {"prep_s": 0.08, "prefill_s": 0.751, "rss_mib": 3451, "mean_ms": 72.37, "std_ms": 11.61, "med_ms": 65.43, "p95_ms": 91.00, "min_ms": 61.91, "parity": "297/297", "max_abs_logit": 0.0, "bit_exact": true},
+        "D2_mkldnn_prefill": {"prep_s": 0.50, "prefill_s": 0.442, "rss_mib": 4646, "mean_ms": 74.44, "std_ms": 14.05, "med_ms": 66.59, "p95_ms": 101.44, "min_ms": 61.71, "parity": "284/297", "max_abs_logit": 0.15625, "bit_exact": false},
+        "D3_inductor_linear_r1": {"prep_s": 1.25, "prefill_s": 2.419, "rss_mib": 3036, "mean_ms": 109.75, "std_ms": 27.69, "med_ms": 114.88, "p95_ms": 152.60, "min_ms": 68.29, "parity": "297/297", "max_abs_logit": 0.0, "bit_exact": true},
+        "D4_avx512f_gemv": {"prep_s": 0.54, "prefill_s": 0.697, "rss_mib": 2825, "mean_ms": 79.19, "std_ms": 21.00, "med_ms": 66.71, "p95_ms": 115.55, "min_ms": 62.54, "parity": "285/297", "max_abs_logit": 1.21875, "bit_exact": false},
+        "D4b_avx512f_w13": {"prep_s": 0.11, "prefill_s": 1.066, "rss_mib": 3448, "mean_ms": 107.16, "std_ms": 33.25, "med_ms": 109.56, "p95_ms": 166.15, "min_ms": 64.02, "parity": "285/297", "max_abs_logit": 1.21875, "bit_exact": false}
+      },
+      "e2e_tested": false,
+      "rejection_reason": "Both ATen native S=1 BF16 GEMV (62.29 ms min) and hand-written AVX-512F+FMA+OpenMP C++ GEMV (62.54 ms min) hit the identical ~33 GB/s DDR4 memory bandwidth wall (with D4 also breaking bit-exactness at 285/297); D2 cuts prefill 2x but costs +1.82 GiB RSS (4,646 MiB) and fails parity (284/297); D3 compiles back to aten::mm slower; D1 saves at most ~0.38 ms/f at the floor."
+    },
+    "Candidate_E": {
+      "name": "Layer Execution & Memory Reuse",
+      "status": "REJECTED",
+      "classification": "read_only_investigation_closed_rejected",
+      "artifacts": [
+        "exp11_cand_e_investigate.py",
+        "exp11_cand_e_investigation.json",
+        "experiment11_cand_e_investigation.md",
+        "candE_runs/audit.json"
+      ],
+      "audit_allocations_and_isolated_micro": {
+        "E0_ref": {"alloc_mib_per_frame": 13.758, "aten_calls": 9092.0, "empty_kib": 5265, "pool_kib": 0.0, "iso_l0_mean_ms": 11.357, "iso_prefill_s23_mean_ms": 1045.80, "bit_exact": true},
+        "E1_layer_desc_hoist": {"alloc_mib_per_frame": 13.757, "aten_calls": 8667.3, "empty_kib": 5265, "pool_kib": 0.0, "iso_l0_mean_ms": 8.594, "iso_prefill_s23_mean_ms": 912.96, "bit_exact": true},
+        "E2_activation_workspace": {"alloc_mib_per_frame": 12.291, "aten_calls": 8809.3, "empty_kib": 5265, "mm_kib": 0, "pool_kib": 1702.0, "iso_l0_mean_ms": 6.250, "iso_prefill_s23_mean_ms": 998.87, "bit_exact": true},
+        "E3_intra_layer_reorg": {"alloc_mib_per_frame": 12.291, "aten_calls": 8818.7, "empty_kib": 5265, "mm_kib": 0, "pool_kib": 1702.0, "iso_l0_mean_ms": 8.074, "iso_prefill_s23_mean_ms": 865.67, "bit_exact": true},
+        "E4_gqa_scratch_only": {"alloc_mib_per_frame": 8.679, "aten_calls": 8588.0, "empty_kib": 65, "pool_kib": 2048.0, "iso_l0_mean_ms": 7.193, "iso_prefill_s23_mean_ms": 847.91, "bit_exact": true},
+        "E4b_full_workspace_reuse": {"alloc_mib_per_frame": 7.213, "aten_calls": 8737.3, "empty_kib": 65, "mm_kib": 0, "pool_kib": 3750.0, "iso_l0_mean_ms": 7.527, "iso_prefill_s23_mean_ms": 858.76, "bit_exact": true}
+      },
+      "trajectory_12_subprocesses_208f": {
+        "E0_ref": {"prefill_s": 0.724, "rss_mib": 2824, "minor_faults": 4, "mean_ms": 86.76, "std_ms": 19.12, "med_ms": 98.93, "p95_ms": 110.83, "min_ms": 62.17, "parity": "297/297", "bit_exact": true},
+        "E1_layer_desc_hoist": {"prefill_s": 0.888, "rss_mib": 2824, "minor_faults": 3, "mean_ms": 86.77, "std_ms": 18.90, "med_ms": 98.70, "p95_ms": 110.12, "min_ms": 61.59, "parity": "297/297", "bit_exact": true},
+        "E2_activation_workspace": {"prefill_s": 0.791, "rss_mib": 2824, "minor_faults": 348, "mean_ms": 92.46, "std_ms": 20.38, "med_ms": 100.36, "p95_ms": 117.50, "min_ms": 62.10, "parity": "297/297", "bit_exact": true},
+        "E3_intra_layer_reorg": {"prefill_s": 0.845, "rss_mib": 2823, "minor_faults": 200, "mean_ms": 91.95, "std_ms": 21.92, "med_ms": 100.07, "p95_ms": 120.98, "min_ms": 62.23, "parity": "297/297", "bit_exact": true},
+        "E4_gqa_scratch_only": {"prefill_s": 0.964, "rss_mib": 2826, "minor_faults": 3, "mean_ms": 87.68, "std_ms": 18.17, "med_ms": 98.80, "p95_ms": 110.17, "min_ms": 61.66, "parity": "297/297", "bit_exact": true},
+        "E4b_full_workspace_reuse": {"prefill_s": 0.985, "rss_mib": 2825, "minor_faults": 344, "mean_ms": 89.14, "std_ms": 18.97, "med_ms": 98.96, "p95_ms": 112.24, "min_ms": 62.24, "parity": "297/297", "bit_exact": true}
+      },
+      "e2e_6_runs_interleaved_87f": {
+        "E0_ref": {"runs": 3, "prefill_s_mean": 17.92, "ad_mean_ms": 108.67, "ad_std_ms": 32.53, "ad_med_ms": 108.08, "ad_min_ms": 67.89, "decode_mean_ms": 968.08, "other_cores": 1.20, "end_rss_mib": 4047.1, "parity": "319/319 (3/3)", "wav_exact": true},
+        "E4b_full_workspace_reuse": {"runs": 3, "prefill_s_mean": 17.53, "ad_mean_ms": 104.30, "ad_std_ms": 24.44, "ad_med_ms": 107.78, "ad_min_ms": 68.09, "decode_mean_ms": 948.25, "other_cores": 0.76, "end_rss_mib": 3935.6, "parity": "319/319 (3/3)", "wav_exact": true}
+      },
+      "rejection_reason": "Despite cutting temporary allocations by -47.6% (13.758 -> 7.213 MiB/f) with 100% bit-exact parity (297/297, 319/319) and appearing faster in non-mirrored single-layer/prefill checks, all variants hit the same ~62 ms DDR4 weight-streaming ceiling in mirrored trajectories (E4b 89.14 ms vs E0 86.76 ms mean; minor-fault/copy_ overhead) and E2E AD median (107.78 vs 108.08 ms) and min (68.09 vs 67.89 ms) remained statistically tied."
+    }
+  },
+  "checksum_manifest_sha256": {
+    "baseline_and_production": {
+      "src/dac_codec.py": "OK (SHA256SUMS)",
+      "src/download_model.py": "OK (SHA256SUMS)",
+      "src/inference.py": "OK (SHA256SUMS)",
+      "src/memory_monitor.py": "OK (SHA256SUMS)",
+      "src/model_inspector.py": "OK (SHA256SUMS)",
+      "experiments/optimization/baseline_snapshot/dac_codec_baseline.py": "OK (SHA256SUMS)",
+      "experiments/optimization/baseline_snapshot/inference_baseline.py": "OK (SHA256SUMS)",
+      "experiments/optimization/data_movement/vram_expert_cache_engine.py": "44e1e894ac5975338c685115f278633012445b2d5a4fa8d7d83555e2d7a059c4",
+      "experiments/optimization/data_movement/experiment6/exp6_sync_free_engines.py": "02684aa5a5624f4b487b490a33c1344b6a1444ecd990c601dc5c0b272c1278e5",
+      "experiments/optimization/dac_loading/experiment9_dac_loader.py": "440e318a4b6ff8133ee5f6b2303ebb0f1e049d7e48fd66dc57002a0b4a8aae1c"
+    },
+    "experiment11_scripts_data_and_reports": {
+      "exp11_baseline_bench.py": "4cc60808de96f157d072b1a1903f0ef48c1345119786763c85e7f3c7b65a6fdf",
+      "experiment11_baseline.json": "714d5a093be345bfc3f07ffdd784d56bae8e604e02f5f8036897e27b384fdf65",
+      "experiment11_architecture_audit.md": "5af6d9d76cca3b84679a77cfbedb66afc75a7595849f178c14643956db4a2930",
+      "exp11_candidate_a.py": "724648f93c72dbc1f79d6ecccf23e705a50f2e9940e43eca95da5f9ecf3b21c3",
+      "exp11_candidate_a_sweeps123.json": "cc8d36be35f0f9ec99d1505671ed78e66f58f79d8bda2de41952a0ab7590c778",
+      "exp11_candidate_a_combined.json": "7e06acb55132166f5b283fffe915d8b06761654e44a3b60463f2e6ec36f2131a",
+      "exp11_candidate_a_e2e.json": "b2847701d17da18b96c1b2a322a2e6ddb0cfac6db4ad6d2c3ea6d605c9048368",
+      "experiment11_candidate_a_report.md": "64361f367d7984413091160ee5a253a6b4a6afa6576cedc0cffd7da0a7bbfae0",
+      "exp11_cand_c1.py": "65f51c535d65994171bed89b5f066a0edcda63138f99c302d60b6e8106270497",
+      "exp11_cand_c1_micro.json": "57adbb7549d5f3c8d3fd24c0d8874d7561ce8d89d755b4a408103d0744c79619",
+      "exp11_cand_c1_e2e.json": "47da632b93048bd9a632ce5fa3a5c8575d3b3ab8cecedd06053273ecd03b87e3",
+      "experiment11_cand_c1_report.md": "ae04c2005c3fd5ae2d29d9b1612bd971406555472a34f54577509ca62540e6cb",
+      "exp11_c2_rope_investigate.py": "1f71d9a3fba3159e08f1fb6f7ccb76f3d6b184dd3126adb653cba61f22ffc46d",
+      "exp11_c2_investigation.json": "ebb729cbd32a7f3e839572b9124c1cc507be80c272efc348f1b7004553fa6dc9",
+      "experiment11_cand_c2_investigation.md": "bf6b8688398292d70629e92b513cbd12e6caeddd5826f1589caab37129746ac0",
+      "exp11_c3_gqa_investigate.py": "0533c0d7215fa6db193d6de45cffcaf9278cf9e688c3f461df8df2d2478d876d",
+      "exp11_c3_investigation.json": "adbc6b615156582027423ef98ae2170f880bf047a1435cd3af15eae22b7ae212",
+      "experiment11_cand_c3_investigation.md": "74c1b8e27cfe747b7efa07f79fd5b5724348abf14dd388f33cf4f1dd5af427fa",
+      "exp11_c4_kvcache_investigate.py": "b92a2c5cc79539f95089191add304271b74329782e7840e88a9f188a5b6a5e70",
+      "exp11_c4_investigation.json": "c84b2bdc72b33079e67a6d75f962426a91beb358cb51ca27122ddaed8f16ca0b",
+      "experiment11_cand_c4_investigation.md": "bde18ba9d3d3544e5af9aa9d0be7b3635e71c9aada08ca226fd95469e27c2670",
+      "exp11_cand_b_investigate.py": "c6e52f768710355112e5d25d91143d5429ff0e680f7e06b653fe1fc9c71998f3",
+      "exp11_cand_b_investigation.json": "7f7465fdf4eb6dcbd29afc619f223cf7ec1e8a6db63601d8f37c9a590dc0fe08",
+      "experiment11_cand_b_investigation.md": "907c5525314f2fea6b88c3b3c8dc0913a289b7a5210de7080dc7a9d7d07a361f",
+      "exp11_cand_d_investigate.py": "915b733dd7c16d2fd966c5a5508d3a1c786c1d1e928f22e259434eca59cea76c",
+      "exp11_cand_d_investigation.json": "e8b748c8a6d082f2d1792beda76407becf8281156531d81522d1016f452e46c8",
+      "experiment11_cand_d_investigation.md": "aec92de438751869b7850938a977280fde9e9edc5d74d3c770b9818bf4e16def",
+      "exp11_cand_e_investigate.py": "966bb3b7784953e22d66fa4712f74b4f42c010369ce60d9a8568d95cdadb8f3e",
+      "exp11_cand_e_investigation.json": "e468dcc2c6a1dc7b8c158f2c7ca332feb3e9fc9ac6fb1cce03a4e7b4f814d550",
+      "experiment11_cand_e_investigation.md": "df9d4d37ab36acd7168a858b501b4146f27b5c5e2fb9799eb6d180e5199ec358"
+    }
+  }
+}

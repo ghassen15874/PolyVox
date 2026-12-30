@@ -1,0 +1,60 @@
+{
+  "total_experts": 10240,
+  "weights_same_shard": 10240,
+  "weights_exact_contiguous_down_gate_up": 10240,
+  "weights_gap_set": [
+    [
+      0,
+      0
+    ]
+  ],
+  "scales_same_shard": 10240,
+  "scales_exact_contiguous_down_gate_up": 10240,
+  "scales_gap_set": [
+    [
+      0,
+      0
+    ]
+  ],
+  "weight_to_scale_min_max_gap_bytes": [
+    215193344,
+    3748276992
+  ],
+  "sample_L0_E0": {
+    "gw": [
+      4,
+      1253317416,
+      1048576
+    ],
+    "uw": [
+      4,
+      1254365992,
+      1048576
+    ],
+    "dw": [
+      4,
+      1252268840,
+      1048576
+    ],
+    "gs": [
+      4,
+      432040,
+      256
+    ],
+    "us": [
+      4,
+      432296,
+      256
+    ],
+    "ds": [
+      4,
+      431784,
+      256
+    ],
+    "gw_shard": "model-00001-of-00015.safetensors",
+    "gs_shard": "model-00001-of-00015.safetensors"
+  },
+  "EXPERT_W_BYTES": 1048576,
+  "EXPERT_S_BYTES": 256,
+  "EXPERT_TOTAL_BYTES": 3146496
+}

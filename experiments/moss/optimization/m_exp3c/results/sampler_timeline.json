@@ -1,0 +1,205 @@
+{
+  "stage_b_backbone_only": [
+    {
+      "timestamp_unix": 1796924288.6810215,
+      "elapsed_s": 0.5,
+      "mem_available_MiB": 12107.85,
+      "swap_free_MiB": 15441.38,
+      "swap_delta_MiB": 0.0,
+      "psi_some_avg10": 0.0,
+      "psi_full_avg10": 0.0,
+      "process": {
+        "VmSize": 10849.33,
+        "VmHWM": 2535.84,
+        "VmRSS": 2535.84,
+        "VmSwap": 0.0,
+        "Threads": 6
+      },
+      "smaps_rollup": {
+        "Rss_MiB": 4243.27,
+        "Pss_MiB": 4232.82,
+        "Shared_Clean_MiB": 11.27,
+        "Shared_Dirty_MiB": 0.0,
+        "Private_Clean_MiB": 4066.26,
+        "Private_Dirty_MiB": 165.75,
+        "Anonymous_MiB": 155.77
+      }
+    },
+    {
+      "timestamp_unix": 1796924289.234993,
+      "elapsed_s": 0.553,
+      "mem_available_MiB": 12105.04,
+      "swap_free_MiB": 15441.38,
+      "swap_delta_MiB": 0.0,
+      "psi_some_avg10": 0.0,
+      "psi_full_avg10": 0.0,
+      "process": {
+        "VmSize": 13025.33,
+        "VmHWM": 5119.5,
+        "VmRSS": 5119.5,
+        "VmSwap": 0.0,
+        "Threads": 6
+      },
+      "smaps_rollup": {
+        "Rss_MiB": 5119.5,
+        "Pss_MiB": 5109.05,
+        "Shared_Clean_MiB": 11.27,
+        "Shared_Dirty_MiB": 0.0,
+        "Private_Clean_MiB": 4941.56,
+        "Private_Dirty_MiB": 166.68,
+        "Anonymous_MiB": 155.77
+      }
+    },
+    {
+      "timestamp_unix": 1796924289.8396232,
+      "elapsed_s": 0.605,
+      "mem_available_MiB": 12074.2,
+      "swap_free_MiB": 15441.38,
+      "swap_delta_MiB": 0.0,
+      "psi_some_avg10": 0.0,
+      "psi_full_avg10": 0.0,
+      "process": {
+        "VmSize": 10889.18,
+        "VmHWM": 5118.98,
+        "VmRSS": 2968.75,
+        "VmSwap": 0.0,
+        "Threads": 6
+      },
+      "smaps_rollup": {
+        "Rss_MiB": 2985.75,
+        "Pss_MiB": 2975.29,
+        "Shared_Clean_MiB": 11.27,
+        "Shared_Dirty_MiB": 0.0,
+        "Private_Clean_MiB": 2763.4,
+        "Private_Dirty_MiB": 211.08,
+        "Anonymous_MiB": 197.77
+      }
+    },
+    {
+      "timestamp_unix": 1796924290.3833966,
+      "elapsed_s": 0.543,
+      "mem_available_MiB": 11934.2,
+      "swap_free_MiB": 15441.38,
+      "swap_delta_MiB": 0.0,
+      "psi_some_avg10": 0.0,
+      "psi_full_avg10": 0.0,
+      "process": {
+        "VmSize": 12369.65,
+        "VmHWM": 5118.98,
+        "VmRSS": 3089.54,
+        "VmSwap": 0.0,
+        "Threads": 6
+      },
+      "smaps_rollup": {
+        "Rss_MiB": 3089.54,
+        "Pss_MiB": 3079.08,
+        "Shared_Clean_MiB": 11.27,
+        "Shared_Dirty_MiB": 0.0,
+        "Private_Clean_MiB": 2768.21,
+        "Private_Dirty_MiB": 310.06,
+        "Anonymous_MiB": 292.69
+      }
+    },
+    {
+      "timestamp_unix": 1796924290.9352758,
+      "elapsed_s": 0.552,
+      "mem_available_MiB": 11614.13,
+      "swap_free_MiB": 15441.38,
+      "swap_delta_MiB": 0.0,
+      "psi_some_avg10": 0.36,
+      "psi_full_avg10": 0.36,
+      "process": {
+        "VmSize": 13034.52,
+        "VmHWM": 5118.98,
+        "VmRSS": 3465.93,
+        "VmSwap": 0.0,
+        "Threads": 6
+      },
+      "smaps_rollup": {
+        "Rss_MiB": 3471.93,
+        "Pss_MiB": 3461.47,
+        "Shared_Clean_MiB": 11.27,
+        "Shared_Dirty_MiB": 0.02,
+        "Private_Clean_MiB": 2752.87,
+        "Private_Dirty_MiB": 707.78,
+        "Anonymous_MiB": 690.43
+      }
+    },
+    {
+      "timestamp_unix": 1796924291.50847,
+      "elapsed_s": 0.573,
+      "mem_available_MiB": 11432.57,
+      "swap_free_MiB": 15441.38,
+      "swap_delta_MiB": 0.0,
+      "psi_some_avg10": 0.36,
+      "psi_full_avg10": 0.36,
+      "process": {
+        "VmSize": 46003.66,
+        "VmHWM": 5118.98,
+        "VmRSS": 3642.86,
+        "VmSwap": 0.0,
+        "Threads": 9
+      },
+      "smaps_rollup": {
+        "Rss_MiB": 3642.86,
+        "Pss_MiB": 3632.38,
+        "Shared_Clean_MiB": 11.29,
+        "Shared_Dirty_MiB": 0.0,
+        "Private_Clean_MiB": 2768.95,
+        "Private_Dirty_MiB": 862.62,
+        "Anonymous_MiB": 807.48
+      }
+    },
+    {
+      "timestamp_unix": 1796924292.064503,
+      "elapsed_s": 0.556,
+      "mem_available_MiB": 11443.32,
+      "swap_free_MiB": 15441.38,
+      "swap_delta_MiB": 0.0,
+      "psi_some_avg10": 0.36,
+      "psi_full_avg10": 0.36,
+      "process": {
+        "VmSize": 46003.92,
+        "VmHWM": 5118.98,
+        "VmRSS": 3659.24,
+        "VmSwap": 0.0,
+        "Threads": 9
+      },
+      "smaps_rollup": {
+        "Rss_MiB": 3659.24,
+        "Pss_MiB": 3648.77,
+        "Shared_Clean_MiB": 11.29,
+        "Shared_Dirty_MiB": 0.0,
+        "Private_Clean_MiB": 2784.42,
+        "Private_Dirty_MiB": 863.54,
+        "Anonymous_MiB": 807.73
+      }
+    },
+    {
+      "timestamp_unix": 1796924292.6329606,
+      "elapsed_s": 0.568,
+      "mem_available_MiB": 11432.47,
+      "swap_free_MiB": 15441.42,
+      "swap_delta_MiB": 0.0,
+      "psi_some_avg10": 0.36,
+      "psi_full_avg10": 0.36,
+      "process": {
+        "VmSize": 46238.97,
+        "VmHWM": 5118.98,
+        "VmRSS": 3667.56,
+        "VmSwap": 0.0,
+        "Threads": 9
+      },
+      "smaps_rollup": {
+        "Rss_MiB": 3672.11,
+        "Pss_MiB": 3661.64,
+        "Shared_Clean_MiB": 11.29,
+        "Shared_Dirty_MiB": 0.0,
+        "Private_Clean_MiB": 2790.61,
+        "Private_Dirty_MiB": 870.22,
+        "Anonymous_MiB": 813.2
+      }
+    }
+  ],
+  "abort": []
+}

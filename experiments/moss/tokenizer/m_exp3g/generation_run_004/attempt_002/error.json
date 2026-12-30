@@ -1,0 +1,14 @@
+{
+  "classification": "PREFLIGHT_FAILED",
+  "error": "Traceback (most recent call last):\n  File \"/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp3g/generation_run_004/run_generation.py\", line 451, in main\n    preflight_record = preflight()\n  File \"/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp3g/generation_run_004/run_generation.py\", line 277, in preflight\n    raise FileExistsError('generation_run_004 already contains files; refusing overwrite')\nFileExistsError: generation_run_004 already contains files; refusing overwrite\n",
+  "timestamp": {
+    "unix": 1796936157.148398,
+    "utc": "2026-12-10T20:55:57.148403+00:00",
+    "local": "2026-12-10T15:55:57.148422-05:00"
+  },
+  "last_completed_step": -1,
+  "currently_executing": null,
+  "completed_token_rows": 0,
+  "audio_token_ids_count": 0,
+  "system": null
+}

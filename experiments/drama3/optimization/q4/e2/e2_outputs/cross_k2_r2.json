@@ -1,0 +1,21 @@
+{
+  "cfg": "cross_k2",
+  "rep": 2,
+  "e2e_s": 18.928594739998516,
+  "prefill_s": 7.147408123000787,
+  "ar_s": 10.16637394999998,
+  "per_frame_ms": 282.3992763888883,
+  "io_wait_s": 1.8398096590499335,
+  "compute_s": 2.5312250629795017,
+  "prefetch_submitted": 708,
+  "prefetch_hits": 189,
+  "prefetch_wasted": 519,
+  "prefetch_canceled": 0,
+  "ssd_logical_mb": 11044.4544,
+  "h2d_mb": 10202.628096,
+  "nvme_disk_mb": 9734.852608,
+  "peak_ar_reserved_mib": 2120.0,
+  "pswpout_delta": 0,
+  "wav_sha256": "f474b6d831773b4e356eba088a00fe3eff6592469286c427ea3910e7ef9bc49e",
+  "frames": 36
+}

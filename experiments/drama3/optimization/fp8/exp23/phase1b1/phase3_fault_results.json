@@ -1,0 +1,13 @@
+{
+  "case_a_compute_fault_caught": true,
+  "case_a_layers_executed": 4,
+  "case_a_async_submitted": 56,
+  "case_b_worker_ioerror_caught": true,
+  "hashes_after_faults": {
+    "src_drama3_optimized_engine.py": "047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157",
+    "s4a_immutable_backup.py": "48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402",
+    "src_inference.py": "e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a",
+    "src_dac_codec.py": "da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4",
+    "candidate_exp23_1b1.py": "91e42b70ce06adf4d89393ad2fb58c689b905de1f31758d04ae45ba419e44682"
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "run_id": "synthetic-E",
+  "source_hashes": {
+    "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "fixture_hashes": {
+    "synthetic": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "code_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "interpreter": {
+    "executable": "synthetic-python",
+    "version": "synthetic"
+  },
+  "libraries": {
+    "numpy": "not-loaded-in-G1",
+    "blas_configuration": "not-applicable"
+  },
+  "thread_configuration": {
+    "OMP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "BLIS_NUM_THREADS": "2",
+    "VECLIB_MAXIMUM_THREADS": "2",
+    "NUMEXPR_NUM_THREADS": "2"
+  },
+  "expected_state_order": [
+    {
+      "fixture_id": "synthetic",
+      "hidden_state_index": 0,
+      "global_state_index": 0
+    },
+    {
+      "fixture_id": "synthetic",
+      "hidden_state_index": 1,
+      "global_state_index": 1
+    },
+    {
+      "fixture_id": "synthetic",
+      "hidden_state_index": 2,
+      "global_state_index": 2
+    },
+    {
+      "fixture_id": "synthetic",
+      "hidden_state_index": 3,
+      "global_state_index": 3
+    },
+    {
+      "fixture_id": "synthetic",
+      "hidden_state_index": 4,
+      "global_state_index": 4
+    }
+  ],
+  "safety_guards": {
+    "minimum_start_MemAvailable_MiB": 5120.0,
+    "minimum_abort_MemAvailable_MiB": 3072.0,
+    "PSI_full_avg10_percent": 5.0,
+    "PSI_sustained_seconds": 5.0,
+    "rolling_10s_swap_in_plus_out_MiB": 128.0
+  },
+  "committed_state_files": [
+    {
+      "global_state_index": 0,
+      "fixture_id": "synthetic",
+      "hidden_state_index": 0,
+      "file": "states/00_synthetic_00.json",
+      "sha256": "0224a7ab455267249116f5ebbff5f52965b6619e4d5aaee6eaadcecf280378ce"
+    },
+    {
+      "global_state_index": 1,
+      "fixture_id": "synthetic",
+      "hidden_state_index": 1,
+      "file": "states/01_synthetic_01.json",
+      "sha256": "6f1fd4aa97c58a4563280edc91d2d540ac8407cc87015ee5b85316f4d4e785e5"
+    }
+  ],
+  "last_successful_global_state_index": 1,
+  "current_run_status": "RECOVERED_PARTIAL",
+  "current_state": {
+    "fixture_id": "synthetic",
+    "hidden_state_index": 2,
+    "global_state_index": 2,
+    "status": "STARTED",
+    "marker": "started/02_synthetic_02.started.json"
+  },
+  "manifest_updated_at": {
+    "unix": 1796931852.0027533,
+    "utc": "2026-12-10T19:44:12.002755+00:00",
+    "local": "2026-12-10T14:44:12.002768-05:00"
+  },
+  "non_contiguous_valid_state_indices": [
+    3
+  ],
+  "validation_errors": [],
+  "manifest_reconstructed_at": {
+    "unix": 1796931852.01158,
+    "utc": "2026-12-10T19:44:12.011584+00:00",
+    "local": "2026-12-10T14:44:12.011604-05:00"
+  },
+  "integrity_status": "FAIL"
+}

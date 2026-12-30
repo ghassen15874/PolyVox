@@ -1,0 +1,18 @@
+{
+  "classification": "PREFLIGHT_FAILED",
+  "generation_started": false,
+  "completed_steps": 0,
+  "all_32_audio_heads_used": false,
+  "fp32_text_projection_every_step": false,
+  "tokenizer_decode_success": false,
+  "guard_triggered": false,
+  "error": "Traceback (most recent call last):\n  File \"/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp3g/generation_run_002/run_generation.py\", line 498, in main\n    backbone = LlamaCppBackbone(GGUF, n_ctx=512, n_batch=64, n_threads=4, n_gpu_layers=16,\n                                type_k='f16', type_v='f16', flash_attn=True)\n  File \"/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp2/MOSS-TTS/moss_tts_delay/llama_cpp/backbone.py\", line 134, in __init__\n    lib_path = _find_bridge_lib()\n  File \"/home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp2/MOSS-TTS/moss_tts_delay/llama_cpp/backbone.py\", line 32, in _find_bridge_lib\n    raise FileNotFoundError(\n    ...<2 lines>...\n    )\nFileNotFoundError: Cannot find libbackbone_bridge.so. Compile with:\n  cd /home/kali/Desktop/Drama3-AirLLM/experiments/moss_m_exp2/MOSS-TTS/moss_tts_delay/llama_cpp && bash build_bridge.sh /path/to/llama.cpp\n",
+  "monitor_samples": 1,
+  "peak_gpu_used_MiB": 8,
+  "peak_rss_MiB": 43.84,
+  "peak_pss_MiB": 33.849,
+  "minimum_MemAvailable_MiB": 12391.9453,
+  "maximum_PSI_full_avg10_percent": 0.0,
+  "maximum_swap_rolling_10s_MiB": 0.0,
+  "sampler_errors": []
+}

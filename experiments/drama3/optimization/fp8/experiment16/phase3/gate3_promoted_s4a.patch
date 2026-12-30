@@ -1,0 +1,337 @@
+--- experiments/optimization/experiment16/phase3/drama3_optimized_engine.s0_backup.py	2026-12-07 09:19:51.532359763 -0500
++++ src/drama3_optimized_engine.py	2026-12-08 09:25:04.964689672 -0500
+@@ -19,6 +19,7 @@
+ import os
+ import sys
+ import time
++from collections import deque
+ from concurrent.futures import FIRST_COMPLETED, Future, wait
+ from pathlib import Path
+ 
+@@ -78,6 +79,7 @@
+         pinned_pool_size: int = 24,
+         cache_cap: int = 160,
+         audit_events: bool = False,
++        audit_invariants: bool = False,
+     ) -> None:
+         super().__init__(
+             model_dir=model_dir,
+@@ -89,6 +91,7 @@
+             decay_every_frames=20,
+         )
+         self.audit_events = audit_events
++        self.audit_invariants = audit_invariants
+         self._use_cpu_pos = True
+         self._cur_decode_pos: int | None = None
+ 
+@@ -97,6 +100,7 @@
+             f"Pinned pool ({len(self.free_pinned)}) must be >= 2 * n_miss_slots ({2 * n_miss_slots})"
+         )
+         self.n_miss_slots = n_miss_slots
++        self._total_pinned_pool = len(self.free_pinned)
+ 
+         del self.gpu_slots
+         self.gpu_slots = [ExpertGpuSlot(self.device) for _ in range(n_miss_slots)]
+@@ -122,8 +126,35 @@
+         self.copy_dma_events: list[tuple[torch.cuda.Event, torch.cuda.Event]] = []
+         if clear_prefill:
+             self.prefill_copy_dma_events: list[tuple[torch.cuda.Event, torch.cuda.Event]] = []
++            self.s4a_max_pinned_in_use = 0
++            self.s4a_prefill_lookahead_submitted = 0
++            self.s4a_prefill_chunks = 0
++            self.s4a_prefill_miss_units = 0
+         reset_lockless_worker_telemetry(self)
+ 
++    def _resident_cache_keys(self):
++        policy = self.vram_cache.policy
++        if policy == "adaptive_lfu":
++            return self.vram_cache.lfu_map
++        if policy == "lru":
++            return self.vram_cache.lru_map
++        return ()
++
++    def _try_acquire_ready_pinned_nonblocking(self) -> ExpertPinnedSlot | None:
++        """Pop the first free pinned slot whose prior H2D DMA has already completed."""
++        n_free = len(self.free_pinned)
++        for _ in range(n_free):
++            slot = self.free_pinned[0]
++            st = self._pin_state[id(slot)]
++            if (not st[1]) or st[0].query():
++                self.free_pinned.popleft()
++                self.pinned_slot_acquires += 1
++                self.pinned_slot_ready_immediately += 1
++                st[1] = False
++                return slot
++            self.free_pinned.rotate(-1)
++        return None
++
+     def _acquire_pinned_slot_syncfree(self) -> ExpertPinnedSlot:
+         slot = self.free_pinned.popleft()
+         self.pinned_slot_acquires += 1
+@@ -382,79 +413,194 @@
+             expert_mask = F.one_hot(top_idx, num_classes=self.tc["num_experts"]).permute(2, 1, 0)
+             hit_experts = (expert_mask.sum(dim=(-1, -2)) > 0).nonzero(as_tuple=False).squeeze(-1).tolist()
+             chunk_sz = self.n_miss_slots
+-            for c_start in range(0, len(hit_experts), chunk_sz):
+-                chunk_eids = hit_experts[c_start : c_start + chunk_sz]
+-                cached_p = []
+-                miss_p = []
+-                for eid in chunk_eids:
+-                    view = self.vram_cache.lookup((lid, eid))
+-                    if view is not None:
+-                        cached_p.append((eid, view))
+-                    else:
+-                        slot = self._acquire_pinned_slot_syncfree()
+-                        ep = f"{p}.mlp.experts.{eid}"
+-                        fut = self.executor.submit(self.reader.read_expert_into_slot, ep, slot)
+-                        self.bytes_ssd_logical += EXPERT_TOTAL_BYTES
+-                        miss_p.append((eid, fut, slot))
++            chunks = [hit_experts[c_start : c_start + chunk_sz] for c_start in range(0, len(hit_experts), chunk_sz)]
++            self.s4a_prefill_chunks += len(chunks)
+ 
+-                for eid, view in cached_p:
+-                    k_pos_t, tok_idx = torch.where(expert_mask[eid])
+-                    wg = dequantize_fp8_blockwise(view.gw, view.gs)
+-                    wu = dequantize_fp8_blockwise(view.uw, view.us)
+-                    wd = dequantize_fp8_blockwise(view.dw, view.ds)
+-                    cur_in = h_mlp[tok_idx]
+-                    cur_out = F.linear(F.silu(F.linear(cur_in, wg)) * F.linear(cur_in, wu), wd)
+-                    cur_out = cur_out * top_w[tok_idx, k_pos_t, None]
+-                    exp_acc.index_add_(0, tok_idx, cur_out.to(exp_acc.dtype))
+-                    del cur_out
+-
+-                m = len(miss_p)
+-                if m > 0:
+-                    pending_p: dict[Future, int] = {miss_p[idx][1]: idx for idx in range(m)}
+-                    chunk_outs: list[tuple[torch.Tensor, torch.Tensor] | None] = [None] * m
+-
+-                    while pending_p:
+-                        t_io = time.perf_counter()
+-                        done_p, _ = wait(pending_p.keys(), return_when=FIRST_COMPLETED)
+-                        self.expert_io_wait_s += time.perf_counter() - t_io
+-                        for idx in sorted(pending_p.pop(f) for f in done_p):
+-                            eid, fut, pin_slot = miss_p[idx]
+-                            fut.result()
+-                            gslot = self.gpu_slots[idx]
+-                            with torch.cuda.stream(self.copy_stream):
+-                                self.copy_stream.wait_event(self.slot_compute_done[idx])
+-                                if self.audit_events:
+-                                    ce0, ce1 = torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)
+-                                    ce0.record(self.copy_stream)
+-                                    gslot.buf.copy_(pin_slot.buf, non_blocking=True)
+-                                    ce1.record(self.copy_stream)
+-                                    self.prefill_copy_dma_events.append((ce0, ce1))
+-                                else:
+-                                    gslot.buf.copy_(pin_slot.buf, non_blocking=True)
+-                                self.slot_copy_done[idx].record(self.copy_stream)
+-                                self._mark_pinned_slot_pending_copy(pin_slot)
+-                            self.bytes_h2d += EXPERT_TOTAL_BYTES
+-                            self.h2d_calls += 1
+-                            self.experts_loaded += 1
+-
+-                            default_stream.wait_event(self.slot_copy_done[idx])
+-                            k_pos_t, tok_idx = torch.where(expert_mask[eid])
+-                            wg = dequantize_fp8_blockwise(gslot.gw, gslot.gs)
+-                            wu = dequantize_fp8_blockwise(gslot.uw, gslot.us)
+-                            wd = dequantize_fp8_blockwise(gslot.dw, gslot.ds)
+-                            cur_in = h_mlp[tok_idx]
+-                            cur_out = F.linear(F.silu(F.linear(cur_in, wg)) * F.linear(cur_in, wu), wd)
+-                            cur_out = cur_out * top_w[tok_idx, k_pos_t, None]
+-                            chunk_outs[idx] = (tok_idx, cur_out.to(exp_acc.dtype))
+-
+-                    for idx in range(m):
+-                        eid, _, pin_s = miss_p[idx]
+-                        tok_idx, co_t = chunk_outs[idx]  # type: ignore[misc]
+-                        exp_acc.index_add_(0, tok_idx, co_t)
+-                        self.vram_cache.maybe_admit((lid, eid), self.gpu_slots[idx].buf)
+-                        self.slot_compute_done[idx].record(default_stream)
+-                        self.free_pinned.append(pin_s)
+-                    del chunk_outs
++            resident_keys = self._resident_cache_keys()
++            plan: deque[tuple[int, int]] = deque(
++                (ci, eid)
++                for ci, chunk_eids in enumerate(chunks)
++                for eid in chunk_eids
++                if (lid, eid) not in resident_keys
++            )
++
++            owned_slots: dict[int, tuple[ExpertPinnedSlot, Future | None]] = {}
++            prefetched: dict[tuple[int, int], tuple[Future, ExpertPinnedSlot]] = {}
++            pool_cap = self._total_pinned_pool
++            has_pre_resident = any((lid, eid) in resident_keys for eid in hit_experts)
++            eff_pool_cap = min(pool_cap, chunk_sz) if has_pre_resident else pool_cap
++
++            def release_slot_once(pin_s: ExpertPinnedSlot) -> None:
++                sid = id(pin_s)
++                if self.audit_invariants:
++                    assert sid in owned_slots, f"Slot double-release or unowned release: {sid}"
++                owned_slots.pop(sid, None)
++                self.free_pinned.append(pin_s)
++
++            def submit_prefetch(ci: int, eid: int, blocking: bool, cur_ci: int) -> bool:
++                if (ci, eid) in prefetched:
++                    return True
++                if blocking:
++                    slot = self._acquire_pinned_slot_syncfree()
++                else:
++                    slot = self._try_acquire_ready_pinned_nonblocking()
++                    if slot is None:
++                        return False
++
++                sid = id(slot)
++                if self.audit_invariants:
++                    assert sid not in owned_slots, f"Pinned slot {sid} acquired while still owned"
++                    assert not self._pin_state[sid][1], f"Pinned slot {sid} reused before prior H2D DMA cleared"
++                    assert len(owned_slots) + 1 <= pool_cap, f"Pinned pool overflow: {len(owned_slots)+1} > {pool_cap}"
++
++                ep = f"{p}.mlp.experts.{eid}"
++                try:
++                    fut = self.executor.submit(self.reader.read_expert_into_slot, ep, slot)
++                except BaseException:
++                    self.free_pinned.append(slot)
++                    raise
++
++                owned_slots[sid] = (slot, fut)
++                if len(owned_slots) > self.s4a_max_pinned_in_use:
++                    self.s4a_max_pinned_in_use = len(owned_slots)
++                if ci > cur_ci:
++                    self.s4a_prefill_lookahead_submitted += 1
++                self.bytes_ssd_logical += EXPERT_TOTAL_BYTES
++                prefetched[(ci, eid)] = (fut, slot)
++                return True
++
++            def pump_lookahead(cur_ci: int) -> None:
++                while plan and len(owned_slots) < eff_pool_cap:
++                    next_ci, next_eid = plan[0]
++                    blocking = next_ci <= cur_ci
++                    if not submit_prefetch(next_ci, next_eid, blocking=blocking, cur_ci=cur_ci):
++                        break
++                    plan.popleft()
++
++            try:
++                for ci, chunk_eids in enumerate(chunks):
++                    pump_lookahead(ci)
++
++                    cached_p = []
++                    miss_p = []
++                    for eid in chunk_eids:
++                        view = self.vram_cache.lookup((lid, eid))
++                        if view is not None:
++                            cached_p.append((eid, view))
++                            leftover = prefetched.pop((ci, eid), None)
++                            if leftover is not None:
++                                f_left, s_left = leftover
++                                if not f_left.cancel():
++                                    try:
++                                        f_left.result()
++                                    except BaseException:
++                                        pass
++                                release_slot_once(s_left)
++                        else:
++                            pf_item = prefetched.pop((ci, eid), None)
++                            if pf_item is None:
++                                if (ci, eid) in plan:
++                                    plan.remove((ci, eid))
++                                if not submit_prefetch(ci, eid, blocking=True, cur_ci=ci):
++                                    raise RuntimeError(
++                                        f"Failed blocking pinned-slot acquisition at prefill layer {lid}, chunk {ci}, expert {eid}"
++                                    )
++                                pf_item = prefetched.pop((ci, eid))
++                            miss_p.append((eid, pf_item[0], pf_item[1]))
++
++                    pump_lookahead(ci)
++
++                    for eid, view in cached_p:
++                        k_pos_t, tok_idx = torch.where(expert_mask[eid])
++                        wg = dequantize_fp8_blockwise(view.gw, view.gs)
++                        wu = dequantize_fp8_blockwise(view.uw, view.us)
++                        wd = dequantize_fp8_blockwise(view.dw, view.ds)
++                        cur_in = h_mlp[tok_idx]
++                        cur_out = F.linear(F.silu(F.linear(cur_in, wg)) * F.linear(cur_in, wu), wd)
++                        cur_out = cur_out * top_w[tok_idx, k_pos_t, None]
++                        exp_acc.index_add_(0, tok_idx, cur_out.to(exp_acc.dtype))
++                        del cur_out
++
++                    m = len(miss_p)
++                    if m > 0:
++                        self.s4a_prefill_miss_units += 1
++                        pending_p: dict[Future, int] = {miss_p[idx][1]: idx for idx in range(m)}
++                        chunk_outs: list[tuple[torch.Tensor, torch.Tensor] | None] = [None] * m
++
++                        while pending_p:
++                            t_io = time.perf_counter()
++                            done_p, _ = wait(pending_p.keys(), return_when=FIRST_COMPLETED)
++                            self.expert_io_wait_s += time.perf_counter() - t_io
++                            for idx in sorted(pending_p.pop(f) for f in done_p):
++                                eid, fut, pin_slot = miss_p[idx]
++                                fut.result()
++                                if id(pin_slot) in owned_slots:
++                                    owned_slots[id(pin_slot)] = (pin_slot, None)
++
++                                gslot = self.gpu_slots[idx]
++                                with torch.cuda.stream(self.copy_stream):
++                                    self.copy_stream.wait_event(self.slot_compute_done[idx])
++                                    if self.audit_events:
++                                        ce0, ce1 = torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)
++                                        ce0.record(self.copy_stream)
++                                        gslot.buf.copy_(pin_slot.buf, non_blocking=True)
++                                        ce1.record(self.copy_stream)
++                                        self.prefill_copy_dma_events.append((ce0, ce1))
++                                    else:
++                                        gslot.buf.copy_(pin_slot.buf, non_blocking=True)
++                                    self.slot_copy_done[idx].record(self.copy_stream)
++                                    self._mark_pinned_slot_pending_copy(pin_slot)
++                                self.bytes_h2d += EXPERT_TOTAL_BYTES
++                                self.h2d_calls += 1
++                                self.experts_loaded += 1
++
++                                default_stream.wait_event(self.slot_copy_done[idx])
++                                k_pos_t, tok_idx = torch.where(expert_mask[eid])
++                                wg = dequantize_fp8_blockwise(gslot.gw, gslot.gs)
++                                wu = dequantize_fp8_blockwise(gslot.uw, gslot.us)
++                                wd = dequantize_fp8_blockwise(gslot.dw, gslot.ds)
++                                cur_in = h_mlp[tok_idx]
++                                cur_out = F.linear(F.silu(F.linear(cur_in, wg)) * F.linear(cur_in, wu), wd)
++                                cur_out = cur_out * top_w[tok_idx, k_pos_t, None]
++                                chunk_outs[idx] = (tok_idx, cur_out.to(exp_acc.dtype))
++
++                            if plan and len(owned_slots) < eff_pool_cap:
++                                pump_lookahead(ci)
++
++                        for idx in range(m):
++                            eid, _, pin_s = miss_p[idx]
++                            tok_idx, co_t = chunk_outs[idx]  # type: ignore[misc]
++                            exp_acc.index_add_(0, tok_idx, co_t)
++                            self.vram_cache.maybe_admit((lid, eid), self.gpu_slots[idx].buf)
++                            self.slot_compute_done[idx].record(default_stream)
++                            release_slot_once(pin_s)
++                        del chunk_outs
++            finally:
++                for _, (f_rem, s_rem) in prefetched.items():
++                    if not f_rem.cancel():
++                        try:
++                            f_rem.result()
++                        except BaseException:
++                            pass
++                    if id(s_rem) in owned_slots:
++                        release_slot_once(s_rem)
++                prefetched.clear()
++
++                for sid in list(owned_slots.keys()):
++                    s_rem, f_rem = owned_slots[sid]
++                    if f_rem is not None and not f_rem.done():
++                        if not f_rem.cancel():
++                            try:
++                                f_rem.result()
++                            except BaseException:
++                                pass
++                    release_slot_once(s_rem)
++
++                if self.audit_invariants:
++                    assert len(owned_slots) == 0, f"Pinned slot leak in layer {lid}: {len(owned_slots)} still owned"
++                    assert len(self.free_pinned) == pool_cap, (
++                        f"Pinned pool count mismatch after layer {lid}: {len(self.free_pinned)} != {pool_cap}"
++                    )
+ 
+         return residual + (exp_acc + se_out).view_as(residual)
+ 

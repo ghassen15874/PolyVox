@@ -1,0 +1,37 @@
+{
+  "mode": "diag_d2d",
+  "variant": "s4a",
+  "microbench_standalone_d2d": null,
+  "prefill": {
+    "admissions_d2d_copies": 2731,
+    "evictions": 2571,
+    "rejections": 0,
+    "d2d_copied_mib": 8195.0,
+    "d2d_gpu_total_ms": 128.434,
+    "d2d_gpu_per_copy_mean_us": 47.03
+  },
+  "ar": {
+    "hits": 1742,
+    "misses": 7538,
+    "admissions_d2d_copies": 1578,
+    "evictions": 1578,
+    "rejections": 5960,
+    "d2d_copied_mib": 4735.16,
+    "d2d_gpu_total_ms": 63.416,
+    "d2d_gpu_per_copy_mean_us": 40.19,
+    "d2d_gpu_per_copy_median_us": 40.96,
+    "d2d_gpu_per_copy_p95_us": 43.01
+  },
+  "total_pf_plus_ar": {
+    "d2d_copies": 4309,
+    "d2d_copied_mib": 12930.16,
+    "d2d_gpu_total_ms": 191.85,
+    "cpu_lookup_total_ms": 25.812,
+    "cpu_admit_policy_total_ms": 227.094,
+    "cpu_d2d_dispatch_total_ms": 149.613,
+    "cpu_cache_mgmt_total_ms": 402.519
+  },
+  "stream_context_note": "In PromotedDrama3Engine, vram_cache.maybe_admit runs on default_stream (NOT copy_stream), pipelined after Miss Dequant/SwiGLU and before slot_compute_done.record(default_stream).",
+  "peak_ar_alloc_mib": 3493.24,
+  "peak_ar_reserved_mib": 3532.0
+}

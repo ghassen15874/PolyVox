@@ -1,0 +1,108 @@
+{
+  "fp8_runs": [
+    {
+      "engine": "fp8_prod",
+      "workload": "en_hello",
+      "init_s": 2.2629,
+      "prefill_s": 26.1208,
+      "ar_s": 29.8936,
+      "e2e_s": 61.2552,
+      "per_frame_ms": 1030.81,
+      "frames": 29,
+      "natural_eos": true,
+      "peak_ar_alloc_mib": 3493.2,
+      "peak_ar_reserved_mib": 3532.0,
+      "pswpout_delta": 594445,
+      "wav_path": "/home/kali/Desktop/Drama3-AirLLM/experiments/optimization/q4_feasibility/vram_campaign/e7_quality_fp8_vs_q4/en_hello_fp8_prod.wav",
+      "wav_sha256": "4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092",
+      "audio_stats": {
+        "finite": true,
+        "duration_s": 1.3467573696145125,
+        "num_samples": 59392,
+        "sample_rate": 44100,
+        "rms": 0.17887097597122192,
+        "peak": 0.778811514377594,
+        "zcr": 0.06108669564127922,
+        "non_silent": true
+      }
+    },
+    {
+      "engine": "fp8_prod",
+      "workload": "en_long",
+      "init_s": 1.048,
+      "prefill_s": 21.7443,
+      "ar_s": 148.976,
+      "e2e_s": 174.5844,
+      "per_frame_ms": 595.9,
+      "frames": 250,
+      "natural_eos": false,
+      "peak_ar_alloc_mib": 3498.2,
+      "peak_ar_reserved_mib": 3536.0,
+      "pswpout_delta": 18429,
+      "wav_path": "/home/kali/Desktop/Drama3-AirLLM/experiments/optimization/q4_feasibility/vram_campaign/e7_quality_fp8_vs_q4/en_long_fp8_prod.wav",
+      "wav_sha256": "7ae29547022d8a74571d2e2d7fb23e142545403d92a1a829738bd49f7fc44a19",
+      "audio_stats": {
+        "finite": true,
+        "duration_s": 11.609977324263038,
+        "num_samples": 512000,
+        "sample_rate": 44100,
+        "rms": 0.12682507932186127,
+        "peak": 0.8700348138809204,
+        "zcr": 0.04321102052927017,
+        "non_silent": true
+      }
+    },
+    {
+      "engine": "fp8_prod",
+      "workload": "ar_tts",
+      "init_s": 1.0082,
+      "prefill_s": 16.1308,
+      "ar_s": 138.6621,
+      "e2e_s": 157.8462,
+      "per_frame_ms": 641.95,
+      "frames": 216,
+      "natural_eos": true,
+      "peak_ar_alloc_mib": 3497.4,
+      "peak_ar_reserved_mib": 3534.0,
+      "pswpout_delta": 52,
+      "wav_path": "/home/kali/Desktop/Drama3-AirLLM/experiments/optimization/q4_feasibility/vram_campaign/e7_quality_fp8_vs_q4/ar_tts_fp8_prod.wav",
+      "wav_sha256": "32c26e0430fdc997afad4254e5f727d64021c0a4eee6887065b3b2fc9a2388fc",
+      "audio_stats": {
+        "finite": true,
+        "duration_s": 10.031020408163265,
+        "num_samples": 442368,
+        "sample_rate": 44100,
+        "rms": 0.0790657252073288,
+        "peak": 0.5845587253570557,
+        "zcr": 0.038357291370630264,
+        "non_silent": true
+      }
+    },
+    {
+      "engine": "fp8_prod",
+      "workload": "clone_en",
+      "init_s": 0.9648,
+      "prefill_s": 33.6868,
+      "ar_s": 55.4657,
+      "e2e_s": 92.2854,
+      "per_frame_ms": 644.95,
+      "frames": 86,
+      "natural_eos": true,
+      "peak_ar_alloc_mib": 3529.6,
+      "peak_ar_reserved_mib": 3624.0,
+      "pswpout_delta": 57,
+      "wav_path": "/home/kali/Desktop/Drama3-AirLLM/experiments/optimization/q4_feasibility/vram_campaign/e7_quality_fp8_vs_q4/clone_en_fp8_prod.wav",
+      "wav_sha256": "fdd174158aae181894f38e9e3b6b050920294716f5791196b305a98ac2e63d80",
+      "audio_stats": {
+        "finite": true,
+        "duration_s": 3.9938321995464854,
+        "num_samples": 176128,
+        "sample_rate": 44100,
+        "rms": 0.03610580787062645,
+        "peak": 0.2837913930416107,
+        "zcr": 0.06803613156080246,
+        "non_silent": true
+      }
+    }
+  ]
+}

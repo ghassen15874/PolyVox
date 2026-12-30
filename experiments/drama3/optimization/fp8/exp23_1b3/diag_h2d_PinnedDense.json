@@ -1,0 +1,20 @@
+{
+  "variant": "PinnedDense",
+  "e2e_s": 33.7553,
+  "prefill_s": 12.1783,
+  "ar_s": 18.6403,
+  "pageable_to_calls": 628,
+  "pageable_to_mib": 1456.68,
+  "pageable_to_wall_ms": 1198.113,
+  "pageable_to_cuda_ms": 1129.175,
+  "staged_dense_calls": 380,
+  "staged_dense_chunks": 570,
+  "staged_dense_mib": 2729.38,
+  "staged_preadv_ms": 2091.314,
+  "staged_sync_wait_ms": 102.683,
+  "staged_cpu_submit_ms": 53.102,
+  "staged_cuda_dma_ms": 2493.952,
+  "nvme_read_mib": 21126.63,
+  "pswpout": 1,
+  "pgmajfault": 1410
+}

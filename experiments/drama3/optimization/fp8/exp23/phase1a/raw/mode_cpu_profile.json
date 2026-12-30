@@ -1,0 +1,669 @@
+{
+  "mode": "cpu_profile",
+  "hashes": {
+    "src_drama3_optimized_engine.py": "047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157",
+    "s4a_immutable_backup.py": "48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402",
+    "src_inference.py": "e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a",
+    "src_dac_codec.py": "da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4"
+  },
+  "timings_s": {
+    "init_s": 1.1191,
+    "prefill_s": 13.9981,
+    "ar_s": 19.8301,
+    "dac_plus_tail_s": 3.2673,
+    "e2e_s": 37.0956,
+    "proc_cpu_time_s": 57.0752,
+    "pf_expert_io_wait_s": 1.5825,
+    "ar_expert_io_wait_s": 7.232,
+    "ar_expert_compute_enqueue_s": 3.8891,
+    "ar_audio_decoder_s": 3.1444,
+    "ar_top_idx_sync_s": 1.24319,
+    "ar_positions_sync_s": 0.0
+  },
+  "cache": {
+    "pf": {
+      "hits": 0,
+      "misses": 2731,
+      "admissions": 2104,
+      "evictions": 1944,
+      "rejections": 627,
+      "expert_io_wait_s": 1.5825,
+      "expert_compute_enqueue_s": 0.0,
+      "audio_decoder_s": 0.3062,
+      "bytes_h2d": 11455653376,
+      "h2d_calls": 3343,
+      "bytes_ssd_logical": 8593178880,
+      "pinned_acquires": 2731,
+      "pinned_ready_imm": 2731,
+      "pinned_sync_waits": 0,
+      "pinned_wait_s": 0.0,
+      "s4a_max_pinned_in_use": 24,
+      "s4a_prefill_lookahead_submitted": 2411,
+      "s4a_prefill_chunks": 360,
+      "s4a_prefill_miss_units": 360
+    },
+    "ar": {
+      "hits": 2371,
+      "misses": 6909,
+      "admissions": 2075,
+      "evictions": 1979,
+      "rejections": 4834,
+      "expert_io_wait_s": 7.232,
+      "expert_compute_enqueue_s": 3.8891,
+      "audio_decoder_s": 3.1444,
+      "positions_sync_s": 0.0,
+      "top_idx_sync_s": 1.24319,
+      "bytes_h2d": 21739259648,
+      "h2d_calls": 6938,
+      "bytes_ssd_logical": 21739259648,
+      "pinned_acquires": 6909,
+      "pinned_ready_imm": 6909,
+      "pinned_sync_waits": 0,
+      "pinned_wait_s": 0.0,
+      "ooo_dispatched_before_idx0": 1134,
+      "layers_with_ooo": 429,
+      "resident_end": 160
+    }
+  },
+  "nvme": {
+    "read_mib": 21134.74,
+    "reads_completed": 208581,
+    "avg_req_kib": 103.76,
+    "io_ticks_ms": 22460,
+    "rd_ticks_ms": 87810,
+    "bw_over_io_ticks_mbs": 940.99,
+    "avg_qd_approx": 3.91
+  },
+  "cpu_core_util_pct": {
+    "cpu": 30.26,
+    "cpu0": 40.26,
+    "cpu1": 42.34,
+    "cpu2": 46.37,
+    "cpu3": 40.97,
+    "cpu4": 18.89,
+    "cpu5": 16.79,
+    "cpu6": 17.1,
+    "cpu7": 18.21
+  },
+  "context_switches": {
+    "voluntary": 47042,
+    "nonvoluntary": 655
+  },
+  "vram": {
+    "peak_ar_alloc_mib": 3493.24,
+    "peak_ar_reserved_mib": 3532.0,
+    "guard_headroom_mib": 256.8
+  },
+  "mem_pre": {
+    "MemTotal": 15778.85,
+    "MemFree": 3642.9,
+    "MemAvailable": 10198.07,
+    "Cached": 6901.59,
+    "SwapTotal": 16166.0,
+    "SwapFree": 16114.98,
+    "AnonPages": 4336.13,
+    "SwapUsed": 51.02
+  },
+  "mem_post": {
+    "MemTotal": 15778.85,
+    "MemFree": 1807.65,
+    "MemAvailable": 8283.08,
+    "Cached": 7001.16,
+    "SwapTotal": 16166.0,
+    "SwapFree": 16115.1,
+    "AnonPages": 6091.28,
+    "SwapUsed": 50.9
+  },
+  "vmstat_deltas": {
+    "pgsteal_kswapd": 5427128,
+    "pgsteal_direct": 2793,
+    "pswpin": 24,
+    "pswpout": 0,
+    "pgmajfault": 1224
+  },
+  "mid_gpu_samples": [
+    {
+      "util_gpu_pct": 60.0,
+      "util_mem_pct": 9.0,
+      "vram_used_mib": 1782.0,
+      "temp_c": 55.0,
+      "power_w": 28.4,
+      "sm_clock_mhz": 1987.0,
+      "mem_clock_mhz": 5500.0,
+      "pcie_gen_cur": 3,
+      "pcie_width_cur": 4,
+      "throttle_reasons": "0x0000000000000024",
+      "elapsed_s": 4.02
+    },
+    {
+      "util_gpu_pct": 55.0,
+      "util_mem_pct": 9.0,
+      "vram_used_mib": 2828.0,
+      "temp_c": 55.0,
+      "power_w": 28.16,
+      "sm_clock_mhz": 1987.0,
+      "mem_clock_mhz": 5500.0,
+      "pcie_gen_cur": 3,
+      "pcie_width_cur": 4,
+      "throttle_reasons": "0x0000000000000024",
+      "elapsed_s": 8.04
+    },
+    {
+      "util_gpu_pct": 0.0,
+      "util_mem_pct": 0.0,
+      "vram_used_mib": 3658.0,
+      "temp_c": 55.0,
+      "power_w": 26.15,
+      "sm_clock_mhz": 1987.0,
+      "mem_clock_mhz": 5500.0,
+      "pcie_gen_cur": 3,
+      "pcie_width_cur": 4,
+      "throttle_reasons": "0x0000000000000024",
+      "elapsed_s": 12.07
+    },
+    {
+      "util_gpu_pct": 25.0,
+      "util_mem_pct": 8.0,
+      "vram_used_mib": 3660.0,
+      "temp_c": 56.0,
+      "power_w": 28.76,
+      "sm_clock_mhz": 1905.0,
+      "mem_clock_mhz": 5500.0,
+      "pcie_gen_cur": 3,
+      "pcie_width_cur": 4,
+      "throttle_reasons": "0x0000000000000024",
+      "elapsed_s": 16.09
+    },
+    {
+      "util_gpu_pct": 63.0,
+      "util_mem_pct": 14.0,
+      "vram_used_mib": 3660.0,
+      "temp_c": 56.0,
+      "power_w": 29.23,
+      "sm_clock_mhz": 1942.0,
+      "mem_clock_mhz": 5500.0,
+      "pcie_gen_cur": 3,
+      "pcie_width_cur": 4,
+      "throttle_reasons": "0x0000000000000024",
+      "elapsed_s": 20.11
+    },
+    {
+      "util_gpu_pct": 55.0,
+      "util_mem_pct": 13.0,
+      "vram_used_mib": 3660.0,
+      "temp_c": 56.0,
+      "power_w": 28.65,
+      "sm_clock_mhz": 1882.0,
+      "mem_clock_mhz": 5500.0,
+      "pcie_gen_cur": 3,
+      "pcie_width_cur": 4,
+      "throttle_reasons": "0x0000000000000024",
+      "elapsed_s": 24.12
+    },
+    {
+      "util_gpu_pct": 68.0,
+      "util_mem_pct": 24.0,
+      "vram_used_mib": 3660.0,
+      "temp_c": 56.0,
+      "power_w": 29.68,
+      "sm_clock_mhz": 1732.0,
+      "mem_clock_mhz": 5500.0,
+      "pcie_gen_cur": 3,
+      "pcie_width_cur": 4,
+      "throttle_reasons": "0x0000000000000024",
+      "elapsed_s": 28.14
+    },
+    {
+      "util_gpu_pct": 58.0,
+      "util_mem_pct": 15.0,
+      "vram_used_mib": 3660.0,
+      "temp_c": 56.0,
+      "power_w": 28.92,
+      "sm_clock_mhz": 1905.0,
+      "mem_clock_mhz": 5500.0,
+      "pcie_gen_cur": 3,
+      "pcie_width_cur": 4,
+      "throttle_reasons": "0x0000000000000024",
+      "elapsed_s": 32.16
+    },
+    {
+      "util_gpu_pct": 35.0,
+      "util_mem_pct": 1.0,
+      "vram_used_mib": 682.0,
+      "temp_c": 56.0,
+      "power_w": 24.81,
+      "sm_clock_mhz": 1987.0,
+      "mem_clock_mhz": 5500.0,
+      "pcie_gen_cur": 3,
+      "pcie_width_cur": 4,
+      "throttle_reasons": "0x0000000000000024",
+      "elapsed_s": 36.18
+    }
+  ],
+  "profile": {
+    "cprofile_top_self": [
+      {
+        "func": "/home/kali/.pyshare/environments/drama3-airllm/lib/python3.13/site-packages/torch/serialization.py:1910:persistent_load",
+        "ncalls": 2,
+        "tottime_s": 35.3095,
+        "cumtime_s": 35.311
+      },
+      {
+        "func": "~:0:<built-in method posix.preadv>",
+        "ncalls": 58695,
+        "tottime_s": 14.7513,
+        "cumtime_s": 6.9585
+      },
+      {
+        "func": "~:0:<built-in method torch._C._nn.linear>",
+        "ncalls": 50495,
+        "tottime_s": 4.7724,
+        "cumtime_s": 4.7724
+      },
+      {
+        "func": "~:0:<method 'to' of 'torch._C.TensorBase' objects>",
+        "ncalls": 102688,
+        "tottime_s": 3.2607,
+        "cumtime_s": 3.2607
+      },
+      {
+        "func": "~:0:<built-in method torch.where>",
+        "ncalls": 3457,
+        "tottime_s": 1.7905,
+        "cumtime_s": 1.8323
+      },
+      {
+        "func": "~:0:<method 'tolist' of 'torch._C.TensorBase' objects>",
+        "ncalls": 1230,
+        "tottime_s": 1.2284,
+        "cumtime_s": 1.2284
+      },
+      {
+        "func": "/home/kali/Desktop/Drama3-AirLLM/src/inference.py:61:dequantize_fp8_blockwise",
+        "ncalls": 36033,
+        "tottime_s": 1.0403,
+        "cumtime_s": 6.1692
+      },
+      {
+        "func": "/home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py:432:_run_backbone_layer",
+        "ncalls": 1200,
+        "tottime_s": 0.6265,
+        "cumtime_s": 25.5442
+      },
+      {
+        "func": "/home/kali/Desktop/Drama3-AirLLM/experiments/optimization/async_io/direct_pread_async_engine.py:180:read_expert_into_slot",
+        "ncalls": 9640,
+        "tottime_s": 0.5511,
+        "cumtime_s": 9.4026
+      },
+      {
+        "func": "~:0:<method 'copy_' of 'torch._C.TensorBase' objects>",
+        "ncalls": 25569,
+        "tottime_s": 0.4785,
+        "cumtime_s": 0.4785
+      },
+      {
+        "func": "~:0:<built-in method torch.conv1d>",
+        "ncalls": 938,
+        "tottime_s": 0.3845,
+        "cumtime_s": 0.3845
+      },
+      {
+        "func": "/usr/lib/python3.13/threading.py:327:wait",
+        "ncalls": 8328,
+        "tottime_s": 0.3409,
+        "cumtime_s": 17.2172
+      },
+      {
+        "func": "/home/kali/Desktop/Drama3-AirLLM/src/inference.py:48:rms_norm_zero_centered",
+        "ncalls": 5851,
+        "tottime_s": 0.2542,
+        "cumtime_s": 0.7156
+      },
+      {
+        "func": "~:0:<built-in method gc.collect>",
+        "ncalls": 2,
+        "tottime_s": 0.236,
+        "cumtime_s": 0.2361
+      },
+      {
+        "func": "~:0:<built-in method torch._C._nn.silu>",
+        "ncalls": 15422,
+        "tottime_s": 0.2272,
+        "cumtime_s": 0.2272
+      },
+      {
+        "func": "~:0:<method 'float' of 'torch._C.TensorBase' objects>",
+        "ncalls": 26841,
+        "tottime_s": 0.2272,
+        "cumtime_s": 0.2272
+      },
+      {
+        "func": "~:0:<method 'view' of 'torch._C.TensorBase' objects>",
+        "ncalls": 40223,
+        "tottime_s": 0.2117,
+        "cumtime_s": 0.2117
+      },
+      {
+        "func": "~:0:<built-in method torch._weight_norm>",
+        "ncalls": 202,
+        "tottime_s": 0.207,
+        "cumtime_s": 0.2814
+      },
+      {
+        "func": "/home/kali/Desktop/Drama3-AirLLM/experiments/optimization/data_movement/experiment6/exp6_sync_free_engines.py:69:timed_worker",
+        "ncalls": 9640,
+        "tottime_s": 0.1778,
+        "cumtime_s": 12.6733
+      },
+      {
+        "func": "~:0:<method 'reshape' of 'torch._C.TensorBase' objects>",
+        "ncalls": 44453,
+        "tottime_s": 0.1671,
+        "cumtime_s": 0.1671
+      },
+      {
+        "func": "/home/kali/Desktop/Drama3-AirLLM/src/inference.py:172:torch_recurrent_gated_delta_rule",
+        "ncalls": 870,
+        "tottime_s": 0.1661,
+        "cumtime_s": 0.3756
+      },
+      {
+        "func": "/usr/lib/python3.13/concurrent/futures/thread.py:54:run",
+        "ncalls": 9640,
+        "tottime_s": 0.1611,
+        "cumtime_s": 13.8246
+      },
+      {
+        "func": "~:0:<method 'mean' of 'torch._C.TensorBase' objects>",
+        "ncalls": 6751,
+        "tottime_s": 0.1336,
+        "cumtime_s": 0.1336
+      },
+      {
+        "func": "~:0:<built-in method torch._C._cuda_emptyCache>",
+        "ncalls": 2,
+        "tottime_s": 0.1228,
+        "cumtime_s": 0.1228
+      },
+      {
+        "func": "~:0:<method 'pow' of 'torch._C.TensorBase' objects>",
+        "ncalls": 6780,
+        "tottime_s": 0.1113,
+        "cumtime_s": 0.1113
+      },
+      {
+        "func": "~:0:<method 'repeat_interleave' of 'torch._C.TensorBase' objects>",
+        "ncalls": 3222,
+        "tottime_s": 0.1037,
+        "cumtime_s": 0.1037
+      },
+      {
+        "func": "~:0:<method 'read' of '_io.BufferedReader' objects>",
+        "ncalls": 490,
+        "tottime_s": 0.1026,
+        "cumtime_s": 0.1026
+      },
+      {
+        "func": "/usr/lib/python3.13/concurrent/futures/_base.py:263:wait",
+        "ncalls": 6478,
+        "tottime_s": 0.0978,
+        "cumtime_s": 20.1332
+      },
+      {
+        "func": "~:0:<built-in method torch.cat>",
+        "ncalls": 4975,
+        "tottime_s": 0.0944,
+        "cumtime_s": 0.0957
+      },
+      {
+        "func": "~:0:<method 'acquire' of '_thread.lock' objects>",
+        "ncalls": 41062,
+        "tottime_s": 0.0848,
+        "cumtime_s": 0.0255
+      },
+      {
+        "func": "/home/kali/.pyshare/environments/drama3-airllm/lib/python3.13/site-packages/torch/cuda/_utils.py:9:_get_device_index",
+        "ncalls": 20545,
+        "tottime_s": 0.0808,
+        "cumtime_s": 0.5243
+      },
+      {
+        "func": "~:0:<built-in method torch._C._nn.scaled_dot_product_attention>",
+        "ncalls": 711,
+        "tottime_s": 0.0782,
+        "cumtime_s": 0.0782
+      },
+      {
+        "func": "~:0:<built-in method torch.rsqrt>",
+        "ncalls": 8568,
+        "tottime_s": 0.0779,
+        "cumtime_s": 0.0779
+      },
+      {
+        "func": "~:0:<method 'get' of '_queue.SimpleQueue' objects>",
+        "ncalls": 4430,
+        "tottime_s": 0.0776,
+        "cumtime_s": 33.7284
+      },
+      {
+        "func": "~:0:<function Event.wait at 0x7fe99bfe7ce0>",
+        "ncalls": 19280,
+        "tottime_s": 0.0766,
+        "cumtime_s": 0.0766
+      }
+    ],
+    "cprofile_top_cum": [
+      {
+        "func": "/home/kali/.pyshare/environments/drama3-airllm/lib/python3.13/site-packages/torch/serialization.py:1910:persistent_load",
+        "ncalls": 2,
+        "tottime_s": 35.3095,
+        "cumtime_s": 35.311
+      },
+      {
+        "func": "/home/kali/Desktop/Drama3-AirLLM/experiments/exp23/phase1a/run_exp23_1a.py:254:_on_close",
+        "ncalls": 1,
+        "tottime_s": 0.0,
+        "cumtime_s": 34.2064
+      },
+      {
+        "func": "/home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py:1004:close",
+        "ncalls": 1,
+        "tottime_s": 0.0,
+        "cumtime_s": 34.2063
+      },
+      {
+        "func": "/home/kali/Desktop/Drama3-AirLLM/experiments/optimization/data_movement/vram_expert_cache_engine.py:541:close",
+        "ncalls": 1,
+        "tottime_s": 0.0,
+        "cumtime_s": 34.2063
+      },
+      {
+        "func": "/home/kali/Desktop/Drama3-AirLLM/experiments/optimization/triton_fp8_sm86/triton_async_engine.py:396:close",
+        "ncalls": 1,
+        "tottime_s": 0.0,
+        "cumtime_s": 34.2063
+      },
+      {
+        "func": "/home/kali/Desktop/Drama3-AirLLM/experiments/optimization/async_io/direct_pread_async_engine.py:799:close",
+        "ncalls": 1,
+        "tottime_s": 0.0001,
+        "cumtime_s": 34.1794
+      },
+      {
+        "func": "/usr/lib/python3.13/concurrent/futures/thread.py:220:shutdown",
+        "ncalls": 1,
+        "tottime_s": 0.0117,
+        "cumtime_s": 34.1129
+      },
+      {
+        "func": "~:0:<method 'get' of '_queue.SimpleQueue' objects>",
+        "ncalls": 4430,
+        "tottime_s": 0.0776,
+        "cumtime_s": 33.7284
+      },
+      {
+        "func": "/usr/lib/python3.13/threading.py:1059:join",
+        "ncalls": 4,
+        "tottime_s": 0.0,
+        "cumtime_s": 33.7028
+      },
+      {
+        "func": "~:0:<method 'join' of '_thread._ThreadHandle' objects>",
+        "ncalls": 4,
+        "tottime_s": 0.0001,
+        "cumtime_s": 33.7028
+      },
+      {
+        "func": "/usr/lib/python3.13/threading.py:1001:_bootstrap",
+        "ncalls": 4,
+        "tottime_s": 0.0,
+        "cumtime_s": 33.7027
+      },
+      {
+        "func": "/usr/lib/python3.13/threading.py:1028:_bootstrap_inner",
+        "ncalls": 4,
+        "tottime_s": 0.003,
+        "cumtime_s": 33.7027
+      },
+      {
+        "func": "/usr/lib/python3.13/threading.py:984:run",
+        "ncalls": 4,
+        "tottime_s": 0.0001,
+        "cumtime_s": 33.7026
+      },
+      {
+        "func": "/usr/lib/python3.13/concurrent/futures/thread.py:70:_worker",
+        "ncalls": 4,
+        "tottime_s": 0.0001,
+        "cumtime_s": 33.7026
+      },
+      {
+        "func": "/home/kali/Desktop/Drama3-AirLLM/experiments/exp23/phase1a/run_exp23_1a.py:281:_wrap_fb",
+        "ncalls": 30,
+        "tottime_s": 0.0002,
+        "cumtime_s": 27.5112
+      },
+      {
+        "func": "/home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py:422:forward_backbone",
+        "ncalls": 30,
+        "tottime_s": 0.0003,
+        "cumtime_s": 27.5102
+      },
+      {
+        "func": "/home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py:432:_run_backbone_layer",
+        "ncalls": 1200,
+        "tottime_s": 0.6265,
+        "cumtime_s": 25.5442
+      },
+      {
+        "func": "/home/kali/Desktop/Drama3-AirLLM/experiments/optimization/async_io/direct_pread_async_engine.py:722:forward_backbone",
+        "ncalls": 30,
+        "tottime_s": 0.0075,
+        "cumtime_s": 24.0111
+      },
+      {
+        "func": "/usr/lib/python3.13/concurrent/futures/_base.py:263:wait",
+        "ncalls": 6478,
+        "tottime_s": 0.0978,
+        "cumtime_s": 20.1332
+      },
+      {
+        "func": "/usr/lib/python3.13/threading.py:641:wait",
+        "ncalls": 3114,
+        "tottime_s": 0.0146,
+        "cumtime_s": 19.7546
+      },
+      {
+        "func": "/usr/lib/python3.13/threading.py:327:wait",
+        "ncalls": 8328,
+        "tottime_s": 0.3409,
+        "cumtime_s": 17.2172
+      },
+      {
+        "func": "/usr/lib/python3.13/concurrent/futures/thread.py:54:run",
+        "ncalls": 9640,
+        "tottime_s": 0.1611,
+        "cumtime_s": 13.8246
+      },
+      {
+        "func": "/home/kali/Desktop/Drama3-AirLLM/experiments/optimization/data_movement/experiment6/exp6_sync_free_engines.py:69:timed_worker",
+        "ncalls": 9640,
+        "tottime_s": 0.1778,
+        "cumtime_s": 12.6733
+      },
+      {
+        "func": "/home/kali/Desktop/Drama3-AirLLM/experiments/optimization/async_io/direct_pread_async_engine.py:180:read_expert_into_slot",
+        "ncalls": 9640,
+        "tottime_s": 0.5511,
+        "cumtime_s": 9.4026
+      },
+      {
+        "func": "~:0:<built-in method posix.preadv>",
+        "ncalls": 58695,
+        "tottime_s": 14.7513,
+        "cumtime_s": 6.9585
+      },
+      {
+        "func": "/home/kali/Desktop/Drama3-AirLLM/src/inference.py:61:dequantize_fp8_blockwise",
+        "ncalls": 36033,
+        "tottime_s": 1.0403,
+        "cumtime_s": 6.1692
+      },
+      {
+        "func": "/home/kali/Desktop/Drama3-AirLLM/experiments/optimization/async_io/direct_pread_async_engine.py:651:_run_tower_layer",
+        "ncalls": 403,
+        "tottime_s": 0.0692,
+        "cumtime_s": 5.424
+      },
+      {
+        "func": "~:0:<built-in method torch._C._nn.linear>",
+        "ncalls": 50495,
+        "tottime_s": 4.7724,
+        "cumtime_s": 4.7724
+      },
+      {
+        "func": "/home/kali/Desktop/Drama3-AirLLM/experiments/optimization/async_io/direct_pread_async_engine.py:157:read_tensor_cpu",
+        "ncalls": 802,
+        "tottime_s": 0.0113,
+        "cumtime_s": 4.2836
+      },
+      {
+        "func": "/home/kali/Desktop/Drama3-AirLLM/experiments/optimization/async_io/direct_pread_async_engine.py:288:_get_dense_gpu",
+        "ncalls": 18330,
+        "tottime_s": 0.0227,
+        "cumtime_s": 3.6069
+      },
+      {
+        "func": "/home/kali/Desktop/Drama3-AirLLM/experiments/exp23/phase1a/run_exp23_1a.py:297:_wrap_df",
+        "ncalls": 30,
+        "tottime_s": 0.0002,
+        "cumtime_s": 3.453
+      },
+      {
+        "func": "/home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py:848:decode_frame",
+        "ncalls": 30,
+        "tottime_s": 0.0129,
+        "cumtime_s": 3.4507
+      },
+      {
+        "func": "~:0:<method 'to' of 'torch._C.TensorBase' objects>",
+        "ncalls": 102688,
+        "tottime_s": 3.2607,
+        "cumtime_s": 3.2607
+      },
+      {
+        "func": "/home/kali/Desktop/Drama3-AirLLM/experiments/exp23/phase1a/run_exp23_1a.py:289:_wrap_pt",
+        "ncalls": 1,
+        "tottime_s": 0.0,
+        "cumtime_s": 2.7129
+      },
+      {
+        "func": "/home/kali/Desktop/Drama3-AirLLM/experiments/optimization/async_io/direct_pread_async_engine.py:733:prefill_tower",
+        "ncalls": 1,
+        "tottime_s": 0.0007,
+        "cumtime_s": 2.7128
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "variant": "Comb17",
+  "e2e_s": 39.0819,
+  "prefill_s": 16.5761,
+  "ar_s": 19.5163,
+  "pageable_to_calls": 1008,
+  "pageable_to_mib": 4186.05,
+  "pageable_to_wall_ms": 2285.055,
+  "pageable_to_cuda_ms": 2291.632,
+  "staged_dense_calls": 0,
+  "staged_dense_chunks": 0,
+  "staged_dense_mib": 0.0,
+  "staged_preadv_ms": 0.0,
+  "staged_sync_wait_ms": 0.0,
+  "staged_cpu_submit_ms": 0.0,
+  "staged_cuda_dma_ms": 0,
+  "nvme_read_mib": 24987.12,
+  "pswpout": 67,
+  "pgmajfault": 19938
+}

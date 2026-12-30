@@ -1,0 +1,13 @@
+{
+  "workload_id": "short_prompt",
+  "prompt": "Good morning, system test ready.",
+  "prompt_rows": 28,
+  "tokens": 649,
+  "frames": 59,
+  "natural_eos": true,
+  "eos_token_id": 248046,
+  "sample_rate": 44100,
+  "audio_samples": 120832,
+  "duration_s": 2.74,
+  "wav_sha256": "9f62884ba5324151dee3b57a1db3b45fec17648a1fc3b5a6525b78924e1997c2"
+}

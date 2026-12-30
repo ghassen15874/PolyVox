@@ -1,0 +1,1062 @@
+{
+  "allocation": {
+    "attempted": true,
+    "completed": true,
+    "triggered": false,
+    "trigger_time": null,
+    "reasons": [],
+    "conversion_ms": 2159.681,
+    "shape": [
+      155648,
+      4096
+    ],
+    "dtype": "float32",
+    "c_contiguous": true,
+    "nbytes": 2550136832,
+    "allocated_event": {
+      "unix": 1796926607.3750577,
+      "utc": "2026-12-10T18:16:47.375064+00:00",
+      "local": "2026-12-10T13:16:47.375085-05:00"
+    },
+    "process_after_conversion": {
+      "status": {
+        "VmSize": "2971164 kB",
+        "VmHWM": "3767348 kB",
+        "VmRSS": "2533336 kB",
+        "Threads": "9",
+        "minor_faults": 29006,
+        "major_faults": 1
+      },
+      "smaps_rollup_MiB": {
+        "Rss": 2473.961,
+        "Pss": 2464.056,
+        "Pss_Anon": 2453.668,
+        "Pss_File": 10.388,
+        "Private_Clean": 9.672,
+        "Private_Dirty": 2453.668,
+        "Anonymous": 2453.668,
+        "Swap": 0.0
+      }
+    },
+    "hold_completed_s": 30.031,
+    "process_before_release": {
+      "status": {
+        "VmSize": "2971164 kB",
+        "VmHWM": "3767348 kB",
+        "VmRSS": "2533488 kB",
+        "Threads": "9",
+        "minor_faults": 29044,
+        "major_faults": 1
+      },
+      "smaps_rollup_MiB": {
+        "Rss": 2474.109,
+        "Pss": 2464.204,
+        "Pss_Anon": 2453.816,
+        "Pss_File": 10.388,
+        "Private_Clean": 9.672,
+        "Private_Dirty": 2453.816,
+        "Anonymous": 2453.816,
+        "Swap": 0.0
+      }
+    },
+    "release_event": {
+      "unix": 1796926637.4082994,
+      "utc": "2026-12-10T18:17:17.408306+00:00",
+      "local": "2026-12-10T13:17:17.408333-05:00"
+    },
+    "released": true,
+    "process_after_release": {
+      "status": {
+        "VmSize": "480792 kB",
+        "VmHWM": "3767348 kB",
+        "VmRSS": "43116 kB",
+        "Threads": "9",
+        "minor_faults": 29044,
+        "major_faults": 1
+      },
+      "smaps_rollup_MiB": {
+        "Rss": 42.105,
+        "Pss": 32.2,
+        "Pss_Anon": 21.812,
+        "Pss_File": 10.388,
+        "Private_Clean": 9.672,
+        "Private_Dirty": 21.812,
+        "Anonymous": 21.812,
+        "Swap": 0.0
+      }
+    },
+    "sampler_errors": [],
+    "sampler_trigger_reasons": [],
+    "sample_count": 65
+  },
+  "baseline_swap_last10s_MiB": 0.0078,
+  "baseline_start": {
+    "phase": "baseline",
+    "time": {
+      "unix": 1796926483.9556642,
+      "utc": "2026-12-10T18:14:43.955667+00:00",
+      "local": "2026-12-10T13:14:43.955681-05:00"
+    },
+    "elapsed_s": 0.001,
+    "meminfo": {
+      "MemTotal_MiB": 15778.8438,
+      "MemFree_MiB": 3901.582,
+      "MemAvailable_MiB": 12313.2266,
+      "Buffers_MiB": 162.25,
+      "Cached_MiB": 8964.7969,
+      "SwapCached_MiB": 94.7773,
+      "Active_MiB": 4206.4805,
+      "Inactive_MiB": 6593.9609,
+      "Active(anon)_MiB": 1846.1836,
+      "Inactive(anon)_MiB": 319.5,
+      "Active(file)_MiB": 2360.2969,
+      "Inactive(file)_MiB": 6274.4609,
+      "Unevictable_MiB": 357.5469,
+      "Mlocked_MiB": 0.2578,
+      "SwapTotal_MiB": 16165.9961,
+      "SwapFree_MiB": 15585.3438,
+      "Zswap_MiB": 0.0,
+      "Zswapped_MiB": 0.0,
+      "Dirty_MiB": 7.7188,
+      "Writeback_MiB": 0.0,
+      "AnonPages_MiB": 1992.5625,
+      "Mapped_MiB": 806.0156,
+      "Shmem_MiB": 492.4688,
+      "KReclaimable_MiB": 210.1836,
+      "Slab_MiB": 388.2656,
+      "SReclaimable_MiB": 210.1836,
+      "SUnreclaim_MiB": 178.082,
+      "KernelStack_MiB": 16.4375,
+      "PageTables_MiB": 55.9688,
+      "SecPageTables_MiB": 3.2773,
+      "NFS_Unstable_MiB": 0.0,
+      "Bounce_MiB": 0.0,
+      "WritebackTmp_MiB": 0.0,
+      "CommitLimit_MiB": 24055.418,
+      "Committed_AS_MiB": 18207.5898,
+      "VmallocTotal_MiB": 33554431.999,
+      "VmallocUsed_MiB": 142.6367,
+      "VmallocChunk_MiB": 0.0,
+      "Percpu_MiB": 7.875,
+      "HardwareCorrupted_MiB": 0.0,
+      "AnonHugePages_MiB": 278.0,
+      "ShmemHugePages_MiB": 372.0,
+      "ShmemPmdMapped_MiB": 0.0,
+      "FileHugePages_MiB": 242.0,
+      "FilePmdMapped_MiB": 168.0,
+      "CmaTotal_MiB": 0.0,
+      "CmaFree_MiB": 0.0,
+      "Unaccepted_MiB": 0.0,
+      "Balloon_MiB": 0.0,
+      "GPUActive_MiB": 0.0,
+      "GPUReclaim_MiB": 0.0,
+      "HugePages_Total_MiB": 0,
+      "HugePages_Free_MiB": 0,
+      "HugePages_Rsvd_MiB": 0,
+      "HugePages_Surp_MiB": 0,
+      "Hugepagesize_MiB": 2.0,
+      "Hugetlb_MiB": 0.0,
+      "DirectMap4k_MiB": 2893.6875,
+      "DirectMap2M_MiB": 13274.0,
+      "DirectMap1G_MiB": 0.0
+    },
+    "vmstat": {
+      "pgsteal_kswapd": 45217125,
+      "pgsteal_direct": 1448412,
+      "pgscan_kswapd": 52586319,
+      "pgscan_direct": 6612897,
+      "pswpin": 194204,
+      "pswpout": 439949,
+      "pgfault": 208986099,
+      "pgmajfault": 247585,
+      "compact_stall": 115634
+    },
+    "psi": {
+      "some": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 76760970
+      },
+      "full": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 74963873
+      }
+    },
+    "swap_delta_since_previous_sample_MiB": {
+      "in": 0.0,
+      "out": 0.0
+    },
+    "swap_rolling_10s_MiB": {
+      "in": 0.0,
+      "out": 0.0
+    },
+    "cpu": {
+      "utilization_percent": 100.0,
+      "memory_utilization_percent": 21.964
+    },
+    "self_process": {
+      "status": {
+        "VmSize": "476696 kB",
+        "VmHWM": "53600 kB",
+        "VmRSS": "38040 kB",
+        "Threads": "9",
+        "minor_faults": 8484,
+        "major_faults": 1
+      },
+      "smaps_rollup_MiB": {
+        "Rss": 37.148,
+        "Pss": 27.359,
+        "Pss_Anon": 16.969,
+        "Pss_File": 10.391,
+        "Private_Clean": 9.68,
+        "Private_Dirty": 16.969,
+        "Anonymous": 16.969,
+        "Swap": 0.0
+      }
+    },
+    "top_processes": [
+      {
+        "pid": 358531,
+        "ppid": 355059,
+        "rss_MiB": 592.48,
+        "mem_pct": 3.7,
+        "cpu_pct": 24.3,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-thr",
+        "pss_MiB": 472.02
+      },
+      {
+        "pid": 355041,
+        "ppid": 1,
+        "rss_MiB": 340.13,
+        "mem_pct": 2.1,
+        "cpu_pct": 1.5,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --window-size=800,600 https://chatgpt.com/c/6b1ace80-a8ac-83e9-a5b6-069edc78a58d",
+        "pss_MiB": 191.55
+      },
+      {
+        "pid": 398270,
+        "ppid": 355059,
+        "rss_MiB": 323.9,
+        "mem_pct": 2.0,
+        "cpu_pct": 0.1,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-thr",
+        "pss_MiB": 206.17
+      },
+      {
+        "pid": 358435,
+        "ppid": 355059,
+        "rss_MiB": 288.13,
+        "mem_pct": 1.8,
+        "cpu_pct": 0.7,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-thr",
+        "pss_MiB": 176.94
+      },
+      {
+        "pid": 437960,
+        "ppid": 437888,
+        "rss_MiB": 263.61,
+        "mem_pct": 1.6,
+        "cpu_pct": 2.6,
+        "comm": "chat-on-steroid",
+        "args": "/opt/Chat On Steroids/chat-on-steroids",
+        "pss_MiB": 156.05
+      },
+      {
+        "pid": 438060,
+        "ppid": 437966,
+        "rss_MiB": 245.55,
+        "mem_pct": 1.5,
+        "cpu_pct": 51.4,
+        "comm": "chat-on-steroid",
+        "args": "/opt/Chat On Steroids/chat-on-steroids --type=renderer --enable-crash-reporter=20ed3380-e454-4734-b2a6-e70242dfec90,no_channel --user-data-dir=/home/kali/.config/chat-on-steroids --app-path=/opt/Chat On Steroids/resource",
+        "pss_MiB": 170.53
+      },
+      {
+        "pid": 355099,
+        "ppid": 355056,
+        "rss_MiB": 204.98,
+        "mem_pct": 1.2,
+        "cpu_pct": 13.0,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=gpu-process --ozone-platform=x11 --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --gpu-preferences=YAAAAAAA",
+        "pss_MiB": 102.5
+      },
+      {
+        "pid": 438023,
+        "ppid": 437963,
+        "rss_MiB": 187.83,
+        "mem_pct": 1.1,
+        "cpu_pct": 56.6,
+        "comm": "chat-on-steroid",
+        "args": "/opt/Chat On Steroids/chat-on-steroids --type=gpu-process --gpu-recent-crash-count=0 --ozone-platform=x11 --enable-crash-reporter=20ed3380-e454-4734-b2a6-e70242dfec90,no_channel --user-data-dir=/home/kali/.config/chat-on",
+        "pss_MiB": 90.34
+      },
+      {
+        "pid": 393571,
+        "ppid": 355059,
+        "rss_MiB": 181.65,
+        "mem_pct": 1.1,
+        "cpu_pct": 0.2,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-thr",
+        "pss_MiB": 63.33
+      },
+      {
+        "pid": 1069,
+        "ppid": 1046,
+        "rss_MiB": 162.15,
+        "mem_pct": 1.0,
+        "cpu_pct": 7.8,
+        "comm": "Xorg",
+        "args": "/usr/lib/xorg/Xorg :0 -seat seat0 -auth /var/run/lightdm/root/:0 -nolisten tcp vt7 -novtswitch",
+        "pss_MiB": null
+      },
+      {
+        "pid": 355127,
+        "ppid": 355059,
+        "rss_MiB": 130.03,
+        "mem_pct": 0.8,
+        "cpu_pct": 0.0,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --top-chrome-webui --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-",
+        "pss_MiB": 37.09
+      },
+      {
+        "pid": 372267,
+        "ppid": 355059,
+        "rss_MiB": 119.04,
+        "mem_pct": 0.7,
+        "cpu_pct": 0.0,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-thr",
+        "pss_MiB": 43.52
+      },
+      {
+        "pid": 21572,
+        "ppid": 1965,
+        "rss_MiB": 110.67,
+        "mem_pct": 0.7,
+        "cpu_pct": 1.8,
+        "comm": "xfwm4",
+        "args": "xfwm4 --display :0.0 --sm-client-id 2c48d55fc-4c32-4a07-bfbb-efc5d2d8c67a",
+        "pss_MiB": 36.46
+      },
+      {
+        "pid": 361,
+        "ppid": 1,
+        "rss_MiB": 89.54,
+        "mem_pct": 0.5,
+        "cpu_pct": 0.0,
+        "comm": "systemd-journal",
+        "args": "/usr/lib/systemd/systemd-journald",
+        "pss_MiB": null
+      },
+      {
+        "pid": 355226,
+        "ppid": 355059,
+        "rss_MiB": 86.74,
+        "mem_pct": 0.5,
+        "cpu_pct": 0.4,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-thr",
+        "pss_MiB": 24.15
+      }
+    ]
+  },
+  "baseline_end": {
+    "phase": "baseline",
+    "time": {
+      "unix": 1796926603.8554163,
+      "utc": "2026-12-10T18:16:43.855419+00:00",
+      "local": "2026-12-10T13:16:43.855439-05:00"
+    },
+    "elapsed_s": 120.001,
+    "meminfo": {
+      "MemTotal_MiB": 15778.8438,
+      "MemFree_MiB": 3994.5156,
+      "MemAvailable_MiB": 12407.3828,
+      "Buffers_MiB": 162.6367,
+      "Cached_MiB": 8922.5859,
+      "SwapCached_MiB": 94.7461,
+      "Active_MiB": 4086.9062,
+      "Inactive_MiB": 6593.6797,
+      "Active(anon)_MiB": 1726.6094,
+      "Inactive(anon)_MiB": 317.9961,
+      "Active(file)_MiB": 2360.2969,
+      "Inactive(file)_MiB": 6275.6836,
+      "Unevictable_MiB": 324.3828,
+      "Mlocked_MiB": 0.2578,
+      "SwapTotal_MiB": 16165.9961,
+      "SwapFree_MiB": 15585.5469,
+      "Zswap_MiB": 0.0,
+      "Zswapped_MiB": 0.0,
+      "Dirty_MiB": 3.8516,
+      "Writeback_MiB": 0.0,
+      "AnonPages_MiB": 1882.8828,
+      "Mapped_MiB": 801.4102,
+      "Shmem_MiB": 449.4219,
+      "KReclaimable_MiB": 210.1836,
+      "Slab_MiB": 388.5352,
+      "SReclaimable_MiB": 210.1836,
+      "SUnreclaim_MiB": 178.3516,
+      "KernelStack_MiB": 16.0625,
+      "PageTables_MiB": 53.5273,
+      "SecPageTables_MiB": 3.3945,
+      "NFS_Unstable_MiB": 0.0,
+      "Bounce_MiB": 0.0,
+      "WritebackTmp_MiB": 0.0,
+      "CommitLimit_MiB": 24055.418,
+      "Committed_AS_MiB": 17258.5547,
+      "VmallocTotal_MiB": 33554431.999,
+      "VmallocUsed_MiB": 142.2227,
+      "VmallocChunk_MiB": 0.0,
+      "Percpu_MiB": 7.875,
+      "HardwareCorrupted_MiB": 0.0,
+      "AnonHugePages_MiB": 280.0,
+      "ShmemHugePages_MiB": 340.0,
+      "ShmemPmdMapped_MiB": 0.0,
+      "FileHugePages_MiB": 242.0,
+      "FilePmdMapped_MiB": 168.0,
+      "CmaTotal_MiB": 0.0,
+      "CmaFree_MiB": 0.0,
+      "Unaccepted_MiB": 0.0,
+      "Balloon_MiB": 0.0,
+      "GPUActive_MiB": 0.0,
+      "GPUReclaim_MiB": 0.0,
+      "HugePages_Total_MiB": 0,
+      "HugePages_Free_MiB": 0,
+      "HugePages_Rsvd_MiB": 0,
+      "HugePages_Surp_MiB": 0,
+      "Hugepagesize_MiB": 2.0,
+      "Hugetlb_MiB": 0.0,
+      "DirectMap4k_MiB": 2893.6875,
+      "DirectMap2M_MiB": 13274.0,
+      "DirectMap1G_MiB": 0.0
+    },
+    "vmstat": {
+      "pgsteal_kswapd": 45217125,
+      "pgsteal_direct": 1448412,
+      "pgscan_kswapd": 52586319,
+      "pgscan_direct": 6612897,
+      "pswpin": 194212,
+      "pswpout": 439949,
+      "pgfault": 209361001,
+      "pgmajfault": 247630,
+      "compact_stall": 115634
+    },
+    "psi": {
+      "some": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 76761729
+      },
+      "full": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 74964492
+      }
+    },
+    "swap_delta_since_previous_sample_MiB": {
+      "in": 0.0,
+      "out": 0.0
+    },
+    "swap_rolling_10s_MiB": {
+      "in": 0.0078,
+      "out": 0.0
+    },
+    "cpu": {
+      "utilization_percent": 25.362,
+      "memory_utilization_percent": 21.367
+    },
+    "self_process": {
+      "status": {
+        "VmSize": "476696 kB",
+        "VmHWM": "53600 kB",
+        "VmRSS": "38180 kB",
+        "Threads": "9",
+        "minor_faults": 8521,
+        "major_faults": 1
+      },
+      "smaps_rollup_MiB": {
+        "Rss": 37.285,
+        "Pss": 27.497,
+        "Pss_Anon": 17.113,
+        "Pss_File": 10.384,
+        "Private_Clean": 9.672,
+        "Private_Dirty": 17.113,
+        "Anonymous": 17.113,
+        "Swap": 0.0
+      }
+    },
+    "top_processes": null
+  },
+  "pre_allocation_snapshot": {
+    "phase": "phase_b",
+    "label": "before_allocation",
+    "time": {
+      "unix": 1796926603.8877907,
+      "utc": "2026-12-10T18:16:43.887794+00:00",
+      "local": "2026-12-10T13:16:43.887821-05:00"
+    },
+    "meminfo": {
+      "MemTotal_MiB": 15778.8438,
+      "MemFree_MiB": 3986.8984,
+      "MemAvailable_MiB": 12399.7656,
+      "Buffers_MiB": 162.6367,
+      "Cached_MiB": 8922.5859,
+      "SwapCached_MiB": 94.7461,
+      "Active_MiB": 4091.2227,
+      "Inactive_MiB": 6593.6797,
+      "Active(anon)_MiB": 1730.9258,
+      "Inactive(anon)_MiB": 317.9961,
+      "Active(file)_MiB": 2360.2969,
+      "Inactive(file)_MiB": 6275.6836,
+      "Unevictable_MiB": 324.3828,
+      "Mlocked_MiB": 0.2578,
+      "SwapTotal_MiB": 16165.9961,
+      "SwapFree_MiB": 15585.5469,
+      "Zswap_MiB": 0.0,
+      "Zswapped_MiB": 0.0,
+      "Dirty_MiB": 3.8516,
+      "Writeback_MiB": 0.0,
+      "AnonPages_MiB": 1887.1992,
+      "Mapped_MiB": 801.4102,
+      "Shmem_MiB": 449.4219,
+      "KReclaimable_MiB": 210.1836,
+      "Slab_MiB": 388.5352,
+      "SReclaimable_MiB": 210.1836,
+      "SUnreclaim_MiB": 178.3516,
+      "KernelStack_MiB": 16.0625,
+      "PageTables_MiB": 53.5273,
+      "SecPageTables_MiB": 3.3945,
+      "NFS_Unstable_MiB": 0.0,
+      "Bounce_MiB": 0.0,
+      "WritebackTmp_MiB": 0.0,
+      "CommitLimit_MiB": 24055.418,
+      "Committed_AS_MiB": 17261.5391,
+      "VmallocTotal_MiB": 33554431.999,
+      "VmallocUsed_MiB": 142.2227,
+      "VmallocChunk_MiB": 0.0,
+      "Percpu_MiB": 7.875,
+      "HardwareCorrupted_MiB": 0.0,
+      "AnonHugePages_MiB": 280.0,
+      "ShmemHugePages_MiB": 340.0,
+      "ShmemPmdMapped_MiB": 0.0,
+      "FileHugePages_MiB": 242.0,
+      "FilePmdMapped_MiB": 168.0,
+      "CmaTotal_MiB": 0.0,
+      "CmaFree_MiB": 0.0,
+      "Unaccepted_MiB": 0.0,
+      "Balloon_MiB": 0.0,
+      "GPUActive_MiB": 0.0,
+      "GPUReclaim_MiB": 0.0,
+      "HugePages_Total_MiB": 0,
+      "HugePages_Free_MiB": 0,
+      "HugePages_Rsvd_MiB": 0,
+      "HugePages_Surp_MiB": 0,
+      "Hugepagesize_MiB": 2.0,
+      "Hugetlb_MiB": 0.0,
+      "DirectMap4k_MiB": 2893.6875,
+      "DirectMap2M_MiB": 13274.0,
+      "DirectMap1G_MiB": 0.0
+    },
+    "vmstat": {
+      "pgsteal_kswapd": 45217125,
+      "pgsteal_direct": 1448412,
+      "pgscan_kswapd": 52586319,
+      "pgscan_direct": 6612897,
+      "pswpin": 194212,
+      "pswpout": 439949,
+      "pgfault": 209362154,
+      "pgmajfault": 247630,
+      "compact_stall": 115634
+    },
+    "psi": {
+      "some": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 76761729
+      },
+      "full": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 74964492
+      }
+    },
+    "cpu": {
+      "counters": {
+        "total": 26259052,
+        "idle": 22494182
+      },
+      "memory_utilization_percent": 21.415
+    },
+    "self_process": {
+      "status": {
+        "VmSize": "480776 kB",
+        "VmHWM": "53600 kB",
+        "VmRSS": "42872 kB",
+        "Threads": "8",
+        "minor_faults": 9666,
+        "major_faults": 1
+      },
+      "smaps_rollup_MiB": {
+        "Rss": 41.867,
+        "Pss": 31.962,
+        "Pss_Anon": 21.574,
+        "Pss_File": 10.388,
+        "Private_Clean": 9.672,
+        "Private_Dirty": 21.574,
+        "Anonymous": 21.574,
+        "Swap": 0.0
+      }
+    },
+    "top_processes": [
+      {
+        "pid": 358531,
+        "ppid": 355059,
+        "rss_MiB": 620.21,
+        "mem_pct": 3.9,
+        "cpu_pct": 24.6,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-thr",
+        "pss_MiB": 503.41
+      },
+      {
+        "pid": 355041,
+        "ppid": 1,
+        "rss_MiB": 339.04,
+        "mem_pct": 2.1,
+        "cpu_pct": 1.5,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --window-size=800,600 https://chatgpt.com/c/6b1ace80-a8ac-83e9-a5b6-069edc78a58d",
+        "pss_MiB": 193.22
+      },
+      {
+        "pid": 358435,
+        "ppid": 355059,
+        "rss_MiB": 292.93,
+        "mem_pct": 1.8,
+        "cpu_pct": 0.7,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-thr",
+        "pss_MiB": 184.43
+      },
+      {
+        "pid": 438060,
+        "ppid": 437966,
+        "rss_MiB": 291.73,
+        "mem_pct": 1.8,
+        "cpu_pct": 52.9,
+        "comm": "chat-on-steroid",
+        "args": "/opt/Chat On Steroids/chat-on-steroids --type=renderer --enable-crash-reporter=20ed3380-e454-4734-b2a6-e70242dfec90,no_channel --user-data-dir=/home/kali/.config/chat-on-steroids --app-path=/opt/Chat On Steroids/resource",
+        "pss_MiB": 216.25
+      },
+      {
+        "pid": 437960,
+        "ppid": 437888,
+        "rss_MiB": 259.77,
+        "mem_pct": 1.6,
+        "cpu_pct": 1.9,
+        "comm": "chat-on-steroid",
+        "args": "/opt/Chat On Steroids/chat-on-steroids",
+        "pss_MiB": 151.69
+      },
+      {
+        "pid": 355099,
+        "ppid": 355056,
+        "rss_MiB": 204.83,
+        "mem_pct": 1.2,
+        "cpu_pct": 13.4,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=gpu-process --ozone-platform=x11 --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --gpu-preferences=YAAAAAAA",
+        "pss_MiB": 103.04
+      },
+      {
+        "pid": 438023,
+        "ppid": 437963,
+        "rss_MiB": 188.11,
+        "mem_pct": 1.1,
+        "cpu_pct": 61.1,
+        "comm": "chat-on-steroid",
+        "args": "/opt/Chat On Steroids/chat-on-steroids --type=gpu-process --gpu-recent-crash-count=0 --ozone-platform=x11 --enable-crash-reporter=20ed3380-e454-4734-b2a6-e70242dfec90,no_channel --user-data-dir=/home/kali/.config/chat-on",
+        "pss_MiB": 90.52
+      },
+      {
+        "pid": 393571,
+        "ppid": 355059,
+        "rss_MiB": 181.65,
+        "mem_pct": 1.1,
+        "cpu_pct": 0.2,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-thr",
+        "pss_MiB": 66.86
+      },
+      {
+        "pid": 1069,
+        "ppid": 1046,
+        "rss_MiB": 162.15,
+        "mem_pct": 1.0,
+        "cpu_pct": 7.9,
+        "comm": "Xorg",
+        "args": "/usr/lib/xorg/Xorg :0 -seat seat0 -auth /var/run/lightdm/root/:0 -nolisten tcp vt7 -novtswitch",
+        "pss_MiB": null
+      },
+      {
+        "pid": 355127,
+        "ppid": 355059,
+        "rss_MiB": 130.14,
+        "mem_pct": 0.8,
+        "cpu_pct": 0.0,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --top-chrome-webui --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-",
+        "pss_MiB": 38.88
+      },
+      {
+        "pid": 372267,
+        "ppid": 355059,
+        "rss_MiB": 119.04,
+        "mem_pct": 0.7,
+        "cpu_pct": 0.0,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-thr",
+        "pss_MiB": 44.68
+      },
+      {
+        "pid": 21572,
+        "ppid": 1965,
+        "rss_MiB": 110.67,
+        "mem_pct": 0.7,
+        "cpu_pct": 1.8,
+        "comm": "xfwm4",
+        "args": "xfwm4 --display :0.0 --sm-client-id 2c48d55fc-4c32-4a07-bfbb-efc5d2d8c67a",
+        "pss_MiB": 36.46
+      },
+      {
+        "pid": 361,
+        "ppid": 1,
+        "rss_MiB": 89.8,
+        "mem_pct": 0.5,
+        "cpu_pct": 0.0,
+        "comm": "systemd-journal",
+        "args": "/usr/lib/systemd/systemd-journald",
+        "pss_MiB": null
+      },
+      {
+        "pid": 355226,
+        "ppid": 355059,
+        "rss_MiB": 86.63,
+        "mem_pct": 0.5,
+        "cpu_pct": 0.4,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-thr",
+        "pss_MiB": 24.83
+      },
+      {
+        "pid": 355101,
+        "ppid": 355041,
+        "rss_MiB": 85.34,
+        "mem_pct": 0.5,
+        "cpu_pct": 0.6,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686",
+        "pss_MiB": 28.8
+      }
+    ],
+    "gpu": {
+      "returncode": 0,
+      "raw": "NVIDIA GeForce RTX 3050 Laptop GPU, 4096, 8, 3891, 0",
+      "error": ""
+    }
+  },
+  "post_release_snapshot": {
+    "phase": "phase_b",
+    "label": "after_release",
+    "time": {
+      "unix": 1796926637.4338362,
+      "utc": "2026-12-10T18:17:17.433838+00:00",
+      "local": "2026-12-10T13:17:17.433854-05:00"
+    },
+    "meminfo": {
+      "MemTotal_MiB": 15778.8438,
+      "MemFree_MiB": 4018.418,
+      "MemAvailable_MiB": 12418.1641,
+      "Buffers_MiB": 162.7227,
+      "Cached_MiB": 8900.293,
+      "SwapCached_MiB": 94.5898,
+      "Active_MiB": 4104.6836,
+      "Inactive_MiB": 6585.1914,
+      "Active(anon)_MiB": 1744.2812,
+      "Inactive(anon)_MiB": 310.5273,
+      "Active(file)_MiB": 2360.4023,
+      "Inactive(file)_MiB": 6274.6641,
+      "Unevictable_MiB": 306.3047,
+      "Mlocked_MiB": 0.2578,
+      "SwapTotal_MiB": 16165.9961,
+      "SwapFree_MiB": 15585.6562,
+      "Zswap_MiB": 0.0,
+      "Zswapped_MiB": 0.0,
+      "Dirty_MiB": 24.6523,
+      "Writeback_MiB": 0.0,
+      "AnonPages_MiB": 1896.0547,
+      "Mapped_MiB": 798.043,
+      "Shmem_MiB": 428.125,
+      "KReclaimable_MiB": 209.7734,
+      "Slab_MiB": 388.1172,
+      "SReclaimable_MiB": 209.7734,
+      "SUnreclaim_MiB": 178.3438,
+      "KernelStack_MiB": 16.0312,
+      "PageTables_MiB": 53.7617,
+      "SecPageTables_MiB": 3.3945,
+      "NFS_Unstable_MiB": 0.0,
+      "Bounce_MiB": 0.0,
+      "WritebackTmp_MiB": 0.0,
+      "CommitLimit_MiB": 24055.418,
+      "Committed_AS_MiB": 17257.3867,
+      "VmallocTotal_MiB": 33554431.999,
+      "VmallocUsed_MiB": 142.2227,
+      "VmallocChunk_MiB": 0.0,
+      "Percpu_MiB": 7.875,
+      "HardwareCorrupted_MiB": 0.0,
+      "AnonHugePages_MiB": 280.0,
+      "ShmemHugePages_MiB": 318.0,
+      "ShmemPmdMapped_MiB": 0.0,
+      "FileHugePages_MiB": 242.0,
+      "FilePmdMapped_MiB": 168.0,
+      "CmaTotal_MiB": 0.0,
+      "CmaFree_MiB": 0.0,
+      "Unaccepted_MiB": 0.0,
+      "Balloon_MiB": 0.0,
+      "GPUActive_MiB": 0.0,
+      "GPUReclaim_MiB": 0.0,
+      "HugePages_Total_MiB": 0,
+      "HugePages_Free_MiB": 0,
+      "HugePages_Rsvd_MiB": 0,
+      "HugePages_Surp_MiB": 0,
+      "Hugepagesize_MiB": 2.0,
+      "Hugetlb_MiB": 0.0,
+      "DirectMap4k_MiB": 2895.6875,
+      "DirectMap2M_MiB": 13272.0,
+      "DirectMap1G_MiB": 0.0
+    },
+    "vmstat": {
+      "pgsteal_kswapd": 45217125,
+      "pgsteal_direct": 1448779,
+      "pgscan_kswapd": 52586319,
+      "pgscan_direct": 6613266,
+      "pswpin": 194214,
+      "pswpout": 439949,
+      "pgfault": 209496406,
+      "pgmajfault": 247644,
+      "compact_stall": 115950
+    },
+    "psi": {
+      "some": {
+        "avg10": 0.05,
+        "avg60": 0.11,
+        "avg300": 0.03,
+        "total": 76884148
+      },
+      "full": {
+        "avg10": 0.05,
+        "avg60": 0.11,
+        "avg300": 0.03,
+        "total": 75086911
+      }
+    },
+    "cpu": {
+      "counters": {
+        "total": 26286628,
+        "idle": 22512949
+      },
+      "memory_utilization_percent": 21.299
+    },
+    "self_process": {
+      "status": {
+        "VmSize": "480776 kB",
+        "VmHWM": "3767348 kB",
+        "VmRSS": "43112 kB",
+        "Threads": "8",
+        "minor_faults": 29044,
+        "major_faults": 1
+      },
+      "smaps_rollup_MiB": {
+        "Rss": 42.102,
+        "Pss": 32.196,
+        "Pss_Anon": 21.809,
+        "Pss_File": 10.388,
+        "Private_Clean": 9.672,
+        "Private_Dirty": 21.809,
+        "Anonymous": 21.809,
+        "Swap": 0.0
+      }
+    },
+    "top_processes": [
+      {
+        "pid": 358531,
+        "ppid": 355059,
+        "rss_MiB": 608.75,
+        "mem_pct": 3.8,
+        "cpu_pct": 24.7,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-thr",
+        "pss_MiB": 491.94
+      },
+      {
+        "pid": 355041,
+        "ppid": 1,
+        "rss_MiB": 339.05,
+        "mem_pct": 2.1,
+        "cpu_pct": 1.5,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --window-size=800,600 https://chatgpt.com/c/6b1ace80-a8ac-83e9-a5b6-069edc78a58d",
+        "pss_MiB": 193.23
+      },
+      {
+        "pid": 438060,
+        "ppid": 437966,
+        "rss_MiB": 308.1,
+        "mem_pct": 1.9,
+        "cpu_pct": 53.1,
+        "comm": "chat-on-steroid",
+        "args": "/opt/Chat On Steroids/chat-on-steroids --type=renderer --enable-crash-reporter=20ed3380-e454-4734-b2a6-e70242dfec90,no_channel --user-data-dir=/home/kali/.config/chat-on-steroids --app-path=/opt/Chat On Steroids/resource",
+        "pss_MiB": 232.64
+      },
+      {
+        "pid": 358435,
+        "ppid": 355059,
+        "rss_MiB": 294.65,
+        "mem_pct": 1.8,
+        "cpu_pct": 0.7,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-thr",
+        "pss_MiB": 186.15
+      },
+      {
+        "pid": 437960,
+        "ppid": 437888,
+        "rss_MiB": 257.12,
+        "mem_pct": 1.6,
+        "cpu_pct": 1.8,
+        "comm": "chat-on-steroid",
+        "args": "/opt/Chat On Steroids/chat-on-steroids",
+        "pss_MiB": 150.91
+      },
+      {
+        "pid": 355099,
+        "ppid": 355056,
+        "rss_MiB": 204.93,
+        "mem_pct": 1.2,
+        "cpu_pct": 13.6,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=gpu-process --ozone-platform=x11 --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --gpu-preferences=YAAAAAAA",
+        "pss_MiB": 103.15
+      },
+      {
+        "pid": 438023,
+        "ppid": 437963,
+        "rss_MiB": 188.06,
+        "mem_pct": 1.1,
+        "cpu_pct": 61.7,
+        "comm": "chat-on-steroid",
+        "args": "/opt/Chat On Steroids/chat-on-steroids --type=gpu-process --gpu-recent-crash-count=0 --ozone-platform=x11 --enable-crash-reporter=20ed3380-e454-4734-b2a6-e70242dfec90,no_channel --user-data-dir=/home/kali/.config/chat-on",
+        "pss_MiB": 90.42
+      },
+      {
+        "pid": 393571,
+        "ppid": 355059,
+        "rss_MiB": 181.65,
+        "mem_pct": 1.1,
+        "cpu_pct": 0.2,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-thr",
+        "pss_MiB": 66.86
+      },
+      {
+        "pid": 1069,
+        "ppid": 1046,
+        "rss_MiB": 162.15,
+        "mem_pct": 1.0,
+        "cpu_pct": 7.9,
+        "comm": "Xorg",
+        "args": "/usr/lib/xorg/Xorg :0 -seat seat0 -auth /var/run/lightdm/root/:0 -nolisten tcp vt7 -novtswitch",
+        "pss_MiB": null
+      },
+      {
+        "pid": 355127,
+        "ppid": 355059,
+        "rss_MiB": 130.14,
+        "mem_pct": 0.8,
+        "cpu_pct": 0.0,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --top-chrome-webui --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-",
+        "pss_MiB": 38.88
+      },
+      {
+        "pid": 372267,
+        "ppid": 355059,
+        "rss_MiB": 119.04,
+        "mem_pct": 0.7,
+        "cpu_pct": 0.0,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-thr",
+        "pss_MiB": 44.68
+      },
+      {
+        "pid": 21572,
+        "ppid": 1965,
+        "rss_MiB": 110.67,
+        "mem_pct": 0.7,
+        "cpu_pct": 1.8,
+        "comm": "xfwm4",
+        "args": "xfwm4 --display :0.0 --sm-client-id 2c48d55fc-4c32-4a07-bfbb-efc5d2d8c67a",
+        "pss_MiB": 36.46
+      },
+      {
+        "pid": 361,
+        "ppid": 1,
+        "rss_MiB": 89.84,
+        "mem_pct": 0.5,
+        "cpu_pct": 0.0,
+        "comm": "systemd-journal",
+        "args": "/usr/lib/systemd/systemd-journald",
+        "pss_MiB": null
+      },
+      {
+        "pid": 355226,
+        "ppid": 355059,
+        "rss_MiB": 86.63,
+        "mem_pct": 0.5,
+        "cpu_pct": 0.4,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686, --change-stack-guard-on-fork=enable --ozone-platform=x11 --lang=en-US --num-raster-thr",
+        "pss_MiB": 24.83
+      },
+      {
+        "pid": 355101,
+        "ppid": 355041,
+        "rss_MiB": 85.31,
+        "mem_pct": 0.5,
+        "cpu_pct": 0.6,
+        "comm": "chrome",
+        "args": "/opt/google/chrome/chrome --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --crashpad-handler-pid=355048 --enable-crash-reporter=355bab50-2758-4dc0-ab56-61a109cfd686",
+        "pss_MiB": 28.76
+      }
+    ],
+    "gpu": {
+      "returncode": 0,
+      "raw": "NVIDIA GeForce RTX 3050 Laptop GPU, 4096, 8, 3891, 0",
+      "error": ""
+    }
+  }
+}

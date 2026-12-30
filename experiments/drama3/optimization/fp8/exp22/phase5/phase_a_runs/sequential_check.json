@@ -1,0 +1,7 @@
+{
+  "same_instance_sequential_supported": false,
+  "first_call_frames": 29,
+  "cache_resident_after_first_generate": 0,
+  "second_call_exception": "OSError: [Errno 9] Bad file descriptor",
+  "architectural_cause": "PromotedDrama3Engine.generate() destroys per-model state (`del state, self.lm_head_cand, self.codebook_embeddings_gpu, self.codebook_embeddings_cpu`) and invokes `self.close()`, which shuts down io executor threads, clears GPU/pinned pools, closes fds, and calls `vram_cache.release()`. Sequential prompts therefore require fresh instances/subprocesses and always start with a reset cache."
+}

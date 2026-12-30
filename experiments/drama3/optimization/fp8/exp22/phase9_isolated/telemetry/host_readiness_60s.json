@@ -1,0 +1,696 @@
+{
+  "cpu_scheduling_verified": {
+    "torch_num_threads": 4,
+    "torch_num_interop_threads": 1,
+    "sched_affinity": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "browser_processes_present": [],
+  "total_60s_pswpout": 0,
+  "total_60s_pgsteal_kswapd": 0,
+  "min_MemAvailable_MiB": 12436.36,
+  "max_MemAvailable_MiB": 12529.49,
+  "MemAvailable_spread_MiB": 93.13,
+  "mean_cpu_util_pct": 7.96,
+  "max_gpu_util_pct": 0.0,
+  "mean_nvme_read_mbs": 0.108,
+  "host_ready": true,
+  "samples_5s": [
+    {
+      "sample_idx": 1,
+      "elapsed_s": 5.05,
+      "MemAvailable_MiB": 12453.26,
+      "SwapUsed_MiB": 3197.27,
+      "pswpin_delta": 0,
+      "pswpout_delta": 0,
+      "pgmajfault_delta": 9,
+      "pgsteal_kswapd_delta": 0,
+      "cpu_util_pct": 11.04,
+      "cpu_freq_mhz_mean": 2378.8,
+      "load_1m": 1.31,
+      "gpu_util_pct": 0.0,
+      "gpu_temp_c": 39.0,
+      "gpu_sm_clock_mhz": 210.0,
+      "nvme_read_mbs": 0.03,
+      "nvme_write_mbs": 0.013,
+      "top_kali_rss": [
+        {
+          "pid": 919994,
+          "rss_mib": 432.9,
+          "cpu_pct": 29.1,
+          "comm": "python"
+        },
+        {
+          "pid": 218546,
+          "rss_mib": 389.5,
+          "cpu_pct": 0.5,
+          "comm": "agy"
+        },
+        {
+          "pid": 218565,
+          "rss_mib": 322.3,
+          "cpu_pct": 12.9,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218078,
+          "rss_mib": 312.4,
+          "cpu_pct": 2.1,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 217967,
+          "rss_mib": 181.0,
+          "cpu_pct": 0.5,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218223,
+          "rss_mib": 170.1,
+          "cpu_pct": 0.3,
+          "comm": "antigravity-ide"
+        }
+      ]
+    },
+    {
+      "sample_idx": 2,
+      "elapsed_s": 10.11,
+      "MemAvailable_MiB": 12470.55,
+      "SwapUsed_MiB": 3197.27,
+      "pswpin_delta": 2,
+      "pswpout_delta": 0,
+      "pgmajfault_delta": 6,
+      "pgsteal_kswapd_delta": 0,
+      "cpu_util_pct": 12.47,
+      "cpu_freq_mhz_mean": 2077.0,
+      "load_1m": 1.28,
+      "gpu_util_pct": 0.0,
+      "gpu_temp_c": 39.0,
+      "gpu_sm_clock_mhz": 210.0,
+      "nvme_read_mbs": 0.006,
+      "nvme_write_mbs": 0.041,
+      "top_kali_rss": [
+        {
+          "pid": 919994,
+          "rss_mib": 433.0,
+          "cpu_pct": 16.6,
+          "comm": "python"
+        },
+        {
+          "pid": 218546,
+          "rss_mib": 373.1,
+          "cpu_pct": 0.5,
+          "comm": "agy"
+        },
+        {
+          "pid": 218565,
+          "rss_mib": 320.7,
+          "cpu_pct": 13.0,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218078,
+          "rss_mib": 312.1,
+          "cpu_pct": 2.1,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 217967,
+          "rss_mib": 181.0,
+          "cpu_pct": 0.5,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218223,
+          "rss_mib": 170.3,
+          "cpu_pct": 0.3,
+          "comm": "antigravity-ide"
+        }
+      ]
+    },
+    {
+      "sample_idx": 3,
+      "elapsed_s": 15.18,
+      "MemAvailable_MiB": 12436.36,
+      "SwapUsed_MiB": 3196.98,
+      "pswpin_delta": 329,
+      "pswpout_delta": 0,
+      "pgmajfault_delta": 309,
+      "pgsteal_kswapd_delta": 0,
+      "cpu_util_pct": 14.76,
+      "cpu_freq_mhz_mean": 3188.3,
+      "load_1m": 1.26,
+      "gpu_util_pct": 0.0,
+      "gpu_temp_c": 39.0,
+      "gpu_sm_clock_mhz": 210.0,
+      "nvme_read_mbs": 1.066,
+      "nvme_write_mbs": 0.084,
+      "top_kali_rss": [
+        {
+          "pid": 919994,
+          "rss_mib": 433.0,
+          "cpu_pct": 11.6,
+          "comm": "python"
+        },
+        {
+          "pid": 218546,
+          "rss_mib": 375.6,
+          "cpu_pct": 0.5,
+          "comm": "agy"
+        },
+        {
+          "pid": 218565,
+          "rss_mib": 322.1,
+          "cpu_pct": 13.0,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218078,
+          "rss_mib": 321.0,
+          "cpu_pct": 2.1,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 217967,
+          "rss_mib": 185.8,
+          "cpu_pct": 0.5,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218223,
+          "rss_mib": 174.6,
+          "cpu_pct": 0.3,
+          "comm": "antigravity-ide"
+        }
+      ]
+    },
+    {
+      "sample_idx": 4,
+      "elapsed_s": 20.24,
+      "MemAvailable_MiB": 12498.96,
+      "SwapUsed_MiB": 3196.97,
+      "pswpin_delta": 2,
+      "pswpout_delta": 0,
+      "pgmajfault_delta": 14,
+      "pgsteal_kswapd_delta": 0,
+      "cpu_util_pct": 6.02,
+      "cpu_freq_mhz_mean": 1992.6,
+      "load_1m": 1.32,
+      "gpu_util_pct": 0.0,
+      "gpu_temp_c": 39.0,
+      "gpu_sm_clock_mhz": 210.0,
+      "nvme_read_mbs": 0.079,
+      "nvme_write_mbs": 0.011,
+      "top_kali_rss": [
+        {
+          "pid": 919994,
+          "rss_mib": 433.0,
+          "cpu_pct": 8.9,
+          "comm": "python"
+        },
+        {
+          "pid": 218546,
+          "rss_mib": 375.6,
+          "cpu_pct": 0.5,
+          "comm": "agy"
+        },
+        {
+          "pid": 218565,
+          "rss_mib": 320.8,
+          "cpu_pct": 13.0,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218078,
+          "rss_mib": 314.4,
+          "cpu_pct": 2.1,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 217967,
+          "rss_mib": 184.0,
+          "cpu_pct": 0.5,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218223,
+          "rss_mib": 173.5,
+          "cpu_pct": 0.3,
+          "comm": "antigravity-ide"
+        }
+      ]
+    },
+    {
+      "sample_idx": 5,
+      "elapsed_s": 25.3,
+      "MemAvailable_MiB": 12513.5,
+      "SwapUsed_MiB": 3196.75,
+      "pswpin_delta": 19,
+      "pswpout_delta": 0,
+      "pgmajfault_delta": 3,
+      "pgsteal_kswapd_delta": 0,
+      "cpu_util_pct": 6.63,
+      "cpu_freq_mhz_mean": 812.2,
+      "load_1m": 1.21,
+      "gpu_util_pct": 0.0,
+      "gpu_temp_c": 39.0,
+      "gpu_sm_clock_mhz": 210.0,
+      "nvme_read_mbs": 0.015,
+      "nvme_write_mbs": 0.257,
+      "top_kali_rss": [
+        {
+          "pid": 919994,
+          "rss_mib": 433.0,
+          "cpu_pct": 7.2,
+          "comm": "python"
+        },
+        {
+          "pid": 218546,
+          "rss_mib": 375.6,
+          "cpu_pct": 0.5,
+          "comm": "agy"
+        },
+        {
+          "pid": 218565,
+          "rss_mib": 319.5,
+          "cpu_pct": 13.0,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218078,
+          "rss_mib": 314.8,
+          "cpu_pct": 2.1,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 217967,
+          "rss_mib": 184.1,
+          "cpu_pct": 0.5,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218223,
+          "rss_mib": 173.6,
+          "cpu_pct": 0.3,
+          "comm": "antigravity-ide"
+        }
+      ]
+    },
+    {
+      "sample_idx": 6,
+      "elapsed_s": 30.37,
+      "MemAvailable_MiB": 12517.98,
+      "SwapUsed_MiB": 3196.75,
+      "pswpin_delta": 17,
+      "pswpout_delta": 0,
+      "pgmajfault_delta": 9,
+      "pgsteal_kswapd_delta": 0,
+      "cpu_util_pct": 6.27,
+      "cpu_freq_mhz_mean": 2940.0,
+      "load_1m": 1.19,
+      "gpu_util_pct": 0.0,
+      "gpu_temp_c": 39.0,
+      "gpu_sm_clock_mhz": 210.0,
+      "nvme_read_mbs": 0.016,
+      "nvme_write_mbs": 1.916,
+      "top_kali_rss": [
+        {
+          "pid": 919994,
+          "rss_mib": 433.0,
+          "cpu_pct": 6.1,
+          "comm": "python"
+        },
+        {
+          "pid": 218546,
+          "rss_mib": 375.6,
+          "cpu_pct": 0.5,
+          "comm": "agy"
+        },
+        {
+          "pid": 218565,
+          "rss_mib": 319.5,
+          "cpu_pct": 13.0,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218078,
+          "rss_mib": 315.4,
+          "cpu_pct": 2.1,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 217967,
+          "rss_mib": 184.1,
+          "cpu_pct": 0.5,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218223,
+          "rss_mib": 173.6,
+          "cpu_pct": 0.3,
+          "comm": "antigravity-ide"
+        }
+      ]
+    },
+    {
+      "sample_idx": 7,
+      "elapsed_s": 35.43,
+      "MemAvailable_MiB": 12515.35,
+      "SwapUsed_MiB": 3196.75,
+      "pswpin_delta": 12,
+      "pswpout_delta": 0,
+      "pgmajfault_delta": 4,
+      "pgsteal_kswapd_delta": 0,
+      "cpu_util_pct": 6.16,
+      "cpu_freq_mhz_mean": 3073.3,
+      "load_1m": 1.18,
+      "gpu_util_pct": 0.0,
+      "gpu_temp_c": 39.0,
+      "gpu_sm_clock_mhz": 210.0,
+      "nvme_read_mbs": 0.062,
+      "nvme_write_mbs": 0.07,
+      "top_kali_rss": [
+        {
+          "pid": 919994,
+          "rss_mib": 433.0,
+          "cpu_pct": 5.2,
+          "comm": "python"
+        },
+        {
+          "pid": 218546,
+          "rss_mib": 376.0,
+          "cpu_pct": 0.5,
+          "comm": "agy"
+        },
+        {
+          "pid": 218565,
+          "rss_mib": 319.4,
+          "cpu_pct": 13.0,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218078,
+          "rss_mib": 315.9,
+          "cpu_pct": 2.1,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 217967,
+          "rss_mib": 184.2,
+          "cpu_pct": 0.5,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218223,
+          "rss_mib": 173.7,
+          "cpu_pct": 0.3,
+          "comm": "antigravity-ide"
+        }
+      ]
+    },
+    {
+      "sample_idx": 8,
+      "elapsed_s": 40.49,
+      "MemAvailable_MiB": 12523.0,
+      "SwapUsed_MiB": 3196.75,
+      "pswpin_delta": 5,
+      "pswpout_delta": 0,
+      "pgmajfault_delta": 9,
+      "pgsteal_kswapd_delta": 0,
+      "cpu_util_pct": 6.91,
+      "cpu_freq_mhz_mean": 954.1,
+      "load_1m": 1.08,
+      "gpu_util_pct": 0.0,
+      "gpu_temp_c": 39.0,
+      "gpu_sm_clock_mhz": 210.0,
+      "nvme_read_mbs": 0.009,
+      "nvme_write_mbs": 0.014,
+      "top_kali_rss": [
+        {
+          "pid": 919994,
+          "rss_mib": 433.0,
+          "cpu_pct": 4.6,
+          "comm": "python"
+        },
+        {
+          "pid": 218546,
+          "rss_mib": 376.0,
+          "cpu_pct": 0.5,
+          "comm": "agy"
+        },
+        {
+          "pid": 218565,
+          "rss_mib": 319.4,
+          "cpu_pct": 13.0,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218078,
+          "rss_mib": 316.3,
+          "cpu_pct": 2.1,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 217967,
+          "rss_mib": 184.2,
+          "cpu_pct": 0.5,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218223,
+          "rss_mib": 173.7,
+          "cpu_pct": 0.3,
+          "comm": "antigravity-ide"
+        }
+      ]
+    },
+    {
+      "sample_idx": 9,
+      "elapsed_s": 45.56,
+      "MemAvailable_MiB": 12529.49,
+      "SwapUsed_MiB": 3196.75,
+      "pswpin_delta": 1,
+      "pswpout_delta": 0,
+      "pgmajfault_delta": 5,
+      "pgsteal_kswapd_delta": 0,
+      "cpu_util_pct": 6.13,
+      "cpu_freq_mhz_mean": 2877.8,
+      "load_1m": 1.08,
+      "gpu_util_pct": 0.0,
+      "gpu_temp_c": 39.0,
+      "gpu_sm_clock_mhz": 210.0,
+      "nvme_read_mbs": 0.003,
+      "nvme_write_mbs": 0.673,
+      "top_kali_rss": [
+        {
+          "pid": 919994,
+          "rss_mib": 433.0,
+          "cpu_pct": 4.1,
+          "comm": "python"
+        },
+        {
+          "pid": 218546,
+          "rss_mib": 375.9,
+          "cpu_pct": 0.5,
+          "comm": "agy"
+        },
+        {
+          "pid": 218565,
+          "rss_mib": 319.4,
+          "cpu_pct": 13.0,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218078,
+          "rss_mib": 315.5,
+          "cpu_pct": 2.1,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 217967,
+          "rss_mib": 184.3,
+          "cpu_pct": 0.5,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218223,
+          "rss_mib": 173.7,
+          "cpu_pct": 0.3,
+          "comm": "antigravity-ide"
+        }
+      ]
+    },
+    {
+      "sample_idx": 10,
+      "elapsed_s": 50.63,
+      "MemAvailable_MiB": 12524.95,
+      "SwapUsed_MiB": 3196.75,
+      "pswpin_delta": 0,
+      "pswpout_delta": 0,
+      "pgmajfault_delta": 7,
+      "pgsteal_kswapd_delta": 0,
+      "cpu_util_pct": 6.47,
+      "cpu_freq_mhz_mean": 2633.1,
+      "load_1m": 1.07,
+      "gpu_util_pct": 0.0,
+      "gpu_temp_c": 39.0,
+      "gpu_sm_clock_mhz": 210.0,
+      "nvme_read_mbs": 0.004,
+      "nvme_write_mbs": 0.028,
+      "top_kali_rss": [
+        {
+          "pid": 919994,
+          "rss_mib": 433.0,
+          "cpu_pct": 3.7,
+          "comm": "python"
+        },
+        {
+          "pid": 218546,
+          "rss_mib": 375.9,
+          "cpu_pct": 0.5,
+          "comm": "agy"
+        },
+        {
+          "pid": 218565,
+          "rss_mib": 319.4,
+          "cpu_pct": 13.0,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218078,
+          "rss_mib": 313.9,
+          "cpu_pct": 2.1,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 217967,
+          "rss_mib": 184.3,
+          "cpu_pct": 0.5,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218223,
+          "rss_mib": 173.7,
+          "cpu_pct": 0.3,
+          "comm": "antigravity-ide"
+        }
+      ]
+    },
+    {
+      "sample_idx": 11,
+      "elapsed_s": 55.69,
+      "MemAvailable_MiB": 12512.94,
+      "SwapUsed_MiB": 3196.7,
+      "pswpin_delta": 0,
+      "pswpout_delta": 0,
+      "pgmajfault_delta": 13,
+      "pgsteal_kswapd_delta": 0,
+      "cpu_util_pct": 6.29,
+      "cpu_freq_mhz_mean": 843.3,
+      "load_1m": 1.07,
+      "gpu_util_pct": 0.0,
+      "gpu_temp_c": 39.0,
+      "gpu_sm_clock_mhz": 210.0,
+      "nvme_read_mbs": 0.002,
+      "nvme_write_mbs": 0.164,
+      "top_kali_rss": [
+        {
+          "pid": 919994,
+          "rss_mib": 433.0,
+          "cpu_pct": 3.4,
+          "comm": "python"
+        },
+        {
+          "pid": 218546,
+          "rss_mib": 375.9,
+          "cpu_pct": 0.5,
+          "comm": "agy"
+        },
+        {
+          "pid": 218565,
+          "rss_mib": 319.4,
+          "cpu_pct": 13.0,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218078,
+          "rss_mib": 314.8,
+          "cpu_pct": 2.1,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 217967,
+          "rss_mib": 184.4,
+          "cpu_pct": 0.5,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218223,
+          "rss_mib": 173.4,
+          "cpu_pct": 0.3,
+          "comm": "antigravity-ide"
+        }
+      ]
+    },
+    {
+      "sample_idx": 12,
+      "elapsed_s": 60.75,
+      "MemAvailable_MiB": 12524.19,
+      "SwapUsed_MiB": 3196.7,
+      "pswpin_delta": 0,
+      "pswpout_delta": 0,
+      "pgmajfault_delta": 7,
+      "pgsteal_kswapd_delta": 0,
+      "cpu_util_pct": 6.34,
+      "cpu_freq_mhz_mean": 2111.9,
+      "load_1m": 1.06,
+      "gpu_util_pct": 0.0,
+      "gpu_temp_c": 39.0,
+      "gpu_sm_clock_mhz": 210.0,
+      "nvme_read_mbs": 0.005,
+      "nvme_write_mbs": 0.0,
+      "top_kali_rss": [
+        {
+          "pid": 919994,
+          "rss_mib": 433.0,
+          "cpu_pct": 3.1,
+          "comm": "python"
+        },
+        {
+          "pid": 218546,
+          "rss_mib": 375.9,
+          "cpu_pct": 0.5,
+          "comm": "agy"
+        },
+        {
+          "pid": 218565,
+          "rss_mib": 319.4,
+          "cpu_pct": 12.9,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218078,
+          "rss_mib": 314.5,
+          "cpu_pct": 2.1,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 217967,
+          "rss_mib": 184.4,
+          "cpu_pct": 0.5,
+          "comm": "antigravity-ide"
+        },
+        {
+          "pid": 218223,
+          "rss_mib": 173.4,
+          "cpu_pct": 0.3,
+          "comm": "antigravity-ide"
+        }
+      ]
+    }
+  ]
+}

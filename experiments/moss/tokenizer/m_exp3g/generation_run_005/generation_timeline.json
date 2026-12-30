@@ -1,0 +1,31 @@
+{
+  "created_at": {
+    "unix": 1797013527.1039414,
+    "utc": "2026-12-11T18:25:27.103948+00:00",
+    "local": "2026-12-11T13:25:27.103968-05:00"
+  },
+  "finished_at": {
+    "unix": 1797013598.0318196,
+    "utc": "2026-12-11T18:26:38.031820+00:00",
+    "local": "2026-12-11T13:26:38.031830-05:00"
+  },
+  "classification": "GENERATION_ABORTED",
+  "completed_steps": 0,
+  "generation_steps": [],
+  "milestones": {
+    "backbone_loaded": true,
+    "fp32_text_head_loaded": true,
+    "audio_heads_loaded_count": 32,
+    "embeddings_loaded": true,
+    "prefill_completed": true,
+    "first_audio_token_generated": false,
+    "generation_completed": false,
+    "tokenizer_v2_loaded": false,
+    "wav_decoded": false,
+    "wav_validated": false
+  },
+  "monitor_path": "memory_psi_monitor.jsonl",
+  "recovery_path": "recovery_monitor.json",
+  "guard_triggered": true,
+  "guard_name": "memory_psi_full_avg10"
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "run_id": "synthetic-D",
+  "fixture_id": "synthetic",
+  "hidden_state_index": 2,
+  "global_state_index": 2,
+  "status": "STARTED",
+  "started_at": {
+    "unix": 1796931989.9655378,
+    "utc": "2026-12-10T19:46:29.965540+00:00",
+    "local": "2026-12-10T14:46:29.965553-05:00"
+  }
+}

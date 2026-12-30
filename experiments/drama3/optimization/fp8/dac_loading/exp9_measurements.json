@@ -1,0 +1,498 @@
+{
+  "validation": {
+    "quantizer_decoder_param_count": 329,
+    "quantizer_decoder_buf_count": 2,
+    "param_bit_exact_count": 329,
+    "buf_bit_exact_count": 2,
+    "encoder_params_remaining_in_exp9": 0,
+    "encoder_bufs_remaining_in_exp9": 0,
+    "hello_waveform_shape": [
+      59392
+    ],
+    "hello_tensor_bit_exact": true,
+    "hello_max_abs_diff": 0.0,
+    "synth50_tensor_bit_exact": true,
+    "synth50_max_abs_diff": 0.0,
+    "hello_rms": 0.17887097597122192,
+    "hello_peak_abs": 0.778811514377594,
+    "hello_has_nan_or_inf": false,
+    "hello_duration_s": 1.3467573696145125,
+    "ref_wav_sha256": "4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092",
+    "exp9_wav_sha256": "4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092",
+    "wav_files_byte_identical": true,
+    "ref_codec_vram_allocated_mib": 1623.2119140625,
+    "exp9_codec_vram_allocated_mib": 1288.8271484375,
+    "vram_reduction_mib": 334.384765625,
+    "e2e_candidate_c_codebook_parity": "319/319",
+    "e2e_exp9_load_s": 0.9951034199984861,
+    "e2e_exp9_vocode_s": 0.12199604000124964,
+    "e2e_wav_sha256": "4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092",
+    "e2e_wav_matches_ref_byte_for_byte": true
+  },
+  "benchmarks": {
+    "cold_cache_pair": {
+      "ref": {
+        "mode": "ref",
+        "import_modules_s": 0.0037739709987363312,
+        "construct_meta_s": 3.2630370930019126,
+        "torch_load_mmap_s": 0.03149148499869625,
+        "filter_and_assign_s": 0.06915180199939641,
+        "materialize_freqs_s": 0.0,
+        "eval_fold_weight_norm_s": 0.07540510000035283,
+        "to_cuda_s": 0.8663869500014698,
+        "total_codec_load_s": 4.309246401000564,
+        "h2d_model_mib": 1613.066349029541,
+        "vocode_from_indices_s": 0.3599348720017588,
+        "nvme_read_mib": 81.36328125,
+        "nvme_reads": 728,
+        "rss_start_mib": 403.10546875,
+        "rss_post_load_mib": 660.0859375,
+        "peak_rss_mib": 1145.54296875,
+        "vram_load_alloc_mib": 1615.08056640625,
+        "vram_load_res_mib": 1624.0,
+        "peak_vram_alloc_mib": 1766.62109375,
+        "peak_vram_res_mib": 1814.0,
+        "audio_samples": 59392
+      },
+      "exp9": {
+        "mode": "exp9",
+        "import_modules_s": 0.0027218860013817903,
+        "construct_meta_s": 0.5492486589973851,
+        "torch_load_mmap_s": 0.03389198600052623,
+        "filter_and_assign_s": 0.007254729000123916,
+        "materialize_freqs_s": 0.10656427499998244,
+        "eval_fold_weight_norm_s": 0.050504001999797765,
+        "to_cuda_s": 0.668849034998857,
+        "total_codec_load_s": 1.4190345719980542,
+        "h2d_model_mib": 1279.935245513916,
+        "vocode_from_indices_s": 0.3603686930000549,
+        "nvme_read_mib": 15.29296875,
+        "nvme_reads": 529,
+        "rss_start_mib": 403.06640625,
+        "rss_post_load_mib": 560.140625,
+        "peak_rss_mib": 1126.3515625,
+        "vram_load_alloc_mib": 1280.19580078125,
+        "vram_load_res_mib": 1290.0,
+        "peak_vram_alloc_mib": 1431.736328125,
+        "peak_vram_res_mib": 1480.0,
+        "audio_samples": 59392
+      }
+    },
+    "warm_ref_runs": [
+      {
+        "mode": "ref",
+        "import_modules_s": 0.0020736639999086037,
+        "construct_meta_s": 3.266232468002272,
+        "torch_load_mmap_s": 0.03302262099896325,
+        "filter_and_assign_s": 0.06906387699928018,
+        "materialize_freqs_s": 0.0,
+        "eval_fold_weight_norm_s": 0.07661443699907977,
+        "to_cuda_s": 0.6950095790016348,
+        "total_codec_load_s": 4.142016646001139,
+        "h2d_model_mib": 1613.066349029541,
+        "vocode_from_indices_s": 0.37146853099693544,
+        "nvme_read_mib": 0.0,
+        "nvme_reads": 0,
+        "rss_start_mib": 417.28125,
+        "rss_post_load_mib": 672.90234375,
+        "peak_rss_mib": 1158.375,
+        "vram_load_alloc_mib": 1615.08056640625,
+        "vram_load_res_mib": 1624.0,
+        "peak_vram_alloc_mib": 1766.62109375,
+        "peak_vram_res_mib": 1814.0,
+        "audio_samples": 59392
+      },
+      {
+        "mode": "ref",
+        "import_modules_s": 0.0022302399993350264,
+        "construct_meta_s": 3.2454801489984675,
+        "torch_load_mmap_s": 0.03276373300104751,
+        "filter_and_assign_s": 0.07396898099977989,
+        "materialize_freqs_s": 0.0,
+        "eval_fold_weight_norm_s": 0.07154586799879326,
+        "to_cuda_s": 0.74811038000189,
+        "total_codec_load_s": 4.174099350999313,
+        "h2d_model_mib": 1613.066349029541,
+        "vocode_from_indices_s": 0.29827795199889806,
+        "nvme_read_mib": 0.01171875,
+        "nvme_reads": 2,
+        "rss_start_mib": 417.2734375,
+        "rss_post_load_mib": 672.984375,
+        "peak_rss_mib": 1158.47265625,
+        "vram_load_alloc_mib": 1615.08056640625,
+        "vram_load_res_mib": 1624.0,
+        "peak_vram_alloc_mib": 1766.62109375,
+        "peak_vram_res_mib": 1814.0,
+        "audio_samples": 59392
+      },
+      {
+        "mode": "ref",
+        "import_modules_s": 0.0031567199985147454,
+        "construct_meta_s": 3.1114529950027645,
+        "torch_load_mmap_s": 0.031669389998569386,
+        "filter_and_assign_s": 0.07563095899968175,
+        "materialize_freqs_s": 0.0,
+        "eval_fold_weight_norm_s": 0.07411977399897296,
+        "to_cuda_s": 0.8097499100003915,
+        "total_codec_load_s": 4.105779747998895,
+        "h2d_model_mib": 1613.066349029541,
+        "vocode_from_indices_s": 0.3256706520005537,
+        "nvme_read_mib": 0.0,
+        "nvme_reads": 0,
+        "rss_start_mib": 417.23828125,
+        "rss_post_load_mib": 674.0234375,
+        "peak_rss_mib": 1159.484375,
+        "vram_load_alloc_mib": 1615.08056640625,
+        "vram_load_res_mib": 1624.0,
+        "peak_vram_alloc_mib": 1766.62109375,
+        "peak_vram_res_mib": 1814.0,
+        "audio_samples": 59392
+      }
+    ],
+    "warm_exp9_runs": [
+      {
+        "mode": "exp9",
+        "import_modules_s": 0.0021872219986107666,
+        "construct_meta_s": 0.4724331670004176,
+        "torch_load_mmap_s": 0.03349718599929474,
+        "filter_and_assign_s": 0.0068935140006942675,
+        "materialize_freqs_s": 0.10379304900197894,
+        "eval_fold_weight_norm_s": 0.05751369099743897,
+        "to_cuda_s": 0.6584002740019059,
+        "total_codec_load_s": 1.3347181030003412,
+        "h2d_model_mib": 1279.935245513916,
+        "vocode_from_indices_s": 0.32435499399798573,
+        "nvme_read_mib": 0.0,
+        "nvme_reads": 0,
+        "rss_start_mib": 417.3125,
+        "rss_post_load_mib": 574.390625,
+        "peak_rss_mib": 1140.6015625,
+        "vram_load_alloc_mib": 1280.19580078125,
+        "vram_load_res_mib": 1290.0,
+        "peak_vram_alloc_mib": 1431.736328125,
+        "peak_vram_res_mib": 1480.0,
+        "audio_samples": 59392
+      },
+      {
+        "mode": "exp9",
+        "import_modules_s": 0.002073387997370446,
+        "construct_meta_s": 0.3813084520006669,
+        "torch_load_mmap_s": 0.03203791200212436,
+        "filter_and_assign_s": 0.006872529000247596,
+        "materialize_freqs_s": 0.11477133099833736,
+        "eval_fold_weight_norm_s": 0.055470806000812445,
+        "to_cuda_s": 0.6604450919985538,
+        "total_codec_load_s": 1.252979509998113,
+        "h2d_model_mib": 1279.935245513916,
+        "vocode_from_indices_s": 0.38863406399832456,
+        "nvme_read_mib": 0.0546875,
+        "nvme_reads": 14,
+        "rss_start_mib": 417.30078125,
+        "rss_post_load_mib": 574.4453125,
+        "peak_rss_mib": 1140.6953125,
+        "vram_load_alloc_mib": 1280.19580078125,
+        "vram_load_res_mib": 1290.0,
+        "peak_vram_alloc_mib": 1431.736328125,
+        "peak_vram_res_mib": 1480.0,
+        "audio_samples": 59392
+      },
+      {
+        "mode": "exp9",
+        "import_modules_s": 0.0030640519980806857,
+        "construct_meta_s": 0.4450290810018487,
+        "torch_load_mmap_s": 0.028070168998965528,
+        "filter_and_assign_s": 0.005538600002182648,
+        "materialize_freqs_s": 0.06712568599687074,
+        "eval_fold_weight_norm_s": 0.032391516000643605,
+        "to_cuda_s": 0.5872296820016345,
+        "total_codec_load_s": 1.1684487860002264,
+        "h2d_model_mib": 1279.935245513916,
+        "vocode_from_indices_s": 0.38053873700118857,
+        "nvme_read_mib": 0.0,
+        "nvme_reads": 0,
+        "rss_start_mib": 417.3046875,
+        "rss_post_load_mib": 574.34375,
+        "peak_rss_mib": 1140.578125,
+        "vram_load_alloc_mib": 1280.19580078125,
+        "vram_load_res_mib": 1290.0,
+        "peak_vram_alloc_mib": 1431.736328125,
+        "peak_vram_res_mib": 1480.0,
+        "audio_samples": 59392
+      }
+    ],
+    "warm_ref_summary": {
+      "import_modules_s": {
+        "mean": 0.0024868746659194585,
+        "median": 0.0022302399993350264,
+        "runs": [
+          0.0020736639999086037,
+          0.0022302399993350264,
+          0.0031567199985147454
+        ]
+      },
+      "construct_meta_s": {
+        "mean": 3.2077218706678345,
+        "median": 3.2454801489984675,
+        "runs": [
+          3.266232468002272,
+          3.2454801489984675,
+          3.1114529950027645
+        ]
+      },
+      "torch_load_mmap_s": {
+        "mean": 0.03248524799952671,
+        "median": 0.03276373300104751,
+        "runs": [
+          0.03302262099896325,
+          0.03276373300104751,
+          0.031669389998569386
+        ]
+      },
+      "filter_and_assign_s": {
+        "mean": 0.07288793899958061,
+        "median": 0.07396898099977989,
+        "runs": [
+          0.06906387699928018,
+          0.07396898099977989,
+          0.07563095899968175
+        ]
+      },
+      "materialize_freqs_s": {
+        "mean": 0.0,
+        "median": 0.0,
+        "runs": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "eval_fold_weight_norm_s": {
+        "mean": 0.07409335966561532,
+        "median": 0.07411977399897296,
+        "runs": [
+          0.07661443699907977,
+          0.07154586799879326,
+          0.07411977399897296
+        ]
+      },
+      "to_cuda_s": {
+        "mean": 0.7509566230013055,
+        "median": 0.74811038000189,
+        "runs": [
+          0.6950095790016348,
+          0.74811038000189,
+          0.8097499100003915
+        ]
+      },
+      "total_codec_load_s": {
+        "mean": 4.140631914999783,
+        "median": 4.142016646001139,
+        "runs": [
+          4.142016646001139,
+          4.174099350999313,
+          4.105779747998895
+        ]
+      },
+      "vocode_from_indices_s": {
+        "mean": 0.3318057116654624,
+        "median": 0.3256706520005537,
+        "runs": [
+          0.37146853099693544,
+          0.29827795199889806,
+          0.3256706520005537
+        ]
+      },
+      "h2d_model_mib": {
+        "mean": 1613.066349029541,
+        "median": 1613.066349029541,
+        "runs": [
+          1613.066349029541,
+          1613.066349029541,
+          1613.066349029541
+        ]
+      },
+      "nvme_read_mib": {
+        "mean": 0.00390625,
+        "median": 0.0,
+        "runs": [
+          0.0,
+          0.01171875,
+          0.0
+        ]
+      },
+      "peak_rss_mib": {
+        "mean": 1158.77734375,
+        "median": 1158.47265625,
+        "runs": [
+          1158.375,
+          1158.47265625,
+          1159.484375
+        ]
+      },
+      "vram_load_alloc_mib": {
+        "mean": 1615.08056640625,
+        "median": 1615.08056640625,
+        "runs": [
+          1615.08056640625,
+          1615.08056640625,
+          1615.08056640625
+        ]
+      },
+      "peak_vram_alloc_mib": {
+        "mean": 1766.62109375,
+        "median": 1766.62109375,
+        "runs": [
+          1766.62109375,
+          1766.62109375,
+          1766.62109375
+        ]
+      },
+      "peak_vram_res_mib": {
+        "mean": 1814.0,
+        "median": 1814.0,
+        "runs": [
+          1814.0,
+          1814.0,
+          1814.0
+        ]
+      }
+    },
+    "warm_exp9_summary": {
+      "import_modules_s": {
+        "mean": 0.0024415539980206327,
+        "median": 0.0021872219986107666,
+        "runs": [
+          0.0021872219986107666,
+          0.002073387997370446,
+          0.0030640519980806857
+        ]
+      },
+      "construct_meta_s": {
+        "mean": 0.43292356666764437,
+        "median": 0.4450290810018487,
+        "runs": [
+          0.4724331670004176,
+          0.3813084520006669,
+          0.4450290810018487
+        ]
+      },
+      "torch_load_mmap_s": {
+        "mean": 0.031201755666794877,
+        "median": 0.03203791200212436,
+        "runs": [
+          0.03349718599929474,
+          0.03203791200212436,
+          0.028070168998965528
+        ]
+      },
+      "filter_and_assign_s": {
+        "mean": 0.006434881001041504,
+        "median": 0.006872529000247596,
+        "runs": [
+          0.0068935140006942675,
+          0.006872529000247596,
+          0.005538600002182648
+        ]
+      },
+      "materialize_freqs_s": {
+        "mean": 0.09523002199906234,
+        "median": 0.10379304900197894,
+        "runs": [
+          0.10379304900197894,
+          0.11477133099833736,
+          0.06712568599687074
+        ]
+      },
+      "eval_fold_weight_norm_s": {
+        "mean": 0.04845867099963167,
+        "median": 0.055470806000812445,
+        "runs": [
+          0.05751369099743897,
+          0.055470806000812445,
+          0.032391516000643605
+        ]
+      },
+      "to_cuda_s": {
+        "mean": 0.6353583493340315,
+        "median": 0.6584002740019059,
+        "runs": [
+          0.6584002740019059,
+          0.6604450919985538,
+          0.5872296820016345
+        ]
+      },
+      "total_codec_load_s": {
+        "mean": 1.2520487996662268,
+        "median": 1.252979509998113,
+        "runs": [
+          1.3347181030003412,
+          1.252979509998113,
+          1.1684487860002264
+        ]
+      },
+      "vocode_from_indices_s": {
+        "mean": 0.3645092649991663,
+        "median": 0.38053873700118857,
+        "runs": [
+          0.32435499399798573,
+          0.38863406399832456,
+          0.38053873700118857
+        ]
+      },
+      "h2d_model_mib": {
+        "mean": 1279.935245513916,
+        "median": 1279.935245513916,
+        "runs": [
+          1279.935245513916,
+          1279.935245513916,
+          1279.935245513916
+        ]
+      },
+      "nvme_read_mib": {
+        "mean": 0.018229166666666668,
+        "median": 0.0,
+        "runs": [
+          0.0,
+          0.0546875,
+          0.0
+        ]
+      },
+      "peak_rss_mib": {
+        "mean": 1140.625,
+        "median": 1140.6015625,
+        "runs": [
+          1140.6015625,
+          1140.6953125,
+          1140.578125
+        ]
+      },
+      "vram_load_alloc_mib": {
+        "mean": 1280.19580078125,
+        "median": 1280.19580078125,
+        "runs": [
+          1280.19580078125,
+          1280.19580078125,
+          1280.19580078125
+        ]
+      },
+      "peak_vram_alloc_mib": {
+        "mean": 1431.736328125,
+        "median": 1431.736328125,
+        "runs": [
+          1431.736328125,
+          1431.736328125,
+          1431.736328125
+        ]
+      },
+      "peak_vram_res_mib": {
+        "mean": 1480.0,
+        "median": 1480.0,
+        "runs": [
+          1480.0,
+          1480.0,
+          1480.0
+        ]
+      }
+    }
+  }
+}

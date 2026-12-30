@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "run_id": "synthetic-D",
+  "source_hashes": {
+    "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "fixture_hashes": {
+    "synthetic": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "code_sha256": "c617cea9cef4e75edc776e3a0b3308f52ae414999a905d94e534015cb08fec3d",
+  "interpreter": {
+    "executable": "synthetic-python",
+    "version": "synthetic"
+  },
+  "libraries": {
+    "python_stdlib": "synthetic-only",
+    "numpy": "not-loaded-in-G1",
+    "blas_configuration": "not-loaded-in-G1"
+  },
+  "thread_configuration": {
+    "OMP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "BLIS_NUM_THREADS": "2",
+    "VECLIB_MAXIMUM_THREADS": "2",
+    "NUMEXPR_NUM_THREADS": "2"
+  },
+  "expected_state_order": [
+    {
+      "fixture_id": "synthetic",
+      "hidden_state_index": 0,
+      "global_state_index": 0
+    },
+    {
+      "fixture_id": "synthetic",
+      "hidden_state_index": 1,
+      "global_state_index": 1
+    },
+    {
+      "fixture_id": "synthetic",
+      "hidden_state_index": 2,
+      "global_state_index": 2
+    },
+    {
+      "fixture_id": "synthetic",
+      "hidden_state_index": 3,
+      "global_state_index": 3
+    },
+    {
+      "fixture_id": "synthetic",
+      "hidden_state_index": 4,
+      "global_state_index": 4
+    }
+  ],
+  "safety_guards": {
+    "minimum_start_MemAvailable_MiB": 5120.0,
+    "minimum_abort_MemAvailable_MiB": 3072.0,
+    "PSI_full_avg10_percent": 5.0,
+    "PSI_sustained_seconds": 5.0,
+    "rolling_10s_swap_in_plus_out_MiB": 128.0
+  },
+  "committed_state_files": [
+    {
+      "global_state_index": 0,
+      "fixture_id": "synthetic",
+      "hidden_state_index": 0,
+      "file": "states/00_synthetic_00.json",
+      "sha256": "7b46e438d05e8fe2203f4961381485023155bd1015eac7507d55834f0cbddb93"
+    },
+    {
+      "global_state_index": 1,
+      "fixture_id": "synthetic",
+      "hidden_state_index": 1,
+      "file": "states/01_synthetic_01.json",
+      "sha256": "cccb003023d45a8ccb39f94d095d25b0930740bfd09a84dc2a0af4d45777fe62"
+    }
+  ],
+  "last_successful_global_state_index": 1,
+  "current_run_status": "ABORTED",
+  "current_state": {
+    "fixture_id": "synthetic",
+    "hidden_state_index": 2,
+    "global_state_index": 2,
+    "status": "STARTED",
+    "marker": "started/02_synthetic_02.started.json"
+  },
+  "manifest_updated_at": {
+    "unix": 1796932109.0367808,
+    "utc": "2026-12-10T19:48:29.036787+00:00",
+    "local": "2026-12-10T14:48:29.036828-05:00"
+  },
+  "abort_file": "abort.json",
+  "abort_timestamp": {
+    "unix": 1796932109.0350282,
+    "utc": "2026-12-10T19:48:29.035029+00:00",
+    "local": "2026-12-10T14:48:29.035039-05:00"
+  }
+}

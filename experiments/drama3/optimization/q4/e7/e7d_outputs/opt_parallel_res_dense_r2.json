@@ -1,0 +1,12 @@
+{
+  "variant": "opt_parallel_res_dense",
+  "rep": 2,
+  "init_s": 2.8714,
+  "prefill_s": 6.6089,
+  "ar_s": 10.1436,
+  "dac_s": 2.2958,
+  "gen_e2e_s": 19.7095,
+  "startup_to_wav_s": 22.7137,
+  "peak_ar_reserved_mib": 3130.0,
+  "wav_sha256": "67a1d28bf32c03e9452cd3d6e1e5b7af0e4bab64db6539aa1440292227e25a9f"
+}

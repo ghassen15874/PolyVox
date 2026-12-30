@@ -1,0 +1,28 @@
+{
+  "id": "short_en",
+  "language": "English",
+  "text": "Hello there.",
+  "fixture_id": "short_en",
+  "prompt_tokens": 61,
+  "positions_captured": 4,
+  "hidden_shape": [
+    4,
+    4096
+  ],
+  "hidden_dtype": "float32",
+  "native_logits_shape": [
+    4,
+    155648
+  ],
+  "native_logits_dtype": "float32",
+  "generated_ids_shape": [
+    4,
+    33
+  ],
+  "prompt_ids_sha256": "679a97f24b7412e3fc8a03fdb65fbf286945870a33454e1eda459c30255a3010",
+  "hidden_sha256": "2b54ba95402d6227608a511d9b2ea9bce93e652cd7f3a0a4f767f7e6e327d873",
+  "native_logits_sha256": "5d7884d82847241a6da1a0d1fc3d9cb07b1c301e0a7d812b5cf90af618fa3380",
+  "capture_point": "Qwen3 graph: build_norm(last transformer output, output_norm) -> res->t_embd; immediately before build_lora_mm(model.output, cur)",
+  "model_quantization": "Q4_K_M backbone; GGUF output.weight is Q6_K; output_norm.weight is F32",
+  "generation": "Existing MOSS delay-state machine; deterministic greedy text/audio decisions; GGUF native text logits and extracted FP32 audio heads"
+}

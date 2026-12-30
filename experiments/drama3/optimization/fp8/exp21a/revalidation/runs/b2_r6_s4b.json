@@ -1,0 +1,90 @@
+{
+  "mode": "clean_abba",
+  "tag": "b2_r6_s4b",
+  "variant": "S4_B",
+  "cache_cap": 216,
+  "gpu_pre": {
+    "gpu_util_pct": 0.0,
+    "mem_util_pct": 0.0,
+    "vram_used_mib": 8.0,
+    "vram_total_mib": 4096.0,
+    "temp_c": 54.0
+  },
+  "load_pre": "4.03 2.97 2.56 1/1397 403839",
+  "load_post": "4.43 3.19 2.65 1/1408 404946",
+  "parity": {
+    "tokens_exact": true,
+    "tokens_match": 319,
+    "frames": 29,
+    "natural_eos": true,
+    "wav_sha256": "4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092",
+    "wav_exact": true
+  },
+  "timings": {
+    "init_s": 1.0288,
+    "prefill_s": 12.7672,
+    "ar_s": 16.6852,
+    "dac_plus_tail_s": 1.9299,
+    "e2e_s": 31.3823
+  },
+  "memory": {
+    "peak_ar_alloc_mib": 3661.28,
+    "peak_ar_reserved_mib": 3700.0,
+    "guard_headroom_mib": 88.8,
+    "VmHWM_MiB": 4035.38,
+    "VmRSS_MiB": 2554.48,
+    "VmSwap_MiB": 0.0,
+    "vmstat_deltas": {
+      "pgsteal_kswapd": 4266410,
+      "pgsteal_direct": 3758,
+      "pgscan_kswapd": 4266486,
+      "pgscan_direct": 3758,
+      "pswpin": 408,
+      "pswpout": 0,
+      "pgmajfault": 345
+    },
+    "mem_before": {
+      "MemTotal": 15778.85,
+      "MemFree": 3598.57,
+      "MemAvailable": 12321.47,
+      "Cached": 9028.01,
+      "SwapCached": 598.15,
+      "Active(anon)": 1470.84,
+      "Inactive(anon)": 948.46,
+      "Active(file)": 6867.12,
+      "Inactive(file)": 1967.69,
+      "SwapTotal": 16166.0,
+      "SwapFree": 13159.68,
+      "AnonPages": 2285.14,
+      "SwapUsed": 3006.32
+    },
+    "mem_after": {
+      "MemTotal": 15778.85,
+      "MemFree": 1583.09,
+      "MemAvailable": 10302.41,
+      "Cached": 9136.82,
+      "SwapCached": 600.09,
+      "Active(anon)": 3367.33,
+      "Inactive(anon)": 941.29,
+      "Active(file)": 6871.52,
+      "Inactive(file)": 1959.71,
+      "SwapTotal": 16166.0,
+      "SwapFree": 13159.73,
+      "AnonPages": 4068.5,
+      "SwapUsed": 3006.27
+    },
+    "swap_used_delta_mib": -0.05,
+    "fincore_before": {
+      "res_mib": 1201.61,
+      "size_mib": 1784.42,
+      "pages": 307612,
+      "res_pct": 67.34
+    },
+    "fincore_after": {
+      "res_mib": 1201.61,
+      "size_mib": 1784.42,
+      "pages": 307612,
+      "res_pct": 67.34
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "int4-hybrid": {
+    "rows": {
+      "clone1": {
+        "ref": "The meeting has been moved to three o'clock on Friday afternoon.",
+        "hyp": "The meeting has been moved to 3 o'clock on Friday afternoon.",
+        "score": 0.0909,
+        "metric": "wer",
+        "speaker_sim": 0.8518
+      },
+      "ja1": {
+        "ref": "今日は天気がいいので、一緒に公園を散歩しましょう。",
+        "hyp": "今日は天気がいいので、一緒に公園を散歩しましょう。",
+        "score": 0.0,
+        "metric": "cer"
+      },
+      "long1": {
+        "ref": "The quarterly report is due on Thursday, so please finish it by noon. After that, we will review the numbers together and decide whether the new pricing plan should launch next month or wait until spring.",
+        "hyp": "The quarterly report is due on Thursday, so please finish it by noon. After that we will  review the numbers together and decide whether the new pricing plan should launch next month  or wait until spring.",
+        "score": 0.0278,
+        "metric": "wer"
+      },
+      "plain1": {
+        "ref": "Hello, how are you? The weather is lovely today, so let's take a long walk by the river.",
+        "hyp": "Hello! How are you? The weather is lovely today, so let's take a long walk by the river.",
+        "score": 0.0556,
+        "metric": "wer"
+      },
+      "plain2": {
+        "ref": "Get the trust fund to the bank early.",
+        "hyp": "Get the trust fund to the bank early.",
+        "score": 0.0,
+        "metric": "wer",
+        "speaker_sim": 0.8727
+      },
+      "plain3": {
+        "ref": "The quick brown fox jumps over the lazy dog, and then runs into the forest.",
+        "hyp": "The quick brown fox jumps over the lazy dog and then runs into the forest.",
+        "score": 0.0667,
+        "metric": "wer"
+      },
+      "tags1": {
+        "ref": "Fine. If we miss it, it's on you. Well, maybe that's fair.",
+        "hyp": "Fine. If we miss it, it's on you.",
+        "score": 0.3333,
+        "metric": "wer",
+        "speaker_sim": 0.8123
+      },
+      "zh1": {
+        "ref": "今天天气很好，我们一起去公园散步吧。",
+        "hyp": "今天天气很好,我们一起去公园散步吧。",
+        "score": 0.0556,
+        "metric": "cer"
+      }
+    },
+    "mean_score": 0.0787,
+    "mean_speaker_sim": 0.8456
+  },
+  "int4-experts-only": {
+    "rows": {
+      "clone1": {
+        "ref": "The meeting has been moved to three o'clock on Friday afternoon.",
+        "hyp": "The meeting has been moved to 3 o'clock on Friday afternoon.",
+        "score": 0.0909,
+        "metric": "wer",
+        "speaker_sim": 0.8425
+      },
+      "ja1": {
+        "ref": "今日は天気がいいので、一緒に公園を散歩しましょう。",
+        "hyp": "今日は天気がいいので、一緒に公園を散歩しましょう。",
+        "score": 0.0,
+        "metric": "cer"
+      },
+      "long1": {
+        "ref": "The quarterly report is due on Thursday, so please finish it by noon. After that, we will review the numbers together and decide whether the new pricing plan should launch next month or wait until spring.",
+        "hyp": "The quarterly report is due on Thursday, so please finish it by noon.  After that, we will review the numbers together and decide whether the new pricing plan should launch next month or wait until spring.",
+        "score": 0.0,
+        "metric": "wer"
+      },
+      "plain1": {
+        "ref": "Hello, how are you? The weather is lovely today, so let's take a long walk by the river.",
+        "hyp": "Hello, how are you?  The weather is lovely today, so let's take a long walk by the river.",
+        "score": 0.0,
+        "metric": "wer"
+      },
+      "plain2": {
+        "ref": "Get the trust fund to the bank early.",
+        "hyp": "Get the trust fund to the bank early.",
+        "score": 0.0,
+        "metric": "wer",
+        "speaker_sim": 0.8241
+      },
+      "plain3": {
+        "ref": "The quick brown fox jumps over the lazy dog, and then runs into the forest.",
+        "hyp": "The quick brown fox jumps over the lazy dog and then runs into the forest.",
+        "score": 0.0667,
+        "metric": "wer"
+      },
+      "tags1": {
+        "ref": "Fine. If we miss it, it's on you. Well, maybe that's fair.",
+        "hyp": "Ah, fine. If we miss it, it's on you.  Ha ha ha. Well, maybe that's fair.",
+        "score": 0.3333,
+        "metric": "wer",
+        "speaker_sim": 0.8613
+      },
+      "zh1": {
+        "ref": "今天天气很好，我们一起去公园散步吧。",
+        "hyp": "今天天氣很好,我們一起去公園散步吧!",
+        "score": 0.2778,
+        "metric": "cer"
+      }
+    },
+    "mean_score": 0.0961,
+    "mean_speaker_sim": 0.8426
+  },
+  "fp8-anchor": {
+    "rows": {
+      "tags1": {
+        "ref": "Fine. If we miss it, it's on you. Well, maybe that's fair.",
+        "hyp": "Fine. If we miss it, it's on you. Well, maybe that's fair.",
+        "score": 0.0,
+        "metric": "wer",
+        "speaker_sim": 0.8067
+      }
+    },
+    "mean_score": 0.0,
+    "mean_speaker_sim": 0.8067
+  }
+}
