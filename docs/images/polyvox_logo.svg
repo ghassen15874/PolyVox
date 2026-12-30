@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="pv-bg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="55%" stop-color="#111C33"/>
+      <stop offset="100%" stop-color="#17153B"/>
+    </linearGradient>
+    <linearGradient id="pv-border" x1="14" y1="10" x2="114" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="50%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+    <linearGradient id="pv-wave" x1="30" y1="36" x2="98" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="50%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#C084FC"/>
+    </linearGradient>
+    <filter id="pv-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Rounded hexagonal acoustic prism -->
+  <path
+    d="M64 8 L112 34 C115.5 36 117.5 39.5 117.5 43.5 V84.5 C117.5 88.5 115.5 92 112 94 L64 120 L16 94 C12.5 92 10.5 88.5 10.5 84.5 V43.5 C10.5 39.5 12.5 36 16 34 Z"
+    fill="url(#pv-bg)"
+    stroke="url(#pv-border)"
+    stroke-width="3.5"
+    stroke-linejoin="round"
+  />
+
+  <!-- Inner subtle facet ring -->
+  <path
+    d="M64 17 L104 39 V89 L64 111 L24 89 V39 Z"
+    fill="none"
+    stroke="rgba(148, 163, 184, 0.16)"
+    stroke-width="1.5"
+    stroke-linejoin="round"
+  />
+
+  <!-- Polyphonic Vox spectrum bars (5 bars forming harmonic crest) -->
+  <g filter="url(#pv-glow)">
+    <rect x="33" y="54" width="7" height="22" rx="3.5" fill="url(#pv-wave)" opacity="0.82"/>
+    <rect x="46.5" y="42" width="7" height="46" rx="3.5" fill="url(#pv-wave)" opacity="0.94"/>
+    <rect x="60.5" y="31" width="7" height="68" rx="3.5" fill="url(#pv-wave)"/>
+    <rect x="74.5" y="42" width="7" height="46" rx="3.5" fill="url(#pv-wave)" opacity="0.94"/>
+    <rect x="88" y="54" width="7" height="22" rx="3.5" fill="url(#pv-wave)" opacity="0.82"/>
+  </g>
+</svg>

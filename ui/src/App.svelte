@@ -204,8 +204,30 @@
     <div class="p-gutter-lg flex flex-col gap-gutter-xl">
       <!-- Brand Header -->
       <div class="flex items-center gap-3 px-1">
-        <div class="w-8 h-8 rounded bg-primary-container flex items-center justify-center text-on-primary-container shrink-0">
-          <StitchIcon name="brand_wave" class="w-5 h-5" />
+        <div class="w-9 h-9 flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg viewBox="0 0 128 128" fill="none" class="w-9 h-9">
+            <defs>
+              <linearGradient id="pv-nav-bg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0F172A"/>
+                <stop offset="100%" stop-color="#17153B"/>
+              </linearGradient>
+              <linearGradient id="pv-nav-border" x1="14" y1="10" x2="114" y2="118" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#22D3EE"/>
+                <stop offset="50%" stop-color="#6366F1"/>
+                <stop offset="100%" stop-color="#A855F7"/>
+              </linearGradient>
+              <linearGradient id="pv-nav-wave" x1="30" y1="36" x2="98" y2="92" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#22D3EE"/>
+                <stop offset="100%" stop-color="#C084FC"/>
+              </linearGradient>
+            </defs>
+            <path d="M64 8 L112 34 C115.5 36 117.5 39.5 117.5 43.5 V84.5 C117.5 88.5 115.5 92 112 94 L64 120 L16 94 C12.5 92 10.5 88.5 10.5 84.5 V43.5 C10.5 39.5 12.5 36 16 34 Z" fill="url(#pv-nav-bg)" stroke="url(#pv-nav-border)" stroke-width="5" stroke-linejoin="round"/>
+            <rect x="33" y="54" width="7" height="22" rx="3.5" fill="url(#pv-nav-wave)" opacity="0.85"/>
+            <rect x="46.5" y="42" width="7" height="46" rx="3.5" fill="url(#pv-nav-wave)"/>
+            <rect x="60.5" y="31" width="7" height="68" rx="3.5" fill="url(#pv-nav-wave)"/>
+            <rect x="74.5" y="42" width="7" height="46" rx="3.5" fill="url(#pv-nav-wave)"/>
+            <rect x="88" y="54" width="7" height="22" rx="3.5" fill="url(#pv-nav-wave)" opacity="0.85"/>
+          </svg>
         </div>
         <div class="min-w-0">
           <div class="font-headline text-title-md text-on-surface leading-tight truncate">{t.appName}</div>

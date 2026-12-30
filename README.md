@@ -58,13 +58,12 @@ PolyVox probes host GPU VRAM, CPU cores, and OS/architecture dynamically on star
 | **`drama-3-q4`** | `e6_safe_800` (`800` slots, steps down to `q4_base_310` if tight) | `vram_8g_2400` / `vram_12g_4800` + GPU MTP | **`vram_16g_7200` / `direct_gpu_full` (`7,200–10,240` expert slots — zero CPU expert offload)** |
 | **`drama-3`** | `Comb17` (`160` slots + pinned dense H2D) | `1,400–2,600` LRU expert slots | **`4,200–6,400` LRU expert slots in VRAM** |
 | **`fish-s2-pro`** | `36L CUDA` + CPU codec (`4` threads) | `36L CUDA` + CPU codec (up to `8` threads) | `36L CUDA` + CPU codec (up to `8` threads) |
-| **`fallback-tts`** *(optional CPU)* | Not needed on GPU PCs | Not needed on GPU PCs | Pure PyTorch VITS (`~0.14 GiB`, `0 MiB` VRAM) for CPU-only PCs |
 
 ---
 
 ## What PolyVox Studio Gives You
 
-- **Five Model Integrations in One Desktop App:** Switch seamlessly between `moss-tts-v1.5`, `drama-3-q4`, `drama-3`, `fish-s2-pro`, and optional `fallback-tts`—CUDA memory is automatically released cleanly between switches.
+- **Four Model Integrations in One Desktop App:** Switch seamlessly between `moss-tts-v1.5`, `drama-3-q4`, `drama-3`, and `fish-s2-pro`—CUDA memory is automatically released cleanly between switches.
 - **In-App Hugging Face Downloader (`Download · Pause/Stop · Resume · Remove`):**
   - Preserves completed shards and `.part` partial files plus SQLite state (`model_downloads`) so downloads pause cleanly and resume byte-for-byte after restarts.
   - Supports custom Hugging Face repo IDs, revisions, and optional `HF_TOKEN`.
@@ -96,8 +95,7 @@ Persistent Python Worker (engines/worker.py)
   ├── moss_adapter.py          (MOSS-TTS v1.5 Q4_K_M + FP16 Tokenizer v1)
   ├── drama3_q4/adapter.py     (Drama 3 W4A16 Triton runtime · 4GB ↔ 24GB auto-tier)
   ├── drama3_adapter.py        (Protected FP8 Comb17 / scaled LRU runtime)
-  ├── s2pro_adapter.py         (Native s2.cpp CUDA bridge)
-  └── fallback_adapter.py      (Optional PyTorch VITS CPU engine · 0 MiB VRAM)
+  └── s2pro_adapter.py         (Native s2.cpp CUDA bridge)
 ```
 
 ---
@@ -119,7 +117,7 @@ source .venv/bin/activate
 pip install --upgrade pip
 pip install -r requirements.txt
 ```
-> **GPU users:** Install CUDA-enabled PyTorch matching your CUDA driver (`cu124`, etc.) for GPU inference. `drama-3-q4`, `drama-3`, and optional `fallback-tts` run directly via PyTorch/Triton with no extra native libraries. (`moss-tts-v1.5` and `fish-s2-pro` use prebuilt or release-provided `libggml-cuda` / bridge `.so` libraries placed in `engines/native/`, which are excluded from Git tracking due to GitHub's 100 MB file limit.)
+> **GPU users:** Install CUDA-enabled PyTorch matching your CUDA driver (`cu124`, etc.) for GPU inference. `drama-3-q4` and `drama-3` run directly via PyTorch/Triton with no extra native libraries. (`moss-tts-v1.5` and `fish-s2-pro` use prebuilt or release-provided `libggml-cuda` / bridge `.so` libraries placed in `engines/native/`, which are excluded from Git tracking due to GitHub's 100 MB file limit.)
 
 ### 2. Build Frontend & Rust Binaries
 ```bash
@@ -170,4 +168,4 @@ Full OpenAPI specification: [`server/openapi.json`](file:///home/kali/Desktop/Dr
 ## Security & Licenses
 
 - **Privacy & Security:** Loopback-only binding (`127.0.0.1:8765`), arbitrary filesystem path rejection, and consent-gated voice cloning stored locally in SQLite.
-- **Model Licenses:** Upstream weights retain their respective licenses (`Apache-2.0` for MOSS-TTS v1.5, `Fish Audio Community License v1.0` for Drama 3 FP8/Q4, `Fish Audio Research License` non-commercial only for S2-Pro, `CC-BY-NC-4.0` for MMS-TTS fallback). `.gitignore` excludes downloaded `models/`, `data/`, `server/target/`, and `ui/node_modules/` so large checkpoints are never pushed to GitHub.
+- **Model Licenses:** Upstream weights retain their respective licenses (`Apache-2.0` for MOSS-TTS v1.5, `Fish Audio Community License v1.0` for Drama 3 FP8/Q4, `Fish Audio Research License` non-commercial only for S2-Pro). `.gitignore` excludes downloaded `models/`, `data/`, `server/target/`, and `ui/node_modules/` so large checkpoints are never pushed to GitHub.
