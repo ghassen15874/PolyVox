@@ -192,8 +192,14 @@
     };
   });
 
-  let allocMib = $derived(health?.worker_health?.cuda_allocated_mib ?? 0);
-  let totalGpuMib = $derived(health?.host?.gpu_total_mib ?? 0);
+  let liveGpuUsedMib = $derived(health?.gpu_live?.used_mib ?? 0);
+  let workerAllocMib = $derived(health?.worker_health?.cuda_allocated_mib ?? 0);
+  let allocMib = $derived(liveGpuUsedMib > 0 ? liveGpuUsedMib : workerAllocMib);
+  let totalGpuMib = $derived(
+    (health?.gpu_live?.total_mib ?? 0) > 0
+      ? (health?.gpu_live?.total_mib ?? 0)
+      : (health?.host?.gpu_total_mib ?? 0),
+  );
   let hasCuda = $derived(health?.host?.has_cuda ?? health?.worker_health?.cuda_available ?? false);
   let activeModelId = $derived(
     health?.active_model_id ?? health?.worker_health?.model_id ?? models.find((m) => m.active)?.id ?? null,
@@ -412,6 +418,8 @@
       {:else if activeTab === "studio"}
         <StudioDialogueEditorView
           {t}
+          {models}
+          {health}
           {voices}
           {characters}
           onJobFinished={refreshAll}
@@ -449,6 +457,7 @@
           onChangeLocale={setLocale}
           {health}
           {models}
+          voicesCount={voices.length}
           {backendStatus}
           onRunDiagnostics={refreshAll}
         />

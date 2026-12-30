@@ -602,6 +602,28 @@ impl SqliteStore {
 
         Self::migrate_unified_voice_profiles(&conn, now)?;
 
+        // Backfill last_used_at / updated_at from completed or historical generation jobs so recent lists stay accurate.
+        let _ = conn.execute(
+            "UPDATE voice_profiles
+             SET last_used_at = COALESCE(
+                 (SELECT MAX(created_at) FROM generation_jobs WHERE generation_jobs.voice_id = voice_profiles.id),
+                 last_used_at
+             ),
+             use_count = MAX(
+                 use_count,
+                 (SELECT COUNT(*) FROM generation_jobs WHERE generation_jobs.voice_id = voice_profiles.id)
+             )",
+            [],
+        );
+        let _ = conn.execute(
+            "UPDATE character_profiles
+             SET updated_at = MAX(
+                 updated_at,
+                 COALESCE((SELECT MAX(created_at) FROM generation_jobs WHERE generation_jobs.character_id = character_profiles.id), 0)
+             )",
+            [],
+        );
+
         Ok(Self {
             conn: Mutex::new(conn),
         })
@@ -980,7 +1002,7 @@ impl SqliteStore {
                         style_tags_json, speaker_tag, is_favorite, last_used_at, use_count,
                         created_at, updated_at
                  FROM voice_profiles
-                 ORDER BY is_favorite DESC, created_at ASC",
+                 ORDER BY COALESCE(last_used_at, 0) DESC, is_favorite DESC, updated_at DESC, created_at DESC",
             )
             .map_err(|e| format!("SQLite query failed: {e}"))?;
 
@@ -1698,7 +1720,7 @@ impl SqliteStore {
             .prepare(
                 "SELECT id, name, description, voice_profile_id, language, default_instructions,
                         settings_json, avatar_color, created_at, updated_at, avatar_image_path
-                 FROM character_profiles ORDER BY created_at ASC",
+                 FROM character_profiles ORDER BY updated_at DESC, created_at DESC",
             )
             .map_err(|e| format!("SQLite list_characters failed: {e}"))?;
 
@@ -2050,6 +2072,25 @@ impl SqliteStore {
             ],
         )
         .map_err(|e| format!("SQLite mark_completed failed: {e}"))?;
+
+        if let Ok((vid, cid)) = conn.query_row(
+            "SELECT voice_id, character_id FROM generation_jobs WHERE id = ?1",
+            params![id],
+            |r| Ok((r.get::<_, Option<String>>(0)?, r.get::<_, Option<String>>(1)?)),
+        ) {
+            if let Some(ref v_id) = vid {
+                let _ = conn.execute(
+                    "UPDATE voice_profiles SET last_used_at = ?2, use_count = use_count + 1, updated_at = ?2 WHERE id = ?1",
+                    params![v_id, now],
+                );
+            }
+            if let Some(ref c_id) = cid {
+                let _ = conn.execute(
+                    "UPDATE character_profiles SET updated_at = ?2 WHERE id = ?1",
+                    params![c_id, now],
+                );
+            }
+        }
         Ok(())
     }
 

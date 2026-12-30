@@ -1040,6 +1040,21 @@ async fn handle_health(State(state): State<Arc<AppState>>) -> impl IntoResponse 
         None
     };
 
+    let gpu_live = if state.host_caps.has_cuda {
+        tokio::task::spawn_blocking(paths::sample_gpu_vram)
+            .await
+            .ok()
+            .flatten()
+            .map(|(used_mib, total_mib)| {
+                json!({
+                    "used_mib": used_mib,
+                    "total_mib": total_mib,
+                })
+            })
+    } else {
+        None
+    };
+
     (
         StatusCode::OK,
         Json(json!({
@@ -1048,6 +1063,8 @@ async fn handle_health(State(state): State<Arc<AppState>>) -> impl IntoResponse 
             "memory_pressure_reason": mem_ready.err().map(|e| e.reason),
             "memory": mem,
             "host": state.host_caps,
+            "gpu_live": gpu_live,
+            "data_dir": state.cfg.data_dir.to_string_lossy(),
             "worker_alive": worker_pid.is_some(),
             "worker_pid": worker_pid,
             "active_model_id": active_model_id,

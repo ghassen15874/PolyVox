@@ -190,3 +190,20 @@ pub fn probe_host_capabilities(paths: &ResolvedRuntimePaths) -> HostCapabilities
         python_bin: paths.python_bin.to_string_lossy().into_owned(),
     }
 }
+
+/// Sample live GPU VRAM (used_mib, total_mib) via `nvidia-smi` for dynamic telemetry.
+pub fn sample_gpu_vram() -> Option<(f64, f64)> {
+    let out = Command::new("nvidia-smi")
+        .args(["--query-gpu=memory.used,memory.total", "--format=csv,noheader,nounits"])
+        .output()
+        .ok()?;
+    if !out.status.success() {
+        return None;
+    }
+    let txt = String::from_utf8_lossy(&out.stdout);
+    let first = txt.lines().next()?;
+    let mut parts = first.split(',').map(str::trim);
+    let used = parts.next()?.parse::<f64>().ok()?;
+    let total = parts.next()?.parse::<f64>().ok()?;
+    Some((used, total))
+}

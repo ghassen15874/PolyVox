@@ -37,18 +37,80 @@
     onSelectCharacter: (id: string) => void;
   } = $props();
 
-  let activeModel = $derived(
-    models.find((m) => m.active) ?? models.find((m) => m.default) ?? models[0] ?? null,
-  );
+  let activeModel = $derived(models.find((m) => m.active) ?? null);
+  let defaultModel = $derived(models.find((m) => m.default) ?? models[0] ?? null);
+  let installedCount = $derived(models.filter((m) => m.installed).length);
   let recentJobs = $derived(jobs.slice(0, 3));
-  let recentVoices = $derived(voices.slice(0, 3));
-  let recentCharacters = $derived(characters.slice(0, 3));
 
-  let allocMib = $derived(health?.worker_health?.cuda_allocated_mib ?? 0);
+  let recentVoices = $derived.by(() => {
+    const lastByVoice: Record<string, number> = {};
+    for (const j of jobs) {
+      if (j.voice_id && j.created_at) {
+        if (!lastByVoice[j.voice_id] || j.created_at > lastByVoice[j.voice_id]) {
+          lastByVoice[j.voice_id] = j.created_at;
+        }
+      }
+    }
+    return [...voices]
+      .sort((a, b) => {
+        const ta = Math.max(a.last_used_at ?? 0, lastByVoice[a.id] ?? 0);
+        const tb = Math.max(b.last_used_at ?? 0, lastByVoice[b.id] ?? 0);
+        if (tb !== ta) return tb - ta;
+        if ((b.use_count ?? 0) !== (a.use_count ?? 0)) return (b.use_count ?? 0) - (a.use_count ?? 0);
+        return (b.updated_at ?? b.created_at ?? 0) - (a.updated_at ?? a.created_at ?? 0);
+      })
+      .slice(0, 3);
+  });
+
+  let recentCharacters = $derived.by(() => {
+    const lastByChar: Record<string, number> = {};
+    for (const j of jobs) {
+      if (j.character_id && j.created_at) {
+        if (!lastByChar[j.character_id] || j.created_at > lastByChar[j.character_id]) {
+          lastByChar[j.character_id] = j.created_at;
+        }
+      }
+    }
+    return [...characters]
+      .sort((a, b) => {
+        const ta = Math.max(lastByChar[a.id] ?? 0, a.updated_at ?? a.created_at ?? 0);
+        const tb = Math.max(lastByChar[b.id] ?? 0, b.updated_at ?? b.created_at ?? 0);
+        return tb - ta;
+      })
+      .slice(0, 3);
+  });
+
+  function resolveJobIdentity(job: JobRecord): string {
+    if (job.character_id) {
+      const ch = characters.find((c) => c.id === job.character_id);
+      if (ch) return ch.name;
+    }
+    if (job.voice_id) {
+      const v = voices.find((item) => item.id === job.voice_id);
+      if (v) return v.name;
+      return job.voice_id;
+    }
+    return "Default Speaker 0";
+  }
+
+  let liveGpuUsedMib = $derived(health?.gpu_live?.used_mib ?? 0);
+  let workerAllocMib = $derived(health?.worker_health?.cuda_allocated_mib ?? 0);
   let reservedMib = $derived(health?.worker_health?.cuda_reserved_mib ?? 0);
   let hostHasCuda = $derived(health?.host?.has_cuda ?? health?.worker_health?.cuda_available ?? false);
-  let totalVramMib = $derived((health?.host?.gpu_total_mib ?? 0) > 0 ? (health?.host?.gpu_total_mib ?? 0) : (activeModel?.memory.peak_vram_mib ?? 0));
-  let vramPct = $derived(totalVramMib > 0 ? Math.min(100, Math.round((allocMib / totalVramMib) * 100)) : 0);
+  let totalVramMib = $derived(
+    (health?.gpu_live?.total_mib ?? 0) > 0
+      ? (health?.gpu_live?.total_mib ?? 0)
+      : (health?.host?.gpu_total_mib ?? 0) > 0
+        ? (health?.host?.gpu_total_mib ?? 0)
+        : 0,
+  );
+  let displayUsedMib = $derived(liveGpuUsedMib > 0 ? liveGpuUsedMib : workerAllocMib);
+  let vramPct = $derived(totalVramMib > 0 ? Math.min(100, Math.round((displayUsedMib / totalVramMib) * 100)) : 0);
+  let workerExtraPct = $derived(
+    totalVramMib > 0
+      ? Math.min(Math.max(0, 100 - vramPct), Math.round((Math.max(0, reservedMib - displayUsedMib) / totalVramMib) * 100))
+      : 0,
+  );
 
   function statusClass(status: string): string {
     if (status === "completed") return "bg-success-container text-on-success-container";
@@ -124,10 +186,14 @@
       </div>
       <div>
         <h3 class="font-headline text-headline-md text-on-surface">
-          {activeModel?.display_name ?? "Desktop Studio Inference"}
+          {activeModel?.display_name ?? "No Model Loaded (Standby)"}
         </h3>
         <p class="font-mono text-mono-sm text-on-surface-variant mt-1">
-          {activeModel?.quantization ?? "Ready"} · {activeModel?.runtime_config ?? "Standby"} · {backendStatus?.mode ?? "Local"}
+          {#if activeModel}
+            {activeModel.quantization ?? "Ready"} · {activeModel.runtime_config ?? "Active"} · {backendStatus?.mode ?? "Local"}
+          {:else}
+            Default: {defaultModel?.id ?? "drama-3"} · {installedCount}/{models.length || 4} installed · {backendStatus?.mode ?? "Local"}
+          {/if}
         </p>
       </div>
       <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
@@ -148,13 +214,13 @@
             {#if hostHasCuda}
               {health?.host?.gpu_name ?? health?.worker_health?.gpu_name ?? "CUDA GPU"} · {health?.host?.cpu_cores ?? "--"} CPU threads
             {:else}
-              CPU-Only Mode (Zero-CUDA Fallback Ready) · {health?.host?.cpu_cores ?? "--"} CPU threads
+              No CUDA GPU Detected · {health?.host?.cpu_cores ?? "--"} CPU threads
             {/if}
           </p>
         </div>
         <span class="font-mono text-mono-md text-primary tabular-nums">
           {#if hostHasCuda}
-            {allocMib.toFixed(1)} MiB / {totalVramMib.toFixed(0)} MiB ({vramPct}%)
+            {displayUsedMib.toFixed(0)} MiB / {totalVramMib.toFixed(0)} MiB ({vramPct}%)
           {:else}
             CPU Mode (0 MiB VRAM)
           {/if}
@@ -163,17 +229,17 @@
 
       <div class="flex flex-col gap-gutter-sm">
         <div class="w-full h-3 rounded bg-surface-container-lowest border border-outline-variant overflow-hidden flex">
-          <div class="h-full bg-accent transition-all" style="width: {hostHasCuda ? Math.max(2, vramPct) : 0}%;"></div>
+          <div class="h-full bg-accent transition-all" style="width: {hostHasCuda ? vramPct : 0}%;"></div>
           <div
             class="h-full bg-tertiary transition-all"
-            style="width: {totalVramMib > 0 ? Math.min(20, Math.round((Math.max(0, reservedMib - allocMib) / totalVramMib) * 100)) : 0}%;"
+            style="width: {workerExtraPct}%;"
           ></div>
         </div>
         <div class="flex flex-wrap items-center justify-between gap-gutter-md">
           <div class="flex items-center gap-gutter-lg">
             <span class="inline-flex items-center gap-1.5 font-mono text-mono-sm text-on-surface-variant">
               <span class="w-2 h-2 rounded-xs bg-accent"></span>
-              CUDA Alloc: {allocMib.toFixed(1)} MiB
+              Live GPU Used: {displayUsedMib.toFixed(0)} MiB{#if health?.worker_alive} · Worker PyTorch: {workerAllocMib.toFixed(1)} MiB{/if}
             </span>
             <span class="inline-flex items-center gap-1.5 font-mono text-mono-sm text-on-surface-variant">
               <span class="w-2 h-2 rounded-xs bg-tertiary"></span>
@@ -208,8 +274,8 @@
             <div class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex items-center justify-between gap-gutter-md">
               <div class="min-w-0">
                 <p dir="auto" class="font-body text-body-md text-on-surface truncate">"{job.input_text}"</p>
-                <p class="font-mono text-mono-sm text-outline mt-0.5 tabular-nums">
-                  {job.voice_id ?? "default"} · {job.duration_s ? `${job.duration_s.toFixed(1)}s` : job.id.slice(0, 12)} · lang:{job.language ?? "auto"}
+                <p class="font-mono text-mono-sm text-outline mt-0.5 tabular-nums truncate">
+                  {resolveJobIdentity(job)} · {job.model_id} · {job.duration_s ? `${job.duration_s.toFixed(1)}s` : job.id.slice(0, 12)} · lang:{job.language ?? "auto"}
                 </p>
               </div>
               <span class="px-2 py-0.5 rounded-sm font-label text-label-sm shrink-0 {statusClass(job.status)}">

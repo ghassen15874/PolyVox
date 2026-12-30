@@ -9,6 +9,7 @@
     onChangeLocale,
     health,
     models,
+    voicesCount = 0,
     backendStatus,
     onRunDiagnostics,
   }: {
@@ -17,20 +18,18 @@
     onChangeLocale: (next: UiLocale) => void;
     health: HealthResponse | null;
     models: ModelInfo[];
+    voicesCount?: number;
     backendStatus: DesktopBackendStatus | null;
     onRunDiagnostics: () => Promise<void>;
   } = $props();
 
   let runningDiag = $state(false);
-  let diagLogs = $state<string[]>([
-    "[boot] Local inference daemon target: http://127.0.0.1:8765 (loopback-only)",
-    "[policy] Production engine protected (read-only checksum guard active)",
-  ]);
+  let diagLogs = $state<string[]>([]);
 
-  let activeModel = $derived(
-    models.find((m) => m.active) ?? models.find((m) => m.default) ?? models[0] ?? null,
-  );
+  let activeModel = $derived(models.find((m) => m.active) ?? null);
+  let defaultModel = $derived(models.find((m) => m.default) ?? models[0] ?? null);
   let wh = $derived(health?.worker_health ?? null);
+  let liveGpuUsed = $derived(health?.gpu_live?.used_mib ?? wh?.cuda_allocated_mib ?? 0);
 
   async function handleRunDiagnostics() {
     runningDiag = true;
@@ -39,7 +38,7 @@
       await onRunDiagnostics();
       diagLogs = [
         `[${stamp}] /health -> status=${health?.status ?? "unknown"}, worker_alive=${health?.worker_alive ?? false}, mem_avail=${Math.round(health?.memory.mem_available_mib ?? 0)} MiB, pswpout=${health?.memory.pswpout_pages ?? 0}`,
-        `[${stamp}] worker -> cuda=${wh?.gpu_name ?? "none"}, alloc=${(wh?.cuda_allocated_mib ?? 0).toFixed(1)} MiB, reserved=${(wh?.cuda_reserved_mib ?? 0).toFixed(1)} MiB, cache_cap=${wh?.cache_cap ?? 160}`,
+        `[${stamp}] gpu -> name=${health?.host?.gpu_name ?? wh?.gpu_name ?? "none"}, live_used=${liveGpuUsed.toFixed(0)} MiB, worker_alloc=${(wh?.cuda_allocated_mib ?? 0).toFixed(1)} MiB, worker_reserved=${(wh?.cuda_reserved_mib ?? 0).toFixed(1)} MiB, cache_cap=${wh?.cache_cap ?? "N/A"}`,
         ...diagLogs.slice(0, 12),
       ];
     } finally {
@@ -132,12 +131,14 @@
       </div>
       <div class="bg-surface-container rounded p-gutter-md border border-outline-variant/60">
         <div class="font-label text-label-sm text-on-surface-variant">Audio Output</div>
-        <div class="font-mono text-label-lg text-on-surface mt-1">44.1 kHz Mono WAV</div>
+        <div class="font-mono text-label-lg text-on-surface mt-1">
+          {activeModel?.id === "moss-tts-v1.5" ? "24 kHz Mono WAV" : activeModel ? "44.1 kHz Mono WAV" : "24 / 44.1 kHz Mono WAV"}
+        </div>
       </div>
       <div class="bg-surface-container rounded p-gutter-md border border-outline-variant/60">
         <div class="font-label text-label-sm text-on-surface-variant">Disk Footprint</div>
         <div class="font-mono text-label-lg text-on-surface mt-1">
-          {activeModel?.memory.disk_gib ?? 38.65} GiB
+          {activeModel ? `${activeModel.memory.disk_gib} GiB` : defaultModel ? `${defaultModel.memory.disk_gib} GiB (default)` : "—"}
         </div>
       </div>
       <div class="bg-surface-container rounded p-gutter-md border border-outline-variant/60">
@@ -173,7 +174,7 @@
       <div>
         <div class="block font-label text-label-md text-on-surface mb-1.5">GPU Device &amp; Runtime</div>
         <div class="px-3 py-2 rounded bg-surface-container border border-outline-variant/70 font-mono text-label-lg text-on-surface truncate">
-          {health?.host?.has_cuda ? `${health.host.gpu_name ?? "CUDA GPU"} (${Math.round(health.host.gpu_total_mib)} MiB)` : (wh?.gpu_name ?? "CPU-Only Mode (Zero CUDA)")}
+          {health?.host?.has_cuda ? `${health.host.gpu_name ?? "CUDA GPU"} (${Math.round(liveGpuUsed)} / ${Math.round(health.host.gpu_total_mib)} MiB)` : (wh?.gpu_name ?? "No CUDA Device")}
         </div>
         <p class="font-body text-body-sm text-on-surface-variant mt-1.5">
           Single-GPU serialized queue with clean CUDA memory release between engine switches.
@@ -182,8 +183,8 @@
 
       <div>
         <div class="block font-label text-label-md text-on-surface mb-1.5">Managed Reference Vault</div>
-        <div class="px-3 py-2 rounded bg-surface-container border border-outline-variant/70 font-mono text-label-lg text-on-surface truncate">
-          data/voices/
+        <div class="px-3 py-2 rounded bg-surface-container border border-outline-variant/70 font-mono text-label-lg text-on-surface truncate" title={health?.data_dir}>
+          {voicesCount} Voices · {health?.data_dir ? `${health.data_dir}/voices` : "data/voices/"}
         </div>
         <p class="font-body text-body-sm text-on-surface-variant mt-1.5">
           Consent-gated reference audio storage; arbitrary paths rejected.
@@ -199,6 +200,9 @@
       <span class="font-mono text-label-sm text-on-surface-variant">Loopback JSONL</span>
     </div>
     <div class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md font-mono text-code text-on-surface-variant space-y-1 max-h-48 overflow-y-auto" dir="ltr">
+      <div>
+        [live] api={backendStatus?.bind_url ?? "http://127.0.0.1:8765"} ({backendStatus?.mode ?? "attached"}) · installed_models={models.filter((m) => m.installed).length}/{models.length} · active={health?.active_model_id ?? "standby"}
+      </div>
       {#each diagLogs as line}
         <div>{line}</div>
       {/each}

@@ -47,6 +47,11 @@ export interface HealthResponse {
   memory_pressure_reason: string | null;
   memory: MemorySnapshot;
   host?: HostCapabilities;
+  gpu_live?: {
+    used_mib: number;
+    total_mib: number;
+  } | null;
+  data_dir?: string;
   worker_alive: boolean;
   worker_pid: number | null;
   active_model_id?: string | null;

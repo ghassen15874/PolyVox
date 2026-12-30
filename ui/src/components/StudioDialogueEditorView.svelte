@@ -9,7 +9,7 @@
     submitSpeechAsync,
   } from "../lib/api";
   import type { TranslationKeys } from "../lib/i18n";
-  import type { CharacterProfile, VoiceProfile } from "../lib/types";
+  import type { CharacterProfile, HealthResponse, ModelInfo, VoiceProfile } from "../lib/types";
   import StitchIcon from "./StitchIcon.svelte";
 
   interface DialogueSegment {
@@ -21,22 +21,36 @@
     status: "draft" | "queued" | "running" | "completed" | "cancelled" | "failed";
     jobId: string | null;
     durationS: number | null;
+    sampleRate: number | null;
     error: string | null;
   }
 
   let {
     t,
+    models = [],
+    health = null,
     voices,
     characters,
     onJobFinished,
     onAddCharacter,
   }: {
     t: TranslationKeys;
+    models?: ModelInfo[];
+    health?: HealthResponse | null;
     voices: VoiceProfile[];
     characters: CharacterProfile[];
     onJobFinished: () => Promise<void>;
     onAddCharacter: () => void;
   } = $props();
+
+  let selectedModel = $state("drama-3");
+  let modelManuallyPicked = $state(false);
+
+  $effect(() => {
+    if (!modelManuallyPicked && health?.active_model_id) {
+      selectedModel = health.active_model_id;
+    }
+  });
 
   let segments = $state<DialogueSegment[]>([
     {
@@ -44,10 +58,11 @@
       characterId: "",
       voiceId: "builtin_speaker_0",
       cue: "[calm]",
-      text: "Hello! Welcome to the Drama 3 dialogue studio.",
+      text: "Hello! Welcome to the PolyVox dialogue studio.",
       status: "draft",
       jobId: null,
       durationS: null,
+      sampleRate: null,
       error: null,
     },
   ]);
@@ -86,6 +101,7 @@
         status: "draft",
         jobId: null,
         durationS: null,
+        sampleRate: null,
         error: null,
       },
     ];
@@ -107,6 +123,7 @@
         updateSegment(segUid, {
           status: "completed",
           durationS: rec.duration_s ?? Number(rec.result?.duration_s ?? 0),
+          sampleRate: (rec.sample_rate ?? Number(rec.result?.sample_rate ?? 0)) || null,
           error: null,
         });
         activeDockSegUid = segUid;
@@ -141,6 +158,7 @@
     try {
       updateSegment(seg.uid, { status: "queued", error: null });
       const res = await submitSpeechAsync({
+        model: selectedModel,
         input: prompt,
         character_id: seg.characterId || null,
         voice_id: seg.characterId ? null : seg.voiceId,
@@ -241,7 +259,7 @@
       <div class="flex items-center justify-between gap-gutter-md">
         <div class="min-w-0">
           <h2 class="font-headline text-headline-md text-on-surface">{t.studioDialogueTitle}</h2>
-          <p class="font-body text-body-sm text-outline">{segments.length} segments · FIFO GPU queue via Drama 3</p>
+          <p class="font-body text-body-sm text-outline">{segments.length} segments · FIFO GPU queue via {selectedModel}</p>
         </div>
         <div class="flex items-center gap-gutter-sm shrink-0">
           <button
@@ -358,10 +376,32 @@
     <aside class="lg:col-span-3 bg-surface-container-low border-s border-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
       <div class="flex items-center justify-between">
         <h2 class="font-title text-title-sm text-on-surface uppercase tracking-wider">{t.generationSettings}</h2>
-        <span class="font-mono text-mono-sm text-primary">Drama 3</span>
+        <span class="font-mono text-mono-sm text-primary">{selectedModel}</span>
       </div>
 
       <div class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface-variant">{t.inferenceModel}</span>
+          <select
+            value={selectedModel}
+            onchange={(e) => {
+              selectedModel = (e.currentTarget as HTMLSelectElement).value;
+              modelManuallyPicked = true;
+            }}
+            class="w-full rounded bg-surface-container-lowest border border-outline-variant px-3 py-2 font-body text-body-md text-on-surface"
+          >
+            {#if models.length === 0}
+              <option value="drama-3">drama-3</option>
+              <option value="drama-3-q4">drama-3-q4</option>
+              <option value="moss-tts-v1.5">moss-tts-v1.5</option>
+              <option value="fish-s2-pro">fish-s2-pro</option>
+            {:else}
+              {#each models as m (m.id)}
+                <option value={m.id}>{m.display_name ?? m.id}{m.installed ? "" : " (Not Downloaded)"}</option>
+              {/each}
+            {/if}
+          </select>
+        </label>
         <label class="flex flex-col gap-gutter-xs">
           <span class="font-label text-label-md text-on-surface-variant">Fallback Voice</span>
           <select bind:value={selectedVoiceId} class="w-full rounded bg-surface-container-lowest border border-outline-variant px-3 py-2 font-body text-body-md text-on-surface">
@@ -388,7 +428,7 @@
         </div>
 
         <label class="flex flex-col gap-1">
-          <span class="font-label text-label-sm text-outline">Max Frames (~{((Number(maxNewFrames || 0) * 2048) / 44100).toFixed(1)}s)</span>
+          <span class="font-label text-label-sm text-outline">Max Frames ({maxNewFrames} max)</span>
           <input type="number" min="1" max="2000" bind:value={maxNewFrames} class="w-full rounded bg-surface-container-lowest border border-outline-variant px-2.5 py-1.5 font-mono text-mono-sm text-on-surface tabular-nums" />
         </label>
 
@@ -406,7 +446,7 @@
       <div class="flex items-center gap-gutter-md">
         <h2 class="font-title text-title-md text-on-surface">{t.audioOutput}</h2>
         <span class="font-mono text-mono-sm text-outline tabular-nums">
-          {readySegments.length} / {segments.length} segments ready · 44.1 kHz WAV
+          {readySegments.length} / {segments.length} segments ready · {dockSeg?.sampleRate ? `${(dockSeg.sampleRate / 1000).toFixed(1)} kHz WAV` : "Native WAV"}
         </span>
       </div>
       {#if dockSeg && dockSeg.jobId}
