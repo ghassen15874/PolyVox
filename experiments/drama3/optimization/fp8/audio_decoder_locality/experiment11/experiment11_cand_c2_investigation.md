@@ -1,18 +1,18 @@
 # Experiment 11 — Candidate C2 Investigation: CPU AudioDecoder RoPE Reuse
 
-**Scope & Isolation:** Strictly read-only investigation executed inside `experiments/optimization/audio_decoder_locality/experiment11/` via [exp11_c2_rope_investigate.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment11/exp11_c2_rope_investigate.py) under the accepted Candidate A runtime (`num_threads=4`, `num_interop_threads=1`, `affinity={0,1,2,3}`, default `libgomp`). Zero optimizations implemented; `src/inference.py`, `src/dac_codec.py`, baseline snapshots, and accepted Experiment 4B/6/9 files untouched.
+**Scope & Isolation:** Strictly read-only investigation executed inside `experiments/optimization/audio_decoder_locality/experiment11/` via [exp11_c2_rope_investigate.py](../../../../../optimization/audio_decoder_locality/experiment11/exp11_c2_rope_investigate.py) under the accepted Candidate A runtime (`num_threads=4`, `num_interop_threads=1`, `affinity={0,1,2,3}`, default `libgomp`). Zero optimizations implemented; `src/inference.py`, `src/dac_codec.py`, baseline snapshots, and accepted Experiment 4B/6/9 files untouched.
 
 ---
 
 ## 1. Exact RoPE Architecture & Call Sites (`models/drama-3`)
 
-From `audio_decoder_config` and live inspection in [exp11_c2_investigation.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment11/exp11_c2_investigation.json):
+From `audio_decoder_config` and live inspection in [exp11_c2_investigation.json](../../../../../optimization/audio_decoder_locality/experiment11/exp11_c2_investigation.json):
 
 - **Parameters:** `n_head = 16`, `n_kv = 2`, `head_dim = 256`, `rotary_percent = 0.25`, **`rotary_dim = 64`**, **`pass_through_dim = 192`** (dims `64..255` are unrotated pass-through!), `rope_base = 10,000,000.0`.
 - **Precomputed frequencies:** `self.tower_inv_freq` on `cpu` (`shape [32]`, `torch.float32`, `128 B`).
 - **Two operations executed `13` times per call (`4` shared enrichment layers + `9` MTP codebook layers):**
-  1. `cos, sin = self._tower_rope(positions)` in [direct_pread_async_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/async_io/direct_pread_async_engine.py#L364-L366): computes `angles = positions.unsqueeze(-1).float() * self.tower_inv_freq.unsqueeze(0)` and returns `(angles.cos().unsqueeze(1), angles.sin().unsqueeze(1))`.
-  2. `q, k = apply_partial_rope_interleaved(q, k, cos, sin)` in [src/inference.py](file:///home/kali/Desktop/Drama3-AirLLM/src/inference.py#L90-L105): extracts `q[..., :64]` / `k[..., :64]`, slices even/odd `[0::2]` and `[1::2]`, casts to `float32`, applies interleaved complex rotation `(cos, sin)`, stacks + flattens + casts back to `bfloat16`, and runs `torch.cat([q_out, q[..., 64:]], dim=-1)` and `torch.cat([k_out, k[..., 64:]], dim=-1)`.
+  1. `cos, sin = self._tower_rope(positions)` in [direct_pread_async_engine.py](../../../../../optimization/async_io/direct_pread_async_engine.py#L364-L366): computes `angles = positions.unsqueeze(-1).float() * self.tower_inv_freq.unsqueeze(0)` and returns `(angles.cos().unsqueeze(1), angles.sin().unsqueeze(1))`.
+  2. `q, k = apply_partial_rope_interleaved(q, k, cos, sin)` in [src/inference.py](../../../../../../src/inference.py#L90-L105): extracts `q[..., :64]` / `k[..., :64]`, slices even/odd `[0::2]` and `[1::2]`, casts to `float32`, applies interleaved complex rotation `(cos, sin)`, stacks + flattens + casts back to `bfloat16`, and runs `torch.cat([q_out, q[..., 64:]], dim=-1)` and `torch.cat([k_out, k[..., 64:]], dim=-1)`.
 
 ### 1.1 Prefill vs Decode Call-Site Metadata
 

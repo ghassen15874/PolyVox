@@ -1,6 +1,6 @@
 # DRAMA3 — Product & Studio UX Specification
 
-**UX References:** Fish Audio Web Studio (`fish.audio/app/studio`, observed bilingual Studio & Voice Picker layout in [media_1796565047016_5c74b735.jpg](file:///home/kali/.gemini/antigravity/brain/3ded215e-289e-4fed-80dc-57c1dffc980d/.user_uploaded/media_1796565047016_5c74b735.jpg)), Fish Audio Drama 3 documentation, and local `4 GiB` RTX 3050 execution constraints.
+**UX References:** Fish Audio Web Studio (`fish.audio/app/studio`, observed bilingual Studio & Voice Picker layout), Fish Audio Drama 3 documentation, and local `4 GiB` RTX 3050 execution constraints.
 
 ---
 

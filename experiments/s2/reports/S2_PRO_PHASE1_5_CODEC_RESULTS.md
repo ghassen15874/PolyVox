@@ -9,18 +9,18 @@
 
 Inspection of the checked-out `rodrigomatta/s2.cpp` source (`2c33261938da1a41d713768b1b391b4d368d7d2c`) established the exact mechanism behind the `117.81 s` CPU decode bottleneck:
 
-1. **Offline synthesis routes through a windowed streaming decoder ([s2_pipeline.cpp:866-874](file:///home/kali/Desktop/Drama3-AirLLM/tools/s2.cpp/src/s2_pipeline.cpp#L866-L874)):**
+1. **Offline synthesis routes through a windowed streaming decoder ([s2_pipeline.cpp:866-874](../../../tools/s2.cpp/src/s2_pipeline.cpp#L866-L874)):**
    - Both CLI offline mode (`synthesize_prompt_codes_locked`) and C library `S2Synthesize()` call `decode_codes_windowed(..., offline_decode_stride_frames, ...)`, where `offline_decode_stride_frames` defaults to **`16`** (`params.stream_decode_stride_frames > 0 ? ... : 16`).
-2. **History window size (`streaming_history_frames_ = 144`, [s2_codec.cpp:870-874](file:///home/kali/Desktop/Drama3-AirLLM/tools/s2.cpp/src/s2_codec.cpp#L870-L874)):**
+2. **History window size (`streaming_history_frames_ = 144`, [s2_codec.cpp:870-874](../../../tools/s2.cpp/src/s2_codec.cpp#L870-L874)):**
    - Computed from GGUF metadata `rvq_transformer.window_size = 128`:
      `rvq_history = 128 - 1 = 127` -> `((127 + 16 + 7) / 8) * 8 = 144` frames.
 3. **Why `206` frames triggered `4` CPU `F16` DAC decodes (`734` frame-equivalents):**
-   - `decode_codes_windowed()` ([s2_pipeline.cpp:224-283](file:///home/kali/Desktop/Drama3-AirLLM/tools/s2.cpp/src/s2_pipeline.cpp#L224-L283)) loops `frames_available = stride, 2*stride, ... < total_frames`, triggering `codec.decode()` whenever `frames_available - history_frames > committed_frames`. Each batch re-decodes from `window_start_frame = max(0, committed_frames - history_frames)` (`= 0` on all 4 batches!).
+   - `decode_codes_windowed()` ([s2_pipeline.cpp:224-283](../../../tools/s2.cpp/src/s2_pipeline.cpp#L224-L283)) loops `frames_available = stride, 2*stride, ... < total_frames`, triggering `codec.decode()` whenever `frames_available - history_frames > committed_frames`. Each batch re-decodes from `window_start_frame = max(0, committed_frames - history_frames)` (`= 0` on all 4 batches!).
    - With `stride = 16`, batches fired at `160`, `176`, `192`, and `finalize(206)` frames = **`160 + 176 + 192 + 206 = 734` frames decoded for a `206`-frame utterance (`3.56×` redundant CPU work)**.
 4. **How `--stream-decode-stride` controls true one-pass decode:**
    - Setting `decode_stride_frames >= total_frames` makes `std::min(total_frames, decode_stride_frames) == total_frames`, so the `for (frames_available < total_frames)` loop executes **zero iterations** and line 280 invokes `decode_window(total_frames, /*finalize=*/true)` **once** over `[0..total_frames)`.
    - Notice **`stride = 128`** only achieves 1 batch incidentally when `total_frames <= stride + history_frames = 272`; **`--stream-decode-stride 4096`** guarantees true single-pass offline decoding for any clip up to `4,096` frames (and cleanly covers S2-Pro's recommended `<= 800`-token coherence bound).
-5. **History/Context & Memory Implications ([s2_codec.cpp:1307-1445](file:///home/kali/Desktop/Drama3-AirLLM/tools/s2.cpp/src/s2_codec.cpp#L1307-L1445)):**
+5. **History/Context & Memory Implications ([s2_codec.cpp:1307-1445](../../../tools/s2.cpp/src/s2_codec.cpp#L1307-L1445)):**
    - The `144`-frame overlap exists solely to maintain acoustic continuity across **chunked streaming** windows (`committed_frames -> stable_frames`).
    - A single-pass decode (`window_start=0`, `window_frames=total_frames`) has **zero** inter-window cuts/seams and processes `[0..total_frames)` in one continuous graph (`96 MiB` + `128 MiB` fixed `ggml` contexts + dynamic `ggml_gallocr` CPU buffers). Because the default `stride=16` run already decoded `[0..206)` in its 4th batch, single-pass `stride=4096` uses virtually identical peak RAM (`2,924.08 MiB` vs `2,922.95 MiB`). For clips longer than `~800` tokens (`~37 s`), `s2.cpp` recommends sentence splitting regardless.
 
@@ -47,9 +47,9 @@ All Phase 1.5 runs (`stride=64`, `128`, `4096`) used `--max-tokens 206 --min-tok
 
 All three new WAVs passed RIFF/IEEE-float32 validation (`44,100 Hz`, mono, `1,687,596 B`, `9.5666 s`, finite, non-silent) and were **inspected directly by listening**:
 
-- [stride64_206fr.wav](file:///home/kali/Desktop/Drama3-AirLLM/experiments/s2_pro_phase1/phase1_5/outputs/stride64_206fr.wav): `peak=0.3603`, `rms=0.0520` — intelligible English matching `en_welcome`, zero crashes/truncation.
-- [stride128_206fr.wav](file:///home/kali/Desktop/Drama3-AirLLM/experiments/s2_pro_phase1/phase1_5/outputs/stride128_206fr.wav): `peak=0.5578`, `rms=0.0904` — single decode pass, clear vocal quality matching `en_welcome`.
-- [stride4096_206fr.wav](file:///home/kali/Desktop/Drama3-AirLLM/experiments/s2_pro_phase1/phase1_5/outputs/stride4096_206fr.wav): `peak=0.3435`, `rms=0.0657` — clear, continuous, natural prosody across the full 9.57 s sentence with zero audible seams, clicks, or codec artifacts.
+- [stride64_206fr.wav](../../s2_pro_phase1/phase1_5/outputs/stride64_206fr.wav): `peak=0.3603`, `rms=0.0520` — intelligible English matching `en_welcome`, zero crashes/truncation.
+- [stride128_206fr.wav](../../s2_pro_phase1/phase1_5/outputs/stride128_206fr.wav): `peak=0.5578`, `rms=0.0904` — single decode pass, clear vocal quality matching `en_welcome`.
+- [stride4096_206fr.wav](../../s2_pro_phase1/phase1_5/outputs/stride4096_206fr.wav): `peak=0.3435`, `rms=0.0657` — clear, continuous, natural prosody across the full 9.57 s sentence with zero audible seams, clicks, or codec artifacts.
 
 ---
 

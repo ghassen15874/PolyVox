@@ -1,9 +1,9 @@
 # Experiment 4 — Step 4C Report: Selective Linux Page-Cache Hygiene (`POSIX_FADV_DONTNEED`)
 
 **Verdict: REJECTED (Consistent Negative Result on Both 90-Frame and 29-Frame Runs).**  
-**Script:** [`step4c_fadvise_benchmark.py`](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/data_movement/step4c_fadvise_benchmark.py)  
+**Script:** [`step4c_fadvise_benchmark.py`](../../../../optimization/data_movement/step4c_fadvise_benchmark.py)  
 **Fixed Baseline Across All Runs:** `adaptive_lfu` (`cap=160`, `~480.1 MiB`, `decay_every=20`), all `40` dense backbone layers in VRAM, CPU AudioDecoder, `os.preadv` async (`io_workers=2`, `prefetch_k=0`), deterministic `k_pos=0..7` expert reduction.  
-**Preserved Files Verified:** [`SHA256SUMS`](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/baseline_snapshot/SHA256SUMS) (`OK`), Experiments 1–3 & Steps 4A/4B untouched.
+**Preserved Files Verified:** [`SHA256SUMS`](../../../../optimization/baseline_snapshot/SHA256SUMS) (`OK`), Experiments 1–3 & Steps 4A/4B untouched.
 
 ---
 
@@ -75,7 +75,7 @@ All 3 configs achieved **`319 / 319` exact codebook tokens**, bit-exact `44.1 kH
 
 ## 4. Updated Recommended Configuration Entering Review
 
-Preserve **[`vram_expert_cache_engine.py`](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/data_movement/vram_expert_cache_engine.py) with `fadvise=none` (`Step 4B-160`)**:
+Preserve **[`vram_expert_cache_engine.py`](../../../../optimization/data_movement/vram_expert_cache_engine.py) with `fadvise=none` (`Step 4B-160`)**:
 - `cache_policy = "adaptive_lfu"`, `cache_cap = 160` (`480.1 MiB` contiguous VRAM pool), `decay_every = 20`
 - All `40` dense backbone layers VRAM-resident (`2,729.9 MiB`), CPU AudioDecoder (`2,332.3 MiB`)
 - `os.preadv` async (`io_workers=2`, `prefetch_k=0`), deterministic `k_pos=0..7` order

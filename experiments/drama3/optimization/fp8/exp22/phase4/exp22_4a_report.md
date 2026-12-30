@@ -25,9 +25,9 @@ Verified via SHA-256 before and after every Phase 4 worker run (`runs/comb17_gat
 | `src/dac_codec.py` | `da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4` | UNCHANGED (exact) |
 
 All prototype code and validation outputs live strictly under `experiments/exp22/phase4/`:
-- [exp22_hybrid_cache_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase4/exp22_hybrid_cache_engine.py) (`Exp22HybridCacheEngine`, `HybridComb17VramCache`, `_LayerAdaptiveLFU`, `_LayerLRU`)
-- [test_exp22_4a.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase4/test_exp22_4a.py) (`gate`, `fault`, `diag_d2d` workers)
-- [exp22_4a_results.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase4/exp22_4a_results.json) & `runs/*.json`
+- [exp22_hybrid_cache_engine.py](../../../../../exp22/phase4/exp22_hybrid_cache_engine.py) (`Exp22HybridCacheEngine`, `HybridComb17VramCache`, `_LayerAdaptiveLFU`, `_LayerLRU`)
+- [test_exp22_4a.py](../../../../../exp22/phase4/test_exp22_4a.py) (`gate`, `fault`, `diag_d2d` workers)
+- [exp22_4a_results.json](../../../../../exp22/phase4/exp22_4a_results.json) & `runs/*.json`
 
 ---
 

@@ -1,8 +1,8 @@
 # Experiment 2 Report: `direct_pread_async` (Direct `os.preadv()` + Bounded Pinned Staging + Async CUDA Streams)
 
-**Experimental Engine:** [`direct_pread_async_engine.py`](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/async_io/direct_pread_async_engine.py)  
+**Experimental Engine:** [`direct_pread_async_engine.py`](../../../../optimization/async_io/direct_pread_async_engine.py)  
 **Built Directly On:** Winning Experiment 1 (`Step 1B3 / Step 1D`: `vram_dense_mb=2740`, CPU AudioDecoder)  
-**Preserved References:** Original [`src/inference.py`](file:///home/kali/Desktop/Drama3-AirLLM/src/inference.py) (`SHA256SUMS` all `OK`) and all Experiment 1 results in `experiments/optimization/caching/`
+**Preserved References:** Original [`src/inference.py`](../../../../../src/inference.py) (`SHA256SUMS` all `OK`) and all Experiment 1 results in `experiments/optimization/caching/`
 
 ---
 
@@ -45,7 +45,7 @@ Steps `2A`–`2B-w2` ran deterministic greedy decoding (`temperature=0.0, top_k=
 
 1. **Bit-Exact Validation Against Experiment 1 & Baseline Parity:**
    - **Greedy (`2A`, `2B-w4`, `2C-k4`, `2B-w2`):** Every single Experiment 2 variant matched `Step 1B3` **bit-for-bit identically** (`hidden_step0_max_abs_diff = 0.0`, `hidden_all_max_abs_diff = 1.599609375`, `col0 10/15`, `all 38/165` vs `parity_ref_greedy15.pt`).
-   - **End-to-End (`Step 2D` vs `Step 1D`):** Compared [`step2d_hello.frames.pt`](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/async_io/step2d_hello.frames.pt) and [`step2d_hello.wav`](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/async_io/step2d_hello.wav) directly against Experiment 1's `step1d_hello`:
+   - **End-to-End (`Step 2D` vs `Step 1D`):** Compared [`step2d_hello.frames.pt`](../../../../optimization/async_io/step2d_hello.frames.pt) and [`step2d_hello.wav`](../../../../optimization/async_io/step2d_hello.wav) directly against Experiment 1's `step1d_hello`:
      - Generated tokens `[27, 11]` (natural EOS `248046` at frame `27`): **`torch.equal == True`** (`100%` identical tokens).
      - Output 44.1 kHz WAV waveform (`1.254 s`, `RMS = 0.11165179`, `peak = 0.45127326`, zero NaN/Inf): **`np.array_equal == True` (`max_abs_diff == 0.0`)**!
 

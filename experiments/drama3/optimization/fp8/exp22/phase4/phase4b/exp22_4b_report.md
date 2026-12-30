@@ -29,13 +29,13 @@ Verified via SHA-256 before, during every worker run, and after all runs (`exp22
 | `src/inference.py` | `e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a` | UNCHANGED (exact pre & post) |
 | `src/dac_codec.py` | `da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4` | UNCHANGED (exact pre & post) |
 
-All Phase 4B artifacts reside strictly under [experiments/exp22/phase4/phase4b/](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase4/phase4b/run_exp22_4b.py). Both configurations ran with identical weights, FP8/BF16 precision, CPU runtime settings (`apply_accepted_cpu_runtime()`), `io_workers=4`, `pinned_pool_size=24`, `cache_cap=160` (`480.12 MiB` pool), prompt `Hello world!`, `seed=42`, and DAC loader (`codec.pth`).
+All Phase 4B artifacts reside strictly under [experiments/exp22/phase4/phase4b/](../../../../../../exp22/phase4/phase4b/run_exp22_4b.py). Both configurations ran with identical weights, FP8/BF16 precision, CPU runtime settings (`apply_accepted_cpu_runtime()`), `io_workers=4`, `pinned_pool_size=24`, `cache_cap=160` (`480.12 MiB` pool), prompt `Hello world!`, `seed=42`, and DAC loader (`codec.pth`).
 
 ---
 
 ## 2. Pre-Run System State & Environment Ranges Across All 16 Measured Runs
 
-Checked before/after every subprocess via [run_exp22_4b.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase4/phase4b/run_exp22_4b.py):
+Checked before/after every subprocess via [run_exp22_4b.py](../../../../../../exp22/phase4/phase4b/run_exp22_4b.py):
 
 - **Process isolation:** Verified zero concurrent inference/benchmark processes before every run.
 - **AC / CPU Power Policy:** `ACAD` online (`1`), `BAT1` `Not charging`, governor `powersave`, EPP `balance_performance`; pre-run CPU mean frequency range `878.4 – 4,278.0 MHz`.
@@ -132,9 +132,9 @@ Excluded from E2E benchmark statistics (`diag_instrumented_S4_A` vs `diag_instru
 
 ## 7. Deliverables & Authorization Status
 
-- Harness: [run_exp22_4b.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase4/phase4b/run_exp22_4b.py)
-- Machine-readable JSON & raw run records: [exp22_4b_results.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase4/phase4b/exp22_4b_results.json) and `runs/*.json`
-- Report: [exp22_4b_report.md](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase4/phase4b/exp22_4b_report.md)
-- Checksums: [SHA256SUMS](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase4/phase4b/SHA256SUMS)
+- Harness: [run_exp22_4b.py](../../../../../../exp22/phase4/phase4b/run_exp22_4b.py)
+- Machine-readable JSON & raw run records: [exp22_4b_results.json](../../../../../../exp22/phase4/phase4b/exp22_4b_results.json) and `runs/*.json`
+- Report: [exp22_4b_report.md](../../../../../../exp22/phase4/phase4b/exp22_4b_report.md)
+- Checksums: [SHA256SUMS](../../../../../../exp22/phase4/phase4b/SHA256SUMS)
 
 **Next Step:** Wait for explicit authorization before promoting `Comb17` or conducting any multi-prompt Phase B/C validation. Production `S4_A` (`cache_cap=160`) remains unchanged.

@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-08  
 **Final Verdict:** **`NO-GO — retain S4_A unchanged`**  
-**Production Integrity (`S4_A`):** Untouched [src/drama3_optimized_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py) (`48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402`), [src/inference.py](file:///home/kali/Desktop/Drama3-AirLLM/src/inference.py) (`e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a`), [src/dac_codec.py](file:///home/kali/Desktop/Drama3-AirLLM/src/dac_codec.py) (`da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4`).
+**Production Integrity (`S4_A`):** Untouched [src/drama3_optimized_engine.py](../../../../../src/drama3_optimized_engine.py) (`48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402`), [src/inference.py](../../../../../src/inference.py) (`e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a`), [src/dac_codec.py](../../../../../src/dac_codec.py) (`da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4`).
 
 ---
 
@@ -22,14 +22,14 @@
 
 1. **Exact Callers & Dependencies Verified:**
    - Only `PromotedDrama3Engine.generate()` (`L691`: `h_all = self.forward_backbone(prompt_rows, pos_all, state)`) invokes `_run_backbone_layer` with `seq_len > 1` (`seq_len = 24` for `"Hello world!"`).
-   - At [src/drama3_optimized_engine.py#L413-L414](file:///home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py#L413-L414), `expert_mask = F.one_hot(top_idx, 256).permute(2, 1, 0)` (GPU) and `(sum > 0).nonzero().squeeze(-1).tolist()` (1 GPU->CPU sync) prepare `hit_experts`.
+   - At [src/drama3_optimized_engine.py#L413-L414](../../../../../src/drama3_optimized_engine.py#L413-L414), `expert_mask = F.one_hot(top_idx, 256).permute(2, 1, 0)` (GPU) and `(sum > 0).nonzero().squeeze(-1).tolist()` (1 GPU->CPU sync) prepare `hit_experts`.
    - At `L514` (`cached_p`) and **`L558` (`miss_p`, immediately after `L557 default_stream.wait_event(self.slot_copy_done[idx])`)**, `torch.where(expert_mask[eid])` computes dynamic-shape GPU `(k_pos_t, tok_idx)` tensors, triggering **`cudaStreamSynchronize(default_stream)`** per expert (`2,732` calls total across `40` layers) and blocking CPU from submitting `idx+1`'s H2D DMA on `copy_stream` until `idx`'s H2D + compute finish.
 2. **Initial `S4_A` Step 2 Baseline (`_step2_baseline.py`):**
    - Clean uninstrumented `S4_A`: `prefill_total_s = 13.7424 s`, `ar_s = 17.6490 s`, `e2e_s = 33.8173 s` (warm follow-up subtimed: `prefill_bb_s = 10.2374 s`, `prefill_tower_s = 2.5939 s`, **`prefill_where_s = 3.3858 s` across `2,732` calls**, `prefill_total_s = 12.8315 s`, `e2e_s = 31.9981 s`), exact `319/319` tokens, WAV SHA256 `4b53910add...`, peak VRAM `3,493.24 / 3,532.00 MiB`.
 
 ---
 
-## 3. Prototype Architecture ([exp19_prefill_nonblocking_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp19/exp19_prefill_nonblocking_engine.py))
+## 3. Prototype Architecture ([exp19_prefill_nonblocking_engine.py](../../../../exp19/exp19_prefill_nonblocking_engine.py))
 
 - **`seq_len == 1` (AR Decode):** Unconditionally delegates to `super()._run_backbone_layer(lid, x, positions, state)` (zero AR code or schedule changes).
 - **`seq_len > 1` (Prefill MoE Indexing):** `_prepare_prefill_expert_indices(top_idx)` replaces `F.one_hot`, `.nonzero()`, and all `torch.where()` calls with:
@@ -40,7 +40,7 @@
 
 ---
 
-## 4. Correctness & Concurrency Gates ([test_exp19_gates.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp19/test_exp19_gates.py))
+## 4. Correctness & Concurrency Gates ([test_exp19_gates.py](../../../../exp19/test_exp19_gates.py))
 
 All checks passed in isolated subprocesses prior to benchmarking:
 

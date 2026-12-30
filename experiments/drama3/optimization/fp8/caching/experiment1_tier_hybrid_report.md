@@ -1,8 +1,8 @@
 # Experiment 1 Report: `tier_hybrid` (Three-Tier Pinning + Hybrid CPU/GPU Execution)
 
-**Experimental Code:** [`tier_hybrid_engine.py`](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/caching/tier_hybrid_engine.py)  
-**Parity Reference (untouched `src/inference.py`):** [`parity_ref_greedy15.pt`](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/caching/parity_ref_greedy15.pt)  
-**Baseline Checksums:** Verified untouched (`sha256sum -c` on [`SHA256SUMS`](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/baseline_snapshot/SHA256SUMS))
+**Experimental Code:** [`tier_hybrid_engine.py`](../../../../optimization/caching/tier_hybrid_engine.py)  
+**Parity Reference (untouched `src/inference.py`):** [`parity_ref_greedy15.pt`](../../../../optimization/caching/parity_ref_greedy15.pt)  
+**Baseline Checksums:** Verified untouched (`sha256sum -c` on [`SHA256SUMS`](../../../../optimization/baseline_snapshot/SHA256SUMS))
 
 ---
 

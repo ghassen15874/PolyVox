@@ -1,6 +1,6 @@
 # Experiment 22.1 — Repeated Miss & Reuse-Distance Analysis
 
-**Sources:** [trace_pass1_initial.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/experiment16/trace_pass1_initial.json), [audit_promoted.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/experiment16/phase3/gate4_runs/audit_promoted.json), [gate_cap160.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp21a/runs/gate_cap160.json), [raw_analysis_metrics.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase1/raw_analysis_metrics.json).
+**Sources:** [trace_pass1_initial.json](../../../../../optimization/experiment16/trace_pass1_initial.json), [audit_promoted.json](../../../../../optimization/experiment16/phase3/gate4_runs/audit_promoted.json), [gate_cap160.json](../../../../../exp21a/runs/gate_cap160.json), [raw_analysis_metrics.json](../../../../../exp22/phase1/raw_analysis_metrics.json).
 
 ---
 
@@ -36,7 +36,7 @@
 | **Total Disjoint Sum** | **`3,343`** | **`7,538`** | **`4,195`** | **`100.00%`** | — |
 
 ### Cross-Check with Live `reloaded_after_prior_eviction` Measurement (`gate_cap160.json`)
-- [gate_cap160.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp21a/runs/gate_cap160.json) directly recorded **`reloaded_after_prior_eviction = 1,388`** (`33.09%` of `4,195`), counting every AR miss whose key was previously resident (`pf_lfu_map` or an earlier AR admission).
+- [gate_cap160.json](../../../../../exp21a/runs/gate_cap160.json) directly recorded **`reloaded_after_prior_eviction = 1,388`** (`33.09%` of `4,195`), counting every AR miss whose key was previously resident (`pf_lfu_map` or an earlier AR admission).
 - By exact subtraction (`4,195 - 1,388`), **`2,807` repeated misses (`66.91%` of all repeated misses)** occurred **WITHOUT prior cache residency/eviction** (`2,088` in Groups A+B that never entered the AR cache, plus `719` pre-admission repeated rejections on Group D keys before they cleared `v_freq`).
 - Therefore, **admission rejection (`5,960` total rejections; `2,807` repeated misses before admission) is `2.02×` larger than post-eviction reloads (`1,388`)** as a source of repeated AR misses.
 
@@ -44,7 +44,7 @@
 
 ## 3. Miss-to-Miss Reuse-Distance Distribution (`4,195` Consecutive Miss Pairs)
 
-*(Limitation documented in [trace_integrity_report.md](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase1/trace_integrity_report.md): Because the `1,742` hit events lack per-`eid` logs in `trace_pass1_initial.json`, these gaps measure consecutive observed **miss-to-miss** intervals for the same `(lid, eid)` key, with intra-unit step ordering `±7`.)*
+*(Limitation documented in [trace_integrity_report.md](../../../../../exp22/phase1/trace_integrity_report.md): Because the `1,742` hit events lack per-`eid` logs in `trace_pass1_initial.json`, these gaps measure consecutive observed **miss-to-miss** intervals for the same `(lid, eid)` key, with intra-unit step ordering `±7`.)*
 
 ### Inter-Frame Gap Distribution (`frame_idx_curr - frame_idx_prev`)
 | Inter-Miss Frame Gap | Repeated Misses | Share of `4,195` | Cumulative Share |
@@ -63,7 +63,7 @@
 ---
 
 ## 4. Prefill-Frequency Carryover Bias (`pf_freq = 1` Not Reset at AR Entry)
-All `2,731` Prefill expert keys enter AR with `pf_freq[k] = 1` retained inside `OnlineVramExpertCache.freq` ([vram_expert_cache_engine.py#L155](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/data_movement/vram_expert_cache_engine.py#L155)), whereas the `2,246` AR-only keys start at `freq = 0`:
+All `2,731` Prefill expert keys enter AR with `pf_freq[k] = 1` retained inside `OnlineVramExpertCache.freq` ([vram_expert_cache_engine.py#L155](../../../../../optimization/data_movement/vram_expert_cache_engine.py#L155)), whereas the `2,246` AR-only keys start at `freq = 0`:
 
 | Total AR Misses on Key | Shared PF+AR Admission/Touch Rate | AR-Only Admission Rate | Carryover Multiplier |
 | :---: | :---: | :---: | :---: |

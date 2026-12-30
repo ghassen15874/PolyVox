@@ -1,8 +1,8 @@
 # Experiment 15 — Expert I/O Scheduling & Worker-Count Optimization
 
 **Date:** 2026-12-07
-**Scope:** Strictly isolated experimental evaluation inside `experiments/optimization/audio_decoder_locality/experiment15/` ([exp15_engines.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment15/exp15_engines.py), [exp15_benchmark.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment15/exp15_benchmark.py)). Zero modifications to `src/inference.py`, `src/dac_codec.py`, accepted Exp 4B/6/9 implementations, or baseline snapshots.
-**Accepted Reference Stack:** Exp 4B (`adaptive_lfu cap=160`, `40` dense GPU layers) + Exp 6 `CandidateCEngine` (`io_workers=2`) + CPU BF16 AudioDecoder + Exp 9 DAC + Exp 11 Cand A runtime (`num_threads=4`, `num_interop_threads=1`, `affinity={0,1,2,3}`, default `libgomp`). Historical E2E median: `42.4176 s` ([final_baseline_vs_best_comparison.md](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/final_baseline_vs_best_comparison.md)).
+**Scope:** Strictly isolated experimental evaluation inside `experiments/optimization/audio_decoder_locality/experiment15/` ([exp15_engines.py](../../../../../optimization/audio_decoder_locality/experiment15/exp15_engines.py), [exp15_benchmark.py](../../../../../optimization/audio_decoder_locality/experiment15/exp15_benchmark.py)). Zero modifications to `src/inference.py`, `src/dac_codec.py`, accepted Exp 4B/6/9 implementations, or baseline snapshots.
+**Accepted Reference Stack:** Exp 4B (`adaptive_lfu cap=160`, `40` dense GPU layers) + Exp 6 `CandidateCEngine` (`io_workers=2`) + CPU BF16 AudioDecoder + Exp 9 DAC + Exp 11 Cand A runtime (`num_threads=4`, `num_interop_threads=1`, `affinity={0,1,2,3}`, default `libgomp`). Historical E2E median: `42.4176 s` ([final_baseline_vs_best_comparison.md](../../../../../optimization/audio_decoder_locality/final_baseline_vs_best_comparison.md)).
 
 ---
 
@@ -20,7 +20,7 @@
 
 ## 1. Phase 1 — Pipeline Safety & Determinism Audit
 
-Inspecting [direct_pread_async_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/async_io/direct_pread_async_engine.py#L78-L186), [vram_expert_cache_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/data_movement/vram_expert_cache_engine.py#L139-L204), and [exp6_sync_free_engines.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/data_movement/experiment6/exp6_sync_free_engines.py#L335-L517) identified **four invariants** required for safe out-of-order (`FIRST_COMPLETED`) scheduling in `Exp15OOOEngine`:
+Inspecting [direct_pread_async_engine.py](../../../../../optimization/async_io/direct_pread_async_engine.py#L78-L186), [vram_expert_cache_engine.py](../../../../../optimization/data_movement/vram_expert_cache_engine.py#L139-L204), and [exp6_sync_free_engines.py](../../../../../optimization/data_movement/experiment6/exp6_sync_free_engines.py#L335-L517) identified **four invariants** required for safe out-of-order (`FIRST_COMPLETED`) scheduling in `Exp15OOOEngine`:
 
 1. **`OnlineVramExpertCache.maybe_admit` Tie-Order Sensitivity:** All misses in a layer share the same `self.step_counter` set during `lookup()`. Calling `maybe_admit((lid, eid), buf)` out of order alters `self.lfu_map` key insertion and victim replacement order, drifting cache hits on subsequent layers. `Exp15OOOEngine` defers `maybe_admit()` until all `m <= 8` misses finish compute and runs **`for idx in range(m): maybe_admit(...)` in strict canonical `0..m-1` order**.
 2. **Per-Miss GPU Staging Isolation (`gpu_slots[0..7]`):** `CandidateCEngine`'s `2` ping-pong GPU buffers (`6.0 MiB`) would be overwritten before canonical `maybe_admit()` if computes ran out-of-order. Expanding staging to **`8` per-miss `ExpertGpuSlot`s (`24.0 MiB`, `+18 MiB` staging / `+20 MiB` reserved -> `3,532 MiB`, still `256.8 MiB` safely under `3,788.8 MiB` guard; cache `cap=160` unchanged)** allows zero-aliasing asynchronous H2D + compute.
@@ -49,7 +49,7 @@ All 5 diagnostic passes achieved **`319/319` tokens**, byte-identical WAVs (`4b5
 
 ## 3. Counterbalanced E2E Validation (Blocks 1 & 2, `audit_events=False`)
 
-Raw per-run data is saved in [experiment15_results.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment15/experiment15_results.json).
+Raw per-run data is saved in [experiment15_results.json](../../../../../optimization/audio_decoder_locality/experiment15/experiment15_results.json).
 
 ### 3.1 Block 1 — Phase 2/3 Counterbalanced Suite (`W2,W4,OOO_W2, OOO_W2,W4,W2, W4,OOO_W2,W2`)
 
@@ -79,7 +79,7 @@ In warm equilibrium (`Cached` stabilized at `7.53–8.37 GiB`, matching NVMe rea
    - **Out-of-Order Completion (`W4 -> OOO_W4`):** Additional **`-1.83 s` median / `-2.03 s` mean** (`-5.5%` over `W4`), driven by `1,090–1,157` HoL bypasses ahead of `idx=0` cutting `io_wait` another **`-22.0 ms/f`** (`248.4 → 226.4 ms/f`) and `ar_median` by **`-1.68 s`**.
    - **Combined (`OOO_W4` vs Concurrent `W2`):** **`-3.79 s` median (`-9.76%`) / `-4.06 s` mean (`-10.45%`)**; **`io_wait = -83.3 ms/f`**.
    - **Vs Historical Reference (`42.4176 s`, colder cache):** `W2` warmed to `38.84 s` across sequential runs (`-3.58 s` pure OS cache warmup), while `OOO_W4` reached `35.05 s` (`-7.37 s` total vs historical ref, of which **`-3.79 to -4.06 s` is isolated architectural/worker speedup** cleanly above page-cache noise).
-3. **Why Exp 2 Previously Rejected `w=4` (`0.837` vs `0.773 s`):** In Exp 2 ([experiment2_direct_pread_async_report.md](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/async_io/experiment2_direct_pread_async_report.md#L35-L37)), `2B-w4` ran *cold first* (`168.4 MiB/f` NVMe) before `2B-w2` (`112.4 MiB/f` warm). Under counterbalanced trials, `w=4` decisively improves both NVMe throughput and E2E latency with zero CPU/AudioDecoder degradation (`AD = 2.75–2.81 s` vs `2.99 s`).
+3. **Why Exp 2 Previously Rejected `w=4` (`0.837` vs `0.773 s`):** In Exp 2 ([experiment2_direct_pread_async_report.md](../../../../../optimization/async_io/experiment2_direct_pread_async_report.md#L35-L37)), `2B-w4` ran *cold first* (`168.4 MiB/f` NVMe) before `2B-w2` (`112.4 MiB/f` warm). Under counterbalanced trials, `w=4` decisively improves both NVMe throughput and E2E latency with zero CPU/AudioDecoder degradation (`AD = 2.75–2.81 s` vs `2.99 s`).
 
 ---
 

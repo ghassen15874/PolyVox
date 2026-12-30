@@ -3,27 +3,27 @@
 **Date:** 2026-12-08  
 **Promotion Outcome:** **`ROLLED BACK TO S4_A — NOT PROMOTED`**  
 **Current Restored Production Engine (`S4_A` Verified Byte-Identical):**  
-- [src/drama3_optimized_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py): `48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402`
-- Backup Preserved: [drama3_optimized_engine.s4a_backup.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp21a/promotion/drama3_optimized_engine.s4a_backup.py): `48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402`
-- [src/inference.py](file:///home/kali/Desktop/Drama3-AirLLM/src/inference.py): `e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a`
-- [src/dac_codec.py](file:///home/kali/Desktop/Drama3-AirLLM/src/dac_codec.py): `da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4`
+- [src/drama3_optimized_engine.py](../../../../../../src/drama3_optimized_engine.py): `48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402`
+- Backup Preserved: [drama3_optimized_engine.s4a_backup.py](../../../../../exp21a/promotion/drama3_optimized_engine.s4a_backup.py): `48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402`
+- [src/inference.py](../../../../../../src/inference.py): `e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a`
+- [src/dac_codec.py](../../../../../../src/dac_codec.py): `da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4`
 
 ---
 
 ## 1. Pre-Promotion Safety Checkpoint
 Before modifying production code:
 - Verified `S4_A` production SHA256 `48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402` and untouched hashes for `src/inference.py` and `src/dac_codec.py`.
-- Created byte-identical backup [drama3_optimized_engine.s4a_backup.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp21a/promotion/drama3_optimized_engine.s4a_backup.py).
+- Created byte-identical backup [drama3_optimized_engine.s4a_backup.py](../../../../../exp21a/promotion/drama3_optimized_engine.s4a_backup.py).
 - Verified GPU idle (`0%` util, `8 MiB / 4,096 MiB` used, `39 C`), AC power online (`1`), no compute apps running, and `MemAvailable = 12,753.72 MiB` (`13,059,812 kB`).
 
 ## 2. Single-Variable Production Change Applied & Tested
-- Changed ONLY line 80 of [src/drama3_optimized_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py):
+- Changed ONLY line 80 of [src/drama3_optimized_engine.py](../../../../../../src/drama3_optimized_engine.py):
   - `cache_cap: int = 160` -> `cache_cap: int = 216` (`diff -u` = `+1/-1` lines).
 - Tested candidate production SHA256: `a21f4ad0d222701279bce458d387d5cacc1ebef939a78531791c284fe037b461`.
 - Preserved Adaptive LFU (`decay_every_frames=20`), admission/eviction, `io_workers=4`, `pinned_pool_size=24`, `n_miss_slots=8`, `vram_dense_mb=2740`, Prefill `S4_A`, AR `OOO_W4`, FP8 dequantization, CUDA streams/events, and CPU affinity unchanged.
 
 ## 3. Post-Promotion Correctness & Safety Gate (`s4b_gate.json` — PASSED)
-Executed directly on `PromotedDrama3Engine(MODEL_DIR)` via [validate_s4b_promotion.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp21a/promotion/validate_s4b_promotion.py) (`--worker gate`):
+Executed directly on `PromotedDrama3Engine(MODEL_DIR)` via [validate_s4b_promotion.py](../../../../../exp21a/promotion/validate_s4b_promotion.py) (`--worker gate`):
 - **Token Parity:** `319/319` (`29` frames, exact `torch.equal` vs `S4_A`).
 - **Natural EOS:** `True` (`eos_token_id = 248046`).
 - **WAV SHA256:** `4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092` (exact).
@@ -54,7 +54,7 @@ To test whether `pswpout = 38,946–48,362` and `dac_plus_tail_s = 7.13–9.22 s
 
 ## 5. Rollback Execution & Verification
 Per **Section 5 (Rollback conditions)** (`Unacceptable host memory pressure or swap activity appears` and `Production execution differs unexpectedly from the validated isolated candidate`):
-1. Immediately restored [src/drama3_optimized_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py) from byte-identical backup [drama3_optimized_engine.s4a_backup.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp21a/promotion/drama3_optimized_engine.s4a_backup.py).
+1. Immediately restored [src/drama3_optimized_engine.py](../../../../../../src/drama3_optimized_engine.py) from byte-identical backup [drama3_optimized_engine.s4a_backup.py](../../../../../exp21a/promotion/drama3_optimized_engine.s4a_backup.py).
 2. Verified `diff -u` is empty (`0` differences), line 80 reads `cache_cap: int = 160`, and SHA256 matches `S4_A`: `48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402`.
 3. Production state remains **`S4_A`** (`NOT PROMOTED` to `S4_B`). Manual recovery / rollback command:
    ```bash

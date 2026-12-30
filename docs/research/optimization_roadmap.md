@@ -6,7 +6,7 @@
 
 ## 1. Fundamental Hardware Bottleneck Budget
 
-From Phase 3 profiling ([`baseline_performance_profile.md`](file:///home/kali/Desktop/Drama3-AirLLM/research/baseline_performance_profile.md)):
+From Phase 3 profiling ([`baseline_performance_profile.md`](../../research/baseline_performance_profile.md)):
 - **NVMe SSD ceiling:** `~1.5 GB/s` (`960 MiB` cold experts/frame = `~640 ms` if 0% cached; `~250–350 ms` at `50–70%` cache hit rate).
 - **PCIe Gen3 x4 H2D ceiling:** **`2.52 GB/s`** (`5,718 MiB`/frame = `2,216 ms` hard minimum if streamed naively every frame!).
 - **VRAM capacity:** `4,096 MiB` total (`~3,891 MiB` free before decode; `~410 MiB` peak decode state → **`~2,700–3,000 MiB` safely usable for pinned decode weights** when freed before Modded-DAC).
@@ -63,7 +63,7 @@ From Phase 3 profiling ([`baseline_performance_profile.md`](file:///home/kali/De
 
 ## 3. Proposed Phase 5 Controlled Experiment Sequence
 
-Each experiment will live strictly inside `/home/kali/Desktop/Drama3-AirLLM/experiments/optimization/` (leaving [`src/inference.py`](file:///home/kali/Desktop/Drama3-AirLLM/src/inference.py) completely untouched) and be benchmarked on the identical `"Hello world!"` prompt (fixed `seed=42`, temperature/top-k/top-p matched) + verified for exact token/audio parity:
+Each experiment will live strictly inside `/home/kali/Desktop/Drama3-AirLLM/experiments/optimization/` (leaving [`src/inference.py`](../../src/inference.py) completely untouched) and be benchmarked on the identical `"Hello world!"` prompt (fixed `seed=42`, temperature/top-k/top-p matched) + verified for exact token/audio parity:
 
 1. **Experiment 1 (`tier_hybrid` — Priority 1):**
    - Measure optimal split between **VRAM-resident dense layers** (`~2.7 GiB` released cleanly before Modded-DAC) + **CPU-RAM-executed `BF16` dense/cached layers (`Fiddler`)** + **dedicated MoE expert RAM cache** (comparing FP8 GPU-dequant vs pre-dequantized BF16 CPU-computed cached experts).
@@ -72,4 +72,4 @@ Each experiment will live strictly inside `/home/kali/Desktop/Drama3-AirLLM/expe
 3. **Experiment 3 (`triton_fp8_sm86` — Priority 4):**
    - Benchmark `@triton.jit` `[128, 128]` blockwise FP8->BF16 and fused FP8 `M=1` GEMV on RTX 3050 (`sm_86`) against eager PyTorch (`fp8_dequant_s + compute_moe_experts_s`).
 4. **Experiment 4 (`e2e_arabic_benchmark` — Integration):**
-   - Combine winning verified optimizations into an optimized experimental runner (`experiments/optimization/run_optimized.py`), run both `"Hello world!"` and the Arabic `[confident]` prompt, and compare latency, VRAM, RAM, SSD reads, and output audio waveforms/similarity against untouched baseline [`src/inference.py`](file:///home/kali/Desktop/Drama3-AirLLM/src/inference.py).
+   - Combine winning verified optimizations into an optimized experimental runner (`experiments/optimization/run_optimized.py`), run both `"Hello world!"` and the Arabic `[confident]` prompt, and compare latency, VRAM, RAM, SSD reads, and output audio waveforms/similarity against untouched baseline [`src/inference.py`](../../src/inference.py).

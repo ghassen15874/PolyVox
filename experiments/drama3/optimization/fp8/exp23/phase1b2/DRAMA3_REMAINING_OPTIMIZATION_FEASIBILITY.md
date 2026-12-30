@@ -3,7 +3,7 @@
 **Date:** 2026-12-09  
 **Audit Type:** Strictly **READ-ONLY** Engineering Feasibility Assessment (no implementations or benchmarks executed outside Exp 23.1B-2)  
 **Target Platform:** Lenovo Laptop — Intel Core i5-11320H (`4` cores / `8` threads, `{0,1,2,3}` pinned), `15,778.85 MiB` DDR4 RAM, NVIDIA RTX 3050 Mobile (`sm_86`, `4,096 MiB` total / `3,897.50 MiB` CUDA / `3,788.80 MiB` safety guard), Intel SSD 670p `512 GB` NVMe (`INTEL SSDPEKNW512GZL`, `PCIe Gen3 x2` via VMD RP `#9`, `max_hw_sectors_kb = 128`).  
-**Baseline Production State:** `Comb17` ([src/drama3_optimized_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py), `SHA256: 047b1be...6157`, `cache_cap = 160` / `480.12 MiB` pool, `31.17–32.24 s` clean E2E on `ref_hello29` vs. `144.31 s` initial Config B = **`4.5×–4.6×`** cumulative speedup).
+**Baseline Production State:** `Comb17` ([src/drama3_optimized_engine.py](../../../../../../src/drama3_optimized_engine.py), `SHA256: 047b1be...6157`, `cache_cap = 160` / `480.12 MiB` pool, `31.17–32.24 s` clean E2E on `ref_hello29` vs. `144.31 s` initial Config B = **`4.5×–4.6×`** cumulative speedup).
 
 ---
 

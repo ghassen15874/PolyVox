@@ -3,7 +3,7 @@
 **Date:** 2026-12-07
 **Classification:** Strictly Read-Only Feasibility & Profiling Investigation (no production changes, no optimization promotion)
 **Starting Point:** Exp 4B (`cap=160`, `40` GPU dense layers) + Exp 6 Candidate C + CPU BF16 AudioDecoder + Exp 9 DAC + Exp 11 Candidate A runtime (`num_threads=4`, `num_interop_threads=1`, `affinity={0,1,2,3}`, default `libgomp`)
-**Reference E2E Baseline:** Original Config B `144.3070 s` vs Accepted Best Median `42.4176 s` (`2.8615 s` AudioDecoder loop = `98.67 ms/f` median, `98.66 ms/f` mean across `29` frames; [final_baseline_vs_best_comparison.md](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/final_baseline_vs_best_comparison.md))
+**Reference E2E Baseline:** Original Config B `144.3070 s` vs Accepted Best Median `42.4176 s` (`2.8615 s` AudioDecoder loop = `98.67 ms/f` median, `98.66 ms/f` mean across `29` frames; [final_baseline_vs_best_comparison.md](../../../../../optimization/audio_decoder_locality/final_baseline_vs_best_comparison.md))
 
 > [!IMPORTANT]
 > **Final Verdict: NOT JUSTIFIED.**
@@ -13,7 +13,7 @@
 
 ## 1. Environment, Hardware Topology & Measurement Limits
 
-Measured in [exp13_profile_locality.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment13/exp13_profile_locality.py) and saved in [experiment13_profile_data.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment13/experiment13_profile_data.json):
+Measured in [exp13_profile_locality.py](../../../../../optimization/audio_decoder_locality/experiment13/exp13_profile_locality.py) and saved in [experiment13_profile_data.json](../../../../../optimization/audio_decoder_locality/experiment13/experiment13_profile_data.json):
 
 | Hardware / OS Parameter | Observed Value | Locality Implication |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ Measured in [exp13_profile_locality.py](file:///home/kali/Desktop/Drama3-AirLLM/
 
 ## 2. Weight Allocation Lifecycle & OS Residency Audit
 
-From `DirectSafetensorsReader.read_tensor_cpu()` ([direct_pread_async_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/async_io/direct_pread_async_engine.py#L157-L165)) and `DirectAsyncDrama3Engine` ([direct_pread_async_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/async_io/direct_pread_async_engine.py#L288-L310)):
+From `DirectSafetensorsReader.read_tensor_cpu()` ([direct_pread_async_engine.py](../../../../../optimization/async_io/direct_pread_async_engine.py#L157-L165)) and `DirectAsyncDrama3Engine` ([direct_pread_async_engine.py](../../../../../optimization/async_io/direct_pread_async_engine.py#L288-L310)):
 
 1. **Anonymous `os.preadv` Buffers (NOT File-Backed `mmap`):** `read_tensor_cpu()` allocates anonymous CPU tensors (`torch.empty(nb, dtype=torch.uint8)`) and populates every byte sequentially via `os.preadv()`. Once loaded (`192` tensors = `2,332.27 MiB`, including `87` linear weights = `1,964.00 MiB`), AudioDecoder never touches NVMe or file `mmap` again during AR decode.
    - This renders **`mmap` + `MADV_SEQUENTIAL` / `POSIX_FADV_WILLNEED` inapplicable** to AudioDecoder decode latency (and file-cache eviction during load/prefill — `-1,544.5 MiB` `Cached` here, `-2,351 MiB` in Exp 8 — only impacts subsequent Backbone `os.preadv` or cold libraries, not decode weights already in anonymous RAM).
@@ -36,13 +36,13 @@ From `DirectSafetensorsReader.read_tensor_cpu()` ([direct_pread_async_engine.py]
    - **`load` (`2.34 s`):** `1,849.70 MiB` NVMe read, `517,572` minor faults, `102` major faults (`MemAvailable`: `10,343.3 -> 8,232.2 MiB`).
    - **`prefill_tower` (`945.1 ms`, `S=24`):** `1,882` minor faults, `2` major faults (`1.26 MiB` NVMe); residual process swap cleared from `26.46 MiB` (`27,092 kB`) down to `5.43 MiB` (`5,564 kB`).
    - **AR Decode (`260` frames):** **`0` major page faults (`decode_majflt_total = 0`)**, `491` minor faults (`1.89/frame` scratch/KV), `40` voluntary context switches (`0.15/frame`), **`3.99 / 4.00` active cores (`99.85%` CPU utilization)**.
-   - **THP Residency on `ram_dense` VMAs:** `smaps` inspection over all `192` AudioDecoder pointers measured `570.0 MiB` `AnonHugePages` out of `2,431.9 MiB` RSS (`23.44%`; initial run `16.19%`), meaning `~77%–84%` was 4 KiB pages due to glibc/host memory fragmentation — **yet Candidate B already tested `L1b_arena_thp` (`~100%` `MADV_HUGEPAGE`) vs `L1_arena_4k` (`0%` THP) and measured zero gain (`83.40 ms` vs `83.11 ms` vs `83.59 ms` baseline)** ([experiment11_cand_b_investigation.md](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment11/experiment11_cand_b_investigation.md#L73-L75)).
+   - **THP Residency on `ram_dense` VMAs:** `smaps` inspection over all `192` AudioDecoder pointers measured `570.0 MiB` `AnonHugePages` out of `2,431.9 MiB` RSS (`23.44%`; initial run `16.19%`), meaning `~77%–84%` was 4 KiB pages due to glibc/host memory fragmentation — **yet Candidate B already tested `L1b_arena_thp` (`~100%` `MADV_HUGEPAGE`) vs `L1_arena_4k` (`0%` THP) and measured zero gain (`83.40 ms` vs `83.11 ms` vs `83.59 ms` baseline)** ([experiment11_cand_b_investigation.md](../../../../../optimization/audio_decoder_locality/experiment11/experiment11_cand_b_investigation.md#L73-L75)).
 
 ---
 
 ## 3. Hardware Memory-Bandwidth Ceiling vs Unmodified BF16 Execution
 
-Using an isolated C++/OpenMP AVX-512F benchmark ([exp13_bw_probe.cpp](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment13/exp13_bw_probe.cpp)) compiled with `-O3 -march=native -fopenmp`:
+Using an isolated C++/OpenMP AVX-512F benchmark ([exp13_bw_probe.cpp](../../../../../optimization/audio_decoder_locality/experiment13/exp13_bw_probe.cpp)) compiled with `-O3 -march=native -fopenmp`:
 
 ### 3.1 Core-Scaling Read-Only DRAM Bandwidth (`256 MiB` Contiguous, `32×` L3)
 
@@ -84,7 +84,7 @@ Instrumented profiling (`130` frames across `5 × 26` steps) measured explicit i
 ### Explaining Standalone Bimodality (`62 ms ↔ 86 ms`) & E2E Overhead (`79.2 -> 98.7 ms`)
 
 1. **Position (`S=24..49`) Does NOT Cause Slowdown:** Step 1 (`pos=24`, `min=63.49 ms`, `mean=80.28 ms`) matches Step 26 (`pos=49`, `min=64.1`–`62.99 ms`, `mean=82.79 ms` in Run 1) within `~2–3 ms`. KV growth at `S <= 50` is tiny (`kv_cat = 0.35 ms/f`).
-2. **Thermal/Power P-State Plateaus Cause Bimodality:** Within each chronological trajectory (`traj_details` in [experiment13_profile_data.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment13/experiment13_profile_data.json)), consecutive frames ride crisp `~0.7–1.2 s` square-wave plateaus — **either `62.0–65.5 ms/f` (`cpufreq = 4.25–4.30 GHz`) or `85.2–89.8 ms/f` (`cpufreq` drops to `2.53–2.88 GHz` under `71–82 °C` package thermal / `powersave` duty-cycling)** (`min=61.96 ms, p10=62.87 ms, median=85.94 ms`).
+2. **Thermal/Power P-State Plateaus Cause Bimodality:** Within each chronological trajectory (`traj_details` in [experiment13_profile_data.json](../../../../../optimization/audio_decoder_locality/experiment13/experiment13_profile_data.json)), consecutive frames ride crisp `~0.7–1.2 s` square-wave plateaus — **either `62.0–65.5 ms/f` (`cpufreq = 4.25–4.30 GHz`) or `85.2–89.8 ms/f` (`cpufreq` drops to `2.53–2.88 GHz` under `71–82 °C` package thermal / `powersave` duty-cycling)** (`min=61.96 ms, p10=62.87 ms, median=85.94 ms`).
 3. **Standalone (`79.19 ms`) vs Accepted E2E (`98.66 ms`):** The `+19.47 ms/f` E2E gap arises because full E2E runs GPU Backbone kernels, `io_workers=2` `os.preadv`, and `780 MiB/f` PCIe H2D copies concurrently inside the same `60–64 W` package thermal envelope and shared DRAM controller.
 
 ---

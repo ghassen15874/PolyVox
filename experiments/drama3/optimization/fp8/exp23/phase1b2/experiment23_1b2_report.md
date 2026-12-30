@@ -2,10 +2,10 @@
 
 **Date:** 2026-12-09  
 **Candidate Verdict:** **`SAFE & REPRODUCIBLE SMALL WIN (+0.2227 s / +0.71%, 6/6 PAIRS) — BELOW 0.50 s STANDALONE THRESHOLD; DO NOT PROMOTE AUTOMATICALLY`**  
-**Artifact Directory:** [experiments/exp23/phase1b2/](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23/phase1b2/)  
-**Candidate Source:** [exp23_1b2_candidate.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23/phase1b2/exp23_1b2_candidate.py) (`Exp23CoalescedExpertEngine`, `SHA256: b722d4f70596f0d0130c2e0eef11e0a20e68cfb800518b8ac0b8acd7aa878649`)  
-**Machine-Readable Results:** [experiment23_1b2_results.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23/phase1b2/experiment23_1b2_results.json)  
-**Production Protection Status:** Strictly unchanged — `Comb17` Production (`047b1be1...`), `S4_A` backup (`48cd0b13...`), [src/inference.py](file:///home/kali/Desktop/Drama3-AirLLM/src/inference.py) (`e792743e...`), and [src/dac_codec.py](file:///home/kali/Desktop/Drama3-AirLLM/src/dac_codec.py) (`da2c1f2d...`) verified byte-identical before and after.
+**Artifact Directory:** [experiments/exp23/phase1b2/](../../../../../exp23/phase1b2)  
+**Candidate Source:** [exp23_1b2_candidate.py](../../../../../exp23/phase1b2/exp23_1b2_candidate.py) (`Exp23CoalescedExpertEngine`, `SHA256: b722d4f70596f0d0130c2e0eef11e0a20e68cfb800518b8ac0b8acd7aa878649`)  
+**Machine-Readable Results:** [experiment23_1b2_results.json](../../../../../exp23/phase1b2/experiment23_1b2_results.json)  
+**Production Protection Status:** Strictly unchanged — `Comb17` Production (`047b1be1...`), `S4_A` backup (`48cd0b13...`), [src/inference.py](../../../../../../src/inference.py) (`e792743e...`), and [src/dac_codec.py](../../../../../../src/dac_codec.py) (`da2c1f2d...`) verified byte-identical before and after.
 
 ---
 
@@ -13,11 +13,11 @@
 
 Experiment 23.1B-2 evaluated whether coalescing physically adjacent expert tensors in the safetensors shards reduces `os.preadv` syscall overhead and improves E2E latency without changing model outputs, cache policy (`Comb17`, `cache_cap = 160`), `io_workers = 4`, pinned pool (`24` slots), CPU affinity (`{0,1,2,3}`), or VRAM allocation.
 
-1. **Phase 1 Layout Audit ([phase1_layout_audit.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23/phase1b2/phase1_layout_audit.json)):** Across all **`10,240 / 10,240` experts** (`40` layers × `256` experts) in all `14` model shards:
+1. **Phase 1 Layout Audit ([phase1_layout_audit.json](../../../../../exp23/phase1b2/phase1_layout_audit.json)):** Across all **`10,240 / 10,240` experts** (`40` layers × `256` experts) in all `14` model shards:
    - Weight tensors (`down`, `gate`, `up`) are **`100%` on the same shard and `100%` physically contiguous with `0` gap bytes** (`[0, 0]`) in exact physical order **`('d', 'g', 'u')`** (`3 × 1,048,576 B = 3,145,728 B`).
    - Scale tensors (`down_scale`, `gate_scale`, `up_scale`) are **`100%` on the same shard and `100%` physically contiguous with `0` gap bytes** (`[0, 0]`) in exact physical order **`('d', 'g', 'u')`** (`3 × 256 B = 768 B`).
    - Weights and scales sit in separate regions of each shard (`215,193,344 – 3,748,276,992 B` / `205 MiB – 3.49 GiB` apart), so weight and scale reads must remain separate.
-2. **Phase 2 Candidate ([exp23_1b2_candidate.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23/phase1b2/exp23_1b2_candidate.py)):** Subclasses `PromotedDrama3Engine` and validates contiguous `[d, g, u]` offsets at init, then replaces the `6` individual `os.preadv` calls per expert with **`2` scatter-gather `os.preadv` calls**:
+2. **Phase 2 Candidate ([exp23_1b2_candidate.py](../../../../../exp23/phase1b2/exp23_1b2_candidate.py)):** Subclasses `PromotedDrama3Engine` and validates contiguous `[d, g, u]` offsets at init, then replaces the `6` individual `os.preadv` calls per expert with **`2` scatter-gather `os.preadv` calls**:
    - `os.preadv(w_fd, [slot.mvs[2], slot.mvs[0], slot.mvs[1]], dw_off)` (`3,145,728 B`)
    - `os.preadv(s_fd, [slot.mvs[5], slot.mvs[3], slot.mvs[4]], ds_off)` (`768 B`)
    - **Zero** extra NVMe bytes read, **zero** temporary RAM allocations, **zero** extra CPU copies, and **zero** extra VRAM.
@@ -26,7 +26,7 @@ Experiment 23.1B-2 evaluated whether coalescing physically adjacent expert tenso
    - **`Comb17` (Prod):** E2E median **`31.4411 s`** (`mean 31.4272 s`, `std 0.1003 s`), Prefill `12.6248 s`, AR `16.8901 s`, DAC+Tail `1.9284 s`.
    - **`Coalesced` (Cand):** E2E median **`31.1717 s`** (`mean 31.1993 s`, `std 0.1230 s`), Prefill `12.5659 s`, AR `16.7368 s`, DAC+Tail `1.8895 s`.
    - **Paired Gain (`Comb17 - Coalesced`):** **`6 / 6` wins (`100%`)**, E2E median gain **`+0.2227 s` (`+0.71%`)**, mean **`+0.2279 s` (`std 0.1463 s`)**, 95% bootstrap CI **`[+0.1263, +0.3364] s`** (mean) / **`[+0.0833, +0.3777] s`** (median). AR stage median gain was **`+0.1362 s`** (`95% CI [+0.1272, +0.1731] s` mean), with `ar_io_wait_s` dropping by **`+0.3346 s`** (`5.7691 -> 5.4299 s`).
-5. **Separate Syscall Diagnostic ([diag_syscall_Comb17.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23/phase1b2/diag_syscall_Comb17.json) vs. [diag_syscall_Coalesced.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23/phase1b2/diag_syscall_Coalesced.json)):** Cut total expert `os.preadv` syscalls **`58,695 -> 20,135` (`-38,560` / `-65.7%`)** while keeping physical NVMe reads unchanged (`16,546.65` vs `16,560.70 MiB`, `+0.08%`). Because `/sys/block/nvme0n1/queue/max_hw_sectors_kb = 128`, Linux's NVMe block layer still splits each `3 MiB` `preadv` into `24 × 128 KiB` hardware transfers, which is why the improvement is real and repeatable (`+0.22 s`) yet modest rather than transformative (`>0.5 s`).
+5. **Separate Syscall Diagnostic ([diag_syscall_Comb17.json](../../../../../exp23/phase1b2/diag_syscall_Comb17.json) vs. [diag_syscall_Coalesced.json](../../../../../exp23/phase1b2/diag_syscall_Coalesced.json)):** Cut total expert `os.preadv` syscalls **`58,695 -> 20,135` (`-38,560` / `-65.7%`)** while keeping physical NVMe reads unchanged (`16,546.65` vs `16,560.70 MiB`, `+0.08%`). Because `/sys/block/nvme0n1/queue/max_hw_sectors_kb = 128`, Linux's NVMe block layer still splits each `3 MiB` `preadv` into `24 × 128 KiB` hardware transfers, which is why the improvement is real and repeatable (`+0.22 s`) yet modest rather than transformative (`>0.5 s`).
 
 ---
 
@@ -45,7 +45,7 @@ Inspected `DirectSafetensorsReader.expert_locs` across all `14` model shards (`m
 
 ## 3. Phase 3 — Correctness, Fault-Injection & Parity Results
 
-Sources: [phase3_fault_and_bytes.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23/phase1b2/phase3_fault_and_bytes.json), [phase3_parity_results.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23/phase1b2/phase3_parity_results.json), [phase3.log](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23/phase1b2/phase3.log).
+Sources: [phase3_fault_and_bytes.json](../../../../../exp23/phase1b2/phase3_fault_and_bytes.json), [phase3_parity_results.json](../../../../../exp23/phase1b2/phase3_parity_results.json), [phase3.log](../../../../../exp23/phase1b2/phase3.log).
 
 | Check | Outcome | Measured Result |
 | :--- | :---: | :--- |
@@ -104,4 +104,4 @@ Sources: [phase3_fault_and_bytes.json](file:///home/kali/Desktop/Drama3-AirLLM/e
 ### Engineering Interpretation
 
 1. **Why Coalescing Improved AR Consistently (`+0.1362 s` AR, `+0.3346 s` `ar_io_wait`):** Removing `2` of `3` intra-expert syscalls per expert eliminated `38,560` Python/VFS/block-queue submission round-trips and eliminated the backward `gate -> down` and `up -> down` intra-expert seek order within each `3 MiB` expert, boosting effective NVMe throughput from `947.92 -> 968.12 MB/s` and reducing voluntary context switches (`40,342 -> 38,749`).
-2. **Why Total E2E Gain Is Bounded (`+0.2227 s`, `< 0.50 s`):** On Linux `nvme0n1` (`PCIe Gen3 x2`, `max_hw_sectors_kb = 128`), a `3.00 MiB` `os.preadv` is still segmented by the kernel block layer into `24 × 128 KiB` physical NVMe commands, so total worker I/O transfer time remains hardware-bandwidth-bound (`24.91 -> 24.21 s` cumulative AR weight read across `4` workers). Per Promotion Criteria, a `+0.2227 s` (`+0.71%`) improvement is **safe and reproducible**, so [exp23_1b2_candidate.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23/phase1b2/exp23_1b2_candidate.py) is preserved as a clean zero-cost patch rather than promoted standalone.
+2. **Why Total E2E Gain Is Bounded (`+0.2227 s`, `< 0.50 s`):** On Linux `nvme0n1` (`PCIe Gen3 x2`, `max_hw_sectors_kb = 128`), a `3.00 MiB` `os.preadv` is still segmented by the kernel block layer into `24 × 128 KiB` physical NVMe commands, so total worker I/O transfer time remains hardware-bandwidth-bound (`24.91 -> 24.21 s` cumulative AR weight read across `4` workers). Per Promotion Criteria, a `+0.2227 s` (`+0.71%`) improvement is **safe and reproducible**, so [exp23_1b2_candidate.py](../../../../../exp23/phase1b2/exp23_1b2_candidate.py) is preserved as a clean zero-cost patch rather than promoted standalone.

@@ -2,7 +2,7 @@
 
 ## Final Verdict: **ACCEPTED** (Experimental Candidate Eligible for Promotion Review; Production Untouched)
 
-All acceptance criteria for `Exp16S4APrefillEngine` (`S4_A`, non-speculative intra-layer cross-chunk pinned-pool lookahead) are met cleanly without modifying [src/drama3_optimized_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py):
+All acceptance criteria for `Exp16S4APrefillEngine` (`S4_A`, non-speculative intra-layer cross-chunk pinned-pool lookahead) are met cleanly without modifying [src/drama3_optimized_engine.py](../../../../../src/drama3_optimized_engine.py):
 
 | Acceptance Criterion | Requirement | Observed Measurement | Status |
 | :--- | :--- | :--- | :--- |
@@ -18,11 +18,11 @@ All acceptance criteria for `Exp16S4APrefillEngine` (`S4_A`, non-speculative int
 
 ## Prototype Architecture & File Inventory
 
-- **Production baseline (`S0`, untouched):** [src/drama3_optimized_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py) (`PromotedDrama3Engine`, SHA256 `78a834a98a91c9b841b4a8dfd978654c3c9d882a863c9e1e17dc72c41334a609`)
-- **Isolated `S4_A` engine (`phase3/`):** [s4a_prefill_lookahead_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/experiment16/phase3/s4a_prefill_lookahead_engine.py) (`Exp16S4APrefillEngine` subclassing `PromotedDrama3Engine`)
-- **Validation & benchmark runner (`phase3/`):** [exp16_phase3_validate.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/experiment16/phase3/exp16_phase3_validate.py)
-- **Raw validation results:** [experiment16_phase3_results.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/experiment16/experiment16_phase3_results.json)
-- **Checksums manifests:** [SHA256SUMS](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/experiment16/SHA256SUMS) & [phase3/SHA256SUMS](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/experiment16/phase3/SHA256SUMS)
+- **Production baseline (`S0`, untouched):** [src/drama3_optimized_engine.py](../../../../../src/drama3_optimized_engine.py) (`PromotedDrama3Engine`, SHA256 `78a834a98a91c9b841b4a8dfd978654c3c9d882a863c9e1e17dc72c41334a609`)
+- **Isolated `S4_A` engine (`phase3/`):** [s4a_prefill_lookahead_engine.py](../../../../optimization/experiment16/phase3/s4a_prefill_lookahead_engine.py) (`Exp16S4APrefillEngine` subclassing `PromotedDrama3Engine`)
+- **Validation & benchmark runner (`phase3/`):** [exp16_phase3_validate.py](../../../../optimization/experiment16/phase3/exp16_phase3_validate.py)
+- **Raw validation results:** [experiment16_phase3_results.json](../../../../optimization/experiment16/experiment16_phase3_results.json)
+- **Checksums manifests:** [SHA256SUMS](../../../../optimization/experiment16/SHA256SUMS) & [phase3/SHA256SUMS](../../../../optimization/experiment16/phase3/SHA256SUMS)
 
 All baseline configuration invariants are inherited unmodified from `PromotedDrama3Engine`: `io_workers=4`, `pinned_pool_size=24`, `n_miss_slots=8`, Adaptive LFU `cache_cap=160`, `prefetch_k=0` for AR Decode, all 40 dense layers on GPU, Candidate A CPU runtime (`num_threads=4`, `num_interop_threads=1`, `affinity={0,1,2,3}`), Exp 6 synchronization (`_acquire_pinned_slot_syncfree` / `_mark_pinned_slot_pending_copy`), and Exp 9 DAC loader.
 
@@ -51,7 +51,7 @@ Let `total_pool = len(self._pin_state) = 24`.
 
 ### 3. Algorithmic Diff (`S0` Prefill Loop vs. `S4_A` Prefill Loop)
 
-Note: Only [s4a_prefill_lookahead_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/experiment16/phase3/s4a_prefill_lookahead_engine.py) introduces the experimental `Exp16S4APrefillEngine` subclass; [src/drama3_optimized_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py) has **zero diff**. The exact behavioral change relative to [src/drama3_optimized_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py#L381-L458) is:
+Note: Only [s4a_prefill_lookahead_engine.py](../../../../optimization/experiment16/phase3/s4a_prefill_lookahead_engine.py) introduces the experimental `Exp16S4APrefillEngine` subclass; [src/drama3_optimized_engine.py](../../../../../src/drama3_optimized_engine.py) has **zero diff**. The exact behavioral change relative to [src/drama3_optimized_engine.py](../../../../../src/drama3_optimized_engine.py#L381-L458) is:
 
 ```diff
 --- a/src/drama3_optimized_engine.py (_run_backbone_layer prefill else-branch)
@@ -160,4 +160,4 @@ Six isolated subprocesses ran in interleaved order `S0 (r1) -> S4_A (r1) -> S0 (
 
 ## Stop Status & Next Step
 
-Per Phase 3 scope constraints, `S4_A` is validated strictly inside `experiments/optimization/experiment16/phase3/` and **is NOT promoted automatically**. [src/drama3_optimized_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py) remains unmodified. Pending user review, `S4_A` is **ACCEPTED** for controlled production promotion.
+Per Phase 3 scope constraints, `S4_A` is validated strictly inside `experiments/optimization/experiment16/phase3/` and **is NOT promoted automatically**. [src/drama3_optimized_engine.py](../../../../../src/drama3_optimized_engine.py) remains unmodified. Pending user review, `S4_A` is **ACCEPTED** for controlled production promotion.

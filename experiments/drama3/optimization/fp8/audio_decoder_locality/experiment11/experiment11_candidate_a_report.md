@@ -6,7 +6,7 @@
 
 ## 1. Root Cause of Baseline Mean/Median Skew (`87.64 ms` Mean vs `99.21 ms` Median)
 
-Inspection of the preserved raw per-frame latency arrays in [experiment11_baseline.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment11/experiment11_baseline.json) and [exp11_candidate_a_sweeps123.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment11/exp11_candidate_a_sweeps123.json), combined with per-frame CPU clock (`cpufreq`), temperature (`x86_pkg_temp`), and `/proc/stat` vs `time.process_time_ns()` telemetry, explains the baseline distribution (`mean = 87.64 ms`, `median = 99.21 ms`, `min = 61.78 ms`, `max = 136.03 ms`, `std = 18.80 ms`):
+Inspection of the preserved raw per-frame latency arrays in [experiment11_baseline.json](../../../../../optimization/audio_decoder_locality/experiment11/experiment11_baseline.json) and [exp11_candidate_a_sweeps123.json](../../../../../optimization/audio_decoder_locality/experiment11/exp11_candidate_a_sweeps123.json), combined with per-frame CPU clock (`cpufreq`), temperature (`x86_pkg_temp`), and `/proc/stat` vs `time.process_time_ns()` telemetry, explains the baseline distribution (`mean = 87.64 ms`, `median = 99.21 ms`, `min = 61.78 ms`, `max = 136.03 ms`, `std = 18.80 ms`):
 
 1. **Square-Wave Bimodal Latency Regime:** Even on identical fixed-KV (`S=16`) frames, execution alternates in multi-frame blocks between a **fast regime (`61.8–65.0 ms`, `~32–33 GB/s` effective linear BW)** and a **contended regime (`98–118 ms`, `~17–21 GB/s`)**. Because >50% of baseline trajectory frames (`52.9%` `>=90 ms` vs `41.3%` `<75 ms` in `s1_t4_interop1`) landed in the slower mode, the sample median (`99.21 ms`) sits higher than the mean (`87.64 ms`).
 2. **External Host Contention + Unpinned SMT:** Per-frame CPU accounting shows that during execution on the shared laptop host, non-process workloads (`firefox-esr`, `Isolated Web Co`, `antigravity-ide`, `Xorg`) intermittently consume **`+0.7` to `+3.7` logical CPUs**. Meanwhile, core frequencies remained at **`3.7–4.3 GHz`** (`x86_pkg_temp` `66–81°C`), ruling out CPU frequency collapse or KV sequence length growth as the primary driver. Instead, background threads contend with PyTorch's OpenMP threads for shared SMT cores and the dual-channel DDR4 memory bus, triggering non-voluntary preemptions across the **`87` `aten::mm` OpenMP barriers per frame**.
@@ -15,7 +15,7 @@ Inspection of the preserved raw per-frame latency arrays in [experiment11_baseli
 
 ## 2. Independent Controlled Sweeps (Sweeps 1–3)
 
-All 19 configurations ran in fresh isolated subprocesses with raw samples preserved in [exp11_candidate_a_sweeps123.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment11/exp11_candidate_a_sweeps123.json) (`4` post-warmup trajectories = `104` frames + `20` fixed `S=16` calls per config). `torch.set_num_interop_threads(...)`, `torch.set_num_threads(...)`, and `os.sched_setaffinity(...)` were applied prior to any parallel execution, and OpenMP runtime variables (`libgomp-a34b3233.so.1`) were set in each subprocess environment before Python startup.
+All 19 configurations ran in fresh isolated subprocesses with raw samples preserved in [exp11_candidate_a_sweeps123.json](../../../../../optimization/audio_decoder_locality/experiment11/exp11_candidate_a_sweeps123.json) (`4` post-warmup trajectories = `104` frames + `20` fixed `S=16` calls per config). `torch.set_num_interop_threads(...)`, `torch.set_num_threads(...)`, and `os.sched_setaffinity(...)` were applied prior to any parallel execution, and OpenMP runtime variables (`libgomp-a34b3233.so.1`) were set in each subprocess environment before Python startup.
 
 ### 2.1 Sweep 1 — Thread Count Independence (`1, 2, 3, 4, 6, 8`, Default Affinity & OpenMP)
 
@@ -62,7 +62,7 @@ All 19 configurations ran in fresh isolated subprocesses with raw samples preser
 
 ## 3. Sweep 4 — Combined Interleaved Configurations (`A→B→C→D→E` + `E→D→C→B→A`)
 
-To cancel host-load fluctuations (`+1.30` to `+3.44` background cores during this window), 5 combined configurations were run in mirrored 2-round order (`8` trajectories = `208` frames + `40` `S=16` calls pooled per config) in [exp11_candidate_a_combined.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment11/exp11_candidate_a_combined.json). Every configuration scored **`297/297` (`0.0` abs diff)**:
+To cancel host-load fluctuations (`+1.30` to `+3.44` background cores during this window), 5 combined configurations were run in mirrored 2-round order (`8` trajectories = `208` frames + `40` `S=16` calls pooled per config) in [exp11_candidate_a_combined.json](../../../../../optimization/audio_decoder_locality/experiment11/exp11_candidate_a_combined.json). Every configuration scored **`297/297` (`0.0` abs diff)**:
 
 | Combined Config (Pooled R1 + R2) | Threads / Interop | Affinity | OpenMP Env | Pooled Mean (ms) | Pooled Med (ms) | Min (ms) | `S=16` Mean (ms) | Avg Other Host Cores | Total `csw_nv` | Bit-Exact |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
@@ -78,7 +78,7 @@ To cancel host-load fluctuations (`+1.30` to `+3.44` background cores during thi
 
 ## 4. Repeated End-to-End Validation (`Candidate C + Experiment 9 DAC`, `"Hello world!"`, `seed=42`)
 
-Ran **`9` interleaved isolated subprocesses** (`3` repeats per configuration, alternating order) in [exp11_candidate_a_e2e.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment11/exp11_candidate_a_e2e.json) using unchanged [exp6_sync_free_engines.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/data_movement/experiment6/exp6_sync_free_engines.py) (`CandidateCEngine`) and [experiment9_dac_loader.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/dac_loading/experiment9_dac_loader.py) (`load_drama3_codec_exp9`):
+Ran **`9` interleaved isolated subprocesses** (`3` repeats per configuration, alternating order) in [exp11_candidate_a_e2e.json](../../../../../optimization/audio_decoder_locality/experiment11/exp11_candidate_a_e2e.json) using unchanged [exp6_sync_free_engines.py](../../../../../optimization/data_movement/experiment6/exp6_sync_free_engines.py) (`CandidateCEngine`) and [experiment9_dac_loader.py](../../../../../optimization/dac_loading/experiment9_dac_loader.py) (`load_drama3_codec_exp9`):
 - **`e2e_baseline_ref`:** Unchanged defaults (`num_threads=4`, `interop=4`, unpinned)
 - **`e2e_candA_phys_interop1`:** Candidate A global (`num_threads=4`, `interop=1`, process pinned `[0,1,2,3]`)
 - **`e2e_candA_phys_scoped_interop1`:** Candidate A (`num_threads=4`, `interop=1`, `os.sched_setaffinity([0,1,2,3])` toggled strictly around `decode_frame_profiled`)

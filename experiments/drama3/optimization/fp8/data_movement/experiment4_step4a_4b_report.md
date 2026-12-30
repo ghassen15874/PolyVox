@@ -1,8 +1,8 @@
 # Experiment 4 Phase 2 (Steps 4A & 4B) Report: Selective VRAM Expert Caching
 
-**Engine:** [`vram_expert_cache_engine.py`](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/data_movement/vram_expert_cache_engine.py) (extends Step 3D-A; **all 40 dense backbone layers remain VRAM-resident**, 0 dense CPU displacement)  
+**Engine:** [`vram_expert_cache_engine.py`](../../../../optimization/data_movement/vram_expert_cache_engine.py) (extends Step 3D-A; **all 40 dense backbone layers remain VRAM-resident**, 0 dense CPU displacement)  
 **Scope Executed:** Strictly **Step 4A (Global LRU control, `cap=160`)** and **Step 4B (Adaptive Global LFU with admission guard + `decay_every=20`, `cap=160` and `cap=200`)** + matched `cap=0` (`none`) controls. **Steps 4C & 4D not started.**  
-**Preserved Files Verified:** [`SHA256SUMS`](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/baseline_snapshot/SHA256SUMS) (`OK`), Experiments 1–3 untouched.
+**Preserved Files Verified:** [`SHA256SUMS`](../../../../optimization/baseline_snapshot/SHA256SUMS) (`OK`), Experiments 1–3 untouched.
 
 ---
 

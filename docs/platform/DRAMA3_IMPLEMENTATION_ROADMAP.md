@@ -23,8 +23,8 @@
 ## Detailed Phase Breakdown
 
 ### Phase 0 — Architecture Research & Specification *(Completed)*
-- **Deliverables:** [DRAMA3_GENERAL_PLATFORM_ARCHITECTURE.md](file:///home/kali/Desktop/Drama3-AirLLM/DRAMA3_GENERAL_PLATFORM_ARCHITECTURE.md), [DRAMA3_PRODUCT_UX_SPECIFICATION.md](file:///home/kali/Desktop/Drama3-AirLLM/DRAMA3_PRODUCT_UX_SPECIFICATION.md), [DRAMA3_REPOSITORY_RESEARCH.md](file:///home/kali/Desktop/Drama3-AirLLM/DRAMA3_REPOSITORY_RESEARCH.md), and this roadmap.
-- **Acceptance:** Zero changes to Production [src/drama3_optimized_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py), [src/inference.py](file:///home/kali/Desktop/Drama3-AirLLM/src/inference.py), [src/dac_codec.py](file:///home/kali/Desktop/Drama3-AirLLM/src/dac_codec.py), or existing SHA256SUMS.
+- **Deliverables:** [DRAMA3_GENERAL_PLATFORM_ARCHITECTURE.md](../../DRAMA3_GENERAL_PLATFORM_ARCHITECTURE.md), [DRAMA3_PRODUCT_UX_SPECIFICATION.md](../../DRAMA3_PRODUCT_UX_SPECIFICATION.md), [DRAMA3_REPOSITORY_RESEARCH.md](../../DRAMA3_REPOSITORY_RESEARCH.md), and this roadmap.
+- **Acceptance:** Zero changes to Production [src/drama3_optimized_engine.py](../../src/drama3_optimized_engine.py), [src/inference.py](../../src/inference.py), [src/dac_codec.py](../../src/dac_codec.py), or existing SHA256SUMS.
 
 ### Phase 1 — Local Inference API Around Existing Drama3
 - **Deliverables:**
@@ -53,7 +53,7 @@
   - API endpoints `/v1/voices`, `/v1/voices/{id}`, `/v1/audio/voice-clone`.
   - UI **Voice Library Modal & Manager** (Search, Language, Gender, Style filter chips, Favorites, Recently Used, 3-column Voice Card Grid, Inline Preview).
   - UI **Voice Cloning / Add Voice Wizard** (Mic recording / WAV drop, resampling to `44.1 kHz` mono, transcript input, **mandatory ownership/consent attestation**, 1-time DAC VQ encoding to cached `.codes.pt`).
-- **Dependencies:** Phase 2 + `Drama3ProductionAdapter.encode_reference()` using [load_drama3_codec](file:///home/kali/Desktop/Drama3-AirLLM/src/dac_codec.py).
+- **Dependencies:** Phase 2 + `Drama3ProductionAdapter.encode_reference()` using [load_drama3_codec](../../src/dac_codec.py).
 - **Acceptance Criteria:** Cloned voice creates cached `.codes.pt` cleanly inside GPU mutex, frees VRAM to `~0 MiB`, and synthesizes speech matching reference timbre without requiring re-encoding on subsequent generations. Refuses voice creation without consent flag (`HTTP 400`).
 - **Hardware/Storage Impact:** `~2–10 MB` per stored voice WAV + `.codes.pt`; DAC encoder peak `~1.8 GiB` VRAM while backbone unloaded.
 - **Risks & Mitigations:** Encoding reference fails if Drama 3 backbone was not unloaded first -> enforce single-GPU mutex check (`active_stage == Idle`).

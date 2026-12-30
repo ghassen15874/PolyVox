@@ -1,10 +1,10 @@
 # Experiment 3 Report: `triton_fp8_sm86` (Sync-Free Dispatch & Ampere `sm_86` Triton FP8 Kernels)
 
 **Experiment Directory:** `experiments/optimization/triton_fp8_sm86/`  
-**Isolated Triton Kernels & Tests:** [`triton_kernels.py`](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/triton_fp8_sm86/triton_kernels.py), [`test_triton_kernels.py`](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/triton_fp8_sm86/test_triton_kernels.py)  
-**Integrated Engine:** [`triton_async_engine.py`](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/triton_fp8_sm86/triton_async_engine.py)  
+**Isolated Triton Kernels & Tests:** [`triton_kernels.py`](../../../../optimization/triton_fp8_sm86/triton_kernels.py), [`test_triton_kernels.py`](../../../../optimization/triton_fp8_sm86/test_triton_kernels.py)  
+**Integrated Engine:** [`triton_async_engine.py`](../../../../optimization/triton_fp8_sm86/triton_async_engine.py)  
 **Verified Baseline Used:** Experiment 2 (`Step 2B-w2` greedy `0.773 s/f`; `Step 2D` E2E `0.859 s/f`, `45.17 s` total), plus Original Baseline Config B (`3.914 s/f`, `144.31 s`)  
-**Untouched Files Verified:** [`SHA256SUMS`](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/baseline_snapshot/SHA256SUMS) (`OK`), Experiment 1 & Experiment 2 artifacts preserved intact.
+**Untouched Files Verified:** [`SHA256SUMS`](../../../../optimization/baseline_snapshot/SHA256SUMS) (`OK`), Experiment 1 & Experiment 2 artifacts preserved intact.
 
 ---
 
@@ -21,7 +21,7 @@ Profiling the expert dispatch path on RTX 3050 (`sm_86`, PyTorch `2.6.0+cu124`, 
 
 ## 2. Ampere (`sm_86`) Triton Kernel Design, Validation & Standalone Benchmarks
 
-To execute `float8_e4m3fn` natively on Ampere `sm_86` without unsupported `fp8e4nv` instructions, [`triton_kernels.py`](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/triton_fp8_sm86/triton_kernels.py) reads FP8 tensors as `uint8` views and decodes IEEE-754 E4M3FN (`bias=7`, subnormals `mant * 2^-9`, NaN `0x7F/0xFF`) in integer registers (`_decode_e4m3fn_to_f32`), keeping `[128, 128]` inverse scales in `float32`.
+To execute `float8_e4m3fn` natively on Ampere `sm_86` without unsupported `fp8e4nv` instructions, [`triton_kernels.py`](../../../../optimization/triton_fp8_sm86/triton_kernels.py) reads FP8 tensors as `uint8` views and decodes IEEE-754 E4M3FN (`bias=7`, subnormals `mant * 2^-9`, NaN `0x7F/0xFF`) in integer registers (`_decode_e4m3fn_to_f32`), keeping `[128, 128]` inverse scales in `float32`.
 
 ### Correctness & Precision Validation
 - **All 256 IEEE-754 E4M3FN encodings (`0..255`):** `finite_max_abs_diff = 0.0`, `nan_match = True` (bit-exact vs PyTorch `float8_e4m3fn`).

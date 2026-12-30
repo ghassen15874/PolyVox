@@ -1,12 +1,12 @@
 # Experiment 11 — Candidate C3 Investigation: GQA & `repeat_interleave(8)` Elimination
 
-**Scope & Isolation:** Strictly read-only investigation executed inside `experiments/optimization/audio_decoder_locality/experiment11/` via [exp11_c3_gqa_investigate.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment11/exp11_c3_gqa_investigate.py) under the accepted Candidate A runtime (`num_threads=4`, `num_interop_threads=1`, `affinity={0,1,2,3}`, default `libgomp`). Zero optimizations implemented; `src/inference.py`, `src/dac_codec.py`, baseline snapshots, and accepted Experiment 4B/6/9 files untouched.
+**Scope & Isolation:** Strictly read-only investigation executed inside `experiments/optimization/audio_decoder_locality/experiment11/` via [exp11_c3_gqa_investigate.py](../../../../../optimization/audio_decoder_locality/experiment11/exp11_c3_gqa_investigate.py) under the accepted Candidate A runtime (`num_threads=4`, `num_interop_threads=1`, `affinity={0,1,2,3}`, default `libgomp`). Zero optimizations implemented; `src/inference.py`, `src/dac_codec.py`, baseline snapshots, and accepted Experiment 4B/6/9 files untouched.
 
 ---
 
 ## 1. Call Sites, Role in GQA, Tensor Layouts & Downstream Flow
 
-Inside `_run_tower_layer()` ([direct_pread_async_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/async_io/direct_pread_async_engine.py#L701-L711)), all `13` AudioDecoder layers (`4` shared + `9` MTP) map `n_kv = 2` KV heads to `n_head = 16` query heads (`head_dim = 256`, `group_size = 8`):
+Inside `_run_tower_layer()` ([direct_pread_async_engine.py](../../../../../optimization/async_io/direct_pread_async_engine.py#L701-L711)), all `13` AudioDecoder layers (`4` shared + `9` MTP) map `n_kv = 2` KV heads to `n_head = 16` query heads (`head_dim = 256`, `group_size = 8`):
 
 ```python
 q_b, k_b, v_b = q.transpose(0, 1).unsqueeze(0), k.transpose(0, 1).unsqueeze(0), v.transpose(0, 1).unsqueeze(0)
@@ -22,7 +22,7 @@ attended = F.scaled_dot_product_attention(q_b, k_rep, v_rep, is_causal=(seq_len 
 attended = attended.squeeze(0).transpose(0, 1).reshape(seq_len, q_w_dim)
 ```
 
-### 1.1 Exact Layouts Before & After `repeat_interleave(8)` (`bfloat16`, `cpu`, [exp11_c3_investigation.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment11/exp11_c3_investigation.json))
+### 1.1 Exact Layouts Before & After `repeat_interleave(8)` (`bfloat16`, `cpu`, [exp11_c3_investigation.json](../../../../../optimization/audio_decoder_locality/experiment11/exp11_c3_investigation.json))
 
 | Phase | Tensor | Shape | Stride | Contiguous | Bytes / Layer | Notes |
 | --- | --- | --- | --- | --- | ---: | --- |

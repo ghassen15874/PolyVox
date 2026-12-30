@@ -12,16 +12,16 @@ Verified before and after benchmarking (`exp22_7_results.json`):
 
 | Artifact | Observed SHA-256 | Status |
 | :--- | :--- | :--- |
-| Production [src/drama3_optimized_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py) (`S4_A`) | `48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402` | UNCHANGED (exact pre & post) |
-| Protected [src/inference.py](file:///home/kali/Desktop/Drama3-AirLLM/src/inference.py) | `e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a` | UNCHANGED (exact pre & post) |
-| Protected [src/dac_codec.py](file:///home/kali/Desktop/Drama3-AirLLM/src/dac_codec.py) | `da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4` | UNCHANGED (exact pre & post) |
-| Candidate [drama3_optimized_engine.comb17_candidate.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase6/promotion/drama3_optimized_engine.comb17_candidate.py) | `047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157` | UNCHANGED (loaded read-only via `importlib`) |
+| Production [src/drama3_optimized_engine.py](../../../../../../src/drama3_optimized_engine.py) (`S4_A`) | `48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402` | UNCHANGED (exact pre & post) |
+| Protected [src/inference.py](../../../../../../src/inference.py) | `e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a` | UNCHANGED (exact pre & post) |
+| Protected [src/dac_codec.py](../../../../../../src/dac_codec.py) | `da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4` | UNCHANGED (exact pre & post) |
+| Candidate [drama3_optimized_engine.comb17_candidate.py](../../../../../exp22/phase6/promotion/drama3_optimized_engine.comb17_candidate.py) | `047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157` | UNCHANGED (loaded read-only via `importlib`) |
 
 ---
 
 ## 2. Host Readiness Gate
 
-Measured before starting runs ([readiness_gate.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase7/host_telemetry/readiness_gate.json)):
+Measured before starting runs ([readiness_gate.json](../../../../../exp22/phase7/host_telemetry/readiness_gate.json)):
 - `MemAvailable`: `12,492.20 → 12,533.45 MiB` across `4 s` (`SwapUsed = 3,259.86 MiB`, steady).
 - `4 s` `vmstat` delta: `pswpout = 0`, `pswpin = 2`, `pgmajfault = 3`, `pgsteal_kswapd = 0`.
 - GPU: `0.0%` utilization, `8.0 / 4,096 MiB` used, `40.0 °C`, `7.62 W`.
@@ -71,7 +71,7 @@ All `14 / 14` runs verified exact `319/319` tokens (`29` frames), natural EOS, W
 
 ## 6. Deliverables
 
-- Script & Results: [run_exp22_7.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase7/run_exp22_7.py), [exp22_7_results.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase7/exp22_7_results.json), [exp22_7_report.md](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase7/exp22_7_report.md)
+- Script & Results: [run_exp22_7.py](../../../../../exp22/phase7/run_exp22_7.py), [exp22_7_results.json](../../../../../exp22/phase7/exp22_7_results.json), [exp22_7_report.md](../../../../../exp22/phase7/exp22_7_report.md)
 - Telemetry & Logs: `raw_runs/*.json` (`14` runs), `host_telemetry/*` (`readiness_gate.json` + `14` during-run `5s` traces), `logs/*`
-- Checksums: [SHA256SUMS](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase7/SHA256SUMS)
-- Log updated: [OPTIMIZATION_PROGRESS_LOG.md](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/OPTIMIZATION_PROGRESS_LOG.md)
+- Checksums: [SHA256SUMS](../../../../../exp22/phase7/SHA256SUMS)
+- Log updated: [OPTIMIZATION_PROGRESS_LOG.md](../../../../../optimization/OPTIMIZATION_PROGRESS_LOG.md)

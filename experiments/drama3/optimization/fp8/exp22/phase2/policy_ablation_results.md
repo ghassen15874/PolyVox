@@ -1,7 +1,7 @@
 # Experiment 22.2 — Phases 3 & 4: Isolated Single-Change Policy Ablation Results
 
 **Fixed Capacity:** `cache_cap = 160` (`480.12 MiB` VRAM cache pool unchanged) across **`9,280` AR requests** (`3,343` unique keys = `3,343` compulsory misses).  
-**Source Data:** [raw_metrics.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase2/raw_metrics.json) (`isolated_results` & `clairvoyant_belady_bounds`).  
+**Source Data:** [raw_metrics.json](../../../../../exp22/phase2/raw_metrics.json) (`isolated_results` & `clairvoyant_belady_bounds`).  
 *(Note: No E2E speedups are inferred or projected from offline miss deltas.)*
 
 ---

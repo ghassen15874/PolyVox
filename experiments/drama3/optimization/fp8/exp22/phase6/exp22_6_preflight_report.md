@@ -22,12 +22,12 @@
 ## 2. Exact Comb17 Candidate Verification & Proposed Production Diff
 
 Candidate staged strictly outside `src/` at:
-- [drama3_optimized_engine.comb17_candidate.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase6/promotion/drama3_optimized_engine.comb17_candidate.py)
+- [drama3_optimized_engine.comb17_candidate.py](../../../../../exp22/phase6/promotion/drama3_optimized_engine.comb17_candidate.py)
 - Candidate SHA-256: **`047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157`** (`py_compile` clean)
-- Exact unified diff stored at: [approved_preflight.diff](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase6/promotion/approved_preflight.diff) (`275` diff lines total)
+- Exact unified diff stored at: [approved_preflight.diff](../../../../../exp22/phase6/promotion/approved_preflight.diff) (`275` diff lines total)
 
 ### Verified Comb17 Specification Check
-Checked directly against [exp22_hybrid_cache_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase4/exp22_hybrid_cache_engine.py) (`e210e9...`) and `src/drama3_optimized_engine.py`:
+Checked directly against [exp22_hybrid_cache_engine.py](../../../../../exp22/phase4/exp22_hybrid_cache_engine.py) (`e210e9...`) and `src/drama3_optimized_engine.py`:
 - **Layer quotas (`sum = 160`):** `L00–L07: 0` (bypass `None`), `L08–L15: 2`, `L16–L23: 4`, `L24–L31: 6`, `L32–L39: 8`.
 - **Policy per band:** `_LayerAdaptiveLFU(freq_cap=4, decay_every_frames=20)` cleared on Prefill → AR `reset_stats()` (`step_counter > 0 and not _ar_entered`) for `L08–L31`; `_LayerLRU(cap=8)` preserved warm across Prefill → AR (`64` experts) for `L32–L39`.
 - **Zero extra VRAM:** `HybridComb17VramCache.from_existing(self.vram_cache)` detaches and reuses the existing `pool` (`503,439,360` bytes = `480.12 MiB`) and `160` views (`0` extra allocations).
@@ -54,7 +54,7 @@ Checked directly against [exp22_hybrid_cache_engine.py](file:///home/kali/Deskto
 
 ## 4. Proposed Rollback Procedure
 
-Documented in [rollback_instructions.md](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase6/rollback/rollback_instructions.md) and [promotion_manifest.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase6/promotion_manifest.json):
+Documented in [rollback_instructions.md](../../../../../exp22/phase6/rollback/rollback_instructions.md) and [promotion_manifest.json](../../../../../exp22/phase6/promotion_manifest.json):
 1. Restore `src/drama3_optimized_engine.py` from immutable Phase 6 backup `experiments/exp22/phase6/promotion/drama3_optimized_engine.s4a_backup.py` (or Exp 21A backup) via IDE-aware write.
 2. Verify exact SHA-256 of `src/drama3_optimized_engine.py` (`48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402`), `src/inference.py`, and `src/dac_codec.py`.
 3. Run minimal `S4_A` `ref_hello29` smoke check (`319` tokens, EOS `248046`, WAV SHA-256 `4b5391...`).

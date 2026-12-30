@@ -2,16 +2,16 @@
 
 **Date:** 2026-12-09  
 **Verdict:** **`PROMOTION RECOMMENDED — ALL CRITERIA PASSED (+1.4112 s / +4.26%, 6/6 PAIRS) — WAITING FOR ENGINEERING REVIEW (NOT PROMOTED)`**  
-**Artifact Directory:** [experiments/exp23_1b4/](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23_1b4/)  
-**Candidate Source:** [exp23_1b4_candidate.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23_1b4/exp23_1b4_candidate.py) (`Exp23CombinedEngine`, `SHA256: e560bad46fd34d84802c7ea238245aa443b811887dbdfe55709c034f11e22a64`)  
-**Machine-Readable Results:** [experiment23_1b4_results.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23_1b4/experiment23_1b4_results.json)  
-**Production Protection Status:** Strictly unchanged — `Comb17` Production [src/drama3_optimized_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py) (`047b1be1...`), `S4_A` backup [drama3_optimized_engine.s4a_backup.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase9_isolated/promotion/drama3_optimized_engine.s4a_backup.py) (`48cd0b13...`), [src/inference.py](file:///home/kali/Desktop/Drama3-AirLLM/src/inference.py) (`e792743e...`), [src/dac_codec.py](file:///home/kali/Desktop/Drama3-AirLLM/src/dac_codec.py) (`da2c1f2d...`), [exp23_1b2_candidate.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23/phase1b2/exp23_1b2_candidate.py) (`b722d4f7...`), and [exp23_1b3_candidate.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23_1b3/exp23_1b3_candidate.py) (`21e9b5cc...`) verified byte-identical before and after.
+**Artifact Directory:** [experiments/exp23_1b4/](../../../../exp23_1b4)  
+**Candidate Source:** [exp23_1b4_candidate.py](../../../../exp23_1b4/exp23_1b4_candidate.py) (`Exp23CombinedEngine`, `SHA256: e560bad46fd34d84802c7ea238245aa443b811887dbdfe55709c034f11e22a64`)  
+**Machine-Readable Results:** [experiment23_1b4_results.json](../../../../exp23_1b4/experiment23_1b4_results.json)  
+**Production Protection Status:** Strictly unchanged — `Comb17` Production [src/drama3_optimized_engine.py](../../../../../src/drama3_optimized_engine.py) (`047b1be1...`), `S4_A` backup [drama3_optimized_engine.s4a_backup.py](../../../../exp22/phase9_isolated/promotion/drama3_optimized_engine.s4a_backup.py) (`48cd0b13...`), [src/inference.py](../../../../../src/inference.py) (`e792743e...`), [src/dac_codec.py](../../../../../src/dac_codec.py) (`da2c1f2d...`), [exp23_1b2_candidate.py](../../../../exp23/phase1b2/exp23_1b2_candidate.py) (`b722d4f7...`), and [exp23_1b3_candidate.py](../../../../exp23_1b3/exp23_1b3_candidate.py) (`21e9b5cc...`) verified byte-identical before and after.
 
 ---
 
 ## 1. Executive Summary
 
-Experiment 23.1B-4 integrated **Production `Comb17` (`cache_cap = 160`)**, **Exp 23.1B-2 Coalesced Expert Reads**, and **Exp 23.1B-3 Reusable `16 MiB` Pinned Dense H2D Staging** into a single isolated candidate ([Exp23CombinedEngine](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23_1b4/exp23_1b4_candidate.py)) and benchmarked it head-to-head against untouched Production `Comb17`.
+Experiment 23.1B-4 integrated **Production `Comb17` (`cache_cap = 160`)**, **Exp 23.1B-2 Coalesced Expert Reads**, and **Exp 23.1B-3 Reusable `16 MiB` Pinned Dense H2D Staging** into a single isolated candidate ([Exp23CombinedEngine](../../../../exp23_1b4/exp23_1b4_candidate.py)) and benchmarked it head-to-head against untouched Production `Comb17`.
 
 1. **Integration Audit (Clean MRO & Zero Resource Conflict):** `Exp23CombinedEngine(Exp23PinnedDenseStagingEngine, Exp23CoalescedExpertEngine)` keeps both optimization paths completely decoupled: B2 modifies only `self.reader.read_expert_into_slot` across the `24 × 3.00 MiB` MoE pinned pool (`4` executor workers, `self.copy_stream`), while B3 modifies only `_get_dense_gpu` (`>= 64 KiB`) across a dedicated `2 × 8 MiB` (`16.00 MiB`) ping-pong pool and `_dense_copy_stream`. `close()` is guarded cleanly so double-closing cannot fail.
 2. **Phase 1–2 Static, Fault & Parity Gates (`100%` PASS):** Verified `hybrid_comb17` @ `cap = 160`, `16.00 MiB` dense staging (`88.02 MiB` total pinned = `72.02 MiB` MoE + `16.00 MiB` staging), `10,240` coalesced experts, `40 / 40` expert layer byte-exactness, `12 / 12` dense tensor bit-exactness, short-`preadv` (dense chunk-2, expert weight, expert scale), CUDA chunk-2 copy failure (`0` B VRAM leak), worker `IOError` propagation (`24 / 24` MoE pinned restored), post-`close()` blocking, and `2` repeated `319 / 319` WAV `4b53910a...ca11d092` runs (`0` thread/RSS/VRAM leaks).
@@ -24,7 +24,7 @@ Experiment 23.1B-4 integrated **Production `Comb17` (`cache_cap = 160`)**, **Exp
 
 ## 2. Phase 1 & Phase 2 Validation Evidence
 
-Sources: [phase12_audit_faults.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23_1b4/phase12_audit_faults.json), [phase2_parity_results.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23_1b4/phase2_parity_results.json), [phase12.log](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23_1b4/phase12.log).
+Sources: [phase12_audit_faults.json](../../../../exp23_1b4/phase12_audit_faults.json), [phase2_parity_results.json](../../../../exp23_1b4/phase2_parity_results.json), [phase12.log](../../../../exp23_1b4/phase12.log).
 
 | Gate / Check | Result | Measured Value |
 | :--- | :---: | :--- |
@@ -40,7 +40,7 @@ Sources: [phase12_audit_faults.json](file:///home/kali/Desktop/Drama3-AirLLM/exp
 
 ## 3. Phase 3 & 4 — Controlled E2E Benchmark & Paired Analysis
 
-Sources: [experiment23_1b4_results.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23_1b4/experiment23_1b4_results.json), [phase3.log](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23_1b4/phase3.log).
+Sources: [experiment23_1b4_results.json](../../../../exp23_1b4/experiment23_1b4_results.json), [phase3.log](../../../../exp23_1b4/phase3.log).
 
 ### 3.1 Host Readiness, Excluded Warmups & Swap Telemetry
 
@@ -86,4 +86,4 @@ Sources: [experiment23_1b4_results.json](file:///home/kali/Desktop/Drama3-AirLLM
 | Zero swap / resource-safety violation | **PASS** | `pswpout = 0`, `VmSwap = 0.0 MiB` on `12/12` measured runs; `+16 MiB` pinned staging; `0` extra VRAM (`256.8 MiB` headroom) |
 | Production & protected integrity intact | **PASS** | `Comb17` (`047b1be1...`), `S4_A` (`48cd0b13...`), `inference.py`, `dac_codec.py`, B2 & B3 byte-identical |
 
-**Final Recommendation:** **`PROMOTION RECOMMENDED`** (held in [exp23_1b4_candidate.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23_1b4/exp23_1b4_candidate.py); Production untouched pending engineering review).
+**Final Recommendation:** **`PROMOTION RECOMMENDED`** (held in [exp23_1b4_candidate.py](../../../../exp23_1b4/exp23_1b4_candidate.py); Production untouched pending engineering review).

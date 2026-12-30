@@ -4,7 +4,7 @@
 
 Test whether displacing the first `K` shallow dense backbone layers' large `BF16` linear weights (`linear_attn.in_proj_{qkv,z,b,a}`, `linear_attn.out_proj`, `self_attn.{q,k,v,o}_proj`, `mlp.shared_expert.{gate,up,down}_proj`, `mlp.shared_expert_gate`, `mlp.gate`) from VRAM to CPU RAM—computing them on CPU (`36.3 GB/s` `BF16` GEMV on Intel Core i5-11320H) while keeping tiny recurrent/conv/KV/norm states on GPU and issuing expert `os.preadv()` misses overlapped with CPU `shared_expert`—frees enough VRAM to expand the **Adaptive Global LFU** expert cache (`cap=160` -> `340` / `520`) and reduce decode frame latency below **Step 4B (`adaptive_lfu cap=160`)**, while preserving `< 3.70 GiB` (`3,788.8 MiB`) reserved VRAM, zero swap growth, and output parity.
 
-- **Implementation:** [step4d_dense_displacement_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/data_movement/step4d_dense_displacement_engine.py) (`DenseDisplacedVramCacheEngine`, built cleanly on `VramCachedAsyncDrama3Engine`).
+- **Implementation:** [step4d_dense_displacement_engine.py](../../../../optimization/data_movement/step4d_dense_displacement_engine.py) (`DenseDisplacedVramCacheEngine`, built cleanly on `VramCachedAsyncDrama3Engine`).
 - **Original baseline integrity (`SHA256SUMS`):** Verified `OK` before and after Step 4D (`src/inference.py` and baseline snapshot untouched).
 
 ---

@@ -47,7 +47,7 @@
 ## 3. Commands Executed (Successful & Failed)
 
 - **CMake + Build (`build-cuda/s2 --help`):** **PASSED** (`10m55s` compile, exit 0). Note: `sudo apt` needed an interactive password, so official Kitware `cmake-4.5.1-linux-x86_64.tar.gz` was installed strictly inside `tools/cmake/`.
-- **First Minimal Run (`init_ngl24_natural`):** `s2` succeeded in `18s` and generated a valid `44.1 kHz` float32 WAV ([init_ngl24.wav](file:///home/kali/Desktop/Drama3-AirLLM/experiments/s2_pro_phase1/outputs/init_ngl24.wav), `1.0681 s`, `23` frames), **but** the monitor wrapper failed post-run (`wave.Error: unknown format: 3`) because Python's stdlib `wave` module does not support IEEE Float32 (`wFormatTag=3`) RIFF headers. Fixed `inspect_wav()` in [run_monitored.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/s2_pro_phase1/run_monitored.py) to parse both PCM16 and IEEE Float32 WAV chunks cleanly.
+- **First Minimal Run (`init_ngl24_natural`):** `s2` succeeded in `18s` and generated a valid `44.1 kHz` float32 WAV ([init_ngl24.wav](../../s2_pro_phase1/outputs/init_ngl24.wav), `1.0681 s`, `23` frames), **but** the monitor wrapper failed post-run (`wave.Error: unknown format: 3`) because Python's stdlib `wave` module does not support IEEE Float32 (`wFormatTag=3`) RIFF headers. Fixed `inspect_wav()` in [run_monitored.py](../../s2_pro_phase1/run_monitored.py) to parse both PCM16 and IEEE Float32 WAV chunks cleanly.
 - **All 6 Subsequent Monitored Runs (`step4_ngl24_minimal`, `prep_save_voice_en`, `eval_ngl24_29fr`, `eval_ngl28_29fr`, `eval_ngl36_29fr`, `qual_en_ngl36`, `prep_save_voice_ar`):** **PASSED** (exit code `0`, zero CUDA errors, zero OOM, `pswpout = 0` on every run).
 
 ---
@@ -55,7 +55,7 @@
 ## 4. Initial Minimal Check (`--gpu-layers 24 --codec-cpu`, Unconditioned)
 
 - **Command:** `s2 --cuda 0 --gpu-layers 24 --codec-cpu --threads 4 --max-tokens 128 --text "Hello world!"`
-- **Output:** [step4_ngl24_minimal.wav](file:///home/kali/Desktop/Drama3-AirLLM/experiments/s2_pro_phase1/outputs/step4_ngl24_minimal.wav) (`44,100 Hz`, mono float32, `0.9288 s`, `20` natural frames, `peak=0.9467`, `rms=0.2446`, `finite=True`, non-silent).
+- **Output:** [step4_ngl24_minimal.wav](../../s2_pro_phase1/outputs/step4_ngl24_minimal.wav) (`44,100 Hz`, mono float32, `0.9288 s`, `20` natural frames, `peak=0.9467`, `rms=0.2446`, `finite=True`, non-silent).
 - **Measured Timings & Resources:**
   - Init: `6.78 s` (`tokenizer=595.1 ms`, `model=141.1 ms`, `codec=6036.0 ms` on `CPU`)
   - Synthesis (`20` frames): **`6.56 s`** (`generate=2.65 s` @ `132.6 ms/frame`, `decode=3.91 s` on CPU)
@@ -102,8 +102,8 @@ Both generated WAVs were inspected via RIFF telemetry **and listened to directly
 
 | Sample | Profile Used | Generated Frames / Audio Duration | `generate` Time | `decode` Time (Batches) | Synthesis Total (`s/frame`) | Peak VRAM / RSS / Swap | Inspected Audio Quality |
 |---|---|---|---|---|---|---|---|
-| **English** ([qual_en_ngl36.wav](file:///home/kali/Desktop/Drama3-AirLLM/experiments/s2_pro_phase1/outputs/qual_en_ngl36.wav)) | `en_welcome` | `206 frames` / `9.5666 s` (`44.1 kHz`) | **`20.80 s`** (`101.0 ms/fr`) | **`117.81 s`** (`4` batches @ `stride=16`) | **`138.61 s`** (`672.9 ms/fr`, `RTF 14.49×`) | `2,870 MiB` / `2,923 MiB` / `0 pswpout` | Crisp, intelligible English matching the soft, whispery female timbre of `welcome back….wav` (`peak=0.3675`, `rms=0.0617`); slight dramatic pause pacing inherited from reference. |
-| **Arabic** ([qual_ar_ngl36.wav](file:///home/kali/Desktop/Drama3-AirLLM/experiments/s2_pro_phase1/outputs/qual_ar_ngl36.wav)) | `ar_sound1` | `101 frames` / `4.6904 s` (`44.1 kHz`) | **`8.71 s`** (`86.3 ms/fr`) | **`18.98 s`** (`1` batch) | **`27.69 s`** (`274.2 ms/fr`, `RTF 5.90×`) | `2,720 MiB` / `2,250 MiB` / `0 pswpout` | Accurate MSA Arabic pronunciation (`"في أعماق الهدوء، تتعلم الروح أن بعض الأشياء لا تستحق القلق."`), clear voice match to `sound1.wav`, natural prosody without garbled consonants (`peak=0.7264`, `rms=0.0907`). |
+| **English** ([qual_en_ngl36.wav](../../s2_pro_phase1/outputs/qual_en_ngl36.wav)) | `en_welcome` | `206 frames` / `9.5666 s` (`44.1 kHz`) | **`20.80 s`** (`101.0 ms/fr`) | **`117.81 s`** (`4` batches @ `stride=16`) | **`138.61 s`** (`672.9 ms/fr`, `RTF 14.49×`) | `2,870 MiB` / `2,923 MiB` / `0 pswpout` | Crisp, intelligible English matching the soft, whispery female timbre of `welcome back….wav` (`peak=0.3675`, `rms=0.0617`); slight dramatic pause pacing inherited from reference. |
+| **Arabic** ([qual_ar_ngl36.wav](../../s2_pro_phase1/outputs/qual_ar_ngl36.wav)) | `ar_sound1` | `101 frames` / `4.6904 s` (`44.1 kHz`) | **`8.71 s`** (`86.3 ms/fr`) | **`18.98 s`** (`1` batch) | **`27.69 s`** (`274.2 ms/fr`, `RTF 5.90×`) | `2,720 MiB` / `2,250 MiB` / `0 pswpout` | Accurate MSA Arabic pronunciation (`"في أعماق الهدوء، تتعلم الروح أن بعض الأشياء لا تستحق القلق."`), clear voice match to `sound1.wav`, natural prosody without garbled consonants (`peak=0.7264`, `rms=0.0907`). |
 
 ### Critical Empirical Finding on Clips `> 160` Frames (`decode_stride = 16` Windowed CPU Codec)
 - In `s2_pipeline.cpp:867`, offline synthesis still calls `decode_codes_windowed(..., decode_stride=16, streaming_history_frames=160)`.

@@ -2,12 +2,12 @@
 
 ## 1. Executive Summary & Final Decision
 
-- **Reference Baseline:** Accepted **Experiment 6 Candidate C** ([exp6_sync_free_engines.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/data_movement/experiment6/exp6_sync_free_engines.py)) + accepted **Experiment 9 DAC Loader** ([experiment9_dac_loader.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/dac_loading/experiment9_dac_loader.py)).
+- **Reference Baseline:** Accepted **Experiment 6 Candidate C** ([exp6_sync_free_engines.py](../../../../optimization/data_movement/experiment6/exp6_sync_free_engines.py)) + accepted **Experiment 9 DAC Loader** ([experiment9_dac_loader.py](../../../../optimization/dac_loading/experiment9_dac_loader.py)).
 - **Isolated Deliverables:**
-  - Architecture & operator audit: [exp10_architecture_audit.md](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_int8/exp10_architecture_audit.md)
-  - Read-only simulator & benchmark suite: [exp10_quantization_simulator.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_int8/exp10_quantization_simulator.py)
-  - Raw measurements: [exp10_measurements.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_int8/exp10_measurements.json)
-- **Integrity Verified:** Baseline [SHA256SUMS](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/baseline_snapshot/SHA256SUMS), `src/inference.py`, `src/dac_codec.py`, Experiment 4B/6 engines, and Experiment 9 loader verified unchanged before and after Experiment 10. Original `BF16` tensors were never mutated (`float().sum()` assertion passed).
+  - Architecture & operator audit: [exp10_architecture_audit.md](../../../../optimization/audio_decoder_int8/exp10_architecture_audit.md)
+  - Read-only simulator & benchmark suite: [exp10_quantization_simulator.py](../../../../optimization/audio_decoder_int8/exp10_quantization_simulator.py)
+  - Raw measurements: [exp10_measurements.json](../../../../optimization/audio_decoder_int8/exp10_measurements.json)
+- **Integrity Verified:** Baseline [SHA256SUMS](../../../../optimization/baseline_snapshot/SHA256SUMS), `src/inference.py`, `src/dac_codec.py`, Experiment 4B/6 engines, and Experiment 9 loader verified unchanged before and after Experiment 10. Original `BF16` tensors were never mutated (`float().sum()` assertion passed).
 
 ### Final Decision: **REJECTED**
 
@@ -21,7 +21,7 @@ While PyTorch 2.6.0's native `torch._weight_int8pack_mm` kernel cuts standalone 
 
 ## 2. AudioDecoder Architecture & Operator Audit Summary
 
-Full inventory documented in [exp10_architecture_audit.md](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_int8/exp10_architecture_audit.md):
+Full inventory documented in [exp10_architecture_audit.md](../../../../optimization/audio_decoder_int8/exp10_architecture_audit.md):
 - **Total Parameters (`192` tensors, `2,332.27 MiB`, all `BF16`, `0` biases):**
   - **Quantizable (`87` `F.linear` matrices = `1,964.00 MiB`):**
     - `4` Shared Enrichment layers (`24` matrices): `eh_proj` (`[2048, 4096]`, `16 MiB`), `wqkv` (`[9216, 2048]`, `36 MiB`), `wo` (`[2048, 4096]`, `16 MiB`), `w1`/`w3`/`w2` (`[6144, 2048]`/`[2048, 6144]`, `24 MiB` each) = `140.0 MiB/layer` × `4` = **`560.00 MiB`**.

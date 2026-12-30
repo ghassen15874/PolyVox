@@ -17,9 +17,9 @@
 
 ## Deliverables
 
-- [experiment20_report.md](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp20/experiment20_report.md) — Complete diagnostic report answering all Phase 1–9 questions.
-- [exp20_source_audit.md](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp20/exp20_source_audit.md) — Phase 1 source-code & checkpoint layout audit.
-- [exp20_io_profile.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp20/exp20_io_profile.py) — Isolated clean & `audit_io` profiling harness.
-- [experiment20_results.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp20/experiment20_results.json) — Machine-readable clean & instrumented I/O telemetry.
-- [runs/](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp20/runs/) — Clean/audit JSONs, WAVs, and raw NVMe sysfs telemetry snapshot.
-- [SHA256SUMS](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp20/SHA256SUMS) — Checksums for all Experiment 20 deliverables.
+- [experiment20_report.md](../../../../exp20/experiment20_report.md) — Complete diagnostic report answering all Phase 1–9 questions.
+- [exp20_source_audit.md](../../../../exp20/exp20_source_audit.md) — Phase 1 source-code & checkpoint layout audit.
+- [exp20_io_profile.py](../../../../exp20/exp20_io_profile.py) — Isolated clean & `audit_io` profiling harness.
+- [experiment20_results.json](../../../../exp20/experiment20_results.json) — Machine-readable clean & instrumented I/O telemetry.
+- [runs/](../../../../exp20/runs) — Clean/audit JSONs, WAVs, and raw NVMe sysfs telemetry snapshot.
+- [SHA256SUMS](../../../../exp20/SHA256SUMS) — Checksums for all Experiment 20 deliverables.

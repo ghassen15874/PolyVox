@@ -25,3 +25,7 @@ __pycache__/
 *.py[cod]
 *.log
 .DS_Store
+
+# Heavy experiment binaries & checkpoints (curated audio lives in docs/samples/)
+*.pt
+experiments/**/*.wav

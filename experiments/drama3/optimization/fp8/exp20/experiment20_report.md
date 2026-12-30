@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-08  
 **Final Verdict:** **`BOTTLENECK IDENTIFIED — candidate for controlled optimization experiment`**  
-**Target Production Engine (`S4_A`):** Untouched [src/drama3_optimized_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py) (`SHA256: 48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402`), [src/inference.py](file:///home/kali/Desktop/Drama3-AirLLM/src/inference.py) (`e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a`), [src/dac_codec.py](file:///home/kali/Desktop/Drama3-AirLLM/src/dac_codec.py) (`da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4`).
+**Target Production Engine (`S4_A`):** Untouched [src/drama3_optimized_engine.py](../../../../../src/drama3_optimized_engine.py) (`SHA256: 48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402`), [src/inference.py](../../../../../src/inference.py) (`e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a`), [src/dac_codec.py](../../../../../src/dac_codec.py) (`da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4`).
 
 ---
 
@@ -20,7 +20,7 @@
 
 ## 2. Source-Level I/O Architecture Summary
 
-Full line-by-line audit documented in [exp20_source_audit.md](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp20/exp20_source_audit.md):
+Full line-by-line audit documented in [exp20_source_audit.md](../../../../exp20/exp20_source_audit.md):
 - `DirectSafetensorsReader` opens `15` shards via buffered `os.open(..., os.O_RDONLY)` and executes `6` separate `os.preadv(fd, [mv], off)` syscalls per expert (`gate_w, up_w, down_w, gate_s, up_s, down_s`) into `24` `3.00 MiB` `ExpertPinnedSlot` buffers across `ThreadPoolExecutor(max_workers=4)`.
 - **Checkpoint On-Disk Layout Audit (`10,240/10,240` experts across `14` shards):**
   - Inside every expert, **`down_proj.weight + gate_proj.weight + up_proj.weight` (`3,145,728 B`) are `100%` contiguous (`10,240/10,240`)**, and **`down_s + gate_s + up_s` (`768 B`) are `100%` contiguous** (`7.50 MiB` across the entire model!), separated by `212 MB–3.75 GB` within each shard (`0/61,440` tensors `4096`- or `512`-byte aligned).

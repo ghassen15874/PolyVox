@@ -1,9 +1,9 @@
 # Experiment 23.1A — Deep Hardware, NVMe, CPU, H2D & GPU Kernel Profiling Report
 
 **Date:** 2026-12-09  
-**Scope:** Strictly read-only hardware, I/O, CPU, pinned-memory/H2D, and GPU kernel profiling of Production `Comb17` ([src/drama3_optimized_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py), `cache_cap = 160`, `"Hello world!"`, `seed = 42`, `319/319` tokens, `29` frames, WAV SHA-256 `4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092`).  
-**Artifacts Root:** [experiments/exp23/phase1a/](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23/phase1a/)  
-**Machine-Readable Results:** [experiment23_1a_results.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23/phase1a/experiment23_1a_results.json)
+**Scope:** Strictly read-only hardware, I/O, CPU, pinned-memory/H2D, and GPU kernel profiling of Production `Comb17` ([src/drama3_optimized_engine.py](../../../../../../src/drama3_optimized_engine.py), `cache_cap = 160`, `"Hello world!"`, `seed = 42`, `319/319` tokens, `29` frames, WAV SHA-256 `4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092`).  
+**Artifacts Root:** [experiments/exp23/phase1a/](../../../../../exp23/phase1a)  
+**Machine-Readable Results:** [experiment23_1a_results.json](../../../../../exp23/phase1a/experiment23_1a_results.json)
 
 ---
 
@@ -13,16 +13,16 @@ All protected files and the immutable `S4_A` backup were verified byte-identical
 
 | File | Verified SHA-256 (Pre & Post) | Status |
 | :--- | :--- | :---: |
-| Production [src/drama3_optimized_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py) (`Comb17`, `cap=160`) | `047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157` | UNCHANGED |
-| Immutable `S4_A` Backup [drama3_optimized_engine.s4a_backup.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase9_isolated/promotion/drama3_optimized_engine.s4a_backup.py) | `48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402` | UNCHANGED |
-| Protected Baseline [src/inference.py](file:///home/kali/Desktop/Drama3-AirLLM/src/inference.py) | `e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a` | UNCHANGED |
-| Protected Codec [src/dac_codec.py](file:///home/kali/Desktop/Drama3-AirLLM/src/dac_codec.py) | `da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4` | UNCHANGED |
+| Production [src/drama3_optimized_engine.py](../../../../../../src/drama3_optimized_engine.py) (`Comb17`, `cap=160`) | `047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157` | UNCHANGED |
+| Immutable `S4_A` Backup [drama3_optimized_engine.s4a_backup.py](../../../../../exp22/phase9_isolated/promotion/drama3_optimized_engine.s4a_backup.py) | `48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402` | UNCHANGED |
+| Protected Baseline [src/inference.py](../../../../../../src/inference.py) | `e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a` | UNCHANGED |
+| Protected Codec [src/dac_codec.py](../../../../../../src/dac_codec.py) | `da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4` | UNCHANGED |
 
 ---
 
 ## 2. PCIe & Hardware Topology (`Gen3 x2` vs. `Gen3 x4` Discrepancy Resolved)
 
-Direct evidence collected in [lspci_tv.txt](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23/phase1a/raw/lspci_tv.txt), [nvidia_smi_q.txt](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23/phase1a/raw/nvidia_smi_q.txt), [lscpu.txt](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23/phase1a/raw/lscpu.txt), and `sysfs`:
+Direct evidence collected in [lspci_tv.txt](../../../../../exp23/phase1a/raw/lspci_tv.txt), [nvidia_smi_q.txt](../../../../../exp23/phase1a/raw/nvidia_smi_q.txt), [lscpu.txt](../../../../../exp23/phase1a/raw/lscpu.txt), and `sysfs`:
 
 - **GPU (`0000:01:00.0`, `NVIDIA GeForce RTX 3050 Mobile` / `GA107M`, Device ID `0x25A210DE`, Subsystem `0x3A5B17AA`):**
   - Endpoint maximum: **`16.0 GT/s PCIe x16`** (Gen4 x16).
@@ -51,7 +51,7 @@ Direct evidence collected in [lspci_tv.txt](file:///home/kali/Desktop/Drama3-Air
 
 ---
 
-## 4. NVMe Expert & Dense I/O Profile ([mode_io_trace.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23/phase1a/raw/mode_io_trace.json))
+## 4. NVMe Expert & Dense I/O Profile ([mode_io_trace.json](../../../../../exp23/phase1a/raw/mode_io_trace.json))
 
 - **Total `os.preadv` syscalls traced:** **`58,672`** (`2,731` PF experts × `6` = `16,386`; `6,909` AR experts × `6` = `41,454`; `802` dense `read_tensor_cpu`; `30` `read_rows_cpu`).
 - **4K / 512B Offset Alignment:** **`0 / 58,672`** aligned to `4,096 B` or `512 B` (`align_4k = {}`, `align_512 = {}`).
@@ -70,7 +70,7 @@ Direct evidence collected in [lspci_tv.txt](file:///home/kali/Desktop/Drama3-Air
 
 ---
 
-## 5. CPU Runtime, Thread Scheduling & Core Utilization ([mode_cpu_profile.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23/phase1a/raw/mode_cpu_profile.json))
+## 5. CPU Runtime, Thread Scheduling & Core Utilization ([mode_cpu_profile.json](../../../../../exp23/phase1a/raw/mode_cpu_profile.json))
 
 - **Core Utilization (`uninstrumented`, `affinity = {0,1,2,3}`):**
   - Pinned physical cores (`cpu0..cpu3`): **`45.37% / 39.39% / 41.87% / 37.66%`** (average **`41.07%`**); unpinned HT siblings (`cpu4..cpu7`): `18.64%–20.13%` background/OS load; aggregate `proc_cpu_time_s = 58.92 s` (`~1.42` active CPU cores equivalent across `41.36 s` wall).
@@ -86,7 +86,7 @@ Direct evidence collected in [lspci_tv.txt](file:///home/kali/Desktop/Drama3-Air
 
 ## 6. Pinned Memory, H2D/D2D Pipeline & GPU Kernel Profile
 
-### Pinned Staging, H2D & D2D ([mode_cuda_events.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23/phase1a/raw/mode_cuda_events.json))
+### Pinned Staging, H2D & D2D ([mode_cuda_events.json](../../../../../exp23/phase1a/raw/mode_cuda_events.json))
 
 - **Pinned Pool (`24 × 3.00 MiB = 72.02 MiB`):** **`9,640 / 9,640` (`100%`) immediately ready (`0` `pinned_slot_sync_waits`, `0.000 s` wait)**! Peak PF simultaneous pinned occupancy: `24/24` (`2,411` lookahead submissions across `360` chunks); AR `ooo_dispatched_before_idx0 = 1,150–1,256` across `542–560 / 1,160` layers.
 - **Pinned H2D DMA (`copy_stream` `CUDAEvent`):**
@@ -96,7 +96,7 @@ Direct evidence collected in [lspci_tv.txt](file:///home/kali/Desktop/Drama3-Air
   - `Prefill`: `2,104` admissions = **`107.2 ms`** GPU (`mean = 51 us`), CPU `admit = 87.8 ms`.
   - `AR`: `2,075` admissions = **`90.5 ms`** GPU (`mean = 44 us`), CPU `admit = 150.7 ms`, CPU `lookup = 17.9 ms`.
 
-### GPU Kernel Profile ([mode_torch_profile.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23/phase1a/raw/mode_torch_profile.json) — *Micro-Profile Only*)
+### GPU Kernel Profile ([mode_torch_profile.json](../../../../../exp23/phase1a/raw/mode_torch_profile.json) — *Micro-Profile Only*)
 
 - **GPU Utilization (`mid_gpu_samples` in `uninstrumented`):** **`17%–59%` GPUSM util and `4%–19%` VRAM memory bandwidth util during Prefill/AR** (reaching `88%` SM only during `DAC` at `40.19 s`), running at `1,882–1,972 MHz` (`throttle_reasons = 0x24`: SW Power Cap ~`28–30 W` + SW Thermal target at `49–51 °C`). **Verdict: GPU is severely I/O-starved during Backbone Prefill & AR, NOT VRAM-bandwidth or FLOP bound.**
 - **Dominant CUDA Operations (`865,104` total device events across `297,889` `cudaLaunchKernel` + `40,245` `cuLaunchKernel` calls):**

@@ -1,12 +1,12 @@
 # Experiment 11 — Candidate B Investigation: Weight Layout & Memory Access
 
-**Scope & Isolation:** Strictly read-only investigation executed inside `experiments/optimization/audio_decoder_locality/experiment11/` via [exp11_cand_b_investigate.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment11/exp11_cand_b_investigate.py) under the accepted Candidate A runtime (`num_threads=4`, `num_interop_threads=1`, `affinity={0,1,2,3}`, default `libgomp`). Zero optimizations implemented in production/accepted engines; no Candidate D operator changes or fused `w1+w3` execution implemented; baseline files, `src/inference.py`, `src/dac_codec.py`, and accepted Experiment 4B/6/9 engines untouched.
+**Scope & Isolation:** Strictly read-only investigation executed inside `experiments/optimization/audio_decoder_locality/experiment11/` via [exp11_cand_b_investigate.py](../../../../../optimization/audio_decoder_locality/experiment11/exp11_cand_b_investigate.py) under the accepted Candidate A runtime (`num_threads=4`, `num_interop_threads=1`, `affinity={0,1,2,3}`, default `libgomp`). Zero optimizations implemented in production/accepted engines; no Candidate D operator changes or fused `w1+w3` execution implemented; baseline files, `src/inference.py`, `src/dac_codec.py`, and accepted Experiment 4B/6/9 engines untouched.
 
 ---
 
 ## 1. Audit of All `87` BF16 Linear Weight Tensors (`1,964.00 MiB`)
 
-Measured live from `StandaloneAudioDecoderRef` ([exp11_cand_b_investigation.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment11/exp11_cand_b_investigation.json)):
+Measured live from `StandaloneAudioDecoderRef` ([exp11_cand_b_investigation.json](../../../../../optimization/audio_decoder_locality/experiment11/exp11_cand_b_investigation.json)):
 
 - **Composition (`87` tensors = `2,059,403,264 B` = `1,964.00 MiB`, all `torch.bfloat16`, `0` biases):**
   - `[2048, 4096]` (`16.0 MiB`): `26` tensors (`eh_proj`, `wo` × 13 layers)

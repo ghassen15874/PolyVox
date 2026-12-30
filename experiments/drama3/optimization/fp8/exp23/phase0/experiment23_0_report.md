@@ -1,8 +1,8 @@
 # Experiment 23.0 — Performance Regression Investigation Report
 
 **Date:** 2026-12-08  
-**Artifact Directory:** [experiments/exp23/phase0/](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23/phase0/)  
-**Machine-Readable Results:** [experiment23_0_results.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23/phase0/experiment23_0_results.json)  
+**Artifact Directory:** [experiments/exp23/phase0/](../../../../../exp23/phase0)  
+**Machine-Readable Results:** [experiment23_0_results.json](../../../../../exp23/phase0/experiment23_0_results.json)  
 **Production Protection Status:** Strictly read-only investigation — **zero** modifications, promotions, or rollbacks performed.
 
 ---
@@ -45,10 +45,10 @@ All historical configurations ran prompt `"Hello world!"` (`seed = 42`, `max_new
 ## Phase 1 — Runtime, Environment & Code Integrity Audit (Read-Only)
 
 - **Hashes verified pre, during, and post benchmark (`100%` exact match):**
-  - Production [src/drama3_optimized_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py): `047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157`
-  - Immutable `S4_A` Backup [drama3_optimized_engine.s4a_backup.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase9_isolated/promotion/drama3_optimized_engine.s4a_backup.py): `48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402`
-  - Protected [src/inference.py](file:///home/kali/Desktop/Drama3-AirLLM/src/inference.py): `e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a`
-  - Protected [src/dac_codec.py](file:///home/kali/Desktop/Drama3-AirLLM/src/dac_codec.py): `da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4`
+  - Production [src/drama3_optimized_engine.py](../../../../../../src/drama3_optimized_engine.py): `047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157`
+  - Immutable `S4_A` Backup [drama3_optimized_engine.s4a_backup.py](../../../../../exp22/phase9_isolated/promotion/drama3_optimized_engine.s4a_backup.py): `48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402`
+  - Protected [src/inference.py](../../../../../../src/inference.py): `e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a`
+  - Protected [src/dac_codec.py](../../../../../../src/dac_codec.py): `da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4`
 - **Software & Runtime Stack:** Python `3.13.15`, PyTorch `2.6.0+cu124`, CUDA `12.4`, cuDNN `90100`, `NVIDIA GeForce RTX 3050 Laptop GPU`; `apply_accepted_cpu_runtime()` sets `torch_num_threads=4`, `torch_num_interop_threads=1`, `sched_affinity=[0, 1, 2, 3]`; engine signature defaults verified `(io_workers=4, pinned_pool_size=24, cache_cap=160, audit_events=False, audit_invariants=False)`.
 - **Environment & Sysfs:** All thread/CUDA/cache env vars (`OMP_NUM_THREADS`, `MKL_NUM_THREADS`, `PYTORCH_CUDA_ALLOC_CONF`, etc.) are `None` (identical to prior runs); `scaling_governor=powersave`, `energy_performance_preference=balance_performance`, `ACAD/online=1`; NVMe queue `[none] mq-deadline`, `read_ahead_kb=128`, `max_hw_sectors_kb=128`, `current_link_speed=8.0 GT/s PCIe`, `current_link_width=2`.
 - **Reported Code Differences (`S4_A` backup vs. Production `Comb17`):** Diff is strictly `267` unified-diff lines implementing `_LayerAdaptiveLFU`, `HybridComb17VRAMCache`, `COMB17_LAYER_QUOTAS = (0)*8 + (2)*8 + (4)*8 + (6)*8 + (8)*8`, `COMB17_FREQ_CAP = 4`, and `COMB17_DECAY_EVERY_FRAMES = 20`. No runtime defaults, I/O worker counts, pinned pool sizing, GPU staging streams, or DAC loading logic changed vs. `Exp 22.4B` / `Exp 22.7` / `Exp 22.9`.
@@ -57,7 +57,7 @@ All historical configurations ran prompt `"Hello world!"` (`seed = 42`, `max_new
 
 ## Phase 2 — 60-Second Passive Host Readiness Window
 
-Recorded in [phase2_readiness_60s.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23/phase0/telemetry/phase2_readiness_60s.json) (`12 × 5 s`, strictly passive, zero processes terminated, zero cache/sysctl modifications):
+Recorded in [phase2_readiness_60s.json](../../../../../exp23/phase0/telemetry/phase2_readiness_60s.json) (`12 × 5 s`, strictly passive, zero processes terminated, zero cache/sysctl modifications):
 
 - **Host Stability Verdict:** `host_stable = true`.
 - **Memory & Swap:** `MemAvailable = 12,346.95 – 12,453.10 MiB` (`spread = 106.15 MiB`), `total_60s_pswpout = 0`, `total_60s_pgsteal_kswapd = 0`, `total_60s_pgmajfault = 587`.

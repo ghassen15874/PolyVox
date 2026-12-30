@@ -1,6 +1,6 @@
 # Experiment 11 — Candidate E Investigation: Layer Execution & Memory Reuse
 
-**Scope & Isolation:** Strictly read-only investigation executed inside `experiments/optimization/audio_decoder_locality/experiment11/` via [exp11_cand_e_investigate.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment11/exp11_cand_e_investigate.py) under the accepted Candidate A runtime (`num_threads=4`, `num_interop_threads=1`, `affinity={0,1,2,3}`, default `libgomp`). Preserves exact BF16 semantics (`297/297` standalone parity, `0.0` tensor diff, `319/319` E2E parity, byte-identical WAV) and keeps C1 (RMSNorm), C2 (RoPE), C3 (`expand`/GQA elimination), C4 (KV-cache `torch.cat` replacement), Candidate B, and Candidate D (`D1`–`D4b`) excluded.
+**Scope & Isolation:** Strictly read-only investigation executed inside `experiments/optimization/audio_decoder_locality/experiment11/` via [exp11_cand_e_investigate.py](../../../../../optimization/audio_decoder_locality/experiment11/exp11_cand_e_investigate.py) under the accepted Candidate A runtime (`num_threads=4`, `num_interop_threads=1`, `affinity={0,1,2,3}`, default `libgomp`). Preserves exact BF16 semantics (`297/297` standalone parity, `0.0` tensor diff, `319/319` E2E parity, byte-identical WAV) and keeps C1 (RMSNorm), C2 (RoPE), C3 (`expand`/GQA elimination), C4 (KV-cache `torch.cat` replacement), Candidate B, and Candidate D (`D1`–`D4b`) excluded.
 
 ---
 
@@ -22,7 +22,7 @@
 
 ## 2. Stage 1 Audit: Allocations, Copies & Isolated Microbenchmarks
 
-Measured via `torch.profiler(profile_memory=True)` (`S=1`, `KV len = 24`, 3 frames pooled) and isolated loops in [audit.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment11/candE_runs/audit.json):
+Measured via `torch.profiler(profile_memory=True)` (`S=1`, `KV len = 24`, 3 frames pooled) and isolated loops in [audit.json](../../../../../optimization/audio_decoder_locality/experiment11/candE_runs/audit.json):
 
 ### 2.1 Per-Frame Allocation & Copy Reduction (`S = 1`, `KV = 24`)
 
@@ -55,7 +55,7 @@ Measured via `torch.profiler(profile_memory=True)` (`S=1`, `KV len = 24`, 3 fram
 
 ## 3. Stage 2: Full AudioDecoder Trajectory Results (`12` Mirrored Subprocesses)
 
-Mirrored 2-round schedule (`E0..E4b` in Round 1, `E4b..E0` in Round 2; `208` real trajectory frames per variant) + full `27`-step parity against [exp11_standalone_golden.pt](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment11/exp11_standalone_golden.pt) recorded in [exp11_cand_e_investigation.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment11/exp11_cand_e_investigation.json):
+Mirrored 2-round schedule (`E0..E4b` in Round 1, `E4b..E0` in Round 2; `208` real trajectory frames per variant) + full `27`-step parity against [exp11_standalone_golden.pt](../../../../../optimization/audio_decoder_locality/experiment11/exp11_standalone_golden.pt) recorded in [exp11_cand_e_investigation.json](../../../../../optimization/audio_decoder_locality/experiment11/exp11_cand_e_investigation.json):
 
 | Variant | Prefill (s) | RSS (MiB) | Minor Faults | Non-Vol CSW | CPU MHz | Other Host Cores | Traj Mean ± Std (ms) | Med / p95 / **Min** (ms) | Parity (`297`) / Max Diff |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
@@ -74,7 +74,7 @@ Mirrored 2-round schedule (`E0..E4b` in Round 1, `E4b..E0` in Round 2; `208` rea
 
 ## 4. Stage 3: End-to-End Verification (`CandidateCEngine` + `Experiment 9` DAC, 3 Interleaved Rounds)
 
-Each subprocess ran `"Hello world!"`, `seed=42`, against unmodified [exp6_sync_free_engines.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/data_movement/experiment6/exp6_sync_free_engines.py) + [experiment9_dac_loader.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/dac_loading/experiment9_dac_loader.py) (`29` generated frames/run):
+Each subprocess ran `"Hello world!"`, `seed=42`, against unmodified [exp6_sync_free_engines.py](../../../../../optimization/data_movement/experiment6/exp6_sync_free_engines.py) + [experiment9_dac_loader.py](../../../../../optimization/dac_loading/experiment9_dac_loader.py) (`29` generated frames/run):
 
 | Variant / Round | Prefill (s) | AD Mean (ms/f) | AD Med (ms/f) | AD Min (ms/f) | Total Decode (ms/f) | NVMe (MiB/f) | Other Cores | End RSS (MiB) | Tokens / WAV SHA256 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |

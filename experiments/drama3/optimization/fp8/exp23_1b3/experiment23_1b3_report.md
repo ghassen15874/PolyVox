@@ -2,10 +2,10 @@
 
 **Date:** 2026-12-09  
 **Verdict:** **`REPRODUCIBLE E2E GAIN VALIDATED (+0.8748 s / +2.77%, 6/6 PAIRS) — DO NOT PROMOTE; WAIT FOR ENGINEERING REVIEW`**  
-**Artifact Directory:** [experiments/exp23_1b3/](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23_1b3/)  
-**Candidate Source:** [exp23_1b3_candidate.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23_1b3/exp23_1b3_candidate.py) (`Exp23PinnedDenseStagingEngine`, `SHA256: 21e9b5cce93b867746f6821c947c7296eb96dc25108da89897765143ce7bf5ff`)  
-**Machine-Readable Results:** [experiment23_1b3_results.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23_1b3/experiment23_1b3_results.json)  
-**Production Protection Status:** Strictly unchanged — `Comb17` Production [src/drama3_optimized_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py) (`047b1be1...`), `S4_A` backup [drama3_optimized_engine.s4a_backup.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase9_isolated/promotion/drama3_optimized_engine.s4a_backup.py) (`48cd0b13...`), [src/inference.py](file:///home/kali/Desktop/Drama3-AirLLM/src/inference.py) (`e792743e...`), and [src/dac_codec.py](file:///home/kali/Desktop/Drama3-AirLLM/src/dac_codec.py) (`da2c1f2d...`) verified byte-identical before and after. Not combined with Exp 23.1B-2 coalescing.
+**Artifact Directory:** [experiments/exp23_1b3/](../../../../exp23_1b3)  
+**Candidate Source:** [exp23_1b3_candidate.py](../../../../exp23_1b3/exp23_1b3_candidate.py) (`Exp23PinnedDenseStagingEngine`, `SHA256: 21e9b5cce93b867746f6821c947c7296eb96dc25108da89897765143ce7bf5ff`)  
+**Machine-Readable Results:** [experiment23_1b3_results.json](../../../../exp23_1b3/experiment23_1b3_results.json)  
+**Production Protection Status:** Strictly unchanged — `Comb17` Production [src/drama3_optimized_engine.py](../../../../../src/drama3_optimized_engine.py) (`047b1be1...`), `S4_A` backup [drama3_optimized_engine.s4a_backup.py](../../../../exp22/phase9_isolated/promotion/drama3_optimized_engine.s4a_backup.py) (`48cd0b13...`), [src/inference.py](../../../../../src/inference.py) (`e792743e...`), and [src/dac_codec.py](../../../../../src/dac_codec.py) (`da2c1f2d...`) verified byte-identical before and after. Not combined with Exp 23.1B-2 coalescing.
 
 ---
 
@@ -13,8 +13,8 @@
 
 Experiment 23.1B-3 audited the pageable Host-to-Device (H2D) transfer path on Production `Comb17` and tested whether a bounded, reusable **`16.00 MiB`** (`2 × 8 MiB`) pinned ping-pong staging pool speeds up E2E inference without dynamic `pin_memory()`, extra VRAM allocation, or changes to `cache_cap = 160`, `io_workers = 4`, `pinned_pool_size = 24`, CPU affinity, AudioDecoder, or DAC.
 
-1. **Phase 1 Audit (`GO`, [phase1_h2d_audit.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23_1b3/phase1_h2d_audit.json)):** Out of `1,008` `.to(cuda)` transfers monitored (`4,186 MiB`, matching Exp 23.1A's `1,033` CUDA pageable copies), **`611` calls (`2,729.87 MiB`, `wall = 1,174.2 ms` + `read = 2,547.9 ms`)** occur sequentially on the Prefill backbone critical path (`_get_dense_gpu`), with max tensor size `32.0 MiB` (`40 × 32 MiB`, `70 × 16 MiB`, `140 × 2 MiB`, `40 × 1 MiB`, `90 × 64–128 KiB`, `231 × <= 4 KiB`). DAC (`331` calls, `1,279.94 MiB`, `479.7 ms`) and Init (`4` calls, `176.04 MiB`, `70.6 ms`) were excluded per scope and because `DAC` weights are already mmap-assigned (staging them would add CPU `memcpy`).
-2. **Phase 2 Zero-Copy Design ([exp23_1b3_candidate.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23_1b3/exp23_1b3_candidate.py)):** Instead of `read_tensor_cpu() -> pinned.copy_()` (which adds a CPU `memcpy`), `_get_dense_gpu` issues **`os.preadv()` directly into a reusable `2 × 8 MiB` (`16.00 MiB` bounded) pinned ping-pong pool** for all dense tensors `>= 64 KiB` (`380 / 611` tensors = **`2,729.38 MiB = 99.98%`** of backbone dense bytes, streaming `16–32 MiB` tensors across `8 MiB` chunks), and copies non-blocking via `_dense_copy_stream`. This eliminates both `2.73 GiB` of dynamic pageable allocations/`~698k` 4KB page faults *and* CUDA driver pageable→pinned bounce copies.
+1. **Phase 1 Audit (`GO`, [phase1_h2d_audit.json](../../../../exp23_1b3/phase1_h2d_audit.json)):** Out of `1,008` `.to(cuda)` transfers monitored (`4,186 MiB`, matching Exp 23.1A's `1,033` CUDA pageable copies), **`611` calls (`2,729.87 MiB`, `wall = 1,174.2 ms` + `read = 2,547.9 ms`)** occur sequentially on the Prefill backbone critical path (`_get_dense_gpu`), with max tensor size `32.0 MiB` (`40 × 32 MiB`, `70 × 16 MiB`, `140 × 2 MiB`, `40 × 1 MiB`, `90 × 64–128 KiB`, `231 × <= 4 KiB`). DAC (`331` calls, `1,279.94 MiB`, `479.7 ms`) and Init (`4` calls, `176.04 MiB`, `70.6 ms`) were excluded per scope and because `DAC` weights are already mmap-assigned (staging them would add CPU `memcpy`).
+2. **Phase 2 Zero-Copy Design ([exp23_1b3_candidate.py](../../../../exp23_1b3/exp23_1b3_candidate.py)):** Instead of `read_tensor_cpu() -> pinned.copy_()` (which adds a CPU `memcpy`), `_get_dense_gpu` issues **`os.preadv()` directly into a reusable `2 × 8 MiB` (`16.00 MiB` bounded) pinned ping-pong pool** for all dense tensors `>= 64 KiB` (`380 / 611` tensors = **`2,729.38 MiB = 99.98%`** of backbone dense bytes, streaming `16–32 MiB` tensors across `8 MiB` chunks), and copies non-blocking via `_dense_copy_stream`. This eliminates both `2.73 GiB` of dynamic pageable allocations/`~698k` 4KB page faults *and* CUDA driver pageable→pinned bounce copies.
 3. **Phase 3 Correctness & Fault Injection (`100%` PASS):** `12 / 12` sampled dense tensors (`32 MiB`, `16 MiB`, `2 MiB`, `1 MiB`, `4 KiB`, attention & MLP) matched `Comb17` bit-for-byte; chunk-2 short `os.preadv` raised `IOError`; chunk-2 injected CUDA copy failure propagated `RuntimeError` cleanly with **`0` bytes VRAM leak**; post-`close()` access raised `RuntimeError` with `0` staging buffers and `0` cache residency; `2` repeated E2E runs (`34.6157 s`, `33.8908 s`) matched `319 / 319` tokens, `29` frames, natural EOS `248046`, WAV SHA-256 `4b53910a...ca11d092`, `threads_before = 1 / threads_after = 1`, and `post_close_alloc_mib = 8.125 MiB` (`reserved = 20.0 MiB`).
 4. **Phase 4 Controlled Benchmark (`6 / 6` Wins for `PinnedDense`):** Across `4` excluded warmups and `6` balanced `AB/BA` pairs (`audit_d2d = False`, `audit_events = False`; **`pswpout = 0` and `VmSwap = 0.0 MiB` on all `16 / 16` benchmark runs**):
    - **`Comb17` (Prod):** E2E median **`31.6285 s`** (`mean 31.6298 s`, `std 0.0368 s`), Prefill **`12.1684 s`**, AR **`17.6080 s`**, DAC+Tail `1.8584 s`, `proc_cpu = 50.1580 s`.
@@ -25,7 +25,7 @@ Experiment 23.1B-3 audited the pageable Host-to-Device (H2D) transfer path on Pr
 
 ## 2. Phase 1 — Read-Only Pageable H2D Audit Summary
 
-Source: [phase1_h2d_audit.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23_1b3/phase1_h2d_audit.json) (`torch.Tensor.to` instrumentation on Production `Comb17`).
+Source: [phase1_h2d_audit.json](../../../../exp23_1b3/phase1_h2d_audit.json) (`torch.Tensor.to` instrumentation on Production `Comb17`).
 
 | Call Site / Stage | Calls | Pageable Calls | Bytes (`MiB`) | Max Single (`MiB`) | `.to(cuda)` Wall (`ms`) | CUDA Event (`ms`) | Staging Decision & Rationale |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -41,7 +41,7 @@ Source: [phase1_h2d_audit.json](file:///home/kali/Desktop/Drama3-AirLLM/experime
 
 ## 3. Phase 3 — Correctness, Fault-Injection & Parity Results
 
-Sources: [phase3_fault_and_bytes.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23_1b3/phase3_fault_and_bytes.json), [phase3_parity_results.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23_1b3/phase3_parity_results.json), [phase3.log](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23_1b3/phase3.log).
+Sources: [phase3_fault_and_bytes.json](../../../../exp23_1b3/phase3_fault_and_bytes.json), [phase3_parity_results.json](../../../../exp23_1b3/phase3_parity_results.json), [phase3.log](../../../../exp23_1b3/phase3.log).
 
 | Validation Check | Outcome | Observed Evidence |
 | :--- | :---: | :--- |
@@ -87,7 +87,7 @@ Sources: [phase3_fault_and_bytes.json](file:///home/kali/Desktop/Drama3-AirLLM/e
 
 ---
 
-## 5. Separate Instrumented H2D Diagnostics ([diag_h2d_Comb17.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23_1b3/diag_h2d_Comb17.json) vs. [diag_h2d_PinnedDense.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23_1b3/diag_h2d_PinnedDense.json))
+## 5. Separate Instrumented H2D Diagnostics ([diag_h2d_Comb17.json](../../../../exp23_1b3/diag_h2d_Comb17.json) vs. [diag_h2d_PinnedDense.json](../../../../exp23_1b3/diag_h2d_PinnedDense.json))
 
 | Metric (Lightweight CUDA-Event Diagnostic) | `Comb17` | `PinnedDense` | Change |
 | :--- | :---: | :---: | :--- |
@@ -103,4 +103,4 @@ Sources: [phase3_fault_and_bytes.json](file:///home/kali/Desktop/Drama3-AirLLM/e
 
 1. **Outcome:** **`Exp23PinnedDenseStagingEngine` delivers a clean, statistically decisive, zero-VRAM-cost `+0.8748 s` (`+2.77%`, `6/6` wins, `95% CI [+0.8061, +0.9434] s`) improvement over Production `Comb17`**, beating even `Comb17`'s own promotion delta (`+0.82–0.92 s` over `S4_A`), while keeping `MemAvailable` symmetric and `pswpout = 0`, `VmSwap = 0.0 MiB` across all `16 / 16` benchmark runs and consuming only **`16.00 MiB`** of bounded pinned RAM.
 2. **Why It Worked Where `23.1B-1` Failed:** Reading via `os.preadv` directly into the pre-faulted `2 × 8 MiB` pinned ping-pong pool eliminated *both* `2,729.38 MiB` of pageable user-buffer allocation/page-fault churn (`-1.03 s` CPU time) *and* the synchronous CUDA driver pageable→pinned bounce copy (`-1.16 s` pageable H2D), overlapping sequential `8 MiB` DMA chunks with `os.preadv`.
-3. **Scope Boundary:** Production [src/drama3_optimized_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py) remains untouched on `Comb17`, and Exp 23.1B-3 was **not** combined with Exp 23.1B-2 coalescing. Any decision on whether to freeze `Comb17` as-is or open a controlled promotion gate is left to engineering review.
+3. **Scope Boundary:** Production [src/drama3_optimized_engine.py](../../../../../src/drama3_optimized_engine.py) remains untouched on `Comb17`, and Exp 23.1B-3 was **not** combined with Exp 23.1B-2 coalescing. Any decision on whether to freeze `Comb17` as-is or open a controlled promotion gate is left to engineering review.

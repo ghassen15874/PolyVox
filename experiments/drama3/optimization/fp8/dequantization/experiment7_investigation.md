@@ -2,9 +2,9 @@
 
 ## 1. Executive Summary & Final Decision
 
-- **Target Pipeline:** Accepted **Experiment 6 Candidate C** ([exp6_sync_free_engines.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/data_movement/experiment6/exp6_sync_free_engines.py), `VramCachedAsyncDrama3Engine` base with `adaptive_lfu cap=160`, all `40` dense layers in VRAM, CPU `AudioDecoder`, `io_workers=2`, `prefetch_k=0`, `fadvise=none`, per-slot CUDA events + CPU `pos_int`).
-- **Profiling Suite:** Read-only profiler [exp7_profile_dequant.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/dequantization/exp7_profile_dequant.py) and raw measurements [exp7_measurements.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/dequantization/exp7_measurements.json). Live Candidate C profiling achieved **`319/319`** exact codebook parity on `"Hello world!"` (`29` frames).
-- **Baseline Integrity:** Original [SHA256SUMS](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/baseline_snapshot/SHA256SUMS), `vram_expert_cache_engine.py`, and `exp6_sync_free_engines.py` verified unmodified before and after profiling.
+- **Target Pipeline:** Accepted **Experiment 6 Candidate C** ([exp6_sync_free_engines.py](../../../../optimization/data_movement/experiment6/exp6_sync_free_engines.py), `VramCachedAsyncDrama3Engine` base with `adaptive_lfu cap=160`, all `40` dense layers in VRAM, CPU `AudioDecoder`, `io_workers=2`, `prefetch_k=0`, `fadvise=none`, per-slot CUDA events + CPU `pos_int`).
+- **Profiling Suite:** Read-only profiler [exp7_profile_dequant.py](../../../../optimization/dequantization/exp7_profile_dequant.py) and raw measurements [exp7_measurements.json](../../../../optimization/dequantization/exp7_measurements.json). Live Candidate C profiling achieved **`319/319`** exact codebook parity on `"Hello world!"` (`29` frames).
+- **Baseline Integrity:** Original [SHA256SUMS](../../../../optimization/baseline_snapshot/SHA256SUMS), `vram_expert_cache_engine.py`, and `exp6_sync_free_engines.py` verified unmodified before and after profiling.
 
 ### Final Decision: **NOT WORTH PURSUING** (as the next optimization step)
 
@@ -17,7 +17,7 @@ While FP8 dequantization accounts for **`74%` of isolated expert GPU execution**
 
 ## 2. Current Execution-Path Audit (7A)
 
-Every Drama 3 MoE expert (`40 layers × 256 experts`) executes identically across all `320` routed slots/frame (`8` experts/layer × `40` layers) via `dequantize_fp8_blockwise` ([src/inference.py](file:///home/kali/Desktop/Drama3-AirLLM/src/inference.py#L61-L70)):
+Every Drama 3 MoE expert (`40 layers × 256 experts`) executes identically across all `320` routed slots/frame (`8` experts/layer × `40` layers) via `dequantize_fp8_blockwise` ([src/inference.py](../../../../../src/inference.py#L61-L70)):
 
 ```python
 blocks = w_fp8.to(out_dtype).view(rows // 128, 128, cols // 128, 128)
@@ -126,7 +126,7 @@ return (blocks * scale_inv.to(out_dtype)[:, None, :, None]).reshape(rows, cols)
 
 Layer-0 real-expert precision profiling (`experts.0..7`, `exp7_measurements.json`) established:
 - Casting `scale_inv` to `bfloat16` (`src/inference.py` reference) vs keeping `FP32` shifts weights by up to **`0.00390625`**, causing a **`mean_abs = 0.0714` (`max_abs = 0.500`, `cos = 0.999969`)** divergence in Layer-0 expert sum for `triton_fp8_expert_mlp_m1_accum`.
-- **Mandatory requirement for any future dequantization change:** Must pass **`990/990` (`long90`)** and **`319/319` (`"Hello world!"`)** exact codebook parity (or match `FP32` ground truth without increasing NVMe cold misses or changing EOS/WAV stability), verified against [step4a_long90.frames.pt](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/data_movement/step4a_long90.frames.pt) and [step4b_160_hello.frames.pt](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/data_movement/step4b_160_hello.frames.pt).
+- **Mandatory requirement for any future dequantization change:** Must pass **`990/990` (`long90`)** and **`319/319` (`"Hello world!"`)** exact codebook parity (or match `FP32` ground truth without increasing NVMe cold misses or changing EOS/WAV stability), verified against [step4a_long90.frames.pt](../../../../optimization/data_movement/step4a_long90.frames.pt) and [step4b_160_hello.frames.pt](../../../../optimization/data_movement/step4b_160_hello.frames.pt).
 
 ---
 

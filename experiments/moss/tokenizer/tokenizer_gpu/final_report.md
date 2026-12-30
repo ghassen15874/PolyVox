@@ -9,4 +9,4 @@
 7. **Measured speedup:** **782.9×** faster decode (`44.078 s` -> `0.0563 s`).
 8. **RAM & VRAM costs:** `1726.2 MiB` peak VRAM (`1846.0 MiB` reserved, `8 MiB` after exit), `2742.0 MiB` peak RSS.
 9. **Intelligibility:** Numerical fidelity is `0.999997` Pearson correlation vs CPU reference; human listening is required to confirm intelligible "Hello World" speech.
-10. **Integration readiness:** Ready for isolated sequential-phase integration ([T5_integration_proposal.md](file:///home/kali/Desktop/Drama3-AirLLM/experiments/moss_tokenizer_gpu/T5_integration_proposal.md)).
+10. **Integration readiness:** Ready for isolated sequential-phase integration ([T5_integration_proposal.md](../../../moss_tokenizer_gpu/T5_integration_proposal.md)).

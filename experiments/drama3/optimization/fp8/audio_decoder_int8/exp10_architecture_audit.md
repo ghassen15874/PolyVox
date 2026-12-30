@@ -2,7 +2,7 @@
 
 ## 1. Execution Path in Accepted Reference (`CandidateCEngine`)
 
-During each autoregressive decode frame (`decode_frame()` in [direct_pread_async_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/async_io/direct_pread_async_engine.py#L757-L798) + CPU `pos_int` in [exp6_sync_free_engines.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/data_movement/experiment6/exp6_sync_free_engines.py#L397-L449)):
+During each autoregressive decode frame (`decode_frame()` in [direct_pread_async_engine.py](../../../../optimization/async_io/direct_pread_async_engine.py#L757-L798) + CPU `pos_int` in [exp6_sync_free_engines.py](../../../../optimization/data_movement/experiment6/exp6_sync_free_engines.py#L397-L449)):
 
 1. **GPU Head (`cuda:0`):** `F.linear(hidden_state, lm_head_cand)` (`[1, 2048]` × `[vocab_cand, 2048]`) + top-k/top-p & RAS sampling → `main_tok` and `cb0` (`[1]`), copied to CPU (`~10 KiB`).
 2. **CPU Embedding Input (`_shared_input`):** `F.embedding_bag` into `audio_decoder.codebook_embeddings.weight` (CPU).

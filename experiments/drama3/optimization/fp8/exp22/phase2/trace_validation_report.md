@@ -1,8 +1,8 @@
 # Experiment 22.2 — Phase 1: Full Trace Capture Validation Report
 
-**Capture Script:** [capture_full_trace.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase2/capture_full_trace.py)  
-**Captured Trace:** [full_ar_trace.jsonl](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase2/full_ar_trace.jsonl) (`7,549,599 B`, `22,282` JSONL events)  
-**Summary & Validation:** [trace_capture_summary.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase2/trace_capture_summary.json), [raw_metrics.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase2/raw_metrics.json)
+**Capture Script:** [capture_full_trace.py](../../../../../exp22/phase2/capture_full_trace.py)  
+**Captured Trace:** [full_ar_trace.jsonl](../../../../../exp22/phase2/full_ar_trace.jsonl) (`7,549,599 B`, `22,282` JSONL events)  
+**Summary & Validation:** [trace_capture_summary.json](../../../../../exp22/phase2/trace_capture_summary.json), [raw_metrics.json](../../../../../exp22/phase2/raw_metrics.json)
 
 ---
 
@@ -33,7 +33,7 @@ Every single one of the `1,742` AR cache hit `eid`s missing from historical logs
 ---
 
 ## 3. Instrumentation Overhead
-From per-hook nanosecond timing inside [raw_metrics.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase2/raw_metrics.json) (`trace_overhead`):
+From per-hook nanosecond timing inside [raw_metrics.json](../../../../../exp22/phase2/raw_metrics.json) (`trace_overhead`):
 - **`lookup` wrapper (`12,011` calls):** `18.613 ms` total (`1.550 µs` mean per call).
 - **`maybe_admit` wrapper (`10,269` calls):** `182.754 ms` total (`17.797 µs` mean per call; includes read-only victim inspection prior to `orig_admit`).
 - **Total in-generation Python capture hook overhead:** **`201.367 ms` (`0.201 s`)** across the entire run (`init=1.3455 s`, `prefill=13.7351 s`, `ar=17.1452 s`, `e2e=33.0443 s`; `full_ar_trace.jsonl` serialized strictly after `generate()` finished).

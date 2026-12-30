@@ -1,10 +1,10 @@
 # Experiment 18 — FP8 Dequantization & H2D Source Map
 
-**Audited Engine (Untouched):** `PromotedDrama3Engine` ([src/drama3_optimized_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py), `SHA256: 48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402`)  
+**Audited Engine (Untouched):** `PromotedDrama3Engine` ([src/drama3_optimized_engine.py](../../../../../src/drama3_optimized_engine.py), `SHA256: 48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402`)  
 **Inherited Classes & Helpers:**
-- [src/inference.py](file:///home/kali/Desktop/Drama3-AirLLM/src/inference.py) (`dequantize_fp8_blockwise`)
-- [experiments/optimization/async_io/direct_pread_async_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/async_io/direct_pread_async_engine.py) (`ExpertPinnedSlot`, `ExpertGpuSlot`, `DirectSafetensorsReader`, `DirectAsyncDrama3Engine`)
-- [experiments/optimization/data_movement/vram_expert_cache_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/data_movement/vram_expert_cache_engine.py) (`ContiguousVramExpertView`, `OnlineVramExpertCache`, `VramCachedAsyncDrama3Engine`)
+- [src/inference.py](../../../../../src/inference.py) (`dequantize_fp8_blockwise`)
+- [experiments/optimization/async_io/direct_pread_async_engine.py](../../../../optimization/async_io/direct_pread_async_engine.py) (`ExpertPinnedSlot`, `ExpertGpuSlot`, `DirectSafetensorsReader`, `DirectAsyncDrama3Engine`)
+- [experiments/optimization/data_movement/vram_expert_cache_engine.py](../../../../optimization/data_movement/vram_expert_cache_engine.py) (`ContiguousVramExpertView`, `OnlineVramExpertCache`, `VramCachedAsyncDrama3Engine`)
 
 ---
 
@@ -12,17 +12,17 @@
 
 | Component | Exact Location | Purpose |
 | :--- | :--- | :--- |
-| **FP8 Blockwise Dequant** | [inference.py#L61-L69](file:///home/kali/Desktop/Drama3-AirLLM/src/inference.py#L61-L69) | `dequantize_fp8_blockwise(w_fp8, scale_inv, block_size=128, out_dtype=torch.bfloat16)` |
-| **Packed Byte Constants** | [direct_pread_async_engine.py#L65-L67](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/async_io/direct_pread_async_engine.py#L65-L67) | `EXPERT_W_BYTES = 1,048,576`, `EXPERT_S_BYTES = 256`, `EXPERT_TOTAL_BYTES = 3,146,496` |
-| **Pinned CPU Staging Slot** | [direct_pread_async_engine.py#L78-L91](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/async_io/direct_pread_async_engine.py#L78-L91) | `ExpertPinnedSlot`: contiguous `uint8` `pin_memory=True` `[3,146,496]` + `6` `memoryview` slices |
-| **GPU Miss Staging Slot** | [direct_pread_async_engine.py#L94-L106](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/async_io/direct_pread_async_engine.py#L94-L106) | `ExpertGpuSlot`: contiguous `uint8` CUDA buffer + typed `.gw/.uw/.dw` (`float8_e4m3fn`) and `.gs/.us/.ds` (`float32`) views |
-| **Direct NVMe Reader** | [direct_pread_async_engine.py#L139-L185](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/async_io/direct_pread_async_engine.py#L139-L185) | `DirectSafetensorsReader.read_expert_into_slot()`: `6` `os.preadv()` calls directly into pinned `memoryview`s |
-| **Copy Stream & Pool Init** | [direct_pread_async_engine.py#L257-L266](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/async_io/direct_pread_async_engine.py#L257-L266), [drama3_optimized_engine.py#L98-L112](file:///home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py#L98-L112) | Allocates `24` `ExpertPinnedSlot` (`72.02 MiB`), `8` `ExpertGpuSlot` (`24.01 MiB`), `copy_stream`, `slot_copy_done[8]`, `slot_compute_done[8]`, `_pin_state[24]` |
-| **VRAM Resident Cache** | [vram_expert_cache_engine.py#L71-L204](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/data_movement/vram_expert_cache_engine.py#L71-L204) | `OnlineVramExpertCache` (`cap=160` -> `480.12 MiB` pool, `ContiguousVramExpertView`, `lookup`, `maybe_admit` non-blocking D2D `copy_`) |
-| **Pinned Acquire & DMA Track** | [drama3_optimized_engine.py#L143-L179](file:///home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py#L143-L179) | `_try_acquire_ready_pinned_nonblocking`, `_acquire_pinned_slot_syncfree`, `_mark_pinned_slot_pending_copy` |
-| **AR Decode MoE Path** | [drama3_optimized_engine.py#L316-L411](file:///home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py#L316-L411) | `top_idx[0].tolist()`, LFU lookup, `io_workers=4` submit, cached dequant/SwiGLU (`L345-350`), `FIRST_COMPLETED` H2D -> `wait_event` -> dequant/SwiGLU (`L373-397`), `maybe_admit` (`L403-407`) |
-| **Prefill S4_A MoE Path** | [drama3_optimized_engine.py#L412-L578](file:///home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py#L412-L578) | `24`-slot sliding lookahead chunks (`<=8`), cached dequant (`L513-522`), miss `FIRST_COMPLETED` H2D -> `wait_event` (`L557`) -> **`torch.where()` sync (`L558`)** -> dequant/SwiGLU (`L559-565`), `index_add_` + `maybe_admit` (`L570-576`) |
-| **Reference Non-Optimized Path** | [inference.py#L568-L587](file:///home/kali/Desktop/Drama3-AirLLM/src/inference.py#L568-L587) | Untouched `Drama3Engine` baseline streaming path |
+| **FP8 Blockwise Dequant** | [inference.py#L61-L69](../../../../../src/inference.py#L61-L69) | `dequantize_fp8_blockwise(w_fp8, scale_inv, block_size=128, out_dtype=torch.bfloat16)` |
+| **Packed Byte Constants** | [direct_pread_async_engine.py#L65-L67](../../../../optimization/async_io/direct_pread_async_engine.py#L65-L67) | `EXPERT_W_BYTES = 1,048,576`, `EXPERT_S_BYTES = 256`, `EXPERT_TOTAL_BYTES = 3,146,496` |
+| **Pinned CPU Staging Slot** | [direct_pread_async_engine.py#L78-L91](../../../../optimization/async_io/direct_pread_async_engine.py#L78-L91) | `ExpertPinnedSlot`: contiguous `uint8` `pin_memory=True` `[3,146,496]` + `6` `memoryview` slices |
+| **GPU Miss Staging Slot** | [direct_pread_async_engine.py#L94-L106](../../../../optimization/async_io/direct_pread_async_engine.py#L94-L106) | `ExpertGpuSlot`: contiguous `uint8` CUDA buffer + typed `.gw/.uw/.dw` (`float8_e4m3fn`) and `.gs/.us/.ds` (`float32`) views |
+| **Direct NVMe Reader** | [direct_pread_async_engine.py#L139-L185](../../../../optimization/async_io/direct_pread_async_engine.py#L139-L185) | `DirectSafetensorsReader.read_expert_into_slot()`: `6` `os.preadv()` calls directly into pinned `memoryview`s |
+| **Copy Stream & Pool Init** | [direct_pread_async_engine.py#L257-L266](../../../../optimization/async_io/direct_pread_async_engine.py#L257-L266), [drama3_optimized_engine.py#L98-L112](../../../../../src/drama3_optimized_engine.py#L98-L112) | Allocates `24` `ExpertPinnedSlot` (`72.02 MiB`), `8` `ExpertGpuSlot` (`24.01 MiB`), `copy_stream`, `slot_copy_done[8]`, `slot_compute_done[8]`, `_pin_state[24]` |
+| **VRAM Resident Cache** | [vram_expert_cache_engine.py#L71-L204](../../../../optimization/data_movement/vram_expert_cache_engine.py#L71-L204) | `OnlineVramExpertCache` (`cap=160` -> `480.12 MiB` pool, `ContiguousVramExpertView`, `lookup`, `maybe_admit` non-blocking D2D `copy_`) |
+| **Pinned Acquire & DMA Track** | [drama3_optimized_engine.py#L143-L179](../../../../../src/drama3_optimized_engine.py#L143-L179) | `_try_acquire_ready_pinned_nonblocking`, `_acquire_pinned_slot_syncfree`, `_mark_pinned_slot_pending_copy` |
+| **AR Decode MoE Path** | [drama3_optimized_engine.py#L316-L411](../../../../../src/drama3_optimized_engine.py#L316-L411) | `top_idx[0].tolist()`, LFU lookup, `io_workers=4` submit, cached dequant/SwiGLU (`L345-350`), `FIRST_COMPLETED` H2D -> `wait_event` -> dequant/SwiGLU (`L373-397`), `maybe_admit` (`L403-407`) |
+| **Prefill S4_A MoE Path** | [drama3_optimized_engine.py#L412-L578](../../../../../src/drama3_optimized_engine.py#L412-L578) | `24`-slot sliding lookahead chunks (`<=8`), cached dequant (`L513-522`), miss `FIRST_COMPLETED` H2D -> `wait_event` (`L557`) -> **`torch.where()` sync (`L558`)** -> dequant/SwiGLU (`L559-565`), `index_add_` + `maybe_admit` (`L570-576`) |
+| **Reference Non-Optimized Path** | [inference.py#L568-L587](../../../../../src/inference.py#L568-L587) | Untouched `Drama3Engine` baseline streaming path |
 
 ---
 

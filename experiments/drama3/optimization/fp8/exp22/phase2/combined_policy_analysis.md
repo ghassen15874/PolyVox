@@ -1,6 +1,6 @@
 # Experiment 22.2 — Phase 5: Combined Policy Analysis & Interaction Effects
 
-**Source:** [raw_metrics.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase2/raw_metrics.json) (`combined_results`), executed strictly after Phase 3 isolated ablations at fixed `cache_cap = 160`.
+**Source:** [raw_metrics.json](../../../../../exp22/phase2/raw_metrics.json) (`combined_results`), executed strictly after Phase 3 isolated ablations at fixed `cache_cap = 160`.
 
 ---
 

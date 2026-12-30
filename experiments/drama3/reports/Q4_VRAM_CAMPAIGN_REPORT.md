@@ -122,9 +122,9 @@ Every audio artifact was validated numerically (`44.1 kHz`, finite, non-silent) 
 
 ## 4. Campaign Artifact Index
 
-- [exp_e1_cache_sweep.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/q4_feasibility/vram_campaign/exp_e1_cache_sweep.py) & [e1_results.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/q4_feasibility/vram_campaign/e1_results.json)
-- [exp_e2_prefetch.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/q4_feasibility/vram_campaign/exp_e2_prefetch.py) & [e2_results.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/q4_feasibility/vram_campaign/e2_results.json)
-- [exp_e3_residency.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/q4_feasibility/vram_campaign/exp_e3_residency.py) & [e3_results.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/q4_feasibility/vram_campaign/e3_results.json)
-- [exp_e4_triton.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/q4_feasibility/vram_campaign/exp_e4_triton.py) & [e4_results.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/q4_feasibility/vram_campaign/e4_results.json)
-- [exp_e5_cudagraph.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/q4_feasibility/vram_campaign/exp_e5_cudagraph.py) & [e5_results.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/q4_feasibility/vram_campaign/e5_results.json)
-- [exp_e6_combined_and_quality.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/q4_feasibility/vram_campaign/exp_e6_combined_and_quality.py), [e6_bench_results.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/q4_feasibility/vram_campaign/e6_bench_results.json), & [quality_results.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/q4_feasibility/vram_campaign/quality_results.json)
+- [exp_e1_cache_sweep.py](../../optimization/q4_feasibility/vram_campaign/exp_e1_cache_sweep.py) & [e1_results.json](../../optimization/q4_feasibility/vram_campaign/e1_results.json)
+- [exp_e2_prefetch.py](../../optimization/q4_feasibility/vram_campaign/exp_e2_prefetch.py) & [e2_results.json](../../optimization/q4_feasibility/vram_campaign/e2_results.json)
+- [exp_e3_residency.py](../../optimization/q4_feasibility/vram_campaign/exp_e3_residency.py) & [e3_results.json](../../optimization/q4_feasibility/vram_campaign/e3_results.json)
+- [exp_e4_triton.py](../../optimization/q4_feasibility/vram_campaign/exp_e4_triton.py) & [e4_results.json](../../optimization/q4_feasibility/vram_campaign/e4_results.json)
+- [exp_e5_cudagraph.py](../../optimization/q4_feasibility/vram_campaign/exp_e5_cudagraph.py) & [e5_results.json](../../optimization/q4_feasibility/vram_campaign/e5_results.json)
+- [exp_e6_combined_and_quality.py](../../optimization/q4_feasibility/vram_campaign/exp_e6_combined_and_quality.py), [e6_bench_results.json](../../optimization/q4_feasibility/vram_campaign/e6_bench_results.json), & [quality_results.json](../../optimization/q4_feasibility/vram_campaign/quality_results.json)

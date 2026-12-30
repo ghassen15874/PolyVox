@@ -1,6 +1,6 @@
 # Experiment 22.1 — Per-Layer Cache Behavior & Global Pool Imbalance
 
-**Sources:** [trace_pass1_initial.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/experiment16/trace_pass1_initial.json), [audit_promoted.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/experiment16/phase3/gate4_runs/audit_promoted.json), [gate_cap160.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp21a/runs/gate_cap160.json), [gate_cap200.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp21a/runs/gate_cap200.json), [gate_cap216.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp21a/runs/gate_cap216.json), [raw_analysis_metrics.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase1/raw_analysis_metrics.json).
+**Sources:** [trace_pass1_initial.json](../../../../../optimization/experiment16/trace_pass1_initial.json), [audit_promoted.json](../../../../../optimization/experiment16/phase3/gate4_runs/audit_promoted.json), [gate_cap160.json](../../../../../exp21a/runs/gate_cap160.json), [gate_cap200.json](../../../../../exp21a/runs/gate_cap200.json), [gate_cap216.json](../../../../../exp21a/runs/gate_cap216.json), [raw_analysis_metrics.json](../../../../../exp22/phase1/raw_analysis_metrics.json).
 
 ---
 
@@ -18,7 +18,7 @@
 ### Key Structural Asymmetries Observed
 1. **Routing Skew Varies Strongly With Layer Depth:** Shallow layers (`L00–L05`) touch `125–137` unique experts out of `232` requests (~`1.7–1.9` avg uses/key), whereas deep layers (`L26–L36`) concentrate on `38–65` unique experts (~`3.6–6.1` avg uses/key).
 2. **Global `v_freq` Competition Starves `L00–L12`:** Because all `40` layers share one global `v_freq` admission floor (`min(lfu_map)` reaching `6` at `F28`), highly skewed deep layers (`L24–L39`) capture **`109 / 160` (`68.1%`)** of all resident slots (`L00–L04`, `L09`, `L12` end with **`0` slots**; `L01` & `L03` record `0 / 232` hits!). Consequently, even repeated short-term shallow experts missing **`6` times** (e.g., `(4, 47)`, `(8, 198)`, `(8, 23)`, `(10, 2)`, `(10, 26)`) are permanently rejected.
-3. **Capacity Expansion (`160 -> 216`) Reinforces Deep/Mid Layers Only:** In [gate_cap200.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp21a/runs/gate_cap200.json) and [gate_cap216.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp21a/runs/gate_cap216.json), adding `+56` slots (`160 -> 216`) shifted end residency `(L0–7 / L8–23 / L24–39)` from `5 / 46 / 109` to `6 / 75 / 135` — `55 / 56` extra slots went to `L8–L39` and only `+1` slot went to `L0–L7`.
+3. **Capacity Expansion (`160 -> 216`) Reinforces Deep/Mid Layers Only:** In [gate_cap200.json](../../../../../exp21a/runs/gate_cap200.json) and [gate_cap216.json](../../../../../exp21a/runs/gate_cap216.json), adding `+56` slots (`160 -> 216`) shifted end residency `(L0–7 / L8–23 / L24–39)` from `5 / 46 / 109` to `6 / 75 / 135` — `55 / 56` extra slots went to `L8–L39` and only `+1` slot went to `L0–L7`.
 
 ---
 
@@ -67,4 +67,4 @@
 | `38` | `63` | `53` (`22.84%`) | `179` | `61` | `118` | `37` (`39`) | `24` | `8` |
 | `39` | `103` | `85` (`36.64%`) | `147` | `56` | `91` | `38` (`29`) | `18` | `9` |
 
-*(Note: "Never-Admitted Keys (`Rep Misses`)" sums Group A + Group B per layer from [raw_analysis_metrics.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase1/raw_analysis_metrics.json).)*
+*(Note: "Never-Admitted Keys (`Rep Misses`)" sums Group A + Group B per layer from [raw_analysis_metrics.json](../../../../../exp22/phase1/raw_analysis_metrics.json).)*

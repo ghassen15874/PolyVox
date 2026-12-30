@@ -2,9 +2,9 @@
 
 ## 1. Executive Summary & Final Decision
 
-- **Target Pipeline:** Accepted **Experiment 6 Candidate C** ([exp6_sync_free_engines.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/data_movement/experiment6/exp6_sync_free_engines.py), `VramCachedAsyncDrama3Engine` with `adaptive_lfu cap=160`, all `40` dense backbone layers in VRAM, CPU `AudioDecoder`, `os.preadv` with `io_workers=2`, `prefetch_k=0`, `fadvise=none`, per-slot CUDA events + CPU `pos_int`).
-- **Profiling Script & Data:** Read-only profiler [exp8_profile_cpu_mem_dac.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder/exp8_profile_cpu_mem_dac.py) and raw measurements [exp8_measurements.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder/exp8_measurements.json).
-- **Parity & Integrity Verified:** Both live runs preserved exact parity (**`990/990`** on `long90`, **`319/319`** on `"Hello world!"`). Original [SHA256SUMS](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/baseline_snapshot/SHA256SUMS), `src/inference.py`, `vram_expert_cache_engine.py`, and `exp6_sync_free_engines.py` verified unchanged before and after.
+- **Target Pipeline:** Accepted **Experiment 6 Candidate C** ([exp6_sync_free_engines.py](../../../../optimization/data_movement/experiment6/exp6_sync_free_engines.py), `VramCachedAsyncDrama3Engine` with `adaptive_lfu cap=160`, all `40` dense backbone layers in VRAM, CPU `AudioDecoder`, `os.preadv` with `io_workers=2`, `prefetch_k=0`, `fadvise=none`, per-slot CUDA events + CPU `pos_int`).
+- **Profiling Script & Data:** Read-only profiler [exp8_profile_cpu_mem_dac.py](../../../../optimization/audio_decoder/exp8_profile_cpu_mem_dac.py) and raw measurements [exp8_measurements.json](../../../../optimization/audio_decoder/exp8_measurements.json).
+- **Parity & Integrity Verified:** Both live runs preserved exact parity (**`990/990`** on `long90`, **`319/319`** on `"Hello world!"`). Original [SHA256SUMS](../../../../optimization/baseline_snapshot/SHA256SUMS), `src/inference.py`, `vram_expert_cache_engine.py`, and `exp6_sync_free_engines.py` verified unchanged before and after.
 
 ### Final Decision: **PROMISING**
 

@@ -16,13 +16,14 @@
   <img src="https://img.shields.io/badge/Rust%20%2B%20Tauri%202%20%2B%20Svelte%205-Desktop%20Studio-orange?style=flat-square" alt="Stack" />
   <img src="https://img.shields.io/badge/PyTorch%20%2B%20Triton%20%2B%20GGUF-Optimized%20Runtimes-purple?style=flat-square" alt="Runtimes" />
   <img src="https://img.shields.io/badge/Hugging%20Face-Pause%20%26%20Resume%20Downloads-yellow?style=flat-square" alt="Resumable Downloads" />
+  <img src="https://img.shields.io/badge/License-MIT%20(Code)%20%7C%20Model%20Terms%20Vary-blue?style=flat-square" alt="License" />
 </p>
 
 ---
 
 ## What Is PolyVox?
 
-**[PolyVox](https://github.com/ghassen15874/PolyVox)** started as a deep performance-engineering research project: **can massive neural TTS and multi-speaker models designed for server GPUs (`16–80 GB VRAM`) run reliably, offline, and fast on an ordinary laptop with only `4 GB VRAM` and `16 GB RAM`?**
+**[PolyVox](https://github.com/ghassen15874/PolyVox)** started as a systems-optimization research project: **can massive neural TTS and multi-speaker models built for server GPUs (`16–80 GB VRAM`) run reliably offline on an ordinary laptop with only `4 GB VRAM` and `16 GB RAM`—trading real-time speed for consumer hardware compatibility?**
 
 Through custom streaming I/O, kernel fusion, quantization, mmap weight sharing, and strict memory scheduling, **PolyVox** makes these models practical on weak hardware—and packages everything into **PolyVox Studio**, a portable local-first desktop app + HTTP API that any user can run on **any PC**:
 
@@ -37,14 +38,25 @@ Through custom streaming I/O, kernel fusion, quantization, mmap weight sharing, 
 
 All baseline and optimized numbers below were measured on an **NVIDIA RTX 3050 Laptop GPU (`4 GB` / `3,897 MiB` usable VRAM)**, **Intel Core i5-11320H (`4C/8T`)**, **16 GB RAM**, **NVMe Gen3 x2**:
 
-| Model / Engine | Unoptimized Baseline | Optimized PolyVox Runtime | Measured Speedup | Key Techniques Engineered |
-|---|---:|---:|---:|---|
-| **Drama 3 FP8** (`38.65 GiB`, 29 frames / `1.35 s`) | `144.31 s` | **`31.71 s`** (`Exp23CombinedEngine`) | **`4.55×`** | `Comb17` hybrid LFU/LRU cache (`160` slots / `480 MiB`), coalesced `os.preadv` (`-65.7%` calls), `16 MiB` pinned dense H2D staging |
-| **Drama 3 Q4** (`20.6 GiB` W4A16 `G=128`, 26 fr) | `32.73 s` (FP8 ref) / `20.38 s` (Q4 base) | **`14.24 s`** (`e6_safe_800`) · **`13.12 s`** (`e6_fast_360`) | **`2.30×–2.50×`** vs FP8 | RTN+clip `G=128` packing, Triton fused GEMV/dequant, `800`-slot `L0–L7` VRAM cache, GPU shared MTP tower (`521–691 MiB` headroom) |
-| **MOSS-TTS v1.5** (`8B` Q4_K_M, `1.12–1.28 s`) | `~68.8 s` (`47.84 s` CPU Tok) | **`10.86 s`** (`combo24`) · **`10.73 s`** (`combo26`) | **`6.41×`** | Sparse `lm_head_text` (`6.66 s → 0.37 s`), mmap embeddings, CPU affinity `{0..3}`, sequential GPU `FP16` Tokenizer v1 (`44.08 s → 0.26 s`) |
-| **Fish S2-Pro** (`9.57 s` / 206 frames EN) | `138.61 s` (stride 16) | **`48.16 s`** warm (single-pass decode) | **`2.88×`** | Native `s2.cpp` CUDA (`36/36` GPU layers), single-pass offline codec (`stride=4096`, `117.81 s → 28.61 s`), persistent C++ bridge (`libs2_bridge.so`) |
+| Model / Engine | Audio Duration | Unoptimized Baseline | Optimized PolyVox (`4 GB VRAM`) | Real-Time Factor (RTF) | Speedup vs Baseline | Key Techniques Engineered |
+|---|---:|---:|---:|---:|---:|---|
+| **Drama 3 FP8** (`38.65 GiB`, 29 fr) | `1.35 s` | `144.31 s` | **`31.71 s`** (`Exp23CombinedEngine`) | **`23.5×` slower** (`RTF 23.5`) | **`4.55×`** | `Comb17` hybrid LFU/LRU cache (`160` slots / `480 MiB`), coalesced `os.preadv` (`-65.7%` calls), `16 MiB` pinned dense H2D staging |
+| **Drama 3 Q4** (`20.6 GiB` W4A16, 26 fr) | `~1.21 s` | `32.73 s` (FP8) / `20.38 s` (Q4) | **`14.24 s`** (`e6_safe_800`) · **`13.12 s`** (`e6_fast_360`) | **`~10.8×–11.8×` slower** | **`2.30×–2.50×`** vs FP8 | RTN+clip `G=128` packing, Triton fused GEMV/dequant, `800`-slot `L0–L7` VRAM cache, GPU shared MTP tower |
+| **MOSS-TTS v1.5** (`8B` Q4_K_M) | `1.12 s` | `~68.8 s` (`47.84 s` CPU Tok) | **`10.86 s`** (`combo24`) · **`10.73 s`** (`combo26`) | **`~9.6×–9.7×` slower** | **`6.41×`** | Sparse `lm_head_text` (`6.66 s → 0.37 s`), mmap embeddings, CPU affinity `{0..3}`, GPU `FP16` Tokenizer v1 (`44.08 s → 0.26 s`) |
+| **Fish S2-Pro** (`4B` GGUF Q4_K_M) | `9.57 s` | `138.61 s` (stride 16) | **`48.16 s`** warm (single-pass decode) | **`5.03×` slower** (`RTF 5.03`) | **`2.88×`** | Native `s2.cpp` CUDA (`36/36` GPU layers), single-pass offline codec (`stride=4096`, `117.81 s → 28.61 s`), persistent C++ bridge |
 
-> **Bit-accuracy & Quality:** Drama 3 FP8 (`Exp23CombinedEngine`) produces **100% bit-identical (`319/319` tokens)** audio to the uncached baseline; MOSS-TTS v1.5 GPU `FP16` Tokenizer v1 preserves **`0.999997` Pearson correlation** against the `FP32` CPU reference. Detailed reports live under [`experiments/`](file:///home/kali/Desktop/Drama3-AirLLM/experiments/README.md).
+> **Honest performance expectation (`4 GB VRAM` ≠ real-time):** Offloading tens of gigabytes over NVMe and PCIe on a 4 GB laptop GPU is **not real-time**—for example, `31.71 s` for `1.35 s` of Drama 3 FP8 speech is `~23.5×` slower than real-time. Our engineering removes multi-minute OOM-prone bottlenecks (`2.3×–6.4×` faster than unoptimized offloaded baselines) so large models run predictably offline; on `16–24 GB+ VRAM` GPUs, disabling offloading avoids PCIe/NVMe streaming overhead.
+>
+> **Bit-accuracy & Quality:** Drama 3 FP8 (`Exp23CombinedEngine`) produces **100% bit-identical (`319/319` tokens)** audio to the uncached baseline; MOSS-TTS v1.5 GPU `FP16` Tokenizer v1 preserves **`0.999997` Pearson correlation** against the `FP32` CPU reference. Detailed reports live under [`experiments/README.md`](experiments/README.md).
+
+### Sample Audio Outputs
+
+Curated lightweight WAV outputs (`~2.5 MiB` total) live under [`docs/samples/`](docs/samples/) (bulk `.wav`/`.pt` benchmark dumps are excluded from Git history to keep clones lightweight):
+
+- Drama 3 FP8 (Arabic): [`docs/samples/drama3_fp8_ar.wav`](docs/samples/drama3_fp8_ar.wav)
+- Drama 3 Q4 `e6_safe_800` (English): [`docs/samples/drama3_q4_en.wav`](docs/samples/drama3_q4_en.wav)
+- MOSS-TTS v1.5 `combo24` (English): [`docs/samples/moss_v15_en.wav`](docs/samples/moss_v15_en.wav)
+- Fish S2-Pro Single-Pass Codec (English / Arabic): [`docs/samples/s2pro_en.wav`](docs/samples/s2pro_en.wav) · [`docs/samples/s2pro_ar.wav`](docs/samples/s2pro_ar.wav)
 
 ---
 
@@ -166,27 +178,28 @@ Open **Models** inside the app to download any model directly from Hugging Face 
 
 ## Local REST API Summary (`http://127.0.0.1:8765`)
 
-Full OpenAPI specification: [`server/openapi.json`](file:///home/kali/Desktop/Drama3-AirLLM/server/openapi.json) (`GET /openapi.json`).
+Full OpenAPI specification: [`server/openapi.json`](server/openapi.json) (`GET /openapi.json`).
 
 - **Health & Models:** `GET /health` · `GET /v1/models` · `POST /v1/models/select`
 - **Resumable Model Downloads:** `GET /v1/models/downloads` · `POST /v1/models/:id/download` · `POST /v1/models/:id/download/pause` · `POST /v1/models/:id/download/resume` · `POST /v1/models/:id/download/cancel` · `DELETE /v1/models/:id/files`
-- **Synthesis & Jobs:** `POST /v1/audio/speech` (`auto_fallback: true` supported) · `POST /v1/jobs/:id/cancel` · `GET /v1/jobs/:id` · `GET /v1/jobs/:id/audio`
+- **Synthesis & Jobs:** `POST /v1/audio/speech` · `POST /v1/jobs/:id/cancel` · `GET /v1/jobs/:id` · `GET /v1/jobs/:id/audio`
 - **Voices & Characters:** `GET /v1/voices` · `POST /v1/audio/voice-clone` · `POST /v1/voices/:id/engines/:engine_id/generate` · `DELETE /v1/voices/:id/consent` · `GET/POST/PATCH/DELETE /v1/characters`
 
 ---
 
 ## Repository Layout
 
-- `engines/` — Unified JSONL worker, hardware-adaptive adapters, W4A16 Triton runtime, resumable HF downloader, and native bridges ([`engines/README.md`](file:///home/kali/Desktop/Drama3-AirLLM/engines/README.md))
+- `engines/` — Unified JSONL worker, hardware-adaptive adapters, W4A16 Triton runtime, resumable HF downloader, and native bridges ([`engines/README.md`](engines/README.md))
 - `server/` — Rust Cargo workspace (`api`, `engine-client`, `server`, `desktop`) & OpenAPI schema
 - `ui/` — Svelte 5 + Vite frontend embedded into the Tauri 2 binary
-- `experiments/` — Reproducible weak-PC optimization benchmarks & reports ([`experiments/README.md`](file:///home/kali/Desktop/Drama3-AirLLM/experiments/README.md))
-- `docs/` — Architecture, storage audit, platform specs, and research notes ([`docs/architecture.md`](file:///home/kali/Desktop/Drama3-AirLLM/docs/architecture.md), [`docs/storage.md`](file:///home/kali/Desktop/Drama3-AirLLM/docs/storage.md))
+- `experiments/` — Reproducible weak-PC optimization benchmarks & reports ([`experiments/README.md`](experiments/README.md))
+- `docs/` — Architecture, storage audit, platform specs, screenshots, audio samples, and research notes ([`docs/architecture.md`](docs/architecture.md), [`docs/storage.md`](docs/storage.md))
 - `src/` — Protected immutable Drama 3 FP8 Comb17 reference implementation (`drama3_optimized_engine.py`, `inference.py`, `dac_codec.py`)
 
 ---
 
 ## Security & Licenses
 
+- **Code License:** Source code, adapters, desktop UI, and optimization scripts in this repository are licensed under the **[MIT License](LICENSE)**.
 - **Privacy & Security:** Loopback-only binding (`127.0.0.1:8765`), arbitrary filesystem path rejection, and consent-gated voice cloning stored locally in SQLite.
-- **Model Licenses:** Upstream weights retain their respective licenses (`Apache-2.0` for MOSS-TTS v1.5, `Fish Audio Community License v1.0` for Drama 3 FP8/Q4, `Fish Audio Research License` non-commercial only for S2-Pro). `.gitignore` excludes downloaded `models/`, `data/`, `server/target/`, and `ui/node_modules/` so large checkpoints are never pushed to GitHub.
+- **Upstream Model Weights:** Model weights downloaded at runtime retain their respective third-party licenses (`Fish Audio Community License v1.0` for Drama 3 FP8/Q4, `Apache-2.0` for MOSS-TTS v1.5, and **`Fish Audio Research License` non-commercial use only for S2-Pro**). `.gitignore` excludes downloaded `models/`, `data/`, `server/target/`, `ui/node_modules/`, and bulk `.wav`/`.pt` experiment outputs.

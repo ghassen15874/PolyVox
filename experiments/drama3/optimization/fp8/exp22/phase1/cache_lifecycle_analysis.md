@@ -1,6 +1,6 @@
 # Experiment 22.1 — Observed `S4_A` Cache Lifecycle Analysis
 
-**Sources:** [OnlineVramExpertCache](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/data_movement/vram_expert_cache_engine.py#L86-L204), [audit_promoted.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/experiment16/phase3/gate4_runs/audit_promoted.json), [trace_pass1_initial.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/experiment16/trace_pass1_initial.json), [gate_cap160.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp21a/runs/gate_cap160.json), [raw_analysis_metrics.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase1/raw_analysis_metrics.json).
+**Sources:** [OnlineVramExpertCache](../../../../../optimization/data_movement/vram_expert_cache_engine.py#L86-L204), [audit_promoted.json](../../../../../optimization/experiment16/phase3/gate4_runs/audit_promoted.json), [trace_pass1_initial.json](../../../../../optimization/experiment16/trace_pass1_initial.json), [gate_cap160.json](../../../../../exp21a/runs/gate_cap160.json), [raw_analysis_metrics.json](../../../../../exp22/phase1/raw_analysis_metrics.json).
 
 ---
 
@@ -11,7 +11,7 @@
 | **Prefill (`24` tokens, `chunk=8`)** | `1 .. 2,731` | `2,731` | `2,731` | `0` (`0.00%`) | `2,731` | `2,731` | `2,571` | `0` (`0.00%`) | `160` (`L38`: `57`, `L39`: `103`) |
 | **AR Decode (`29` frames, `fidx=0..28`)** | `2,732 .. 12,011` | `9,280` | `3,343` | `1,742` (`18.77%`) | `7,538` | `1,578` | `1,578` | **`5,960` (`79.07%`)** | `160` (`L0–7/8–23/24–39 = 5/46/109`) |
 
-*Note on `step_counter` boundary:* `reset_stats()` at [src/drama3_optimized_engine.py#L704](file:///home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py#L704) clears scalar counters (`hits`, `misses`, `admissions`, `evictions`, `admission_rejections`) right before AR Decode starts, **while leaving `step_counter` (`2,731`), `lfu_map` (`160` PF keys), `last_used` (`2,731` PF keys), and `freq` (`2,731` PF keys, each with `freq=1`) intact.**
+*Note on `step_counter` boundary:* `reset_stats()` at [src/drama3_optimized_engine.py#L704](../../../../../../src/drama3_optimized_engine.py#L704) clears scalar counters (`hits`, `misses`, `admissions`, `evictions`, `admission_rejections`) right before AR Decode starts, **while leaving `step_counter` (`2,731`), `lfu_map` (`160` PF keys), `last_used` (`2,731` PF keys), and `freq` (`2,731` PF keys, each with `freq=1`) intact.**
 
 ---
 

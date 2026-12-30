@@ -2,10 +2,10 @@
 
 **Date:** 2026-12-08  
 **Classification:** Strictly Read-Only Engineering Investigation (zero production edits; zero prototype code implemented)  
-**Target Production Engine (`S4_A`):** `PromotedDrama3Engine` ([src/drama3_optimized_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py), `SHA256: 48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402`)  
+**Target Production Engine (`S4_A`):** `PromotedDrama3Engine` ([src/drama3_optimized_engine.py](../../../../../src/drama3_optimized_engine.py), `SHA256: 48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402`)  
 **S0 Backup Verified:** `78a834a98a91c9b841b4a8dfd978654c3c9d882a863c9e1e17dc72c41334a609`  
-**Untouched Baselines Verified:** [src/inference.py](file:///home/kali/Desktop/Drama3-AirLLM/src/inference.py) (`e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a`), [src/dac_codec.py](file:///home/kali/Desktop/Drama3-AirLLM/src/dac_codec.py) (`da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4`)  
-**Deliverables:** [experiment18_fp8_h2d_report.md](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/experiment18/experiment18_fp8_h2d_report.md), [experiment18_source_map.md](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/experiment18/experiment18_source_map.md), [experiment18_profile.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/experiment18/experiment18_profile.json), [exp18_fp8_h2d_profile.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/experiment18/exp18_fp8_h2d_profile.py), [SHA256SUMS](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/experiment18/SHA256SUMS)
+**Untouched Baselines Verified:** [src/inference.py](../../../../../src/inference.py) (`e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a`), [src/dac_codec.py](../../../../../src/dac_codec.py) (`da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4`)  
+**Deliverables:** [experiment18_fp8_h2d_report.md](../../../../optimization/experiment18/experiment18_fp8_h2d_report.md), [experiment18_source_map.md](../../../../optimization/experiment18/experiment18_source_map.md), [experiment18_profile.json](../../../../optimization/experiment18/experiment18_profile.json), [exp18_fp8_h2d_profile.py](../../../../optimization/experiment18/exp18_fp8_h2d_profile.py), [SHA256SUMS](../../../../optimization/experiment18/SHA256SUMS)
 
 ---
 
@@ -18,7 +18,7 @@
    - Across `29` frames, **`59.42%` (`1.540 s`) of AR dequantization overlaps `copy_stream` H2D DMAs**, while cached hits (`0.711 s`) + early miss waves (`1.408 s`) are masked behind NVMe `io_wait` (`4.63–6.62 s`) and **`7.062 s` of H2D wait stalls** (`73.3%` of `9.639 s` H2D directly stalls `default_stream` on `wait_event(slot_copy_done)`).
    - Discrete-event counterfactual replay across all `1,160` AR layers shows eliminating FP8 dequantization completely (`0x` GPU + `0x` CPU dispatch) yields only **`0.236 s`** (`15.6884 s -> 15.4527 s`), and realistic `3x–5x` fused kernels yield **`0.158–0.189 s`**, versus **`2.513 s`** for `0x` H2D.
 3. **In Prefill (`S=24`), `0.769 s` dequant exposure is an artifact of `L558 torch.where()` sync, NOT GPU dequant cost (`0.021 s` once sync is removed):**
-   - Because [drama3_optimized_engine.py#L558](file:///home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py#L558) runs `torch.where(expert_mask[eid])` inside the miss loop after `default_stream.wait_event(slot_copy_done[idx])`, CPU synchronizes on `default_stream` per miss (`2,731` times), crushing Prefill H2D/compute overlap to **`0.44%`** (`3.702 s` serialized H2D wait stall + `0.769 s` serialized dequant).
+   - Because [drama3_optimized_engine.py#L558](../../../../../src/drama3_optimized_engine.py#L558) runs `torch.where(expert_mask[eid])` inside the miss loop after `default_stream.wait_event(slot_copy_done[idx])`, CPU synchronizes on `default_stream` per miss (`2,731` times), crushing Prefill H2D/compute overlap to **`0.44%`** (`3.702 s` serialized H2D wait stall + `0.769 s` serialized dequant).
    - Prefill replay shows fixing that single host-sync (`async_no_where`, zero FP8 math changes) saves **`~1.90 s`** (`10.243 s -> 8.344 s`), after which eliminating FP8 dequantization saves only **`0.021 s`** (`8.344 s -> 8.323 s`).
 4. **Conclusion (`NO-GO` on FP8 dequantization):** An isolated FP8 dequantization prototype fails the `>= 0.50 s` threshold under clean async pipelining (`~0.19 s` AR + `~0.02 s` Prefill = `~0.21 s` E2E ceiling, carrying BF16 scale-truncation parity risk proven in Exp 3). **Safest single next experiment candidate (if pursued):** investigate **non-blocking Prefill miss dispatch** (removing the `L558 torch.where()` per-miss sync, `~1.90 s` modeled Prefill gain with zero numerical change) and **H2D miss-count reduction** (selective shallow-layer LFU cache expansion).
 
@@ -35,7 +35,7 @@ Verified directly across all safetensors headers in `models/drama-3/` (`62,245` 
   - `down_proj.weight` (`dw`): `torch.float8_e4m3fn`, `[2048, 512]` (`1,048,576 B`) | `weight_scale_inv` (`ds`): `float32`, `[16, 4]` (`256 B`)
   - Blockwise quantization (`[128, 128]` blocks), row-major contiguous layout (`gw/uw` stride `(2048, 1)`).
 
-### Exact `dequantize_fp8_blockwise` Semantics ([src/inference.py#L61-L69](file:///home/kali/Desktop/Drama3-AirLLM/src/inference.py#L61-L69))
+### Exact `dequantize_fp8_blockwise` Semantics ([src/inference.py#L61-L69](../../../../../src/inference.py#L61-L69))
 1. **FP8->BF16 cast first:** `w_fp8.to(torch.bfloat16)` converts every `float8_e4m3fn` element to `bfloat16` (exact for all `256` encodings, verified bit-identical to `w_fp8.float().to(bf16)`). Viewed as `[rows//128, 128, cols//128, 128]`.
 2. **F32->BF16 scale truncation BEFORE multiply:** `scale_inv.to(torch.bfloat16)` truncates `float32` block scales (`~0.00090–0.00366` in Layer 0) to `bfloat16` (`93.75%` of scales lose precision; only `6.25%` are exact BF16!).
 3. **Multiply & round:** PyTorch dispatches `BinaryFunctor<BFloat16, BFloat16, BFloat16, MulFunctor<float>>`, which promotes both BF16 operands to `float32`, multiplies `(w_bf16 * scale_bf16)`, and rounds back to **`bfloat16`** (`prod.is_contiguous() == True`, `stride=(262144, 2048, 128, 1)` -> `.reshape(rows, cols)` is a zero-copy view).

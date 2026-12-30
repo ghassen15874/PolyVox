@@ -1,13 +1,13 @@
 # Experiment 16 — `S4_A` Gated Promotion Report (Clean Gate 4 Retry: **PROMOTED**)
 
 **Date:** 2026-12-08  
-**Promoted Production File:** [src/drama3_optimized_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py) (`SHA256: 48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402`)  
-**Rollback Backup Preserved:** [drama3_optimized_engine.s0_backup.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/experiment16/phase3/drama3_optimized_engine.s0_backup.py) (`SHA256: 78a834a98a91c9b841b4a8dfd978654c3c9d882a863c9e1e17dc72c41334a609`)  
-**Applied Patch:** [gate3_promoted_s4a.patch](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/experiment16/phase3/gate3_promoted_s4a.patch) (`SHA256: c047b45a5b7c09aa7f67dbfa2db5edf1dfecc0886298f34e4822bf392b61f5f2`)
+**Promoted Production File:** [src/drama3_optimized_engine.py](../../../../../src/drama3_optimized_engine.py) (`SHA256: 48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402`)  
+**Rollback Backup Preserved:** [drama3_optimized_engine.s0_backup.py](../../../../optimization/experiment16/phase3/drama3_optimized_engine.s0_backup.py) (`SHA256: 78a834a98a91c9b841b4a8dfd978654c3c9d882a863c9e1e17dc72c41334a609`)  
+**Applied Patch:** [gate3_promoted_s4a.patch](../../../../optimization/experiment16/phase3/gate3_promoted_s4a.patch) (`SHA256: c047b45a5b7c09aa7f67dbfa2db5edf1dfecc0886298f34e4822bf392b61f5f2`)
 
 ## Final Verdict: **PROMOTED**
 
-After verifying the byte-identical `S0` backup and patch checksums, terminating the frozen background `mousepad` process (`PID 124767` spinning at `99.8% CPU` on `trace_pass1_initial.json`), confirming AC power (`ACAD/online=1`, `intel_pstate`, `balance_performance` EPP, boost up to `4.30 GHz`), idle GPU (`8 MiB / 4,096 MiB`, `0%` GPU-Util), and `~12.0 GiB MemAvailable`, [gate3_promoted_s4a.patch](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/experiment16/phase3/gate3_promoted_s4a.patch) was cleanly reapplied and **all Gate 4 acceptance criteria passed with zero defects and rock-solid repeatability**:
+After verifying the byte-identical `S0` backup and patch checksums, terminating the frozen background `mousepad` process (`PID 124767` spinning at `99.8% CPU` on `trace_pass1_initial.json`), confirming AC power (`ACAD/online=1`, `intel_pstate`, `balance_performance` EPP, boost up to `4.30 GHz`), idle GPU (`8 MiB / 4,096 MiB`, `0%` GPU-Util), and `~12.0 GiB MemAvailable`, [gate3_promoted_s4a.patch](../../../../optimization/experiment16/phase3/gate3_promoted_s4a.patch) was cleanly reapplied and **all Gate 4 acceptance criteria passed with zero defects and rock-solid repeatability**:
 
 | Gate 4 Clean Retry Acceptance Criterion | Requirement | Observed Measurement | Status |
 | :--- | :--- | :--- | :---: |
@@ -31,7 +31,7 @@ After verifying the byte-identical `S0` backup and patch checksums, terminating 
 
 ## Clean Retry Gate 4 Validation Results
 
-Recorded in [experiment16_gate4_postmerge_results.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/experiment16/experiment16_gate4_postmerge_results.json):
+Recorded in [experiment16_gate4_postmerge_results.json](../../../../optimization/experiment16/experiment16_gate4_postmerge_results.json):
 
 ### 1. Post-Merge Fault Injection & Cache-Invariance Audit
 

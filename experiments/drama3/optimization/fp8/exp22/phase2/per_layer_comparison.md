@@ -1,6 +1,6 @@
 # Experiment 22.2 — Per-Layer Cache Hit-Rate Comparison (`L00–L39`)
 
-**Sources:** [raw_metrics.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase2/raw_metrics.json) (`232` AR requests per layer across `29` frames; `1,856` per 8-layer band).
+**Sources:** [raw_metrics.json](../../../../../exp22/phase2/raw_metrics.json) (`232` AR requests per layer across `29` frames; `1,856` per 8-layer band).
 
 ---
 

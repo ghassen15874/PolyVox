@@ -1,7 +1,7 @@
 # Clean Read-Only S0 Baseline Validation Report (Pre-Phase 3 Reference)
 
 **Date:** 2026-12-08  
-**Target Engine (untouched):** `PromotedDrama3Engine` ([src/drama3_optimized_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py), `SHA256: 78a834a98a91c9b841b4a8dfd978654c3c9d882a863c9e1e17dc72c41334a609`)  
+**Target Engine (untouched):** `PromotedDrama3Engine` ([src/drama3_optimized_engine.py](../../../../../../src/drama3_optimized_engine.py), `SHA256: 78a834a98a91c9b841b4a8dfd978654c3c9d882a863c9e1e17dc72c41334a609`)  
 **Configuration Preserved:** `io_workers=4`, `pinned_pool_size=24`, `n_miss_slots=8`, Adaptive LFU `cache_cap=160`, `prefetch_k=0` (AR), 40 dense GPU layers, Candidate A CPU runtime (`num_threads=4`, `num_interop_threads=1`, `affinity={0,1,2,3}`), Exp 9 DAC loader, `vm.swappiness=60` unmodified, zero swap/cache mutations, zero `S4_A` execution.
 
 ---
@@ -69,7 +69,7 @@ All 3 isolated runs passed every correctness & VRAM invariant identically:
 
 ## 4. Deliverables
 
-- **Harness Script:** [exp16_clean_s0_baseline.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/experiment16/clean_s0_baseline/exp16_clean_s0_baseline.py)
-- **Raw Aggregated + Per-Run JSON:** [clean_s0_baseline_results.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/experiment16/clean_s0_baseline/clean_s0_baseline_results.json) (and individual run JSONs/WAVs in `clean_s0_baseline/runs/`)
-- **Report:** [clean_s0_baseline_report.md](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/experiment16/clean_s0_baseline/clean_s0_baseline_report.md)
-- **Checksums:** [SHA256SUMS](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/experiment16/clean_s0_baseline/SHA256SUMS)
+- **Harness Script:** [exp16_clean_s0_baseline.py](../../../../../optimization/experiment16/clean_s0_baseline/exp16_clean_s0_baseline.py)
+- **Raw Aggregated + Per-Run JSON:** [clean_s0_baseline_results.json](../../../../../optimization/experiment16/clean_s0_baseline/clean_s0_baseline_results.json) (and individual run JSONs/WAVs in `clean_s0_baseline/runs/`)
+- **Report:** [clean_s0_baseline_report.md](../../../../../optimization/experiment16/clean_s0_baseline/clean_s0_baseline_report.md)
+- **Checksums:** [SHA256SUMS](../../../../../optimization/experiment16/clean_s0_baseline/SHA256SUMS)

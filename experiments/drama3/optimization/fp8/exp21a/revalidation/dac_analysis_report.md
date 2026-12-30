@@ -1,7 +1,7 @@
 # Experiment 21A-R — Phase 3: DAC-Specific Analysis
 
 **Objective:** Evaluate `DAC + tail` behavior independently of Prefill and AR, and assess what host or engine signals correlate with the `7.13–9.22 s` DAC tail delays observed during the earlier promotion attempt.  
-**Constraint Verification:** [src/dac_codec.py](file:///home/kali/Desktop/Drama3-AirLLM/src/dac_codec.py) (`da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4`) and [src/drama3_optimized_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py) (`S4_A`: `48cd0b...`) remained completely unmodified.
+**Constraint Verification:** [src/dac_codec.py](../../../../../../src/dac_codec.py) (`da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4`) and [src/drama3_optimized_engine.py](../../../../../../src/drama3_optimized_engine.py) (`S4_A`: `48cd0b...`) remained completely unmodified.
 
 ---
 

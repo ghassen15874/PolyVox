@@ -2,7 +2,7 @@
 
 ## 1. Architecture and Implementation Changes
 
-Experiment 6 was implemented cleanly in isolation inside `experiments/optimization/data_movement/experiment6/` ([exp6_sync_free_engines.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/data_movement/experiment6/exp6_sync_free_engines.py), [run_exp6_benchmark.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/data_movement/experiment6/run_exp6_benchmark.py)) atop the unmodified Experiment 4B winning configuration (`VramCachedAsyncDrama3Engine`, `adaptive_lfu cap=160`, all 40 dense backbone layers in VRAM, CPU AudioDecoder, `os.preadv` with `io_workers=2`, `prefetch_k=0`, `fadvise=none`).
+Experiment 6 was implemented cleanly in isolation inside `experiments/optimization/data_movement/experiment6/` ([exp6_sync_free_engines.py](../../../../../optimization/data_movement/experiment6/exp6_sync_free_engines.py), [run_exp6_benchmark.py](../../../../../optimization/data_movement/experiment6/run_exp6_benchmark.py)) atop the unmodified Experiment 4B winning configuration (`VramCachedAsyncDrama3Engine`, `adaptive_lfu cap=160`, all 40 dense backbone layers in VRAM, CPU AudioDecoder, `os.preadv` with `io_workers=2`, `prefetch_k=0`, `fadvise=none`).
 
 Original baseline `SHA256SUMS` and `vram_expert_cache_engine.py` (`44e1e894ac5975338c685115f278633012445b2d5a4fa8d7d83555e2d7a059c4`) verified unchanged before and after all runs.
 
@@ -37,13 +37,13 @@ Every benchmark run across all suites (`long90`, `hello`, and `audit`) achieved 
 | `C1_hello`, `C2_hello` | `29` (EOS `248046`) | **`319 / 319`** (`29/29` col0) | `1.347 s`, **SHA256-exact** vs `step4b_160_hello.wav`, `0` NaN/Inf | **`7,538 / 7,538`** (`0` sync waits, `0.00 ms`) | `3,512 MiB` |
 | Prefill (`B` & `C`) | — | Exact | N/A | **`4,545 / 4,545`** (`long90`) & **`2,731 / 2,731`** (`hello`), `0` waits | `3,512–3,516 MiB` |
 
-All six `"Hello world!"` `.wav` files matched [step4b_160_hello.wav](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/data_movement/step4b_160_hello.wav) with identical SHA256 digest `4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092`.
+All six `"Hello world!"` `.wav` files matched [step4b_160_hello.wav](../../../../../optimization/data_movement/step4b_160_hello.wav) with identical SHA256 digest `4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092`.
 
 ---
 
 ## 3. Fixed 90-Frame Trace Results (`A1 -> B1 -> C1 -> A2`)
 
-Source: [exp6_long90_results.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/data_movement/experiment6/exp6_long90_results.json).
+Source: [exp6_long90_results.json](../../../../../optimization/data_movement/experiment6/exp6_long90_results.json).
 
 | Metric | `A1_long90` | `B1_long90` | `C1_long90` | `A2_long90` (Repeat Control) | `C1` vs `A1` / `A2` |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -68,7 +68,7 @@ Source: [exp6_long90_results.json](file:///home/kali/Desktop/Drama3-AirLLM/exper
 
 ### 4.1 Counterbalanced E2E Suite (`A1 -> B1 -> C1 -> C2 -> B2 -> A2`)
 
-Source: [exp6_hello_results.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/data_movement/experiment6/exp6_hello_results.json).
+Source: [exp6_hello_results.json](../../../../../optimization/data_movement/experiment6/exp6_hello_results.json).
 
 | Run | Prefill (`s`) | Decode Mean (`ms/f`) | Steady (`ms/f`) | AudioDecoder (`ms/f`) | DAC (`s`) | Total (`s`) | NVMe (`MiB/f`) | `Cached` End (`MiB`) | `pos_sync` / `top_sync` (`ms/f`) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -85,7 +85,7 @@ Source: [exp6_hello_results.json](file:///home/kali/Desktop/Drama3-AirLLM/experi
 
 ### 4.2 Controlled Warm-Cache CUDA Event & `nvidia-smi` Audit (`--suite audit`)
 
-Source: [exp6_audit_results.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/data_movement/experiment6/exp6_audit_results.json). Once OS page cache stabilized across `"Hello world!"` (`nvme = 249.8–256.6 MiB/f` across all three runs):
+Source: [exp6_audit_results.json](../../../../../optimization/data_movement/experiment6/exp6_audit_results.json). Once OS page cache stabilized across `"Hello world!"` (`nvme = 249.8–256.6 MiB/f` across all three runs):
 
 | Run | Decode Mean (`ms/f`) | Steady (`ms/f`) | NVMe (`MiB/f`) | `expert_io_wait` (`ms/f`) | `nvidia-smi` GPU Util | `copy_dma` mean (`ms`) | `pos_sync` / `top_sync` (`ms/f`) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

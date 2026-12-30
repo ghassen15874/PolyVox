@@ -21,7 +21,7 @@ Measured live on the target host prior to any Experiment 11 optimization:
 
 ## 2. CPU AudioDecoder Architecture, Working Set & Memory Layout Audit
 
-Inspected live from `CandidateCEngine.ram_dense` in [exp6_sync_free_engines.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/data_movement/experiment6/exp6_sync_free_engines.py#L525-L595) and [direct_pread_async_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/async_io/direct_pread_async_engine.py#L651-L798) via [exp11_baseline_bench.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment11/exp11_baseline_bench.py).
+Inspected live from `CandidateCEngine.ram_dense` in [exp6_sync_free_engines.py](../../../../../optimization/data_movement/experiment6/exp6_sync_free_engines.py#L525-L595) and [direct_pread_async_engine.py](../../../../../optimization/async_io/direct_pread_async_engine.py#L651-L798) via [exp11_baseline_bench.py](../../../../../optimization/audio_decoder_locality/experiment11/exp11_baseline_bench.py).
 
 ### 2.1 Parameter Inventory (`192` `torch.bfloat16` Tensors = `2,332.27 MiB`, `0` Biases)
 
@@ -56,7 +56,7 @@ Inspected live from `CandidateCEngine.ram_dense` in [exp6_sync_free_engines.py](
 
 ## 3. Reproduced BF16 Reference Baseline Results
 
-All numbers below come directly from [experiment11_baseline.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment11/experiment11_baseline.json).
+All numbers below come directly from [experiment11_baseline.json](../../../../../optimization/audio_decoder_locality/experiment11/experiment11_baseline.json).
 
 ### 3.1 Standalone Warm Repeated CPU AudioDecoder Microbenchmark (`--mode micro`)
 

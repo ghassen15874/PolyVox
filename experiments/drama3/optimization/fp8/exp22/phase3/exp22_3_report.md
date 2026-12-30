@@ -19,18 +19,18 @@ sha256sum src/drama3_optimized_engine.py src/inference.py src/dac_codec.py
   experiments/exp22/phase3/run_exp22_3_robustness.py
 ```
 
-- **Replay Harness:** [run_exp22_3_robustness.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase3/run_exp22_3_robustness.py)
-- **Machine-Readable Results:** [exp22_3_results.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase3/exp22_3_results.json)
-- **Supplementary Tables:** [per_workload_comparison.md](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase3/per_workload_comparison.md), [per_layer_and_frame_analysis.md](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase3/per_layer_and_frame_analysis.md)
+- **Replay Harness:** [run_exp22_3_robustness.py](../../../../../exp22/phase3/run_exp22_3_robustness.py)
+- **Machine-Readable Results:** [exp22_3_results.json](../../../../../exp22/phase3/exp22_3_results.json)
+- **Supplementary Tables:** [per_workload_comparison.md](../../../../../exp22/phase3/per_workload_comparison.md), [per_layer_and_frame_analysis.md](../../../../../exp22/phase3/per_layer_and_frame_analysis.md)
 
 ---
 
 ## 2. Production Integrity Verification (`S4_A` Unmodified)
 
-Verified identical before and after [run_exp22_3_robustness.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase3/run_exp22_3_robustness.py):
-- [src/drama3_optimized_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py): `48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402` (`cache_cap=160`, `S4_A`)
-- [src/inference.py](file:///home/kali/Desktop/Drama3-AirLLM/src/inference.py): `e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a`
-- [src/dac_codec.py](file:///home/kali/Desktop/Drama3-AirLLM/src/dac_codec.py): `da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4`
+Verified identical before and after [run_exp22_3_robustness.py](../../../../../exp22/phase3/run_exp22_3_robustness.py):
+- [src/drama3_optimized_engine.py](../../../../../../src/drama3_optimized_engine.py): `48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402` (`cache_cap=160`, `S4_A`)
+- [src/inference.py](../../../../../../src/inference.py): `e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a`
+- [src/dac_codec.py](../../../../../../src/dac_codec.py): `da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4`
 
 ---
 
@@ -38,9 +38,9 @@ Verified identical before and after [run_exp22_3_robustness.py](file:///home/kal
 
 | Required Workload Category | Repository Coverage Status | Trace Artifact / Provenance & Validation Notes |
 | :--- | :--- | :--- |
-| **1. Original Reference Trace (Exp 22.2)** | **AVAILABLE (`Complete PF + AR`)** | [full_ar_trace.jsonl](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase2/full_ar_trace.jsonl) (`"Hello world!"`, `seed=42`, `24` prompt rows, `29` AR frames = `2,731` PF + `9,280` AR = `12,011` lookups). Replay matched `12,011/12,011` lookups, `10,269/10,269` admits/evictions, and `audit_promoted.json` bit-for-bit. |
+| **1. Original Reference Trace (Exp 22.2)** | **AVAILABLE (`Complete PF + AR`)** | [full_ar_trace.jsonl](../../../../../exp22/phase2/full_ar_trace.jsonl) (`"Hello world!"`, `seed=42`, `24` prompt rows, `29` AR frames = `2,731` PF + `9,280` AR = `12,011` lookups). Replay matched `12,011/12,011` lookups, `10,269/10,269` admits/evictions, and `audit_promoted.json` bit-for-bit. |
 | **2. Short-Prompt Workload** | **UNAVAILABLE (No separate 2nd short trace)** | Reference #1 (`12` chars, `24` prompt rows) is already a short prompt; `experiments/inference_tests/drama3_short_nocache.frames.pt` saves generated codec tokens only, not expert `(lid, eid)` requests. |
-| **3. Long-Prompt Workload & 4. Long90 Workload** | **AVAILABLE (`Shared AR-only artifact`)** | [long_routing_trace.pt](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/data_movement/long_routing_trace.pt) (`210` chars, `62` prompt rows [`2.58×` longer than Ref #1], `90` AR frames = `28,800` AR lookups). *Limitation:* Prefill expert IDs (`4,545` misses in [step4b_160_long90_results.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/data_movement/step4b_160_long90_results.json)) were not saved; cold-AR `S4_A` replay achieves `5,535/28,800` (`19.22%`, `3,103` evictions) vs. `phase1_trace_analysis.json` (`5,525` / `19.18%`, `3,113` evictions) and live `step4b_160_long90` (`5,508` / `19.125%`, `3,129` evictions). |
+| **3. Long-Prompt Workload & 4. Long90 Workload** | **AVAILABLE (`Shared AR-only artifact`)** | [long_routing_trace.pt](../../../../../optimization/data_movement/long_routing_trace.pt) (`210` chars, `62` prompt rows [`2.58×` longer than Ref #1], `90` AR frames = `28,800` AR lookups). *Limitation:* Prefill expert IDs (`4,545` misses in [step4b_160_long90_results.json](../../../../../optimization/data_movement/step4b_160_long90_results.json)) were not saved; cold-AR `S4_A` replay achieves `5,535/28,800` (`19.22%`, `3,103` evictions) vs. `phase1_trace_analysis.json` (`5,525` / `19.18%`, `3,113` evictions) and live `step4b_160_long90` (`5,508` / `19.125%`, `3,129` evictions). |
 | **5. Multi-Prompt Workload** | **UNAVAILABLE** | No captured sequential multi-prompt trace sharing a warm VRAM cache exists in `experiments/` (`trace_pass2_warm.json` repeats `"Hello world!"` with a fresh cache). Not fabricated. |
 
 ---

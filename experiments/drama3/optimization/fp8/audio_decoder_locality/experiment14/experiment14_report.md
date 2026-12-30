@@ -3,7 +3,7 @@
 **Date:** 2026-12-07
 **Classification:** Strictly Read-Only Profiling & Feasibility Investigation (no production edits, no code promotion, no parameter/governor/hardware modifications)
 **Reference Stack:** Exp 4B (`adaptive_lfu cap=160`, `40` GPU dense layers) + Exp 6 `CandidateCEngine` + CPU BF16 AudioDecoder + Exp 9 `load_drama3_codec_exp9` + Exp 11 Candidate A runtime (`num_threads=4`, `num_interop_threads=1`, `affinity={0,1,2,3}`, default `libgomp`)
-**Reference E2E Baseline:** `42.4176 s` median (`42.6481 s` mean, `29` frames; [final_baseline_vs_best_comparison.md](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/final_baseline_vs_best_comparison.md))
+**Reference E2E Baseline:** `42.4176 s` median (`42.6481 s` mean, `29` frames; [final_baseline_vs_best_comparison.md](../../../../../optimization/audio_decoder_locality/final_baseline_vs_best_comparison.md))
 
 > [!IMPORTANT]
 > **Final Verdict: LIMITED.**
@@ -14,16 +14,16 @@
 
 ## 1. Phase 1 — Synthesis of Existing Evidence & Prior Rejections
 
-From Exp 2, 4, 5, 6, 11, 12, 13, and [final_baseline_vs_best_comparison.md](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/final_baseline_vs_best_comparison.md):
+From Exp 2, 4, 5, 6, 11, 12, 13, and [final_baseline_vs_best_comparison.md](../../../../../optimization/audio_decoder_locality/final_baseline_vs_best_comparison.md):
 - **Known & Solved:** `os.preadv` + `24×3 MiB` pinned buffers + ping-pong GPU slots + `CandidateCEngine` sync elimination removed `slot_copy_done[-1].synchronize()` (`76.0 ms/f`), `positions[0].item()` (`30×/f`), and redundant encoder DAC load (`4.1 → 1.1 s`). Exp 11–13 proved CPU BF16 AudioDecoder is memory-bandwidth-bound (`89%–100%` of raw AVX-512 DRAM ceiling at `61–65 ms/f`), and Exp 12 proved GPU residency for AudioDecoder is infeasible on `3,897.5 MiB` VRAM (`4096 MiB` total).
-- **Previously Rejected (Not Repeated):** `Step 4A LRU` (`0%` hits), `Step 4C POSIX_FADV_DONTNEED` (`36.8%–57.7%` of prefill experts repeat in decode; `fadvise` raised NVMe reads `+40–48 MiB/f` and slowed decode `+19–43 ms/f`; [experiment4_step4c_report.md](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/data_movement/experiment4_step4c_report.md)), `Step 2C prefetch_k=4` (`50%` wasted reads), `Exp 6 Cand D` (`top_idx[0].tolist()` cannot be removed under exact CPU cache/offset lookup), and `Exp 11 Cand B–E`.
+- **Previously Rejected (Not Repeated):** `Step 4A LRU` (`0%` hits), `Step 4C POSIX_FADV_DONTNEED` (`36.8%–57.7%` of prefill experts repeat in decode; `fadvise` raised NVMe reads `+40–48 MiB/f` and slowed decode `+19–43 ms/f`; [experiment4_step4c_report.md](../../../../../optimization/data_movement/experiment4_step4c_report.md)), `Step 2C prefetch_k=4` (`50%` wasted reads), `Exp 6 Cand D` (`top_idx[0].tolist()` cannot be removed under exact CPU cache/offset lookup), and `Exp 11 Cand B–E`.
 - **Telemetry Limitations:** `perf` is unavailable and `/proc/sys/kernel/perf_event_paranoid = 3` blocks `perf_event_open` (`EACCES`); Intel RAPL `energy_uj` requires root; `nvidia-smi` reports `power.limit = [N/A]` on this RTX 3050 Laptop vBIOS (live `power.draw`, clocks, temp, utilization, and PCIe Gen/width were sampled at `200 ms`).
 
 ---
 
 ## 2. Phase 2 — Controlled E2E Timeline (`42.9301 s`, `29` Frames)
 
-Measured via [exp14_e2e_timeline.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment14/exp14_e2e_timeline.py) in two isolated passes stored in [experiment14_profile_data.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment14/experiment14_profile_data.json):
+Measured via [exp14_e2e_timeline.py](../../../../../optimization/audio_decoder_locality/experiment14/exp14_e2e_timeline.py) in two isolated passes stored in [experiment14_profile_data.json](../../../../../optimization/audio_decoder_locality/experiment14/experiment14_profile_data.json):
 - **Unperturbed Pass Parity:** **`319 / 319`** exact tokens; **`exp14_unperturbed.wav` SHA256 = `4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092`** (byte-identical to `step4b_160_hello.wav`).
 - **Layer-Event Pass Parity:** **`319 / 319`** exact tokens.
 
@@ -61,7 +61,7 @@ Measured via [exp14_e2e_timeline.py](file:///home/kali/Desktop/Drama3-AirLLM/exp
 
 ## 3. Phase 3 & Phase 4 — Causal Contention Verification
 
-Using [exp14_controlled_diagnostics.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment14/exp14_controlled_diagnostics.py) (`12`-frame `StandaloneAudioDecoderRef` trials + off-core `12 ms` sampler + disjoint `80`-expert NVMe `preadv` sweep), each contention hypothesis was directly tested:
+Using [exp14_controlled_diagnostics.py](../../../../../optimization/audio_decoder_locality/experiment14/exp14_controlled_diagnostics.py) (`12`-frame `StandaloneAudioDecoderRef` trials + off-core `12 ms` sampler + disjoint `80`-expert NVMe `preadv` sweep), each contention hypothesis was directly tested:
 
 | Controlled Condition (`12` frames each) | AD Mean (`ms`) | AD Med / Min–Max (`ms`) | Fast `<75` / Slow `>=80` | Mid-Frame CPU Clock (`MHz`) | Measured Causal Effect |
 | --- | ---: | --- | --- | ---: | --- |

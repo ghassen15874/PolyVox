@@ -1,7 +1,7 @@
 # Experiment 21A — Phase 0: Exact VRAM Budget Audit
 
-**Target Engine (`S4_A` untouched):** [src/drama3_optimized_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py) (`48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402`)  
-**Cache & Guard Source:** [vram_expert_cache_engine.py#L86-L257](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/data_movement/vram_expert_cache_engine.py#L86-L257)  
+**Target Engine (`S4_A` untouched):** [src/drama3_optimized_engine.py](../../../../../src/drama3_optimized_engine.py) (`48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402`)  
+**Cache & Guard Source:** [vram_expert_cache_engine.py#L86-L257](../../../../optimization/data_movement/vram_expert_cache_engine.py#L86-L257)  
 **GPU Hardware (`cuda:0`):** NVIDIA GeForce RTX 3050 Laptop GPU (`4,096 MiB` physical; `3,897.50 MiB` CUDA-reported total, `79.75 MiB` non-PyTorch display/driver used -> **`3,817.75 MiB` free before PyTorch init**)
 
 ---

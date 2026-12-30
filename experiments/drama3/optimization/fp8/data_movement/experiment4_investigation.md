@@ -3,10 +3,10 @@
 **Investigation Only — No Optimization Experiments Launched Yet.**  
 **Reference Baseline:** Experiment 3 **Step 3D-A (`eager_no_where`)** (`0.753 s/frame` mean on 29-frame `"Hello world!"`, `42.02 s` total, `960.2 MiB/frame` PCIe H2D)  
 **Collected Artifacts:**
-- Long-trace & stage profiler: [`trace_and_profile_path.py`](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/data_movement/trace_and_profile_path.py)
-- Raw 90-frame routing trace (`[90, 40, 8]`): [`long_routing_trace.pt`](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/data_movement/long_routing_trace.pt)
-- Per-frame data-path telemetry: [`phase1_path_profile.json`](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/data_movement/phase1_path_profile.json)
-- Cache simulation script & output: [`analyze_trace_and_caches.py`](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/data_movement/analyze_trace_and_caches.py), [`phase1_trace_analysis.json`](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/data_movement/phase1_trace_analysis.json)
+- Long-trace & stage profiler: [`trace_and_profile_path.py`](../../../../optimization/data_movement/trace_and_profile_path.py)
+- Raw 90-frame routing trace (`[90, 40, 8]`): [`long_routing_trace.pt`](../../../../optimization/data_movement/long_routing_trace.pt)
+- Per-frame data-path telemetry: [`phase1_path_profile.json`](../../../../optimization/data_movement/phase1_path_profile.json)
+- Cache simulation script & output: [`analyze_trace_and_caches.py`](../../../../optimization/data_movement/analyze_trace_and_caches.py), [`phase1_trace_analysis.json`](../../../../optimization/data_movement/phase1_trace_analysis.json)
 
 ---
 

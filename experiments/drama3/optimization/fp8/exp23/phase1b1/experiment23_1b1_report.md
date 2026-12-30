@@ -2,9 +2,9 @@
 
 **Date:** 2026-12-09  
 **Verdict:** **`NO MEANINGFUL E2E OR PREFILL IMPROVEMENT — CANDIDATE NOT RECOMMENDED FOR INTEGRATION`**  
-**Artifact Directory:** [experiments/exp23/phase1b1/](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23/phase1b1/)  
-**Candidate Source:** [exp23_1b1_candidate.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23/phase1b1/exp23_1b1_candidate.py) (`Exp23AsyncPrefillEngine`)  
-**Machine-Readable Results:** [experiment23_1b1_results.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23/phase1b1/experiment23_1b1_results.json)  
+**Artifact Directory:** [experiments/exp23/phase1b1/](../../../../../exp23/phase1b1)  
+**Candidate Source:** [exp23_1b1_candidate.py](../../../../../exp23/phase1b1/exp23_1b1_candidate.py) (`Exp23AsyncPrefillEngine`)  
+**Machine-Readable Results:** [experiment23_1b1_results.json](../../../../../exp23/phase1b1/experiment23_1b1_results.json)  
 **Production State:** Unchanged (`Comb17` at `047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157`, `cache_cap = 160`, `S4_A` backup intact at `48cd0b...`).
 
 ---
@@ -21,7 +21,7 @@ Experiment 23.1B-1 investigated whether overlapping synchronous Prefill `read_te
 
 ---
 
-## Phase 1 — Read-Only Dependency DAG & Timing Breakdown ([phase1_dag_probe.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23/phase1b1/phase1_dag_probe.json))
+## Phase 1 — Read-Only Dependency DAG & Timing Breakdown ([phase1_dag_probe.json](../../../../../exp23/phase1b1/phase1_dag_probe.json))
 
 Every `read_tensor_cpu()` call inside Prefill + Step 0 decode is categorized below:
 
@@ -54,12 +54,12 @@ Every `read_tensor_cpu()` call inside Prefill + Step 0 decode is categorized bel
 
 ## Phase 2–3 — Candidate Design & Validation
 
-Implemented strictly inside isolated subclass `Exp23AsyncPrefillEngine(PromotedDrama3Engine)` ([exp23_1b1_candidate.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23/phase1b1/exp23_1b1_candidate.py)):
+Implemented strictly inside isolated subclass `Exp23AsyncPrefillEngine(PromotedDrama3Engine)` ([exp23_1b1_candidate.py](../../../../../exp23/phase1b1/exp23_1b1_candidate.py)):
 - Bounded lookahead depth of **exact `1` layer** (`<= 14` pending `Future`s, `~156 MiB`) using existing `self.executor` (`ThreadPoolExecutor.submit(self.executor, self.reader.read_tensor_cpu, tname)`).
 - Layer `0` materializes cleanly before Layer `1` submits to prevent intra-step I/O self-contention; workers write into fresh local `torch.empty` tensors and only the main thread inserts into `self.ram_dense` in canonical `_run_tower_layer` order.
 - Guaranteed `try ... finally:` cancellation/drain prevents leaked workers or pending futures on any error.
 
-### Phase 3 Validation Results ([phase3_parity_results.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23/phase1b1/phase3_parity_results.json), [phase3_fault_results.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23/phase1b1/phase3_fault_results.json))
+### Phase 3 Validation Results ([phase3_parity_results.json](../../../../../exp23/phase1b1/phase3_parity_results.json), [phase3_fault_results.json](../../../../../exp23/phase1b1/phase3_fault_results.json))
 
 - **Repeated Run Parity & Cleanup (`2` runs):** Both returned `319/319` tokens, `29` frames, `natural_eos = true`, exact WAV SHA-256 `4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092`, `168` async submissions (`12 × 14`), `resident_after_close = 0`, identical post-close GPU alloc (`8.189 MiB`), `threads_before = 1 / threads_after = 1`, `ram_dense_count = 0` (`0.0 MiB`) after `close()`.
 - **Fault Injection:**
@@ -96,5 +96,5 @@ Implemented strictly inside isolated subclass `Exp23AsyncPrefillEngine(PromotedD
 
 ## Final Decision & Next Step
 
-- **Decision:** **Do NOT integrate `Exp23AsyncPrefillEngine` into Production.** Keep Production `Comb17` (`047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157`) unchanged and preserve [exp23_1b1_candidate.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23/phase1b1/exp23_1b1_candidate.py) as an audited negative/neutral finding.
+- **Decision:** **Do NOT integrate `Exp23AsyncPrefillEngine` into Production.** Keep Production `Comb17` (`047b1be1964c36c59e64aac40e8fc3d2bfc17cce86558e3a123c6692a86b6157`) unchanged and preserve [exp23_1b1_candidate.py](../../../../../exp23/phase1b1/exp23_1b1_candidate.py) as an audited negative/neutral finding.
 - **Implication for Next Experiment:** Because `PCIe Gen3 x2` NVMe throughput (`~940 MB/s`) is the hard floor on sequential prefill reads and parallelizing `14` per-layer dense reads fragments single-shard sequential streaming, the next experiments should avoid increasing worker concurrency on contiguous shards and instead target **actual byte/syscall/host-cache pressure reductions** (e.g., VRAM `cache_cap` tuning within `256.8 MiB` guard headroom to eliminate AR NVMe reads, pinned staging for pageable H2D dense transfers, and C++/CUDA execution improvements).

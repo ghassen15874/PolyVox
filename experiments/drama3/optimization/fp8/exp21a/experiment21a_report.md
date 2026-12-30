@@ -2,9 +2,9 @@
 
 **Date:** 2026-12-08  
 **Protected Production State (`S4_A` Verified Untouched):**
-- [src/drama3_optimized_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py): `48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402`
-- [src/inference.py](file:///home/kali/Desktop/Drama3-AirLLM/src/inference.py): `e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a`
-- [src/dac_codec.py](file:///home/kali/Desktop/Drama3-AirLLM/src/dac_codec.py): `da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4`
+- [src/drama3_optimized_engine.py](../../../../../src/drama3_optimized_engine.py): `48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402`
+- [src/inference.py](../../../../../src/inference.py): `e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a`
+- [src/dac_codec.py](../../../../../src/dac_codec.py): `da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4`
 - `S0` Backup: `78a834a98a91c9b841b4a8dfd978654c3c9d882a863c9e1e17dc72c41334a609`
 
 ---
@@ -12,10 +12,10 @@
 ## A. Implementation
 
 - **Isolated Files Created (`experiments/exp21a/`):**
-  - [exp21a_cache_cap_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp21a/exp21a_cache_cap_engine.py) (`Exp21ACacheCapEngine(PromotedDrama3Engine)`)
-  - [phase0_vram_budget_audit.md](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp21a/phase0_vram_budget_audit.md)
-  - [test_exp21a_gates.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp21a/test_exp21a_gates.py)
-  - [exp21a_benchmark.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp21a/exp21a_benchmark.py)
+  - [exp21a_cache_cap_engine.py](../../../../exp21a/exp21a_cache_cap_engine.py) (`Exp21ACacheCapEngine(PromotedDrama3Engine)`)
+  - [phase0_vram_budget_audit.md](../../../../exp21a/phase0_vram_budget_audit.md)
+  - [test_exp21a_gates.py](../../../../exp21a/test_exp21a_gates.py)
+  - [exp21a_benchmark.py](../../../../exp21a/exp21a_benchmark.py)
 - **Cache Capacities Evaluated:**
   - `160` (`S4_A` baseline reference)
   - **`200`** (`+40` slots / `+120.03 MiB`)

@@ -1,6 +1,6 @@
 # Experiment 11 — Candidate C1 Report: Isolated RMSNorm Optimization (`C1-a` & `C1-b`)
 
-**Scope & Isolation:** Implemented exclusively in [exp11_cand_c1.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment11/exp11_cand_c1.py) inside `experiments/optimization/audio_decoder_locality/experiment11/` under the accepted Candidate A runtime (`num_threads=4`, `num_interop_threads=1`, `affinity={0,1,2,3}`, default `libgomp`). Did not combine with C2/C3/C4 and left `src/inference.py`, `src/dac_codec.py`, baseline snapshots, and accepted Experiment 4B/6/9 files untouched.
+**Scope & Isolation:** Implemented exclusively in [exp11_cand_c1.py](../../../../../optimization/audio_decoder_locality/experiment11/exp11_cand_c1.py) inside `experiments/optimization/audio_decoder_locality/experiment11/` under the accepted Candidate A runtime (`num_threads=4`, `num_interop_threads=1`, `affinity={0,1,2,3}`, default `libgomp`). Did not combine with C2/C3/C4 and left `src/inference.py`, `src/dac_codec.py`, baseline snapshots, and accepted Experiment 4B/6/9 files untouched.
 
 ---
 
@@ -28,7 +28,7 @@ Both variants cache `wf32 = (1.0 + weight.float()).contiguous()` once at initial
 
 ## 3. Standalone 3×3 Latin Square Microbenchmark (`9` Subprocesses)
 
-Schedule: `[ref, c1a, c1b]`, `[c1a, c1b, ref]`, `[c1b, ref, c1a]` (`4` trajectories = `104` frames + `20` fixed `S=16` calls + `2` instrumented trajectories + `5`-frame `torch.profiler` per subprocess; `312` trajectory frames & `60` `S=16` frames pooled per variant). Raw data stored in [exp11_cand_c1_micro.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment11/exp11_cand_c1_micro.json).
+Schedule: `[ref, c1a, c1b]`, `[c1a, c1b, ref]`, `[c1b, ref, c1a]` (`4` trajectories = `104` frames + `20` fixed `S=16` calls + `2` instrumented trajectories + `5`-frame `torch.profiler` per subprocess; `312` trajectory frames & `60` `S=16` frames pooled per variant). Raw data stored in [exp11_cand_c1_micro.json](../../../../../optimization/audio_decoder_locality/experiment11/exp11_cand_c1_micro.json).
 
 ### 3.1 Per-Run Standalone Results
 
@@ -61,7 +61,7 @@ Schedule: `[ref, c1a, c1b]`, `[c1a, c1b, ref]`, `[c1b, ref, c1a]` (`4` trajector
 
 ## 4. End-to-End 3×3 Latin Square Validation (`Candidate C + Exp9 DAC`, `9` Subprocesses)
 
-Raw telemetry preserved in [exp11_cand_c1_e2e.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment11/exp11_cand_c1_e2e.json).
+Raw telemetry preserved in [exp11_cand_c1_e2e.json](../../../../../optimization/audio_decoder_locality/experiment11/exp11_cand_c1_e2e.json).
 
 ### 4.1 Per-Run E2E Breakdown (`29` Frames / Run, `seed=42`)
 

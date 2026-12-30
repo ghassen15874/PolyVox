@@ -1,6 +1,6 @@
 # Experiment 12 — GPU-Resident AudioDecoder Feasibility Study
 
-**Scope & Read-Only Integrity:** Strictly read-only architectural feasibility study inside `experiments/optimization/audio_decoder_locality/experiment12/`. Backing diagnostic telemetry generated from safetensors header metadata, existing Experiment 4B/5/6/8/9/11 measurements, and idle CUDA device queries via [exp12_inspect_inventory.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment12/exp12_inspect_inventory.py) into [exp12_feasibility_data.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment12/exp12_feasibility_data.json). Zero edits to `src/inference.py`, `src/dac_codec.py`, accepted Exp 4B/6/9 engines, checkpoints, or prior experiment reports; zero generation benchmarks launched.
+**Scope & Read-Only Integrity:** Strictly read-only architectural feasibility study inside `experiments/optimization/audio_decoder_locality/experiment12/`. Backing diagnostic telemetry generated from safetensors header metadata, existing Experiment 4B/5/6/8/9/11 measurements, and idle CUDA device queries via [exp12_inspect_inventory.py](../../../../../optimization/audio_decoder_locality/experiment12/exp12_inspect_inventory.py) into [exp12_feasibility_data.json](../../../../../optimization/audio_decoder_locality/experiment12/exp12_feasibility_data.json). Zero edits to `src/inference.py`, `src/dac_codec.py`, accepted Exp 4B/6/9 engines, checkpoints, or prior experiment reports; zero generation benchmarks launched.
 
 ---
 
@@ -21,7 +21,7 @@
 ## 2. Actual GPU VRAM Budget & Lifecycle Timeline
 
 ### 2.1 Physical Hardware Budget (Measured Live)
-From [exp12_feasibility_data.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment12/exp12_feasibility_data.json) and `nvidia-smi` / `torch.cuda`:
+From [exp12_feasibility_data.json](../../../../../optimization/audio_decoder_locality/experiment12/exp12_feasibility_data.json) and `nvidia-smi` / `torch.cuda`:
 
 | GPU / Engine Parameter | Measured Value | Notes |
 | --- | ---: | --- |
@@ -38,7 +38,7 @@ From [exp12_feasibility_data.json](file:///home/kali/Desktop/Drama3-AirLLM/exper
 
 ### 2.2 Reconstructed Phase-by-Phase Memory Lifecycle
 
-Sources: [experiment11_baseline.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment11/experiment11_baseline.json), [exp6_audit_results.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/data_movement/experiment6/exp6_audit_results.json), [exp8_measurements.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder/exp8_measurements.json), [experiment9_report.md](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/dac_loading/experiment9_report.md):
+Sources: [experiment11_baseline.json](../../../../../optimization/audio_decoder_locality/experiment11/experiment11_baseline.json), [exp6_audit_results.json](../../../../../optimization/data_movement/experiment6/exp6_audit_results.json), [exp8_measurements.json](../../../../../optimization/audio_decoder/exp8_measurements.json), [experiment9_report.md](../../../../../optimization/dac_loading/experiment9_report.md):
 
 | Lifecycle Stage | GPU Alloc (`MiB`) | GPU Reserved (`MiB`) | CPU Proc RSS (`MiB`) | Active Components on GPU | Usable Headroom Below `3,788.8 MiB` Guard |
 | --- | ---: | ---: | ---: | --- | ---: |
@@ -56,7 +56,7 @@ Sources: [experiment11_baseline.json](file:///home/kali/Desktop/Drama3-AirLLM/ex
 
 ## 3. Complete AudioDecoder Tensor Placement Inventory (`192` Tensors = `2,332.27 MiB`)
 
-Verified directly against `models/drama-3/model.safetensors.index.json` headers and `experiment11_baseline.json` ([exp12_feasibility_data.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment12/exp12_feasibility_data.json)):
+Verified directly against `models/drama-3/model.safetensors.index.json` headers and `experiment11_baseline.json` ([exp12_feasibility_data.json](../../../../../optimization/audio_decoder_locality/experiment12/exp12_feasibility_data.json)):
 
 ### 3.1 Architecture Totals
 - **All `192` AudioDecoder tensors (`bfloat16`):** **`2,445,558,784 B` = `2,332.2666 MiB`**

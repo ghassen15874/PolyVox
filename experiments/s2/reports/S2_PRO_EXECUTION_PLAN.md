@@ -136,7 +136,7 @@ Inspecting `s2_pipeline.cpp:849` and `s2_model.cpp:746-757` reveals a major diff
 ## 6. Expected Performance Range (Estimates vs Measured Baseline)
 
 ### Measured Baseline (`Drama 3 Production` on This Exact Machine)
-- **`Exp23CombinedEngine`** ([experiment23_1b4_report.md](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23_1b4/experiment23_1b4_report.md)):
+- **`Exp23CombinedEngine`** ([experiment23_1b4_report.md](../../exp23_1b4/experiment23_1b4_report.md)):
   - Workload: `Hello world!`, 29 frames (`~1.34 s` audio @ 21.54 Hz / 44.1 kHz): **E2E median `31.7147 s`** (`~1.09 s/frame` E2E, `~23.6×` RTF).
   - Workload: `8.31 s` Arabic clip observed in desktop log (`~179` frames): **`184.2 s` E2E** (`~1.03 s/frame`, `~22.2×` RTF).
   - Why it is slow: Drama 3 has to stream BF16/FP8 MoE expert weights from NVMe (`~1.05 GB/s` Gen3 x2) -> RAM -> PCIe (`2.735 GB/s`) on cache misses every AR step.
@@ -196,10 +196,10 @@ Given the **non-commercial license constraint** and maintenance burden of a seco
 6. **Gate Decision:** Proceed to Phase 2 **ONLY** if stable peak VRAM leaves `>= 300 MiB` free for desktop AND real E2E speedup is `>= 3.5×` with acceptable Arabic/English audio quality. Otherwise stop and clean up `tools/s2.cpp` + `models/s2-pro/`.
 
 ### Phase 2 — Adapter & API Integration (Preserving `AudioModelAdapter` & Single-GPU Rule)
-1. **`engine_host/s2pro_adapter.py`:** Implement `S2ProAdapter` conforming strictly to [`AudioModelAdapter`](file:///home/kali/Desktop/Drama3-AirLLM/engine_host/adapter.py#L89-L101) (`engine_name="s2-pro"`, `supports_voice_cloning=True`, `supports_emotion_tags=True`, `supports_streaming=False` initially, wrapping `/home/kali/Desktop/Drama3-AirLLM/tools/s2.cpp/build/s2` subprocess or managed local child). Never touch `src/drama3_optimized_engine.py`, `src/inference.py`, `src/dac_codec.py`, or `engine_host/drama3_adapter.py`.
+1. **`engine_host/s2pro_adapter.py`:** Implement `S2ProAdapter` conforming strictly to [`AudioModelAdapter`](../../../engine_host/adapter.py#L89-L101) (`engine_name="s2-pro"`, `supports_voice_cloning=True`, `supports_emotion_tags=True`, `supports_streaming=False` initially, wrapping `/home/kali/Desktop/Drama3-AirLLM/tools/s2.cpp/build/s2` subprocess or managed local child). Never touch `src/drama3_optimized_engine.py`, `src/inference.py`, `src/dac_codec.py`, or `engine_host/drama3_adapter.py`.
 2. **Per-Model Voice Reference Isolation (`server/crates/api/src/store.rs` & API):** Keep Drama 3 `.codes.pt` untouched; add `s2_voice_path` (`.s2voice` under app-managed `voices/` storage) generated cleanly via `s2 --save-voice` when `model == "s2-pro"`, never cross-reading `.codes.pt` caches.
 3. **Engine Slot Switching (`engine_host/worker.py` + `server/crates/engine-client/src/lib.rs`):** Parameterize worker spawn/switch by `model_id` (`drama-3` | `s2-pro`), strictly guaranteeing **at most 1 active GPU worker/adapter** (`shutdown()` active adapter + `torch.cuda.empty_cache()` / child exit before loading the other).
-4. **Rust Validation & UI Routing ([server/crates/api/src/lib.rs](file:///home/kali/Desktop/Drama3-AirLLM/server/crates/api/src/lib.rs#L611-L619)):**
+4. **Rust Validation & UI Routing ([server/crates/api/src/lib.rs](../../../server/crates/api/src/lib.rs#L611-L619)):**
    - Replace hardcoded `if req.model != "drama-3"` check with lookup against registered/installed adapters from `models.list`.
    - Expose `"license_tier": "non_commercial_research"` metadata in `GET /v1/models` and display a clear **Non-Commercial / Research Only** badge in the Desktop UI model selector, keeping **`drama-3` as default and fallback**.
 

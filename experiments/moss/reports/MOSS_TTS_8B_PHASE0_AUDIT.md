@@ -112,7 +112,7 @@ Derived from `OpenMOSS-Team/MOSS-TTS-v1.5` `config.json`, `OpenMOSS/MOSS-TTS` (`
 
 ## 4. Feasibility of CPU/GPU Streaming vs. DRAMA3 Engine
 
-Comparing `MossTTSDelay-8B` against `PromotedDrama3Engine` ([src/drama3_optimized_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py)):
+Comparing `MossTTSDelay-8B` against `PromotedDrama3Engine` ([src/drama3_optimized_engine.py](../../../src/drama3_optimized_engine.py)):
 
 1. **Sparse MoE vs. 100% Dense Execution (Decisive Difference):**
    - DRAMA3 streams only **`8 / 256` active FP8 experts** per layer (`Comb17` caches the hottest `160` experts in `480.12 MiB` VRAM), touching `~1.1–1.3 GiB` total weights/frame.

@@ -3,20 +3,20 @@
 **Date:** 2026-12-08  
 **Final Decision:** **`INSUFFICIENT EVIDENCE`** — **Keep production on byte-identical `S4_A` (`NOT PROMOTED`)**  
 **Verified Production Integrity (`S4_A` Untouched):**
-- [src/drama3_optimized_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py): `48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402` (`cache_cap=160`)
-- [src/inference.py](file:///home/kali/Desktop/Drama3-AirLLM/src/inference.py): `e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a`
-- [src/dac_codec.py](file:///home/kali/Desktop/Drama3-AirLLM/src/dac_codec.py): `da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4`
+- [src/drama3_optimized_engine.py](../../../../../../src/drama3_optimized_engine.py): `48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402` (`cache_cap=160`)
+- [src/inference.py](../../../../../../src/inference.py): `e792743e5e9757221644d6b9cda0f021d233c027c74f2b518b4acd050c10374a`
+- [src/dac_codec.py](../../../../../../src/dac_codec.py): `da2c1f2d33e5332ee9d5661530cd77f09342215dd3d8d0c6f0ddfed7f09957c4`
 
 Related Detailed Reports:
-- [host_baseline_report.md](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp21a/revalidation/host_baseline_report.md)
-- [dac_analysis_report.md](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp21a/revalidation/dac_analysis_report.md)
-- [exp21a_r_results.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp21a/revalidation/exp21a_r_results.json)
+- [host_baseline_report.md](../../../../../exp21a/revalidation/host_baseline_report.md)
+- [dac_analysis_report.md](../../../../../exp21a/revalidation/dac_analysis_report.md)
+- [exp21a_r_results.json](../../../../../exp21a/revalidation/exp21a_r_results.json)
 
 ---
 
 ## 1. Phase 2 — Controlled Balanced ABBA Comparison (`S4_A -> S4_B -> S4_B -> S4_A` × 2)
 
-All 8 fresh subprocesses executed [PromotedDrama3Engine](file:///home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py) (`S4_A`, `cap=160`) vs. isolated [Exp21ACacheCapEngine](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp21a/exp21a_cache_cap_engine.py) (`S4_B`, `cap=216`) identically on `"Hello world!"` (`seed=42`, `audit_events=False`, `audit_invariants=False`). Every run passed `319/319` tokens, natural EOS `248046`, exact WAV SHA256 `4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092`, `0` CUDA errors/OOMs, and `VmSwap = 0.00 MiB`.
+All 8 fresh subprocesses executed [PromotedDrama3Engine](../../../../../../src/drama3_optimized_engine.py) (`S4_A`, `cap=160`) vs. isolated [Exp21ACacheCapEngine](../../../../../exp21a/exp21a_cache_cap_engine.py) (`S4_B`, `cap=216`) identically on `"Hello world!"` (`seed=42`, `audit_events=False`, `audit_invariants=False`). Every run passed `319/319` tokens, natural EOS `248046`, exact WAV SHA256 `4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092`, `0` CUDA errors/OOMs, and `VmSwap = 0.00 MiB`.
 
 ### Raw Per-Run Metrics (All 8 Runs Preserved)
 

@@ -145,10 +145,10 @@ Executed outside primary E2E stats (`audit_events=True, audit_d2d=True`):
 
 ## 6. Deliverables & Final Stop Condition
 
-- [run_exp22_5_phase_a.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase5/run_exp22_5_phase_a.py) & `phase_a_runs/*`
-- [run_exp22_5_phase_b.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase5/run_exp22_5_phase_b.py) & `phase_b_runs/*`
-- [exp22_5_phase_a_results.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase5/exp22_5_phase_a_results.json) & [exp22_5_results.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase5/exp22_5_results.json)
+- [run_exp22_5_phase_a.py](../../../../../exp22/phase5/run_exp22_5_phase_a.py) & `phase_a_runs/*`
+- [run_exp22_5_phase_b.py](../../../../../exp22/phase5/run_exp22_5_phase_b.py) & `phase_b_runs/*`
+- [exp22_5_phase_a_results.json](../../../../../exp22/phase5/exp22_5_phase_a_results.json) & [exp22_5_results.json](../../../../../exp22/phase5/exp22_5_results.json)
 - Fresh traces (`traces/{long90,short_prompt}_{s4_a,comb17}_trace.jsonl`) & references (`references/*`)
-- [exp22_5_report.md](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase5/exp22_5_report.md) & [SHA256SUMS](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase5/SHA256SUMS)
+- [exp22_5_report.md](../../../../../exp22/phase5/exp22_5_report.md) & [SHA256SUMS](../../../../../exp22/phase5/SHA256SUMS)
 
 **Stopped per protocol:** Production `S4_A` (`cache_cap=160`) remains unchanged. Awaiting explicit review/authorization before any promotion decision.

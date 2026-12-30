@@ -2,9 +2,9 @@
 
 ## 1. Executive Summary & Final Decision
 
-- **Isolated Implementation:** [experiment9_dac_loader.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/dac_loading/experiment9_dac_loader.py) (`load_drama3_codec_exp9`).
-- **Raw Measurements:** [exp9_measurements.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/dac_loading/exp9_measurements.json).
-- **Isolation & Integrity:** `src/inference.py`, `src/dac_codec.py`, [vram_expert_cache_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/data_movement/vram_expert_cache_engine.py), [exp6_sync_free_engines.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/data_movement/experiment6/exp6_sync_free_engines.py), and `models/drama-3/codec.pth` remained 100% untouched. Baseline [SHA256SUMS](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/baseline_snapshot/SHA256SUMS) verified `OK` before and after.
+- **Isolated Implementation:** [experiment9_dac_loader.py](../../../../optimization/dac_loading/experiment9_dac_loader.py) (`load_drama3_codec_exp9`).
+- **Raw Measurements:** [exp9_measurements.json](../../../../optimization/dac_loading/exp9_measurements.json).
+- **Isolation & Integrity:** `src/inference.py`, `src/dac_codec.py`, [vram_expert_cache_engine.py](../../../../optimization/data_movement/vram_expert_cache_engine.py), [exp6_sync_free_engines.py](../../../../optimization/data_movement/experiment6/exp6_sync_free_engines.py), and `models/drama-3/codec.pth` remained 100% untouched. Baseline [SHA256SUMS](../../../../optimization/baseline_snapshot/SHA256SUMS) verified `OK` before and after.
 
 ### Final Decision: **ACCEPTED**
 
@@ -44,8 +44,8 @@ All validation checks executed against `src/dac_codec.py`'s `load_drama3_codec`:
 | Encoder parameters / buffers remaining in `exp9` | **`0 / 0`** (`0` meta tensors anywhere) |
 | `"Hello world!"` `[1, 10, 29]` `from_indices()` waveform (`[59392]`, `44.1 kHz`, `1.347 s`) | **`tensor_bit_exact = True`**, **`max_abs_diff = 0.0`**, `RMS = 0.178871`, `peak = 0.778812`, `0` NaN/Inf |
 | Synthetic `[1, 10, 50]` multi-frame `from_indices()` waveform | **`tensor_bit_exact = True`**, **`max_abs_diff = 0.0`** |
-| Saved `.wav` SHA256 byte-for-byte comparison ([exp9_ref_hello.wav](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/dac_loading/exp9_ref_hello.wav) vs [exp9_opt_hello.wav](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/dac_loading/exp9_opt_hello.wav)) | **Byte-identical:** `4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092` |
-| End-to-End `CandidateCEngine` (`"Hello world!"`) + `load_drama3_codec_exp9` ([exp9_e2e_hello.wav](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/dac_loading/exp9_e2e_hello.wav)) | **`319/319` AR codebook parity**, load **`0.995 s`**, vocode **`0.122 s`**, **byte-identical WAV** (`4b53910a...`) |
+| Saved `.wav` SHA256 byte-for-byte comparison ([exp9_ref_hello.wav](../../../../optimization/dac_loading/exp9_ref_hello.wav) vs [exp9_opt_hello.wav](../../../../optimization/dac_loading/exp9_opt_hello.wav)) | **Byte-identical:** `4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092` |
+| End-to-End `CandidateCEngine` (`"Hello world!"`) + `load_drama3_codec_exp9` ([exp9_e2e_hello.wav](../../../../optimization/dac_loading/exp9_e2e_hello.wav)) | **`319/319` AR codebook parity**, load **`0.995 s`**, vocode **`0.122 s`**, **byte-identical WAV** (`4b53910a...`) |
 
 ---
 

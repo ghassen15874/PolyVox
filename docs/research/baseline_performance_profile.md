@@ -1,8 +1,8 @@
 # Phase 3: Baseline Performance Profile — Fish Audio Drama 3 on RTX 3050 4GB
 
-**Profiler Script:** [`experiments/optimization/profile_baseline.py`](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/profile_baseline.py) (non-destructive wrapper around untouched [`src/inference.py`](file:///home/kali/Desktop/Drama3-AirLLM/src/inference.py))  
-**Raw Profile Output:** [`logs/phase3_baseline_profile.json`](file:///home/kali/Desktop/Drama3-AirLLM/logs/phase3_baseline_profile.json)  
-**Verified Baseline Checksums:** [`experiments/optimization/baseline_snapshot/SHA256SUMS`](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/baseline_snapshot/SHA256SUMS) (all `OK`)
+**Profiler Script:** [`experiments/optimization/profile_baseline.py`](../../experiments/optimization/profile_baseline.py) (non-destructive wrapper around untouched [`src/inference.py`](../../src/inference.py))  
+**Raw Profile Output:** [`logs/phase3_baseline_profile.json`](../../logs/phase3_baseline_profile.json)  
+**Verified Baseline Checksums:** [`experiments/optimization/baseline_snapshot/SHA256SUMS`](../../experiments/optimization/baseline_snapshot/SHA256SUMS) (all `OK`)
 
 ---
 
@@ -12,7 +12,7 @@ We profiled steady-state autoregressive frame decoding (`6` frames after prefill
 - **Config B (`ram_cache_mb = 0`)**: Pure streaming with OS page cache (`mmap`).
 - **Config A (`ram_cache_mb = 3200`)**: Baseline `OrderedDict` LRU Python RAM cache for `cache_eligible=True` tensors.
 
-From [`logs/model_inspection.json`](file:///home/kali/Desktop/Drama3-AirLLM/logs/model_inspection.json) and direct safetensors inspection, Drama 3's `39,594,895,616` bytes (`36.88 GiB` raw tensor bytes; `38.65 GiB` disk files) break down per frame as follows:
+From [`logs/model_inspection.json`](../../logs/model_inspection.json) and direct safetensors inspection, Drama 3's `39,594,895,616` bytes (`36.88 GiB` raw tensor bytes; `38.65 GiB` disk files) break down per frame as follows:
 
 | Component | Total Checkpoint Bytes | Read / Frame | Precision | Cacheable in Baseline? |
 |---|---:|---:|---|---|

@@ -1,12 +1,12 @@
 # Experiment 11 — Candidate C4 Investigation: KV Cache Allocation Reduction
 
-**Scope & Isolation:** Strictly read-only investigation executed inside `experiments/optimization/audio_decoder_locality/experiment11/` via [exp11_c4_kvcache_investigate.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment11/exp11_c4_kvcache_investigate.py) under the accepted Candidate A runtime (`num_threads=4`, `num_interop_threads=1`, `affinity={0,1,2,3}`, default `libgomp`). Zero optimizations implemented; exact reference `repeat_interleave(8)` + `F.scaled_dot_product_attention` preserved (`C3 A3` NOT reused; `C1`/`C2` NOT combined). All baseline snapshots, `src/inference.py`, `src/dac_codec.py`, and accepted Experiment 4B/6/9 files remain untouched.
+**Scope & Isolation:** Strictly read-only investigation executed inside `experiments/optimization/audio_decoder_locality/experiment11/` via [exp11_c4_kvcache_investigate.py](../../../../../optimization/audio_decoder_locality/experiment11/exp11_c4_kvcache_investigate.py) under the accepted Candidate A runtime (`num_threads=4`, `num_interop_threads=1`, `affinity={0,1,2,3}`, default `libgomp`). Zero optimizations implemented; exact reference `repeat_interleave(8)` + `F.scaled_dot_product_attention` preserved (`C3 A3` NOT reused; `C1`/`C2` NOT combined). All baseline snapshots, `src/inference.py`, `src/dac_codec.py`, and accepted Experiment 4B/6/9 files remain untouched.
 
 ---
 
 ## 1. KV Cache Update Trace, Copy Volume & Layout Audit (`13` Layers)
 
-Inside `_run_tower_layer()` ([direct_pread_async_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/async_io/direct_pread_async_engine.py#L701-L710)), all `13` AudioDecoder layers (`4` shared + `9` MTP, `n_kv = 2`, `head_dim = 256`, `bfloat16`) execute:
+Inside `_run_tower_layer()` ([direct_pread_async_engine.py](../../../../../optimization/async_io/direct_pread_async_engine.py#L701-L710)), all `13` AudioDecoder layers (`4` shared + `9` MTP, `n_kv = 2`, `head_dim = 256`, `bfloat16`) execute:
 
 ```python
 q_b, k_b, v_b = q.transpose(0, 1).unsqueeze(0), k.transpose(0, 1).unsqueeze(0), v.transpose(0, 1).unsqueeze(0)
@@ -17,7 +17,7 @@ if layer_idx in state.tower_kv:
 state.tower_kv[layer_idx] = (k_b, v_b)
 ```
 
-### 1.1 Prefill vs Decode Behavior & Allocation Volume ([exp11_c4_investigation.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment11/exp11_c4_investigation.json))
+### 1.1 Prefill vs Decode Behavior & Allocation Volume ([exp11_c4_investigation.json](../../../../../optimization/audio_decoder_locality/experiment11/exp11_c4_investigation.json))
 
 - **Bytes per token (K + V, `bfloat16`):** `2 × 2 × 256 × 2 B = 2,048 B` (`2 KiB`) per layer = **`26 KiB` (`26,624 B`) across all 13 layers**.
 - **Prefill (`prefill_tower`, `S = 23`):** `state.tower_kv` is empty (`layer_idx not in state.tower_kv`), so **`torch.cat` does NOT execute in prefill**. Only `.transpose(0, 1).unsqueeze(0)` view ops run (`0 B` extra allocation, non-contiguous `[1, 2, 23, 256]`, `stride = [512, 256, 512, 1]`).

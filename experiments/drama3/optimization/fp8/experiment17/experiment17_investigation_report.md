@@ -2,8 +2,8 @@
 
 **Date:** 2026-12-08  
 **Classification:** Strictly Read-Only Profiling & Analysis (zero production changes; no optimization prototype implemented)  
-**Target Engine (untouched):** `PromotedDrama3Engine` ([src/drama3_optimized_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py), `SHA256: 48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402`)  
-**Deliverables:** [exp17_sync_profile.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/experiment17/exp17_sync_profile.py), [experiment17_sync_profile.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/experiment17/experiment17_sync_profile.json), [experiment17_source_map.md](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/experiment17/experiment17_source_map.md), [SHA256SUMS](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/experiment17/SHA256SUMS)
+**Target Engine (untouched):** `PromotedDrama3Engine` ([src/drama3_optimized_engine.py](../../../../../src/drama3_optimized_engine.py), `SHA256: 48cd0b1356d599908c98c8fe4c01187d6127aa13866f87214e8d05406ff5d402`)  
+**Deliverables:** [exp17_sync_profile.py](../../../../optimization/experiment17/exp17_sync_profile.py), [experiment17_sync_profile.json](../../../../optimization/experiment17/experiment17_sync_profile.json), [experiment17_source_map.md](../../../../optimization/experiment17/experiment17_source_map.md), [SHA256SUMS](../../../../optimization/experiment17/SHA256SUMS)
 
 ---
 
@@ -21,7 +21,7 @@
 
 ## 1. Measurement Methodology & Verification
 
-Executed [exp17_sync_profile.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/experiment17/exp17_sync_profile.py) in two separate isolated subprocesses on clean AC host (`MemAvailable = 12,110.6–12,128.8 MiB`, `Cached = 8,728.8–8,789.8 MiB`, GPU idle `0% / 8 MiB`, `Prompt = "Hello world!"`, `seed = 42`, `io_workers = 4`, `cache_cap = 160`, `pinned_pool_size = 24`):
+Executed [exp17_sync_profile.py](../../../../optimization/experiment17/exp17_sync_profile.py) in two separate isolated subprocesses on clean AC host (`MemAvailable = 12,110.6–12,128.8 MiB`, `Cached = 8,728.8–8,789.8 MiB`, GPU idle `0% / 8 MiB`, `Prompt = "Hello world!"`, `seed = 42`, `io_workers = 4`, `cache_cap = 160`, `pinned_pool_size = 24`):
 
 1. **Uninstrumented Pass (`PromotedDrama3Engine` untouched):** Captured exact E2E wall times and native internal counters (`top_idx_sync_s`, `expert_io_wait_s`, `expert_compute_enqueue_s`) without adding CUDA event hooks.
 2. **Instrumented Pass (`Exp17SyncAuditEngine` read-only subclass):** Recorded zero mid-layer device syncs; inserted only `torch.cuda.Event(enable_timing=True)` timestamps (`ev_final_wake(l-1)`, `ev_entry`, `ev_topk_done`, `ev_se_done`, `ev_misses_done`, `ev_exit`) on `default_stream` and evaluated `elapsed_time()` strictly after the existing frame-end `torch.cuda.synchronize()` at `L722`.

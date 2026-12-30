@@ -1,12 +1,12 @@
 # Experiment 11 — Candidate D Investigation: Operator-Level Execution Optimization
 
-**Scope & Isolation:** Strictly read-only investigation executed inside `experiments/optimization/audio_decoder_locality/experiment11/` via [exp11_cand_d_investigate.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment11/exp11_cand_d_investigate.py) under the accepted Candidate A runtime (`num_threads=4`, `num_interop_threads=1`, `affinity={0,1,2,3}`, default `libgomp`). Preserves BF16 weights and semantics (no INT8/FP8/quantization); does not modify production code, baseline snapshots, or accepted Experiment 4B/6/9 engines; does not implement Candidate E or promote any optimization.
+**Scope & Isolation:** Strictly read-only investigation executed inside `experiments/optimization/audio_decoder_locality/experiment11/` via [exp11_cand_d_investigate.py](../../../../../optimization/audio_decoder_locality/experiment11/exp11_cand_d_investigate.py) under the accepted Candidate A runtime (`num_threads=4`, `num_interop_threads=1`, `affinity={0,1,2,3}`, default `libgomp`). Preserves BF16 weights and semantics (no INT8/FP8/quantization); does not modify production code, baseline snapshots, or accepted Experiment 4B/6/9 engines; does not implement Candidate E or promote any optimization.
 
 ---
 
 ## 1. Dispatched CPU Kernel Audit (`i5-11320H`, `torch 2.6.0`, `oneDNN v3.5.3`, `oneMKL 2024.2`)
 
-Observed directly via `ONEDNN_VERBOSE=1 MKL_VERBOSE=1` and `torch.profiler` (`[exp11_cand_d_investigation.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment11/exp11_cand_d_investigation.json)`):
+Observed directly via `ONEDNN_VERBOSE=1 MKL_VERBOSE=1` and `torch.profiler` (`[exp11_cand_d_investigation.json](../../../../../optimization/audio_decoder_locality/experiment11/exp11_cand_d_investigation.json)`):
 
 | Path | Phase | Actual Kernel Dispatched | Compilation / Preprocessing |
 | --- | --- | --- | --- |
@@ -46,7 +46,7 @@ Measured in `--mode suite` (`150` runs/shape after warmup, `L0` weights):
 
 ## 3. Full AudioDecoder Trajectory Benchmarks & Numerical Parity (`11` Isolated Subprocesses)
 
-Mirrored 2-round schedule (`1` warmup + `4` trajectories = `104` frames/subprocess) + full `27`-step parity against [exp11_standalone_golden.pt](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/audio_decoder_locality/experiment11/exp11_standalone_golden.pt):
+Mirrored 2-round schedule (`1` warmup + `4` trajectories = `104` frames/subprocess) + full `27`-step parity against [exp11_standalone_golden.pt](../../../../../optimization/audio_decoder_locality/experiment11/exp11_standalone_golden.pt):
 
 | Variant | Prep / Compile (s) | Prefill Time (s) | End RSS (MiB) | Mean Other Cores | Traj Mean ± Std (ms) | Med / p95 / **Min** (ms) | Parity (`297`) | Max Abs Diff (`sh`/`mtp`/`log`) | Logit `rel_l2` / Min Cos |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |

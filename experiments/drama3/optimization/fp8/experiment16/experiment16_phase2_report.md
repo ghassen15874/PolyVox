@@ -2,7 +2,7 @@
 
 ## Executive Summary & Verdict
 
-- **Target engine (read-only audited):** `PromotedDrama3Engine` ([src/drama3_optimized_engine.py](file:///home/kali/Desktop/Drama3-AirLLM/src/drama3_optimized_engine.py)), `OOO_W4` (`io_workers=4`, `pinned_pool_size=24`, Adaptive LFU `cache_cap=160`, `prefetch_k=0`, 40 GPU dense layers, Candidate A CPU runtime).
+- **Target engine (read-only audited):** `PromotedDrama3Engine` ([src/drama3_optimized_engine.py](../../../../../src/drama3_optimized_engine.py)), `OOO_W4` (`io_workers=4`, `pinned_pool_size=24`, Adaptive LFU `cache_cap=160`, `prefetch_k=0`, 40 GPU dense layers, Candidate A CPU runtime).
 - **Parity verified on both traced passes (`pass1_initial` & `pass2_warm`):** `319/319` exact frame tokens (`tokens_exact=true`) and byte-identical WAV SHA256 (`wav_sha256_exact=true`, matching `4b53910add190c31e01e314fa0e385ef15522f90c896a941c9c6f592ca11d092`).
 - **Key finding — AR vs. Prefill asymmetry:**
   1. **Autoregressive (AR) Decode (1,160 miss batches, 7,538 misses):** **No intra-layer scheduling change is justified.** Current `OOO_W4` already captures **-1,106.33 ms (`pass1_initial`) to -1,645.34 ms (`pass2_warm`)** across 29 frames vs. strict ordered FIFO. Both **LPT** (`+888.83 ms` / `+1,073.50 ms`) and **SPT** (`+836.82 ms` / `+825.10 ms`) **regress** end-to-end AR layer makespan because delaying short/cached reads starves H2D DMA (`copy_stream`) and GPU compute overlap during the initial NVMe wave. Theoretical zero-wakeup-lag ceiling is only **-614.23 ms / -595.85 ms** across all 29 frames (~21 ms/frame), while `6.76 s / 6.72 s` of inter-layer `QD=0` I/O idle gaps are sequentially gated on `layer l -> layer l+1 dense+router` (`3.59–3.61 ms/layer`) plus post-IO tail (`2.11–2.17 ms/layer`), which cannot be overlapped without forbidden speculative prefetching.
@@ -14,8 +14,8 @@
 
 ## Methodology & Reference Context
 
-- **Profiler script:** [exp16_phase2_investigate.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/experiment16/exp16_phase2_investigate.py)
-- **Consolidated data:** [experiment16_phase2_results.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/experiment16/experiment16_phase2_results.json)
+- **Profiler script:** [exp16_phase2_investigate.py](../../../../optimization/experiment16/exp16_phase2_investigate.py)
+- **Consolidated data:** [experiment16_phase2_results.json](../../../../optimization/experiment16/experiment16_phase2_results.json)
 - **Production files untouched:** Verified `src/drama3_optimized_engine.py` (`78a834a98a91c9b841b4a8dfd978654c3c9d882a863c9e1e17dc72c41334a609`) and Phase 1 `SHA256SUMS` (`4/4 OK`).
 - **Two complete 29-frame passes captured (`Prompt="Hello world!"`):**
   - `pass1_initial`: Fresh process starting with `Cached=4,915.5 MiB`, `MemAvailable=8,406.9 MiB`, `SwapUsed=0.0 MiB`. Traced Prefill BB = `15,471.2 ms`; traced AR frame wall median = `1,302.13 ms` (mean `1,261.92 ms`).

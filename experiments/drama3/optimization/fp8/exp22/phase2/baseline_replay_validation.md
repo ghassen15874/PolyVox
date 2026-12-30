@@ -1,7 +1,7 @@
 # Experiment 22.2 — Phase 2: Baseline Offline Replay Validation
 
-**Simulator:** [run_offline_sim.py](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase2/run_offline_sim.py) (`validate_baseline_exact`, `AdaptiveLFUCache`)  
-**Ground-Truth References:** [full_ar_trace.jsonl](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase2/full_ar_trace.jsonl) & [audit_promoted.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/optimization/experiment16/phase3/gate4_runs/audit_promoted.json)
+**Simulator:** [run_offline_sim.py](../../../../../exp22/phase2/run_offline_sim.py) (`validate_baseline_exact`, `AdaptiveLFUCache`)  
+**Ground-Truth References:** [full_ar_trace.jsonl](../../../../../exp22/phase2/full_ar_trace.jsonl) & [audit_promoted.json](../../../../../optimization/experiment16/phase3/gate4_runs/audit_promoted.json)
 
 ---
 

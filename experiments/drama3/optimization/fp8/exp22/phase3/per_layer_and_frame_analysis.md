@@ -1,6 +1,6 @@
 # Experiment 22.3 — Per-Layer & Frame-Horizon Analysis
 
-**Source:** [exp22_3_results.json](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp22/phase3/exp22_3_results.json)
+**Source:** [exp22_3_results.json](../../../../../exp22/phase3/exp22_3_results.json)
 
 ---
 

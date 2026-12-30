@@ -21,7 +21,7 @@
 
 ## 1. Architecture Comparison: Drama 3 (Local) vs. S2-Pro (`fishaudio/s2-pro`)
 
-All parameter and checkpoint facts below come directly from local [models/drama-3/config.json](file:///home/kali/Desktop/Drama3-AirLLM/models/drama-3/config.json), [models/drama-3/model.safetensors.index.json](file:///home/kali/Desktop/Drama3-AirLLM/models/drama-3/model.safetensors.index.json), and upstream `fishaudio/s2-pro` `config.json` / `model.safetensors.index.json`.
+All parameter and checkpoint facts below come directly from local [models/drama-3/config.json](../../../models/drama-3/config.json), [models/drama-3/model.safetensors.index.json](../../../models/drama-3/model.safetensors.index.json), and upstream `fishaudio/s2-pro` `config.json` / `model.safetensors.index.json`.
 
 | Dimension | Drama 3 (`models/drama-3`, Observed) | Fish Audio S2-Pro (`fishaudio/s2-pro`, Observed) |
 | :--- | :--- | :--- |
@@ -70,7 +70,7 @@ Observed on Hugging Face (third-party conversions still bound to `fish-audio-res
 
 ## 3. Weight-Loading, CPU RAM & PCIe Transfer Analysis on RTX 3050 (4 GiB)
 
-Hardware facts observed in [experiment23_1a_report.md](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23/phase1a/experiment23_1a_report.md) and [experiment23_1b4_report.md](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23_1b4/experiment23_1b4_report.md):
+Hardware facts observed in [experiment23_1a_report.md](../../exp23/phase1a/experiment23_1a_report.md) and [experiment23_1b4_report.md](../../exp23_1b4/experiment23_1b4_report.md):
 - **VRAM budget:** `4,096 MiB` physical -> **`~3,900 MiB` (`3.81 GiB`) CUDA usable** (less `~150–350 MiB` when desktop/WebKitGTK runs).
 - **GPU H2D PCIe bandwidth:** **`PCIe Gen3 x4`**, measured pinned DMA = **`2.735 GB/s`**.
 - **NVMe storage bandwidth:** **`PCIe Gen3 x2`** (PCH Root Port #9 hardware limit), measured = **`~948–1,047 MB/s`**.
@@ -123,11 +123,11 @@ Inspected `/home/kali/.pyshare/environments/drama3-airllm/` via `importlib.metad
 
 Our existing backend + Tauri 2 Stitch UI can host multiple models cleanly **without touching `src/drama3_optimized_engine.py`, `src/inference.py`, or `src/dac_codec.py`**:
 - **Directly Reusable (Zero Drama 3 Impact):**
-  - [engine_host/adapter.py](file:///home/kali/Desktop/Drama3-AirLLM/engine_host/adapter.py) (`AudioModelAdapter` protocol, `GenerateRequest`, `GenerateResult`, `ReferenceInput`).
+  - [engine_host/adapter.py](../../../engine_host/adapter.py) (`AudioModelAdapter` protocol, `GenerateRequest`, `GenerateResult`, `ReferenceInput`).
   - Rust Axum API (`127.0.0.1:8765`), SQLite `voice_profiles`, consent gating, `character_profiles` (including portrait images), FIFO single-GPU lock, Linux PSI memory guard, and all 8 Stitch UI views (`Generate Audio`, `Studio / Dialogue`, `Voice Library`, `Voice Cloning`, `Characters`, `History`, `Settings`).
 - **Required Glue (Small, Isolated):**
-  - [server/crates/api/src/lib.rs](file:///home/kali/Desktop/Drama3-AirLLM/server/crates/api/src/lib.rs#L604) currently rejects `req.model != "drama-3"`; would need multi-model registry routing.
-  - [engine_host/worker.py](file:///home/kali/Desktop/Drama3-AirLLM/engine_host/worker.py) currently instantiates one `--model-dir` with `Drama3ProductionAdapter`; supporting a second model requires switching/unloading adapters on demand (4 GiB VRAM cannot keep two engines warm).
+  - [server/crates/api/src/lib.rs](../../../server/crates/api/src/lib.rs#L604) currently rejects `req.model != "drama-3"`; would need multi-model registry routing.
+  - [engine_host/worker.py](../../../engine_host/worker.py) currently instantiates one `--model-dir` with `Drama3ProductionAdapter`; supporting a second model requires switching/unloading adapters on demand (4 GiB VRAM cannot keep two engines warm).
   - **Voice Reference Compatibility Caution:** Both Drama 3 and S2-Pro use a `10`-codebook `44.1 kHz` `codec.pth` of identical byte size (`1,871,099,728 B`), **but** until SHA-256 equality of weights and semantic codebook ID alignment (`semantic_start_token_id` = `248099` in Drama 3 vs `151678` in S2-Pro!) are verified, cached `.codes.pt` files should either be re-encoded per model or validated carefully before sharing.
 
 ---
@@ -168,7 +168,7 @@ Our existing backend + Tauri 2 Stitch UI can host multiple models cleanly **with
   3. **Dependency mismatch:** Upstream `fish-speech` / `sglang-omni` requires `torch==2.8.0` + `torchaudio` + 10+ uninstalled packages incompatible with the frozen PyTorch 2.6 runtime.
 
 ### Recommended Actions Instead
-1. **Keep Drama 3 as the sole commercial local engine**, and consider promoting the already-validated [Exp23CombinedEngine (23.1B-4)](file:///home/kali/Desktop/Drama3-AirLLM/experiments/exp23_1b4/exp23_1b4_report.md) (`+1.41 s` / `+4.26%` speedup over current production `Comb17`, already passing `6/6` pairs and byte-exactness gates — kept separate and unpromoted here).
+1. **Keep Drama 3 as the sole commercial local engine**, and consider promoting the already-validated [Exp23CombinedEngine (23.1B-4)](../../exp23_1b4/exp23_1b4_report.md) (`+1.41 s` / `+4.26%` speedup over current production `Comb17`, already passing `6/6` pairs and byte-exactness gates — kept separate and unpromoted here).
 2. **Optional Non-Commercial R&D Exception (Only if you specifically need non-commercial prototyping or plan to purchase a Fish Audio S2 commercial license):**
    - Do **not** pull official BF16 `fishaudio/s2-pro` or `sglang-omni` into `drama3-airllm`.
    - Instead, evaluate an **external C++/CUDA `s2.cpp` subprocess (`Q4_K_M` GGUF `2.59 GiB` transformer + `FP16`/`Q8_0` or `Q4_K_M` codec in sequential unload-swap)** wrapped behind a thin `AudioModelAdapter` (`engine_host/s2_cpp_adapter.py`) so Drama 3's Python environment and checksums remain 100% untouched.
