@@ -74,6 +74,27 @@ PolyVox probes host GPU VRAM, CPU cores, and OS/architecture dynamically on star
 
 ---
 
+## Real Application Screenshots
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <strong>Dashboard &amp; Live GPU Telemetry</strong><br/>
+      <img src="docs/images/screen_dashboard.png" alt="PolyVox Studio Dashboard" width="100%" />
+    </td>
+    <td align="center" width="33%">
+      <strong>Generate Audio (4 Engines)</strong><br/>
+      <img src="docs/images/screen_generate.png" alt="PolyVox Studio Generate Audio" width="100%" />
+    </td>
+    <td align="center" width="33%">
+      <strong>Consent-Gated Voice Cloning</strong><br/>
+      <img src="docs/images/screen_voice_cloning.png" alt="PolyVox Studio Voice Cloning" width="100%" />
+    </td>
+  </tr>
+</table>
+
+---
+
 ## System Architecture
 
 <p align="center">
