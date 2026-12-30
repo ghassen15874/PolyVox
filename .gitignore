@@ -16,6 +16,7 @@ data/
 
 # Build & runtime caches
 server/target/
+server/screenshots/
 ui/node_modules/
 ui/dist/
 engines/native/*.so*
